@@ -1,0 +1,260 @@
+// The late years (DESIGN.md 6.5). From 55 the coast gets harder to hold: the
+// young ones circle, the body slows, and old business comes back. These cards
+// swing hard so that most lives end before old age at 68 ends them.
+Game.pack("cartel").cards([
+
+  {
+    id: "late_the_pier_steps",
+    title: "The Steps",
+    tags: ["crew", "town"],
+    when: { age: { min: 55 } },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.docks",
+    text: "There are [[thirty|forty|thirty-two]] stone steps from the Malecón down to the boats. You've taken them all your life. Now they take you a while, and the young men wait at the bottom, very politely, watching your knees.",
+    left: {
+      label: "Pour a ramp over the steps.",
+      meters: { product: "-l", loyalty: "+s" },
+      result: "The ramp goes in by Sunday. The fishermen say it's a kindness to the old men. Everyone on the docks knows which old man."
+    },
+    right: {
+      label: "Keep taking the steps.",
+      meters: { fear: "-l", heat: "-s" },
+      result: "You take them every morning, one hand on the wall. Nobody says anything. Nobody needs to."
+    }
+  },
+  {
+    id: "late_the_ready_one",
+    title: "Ready",
+    tags: ["crew", "rivals"],
+    when: { age: { min: 55 } },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    slots: { kid: { person: "gunman" } },
+    background: "bg.ranch",
+    text: "{kid} is thirty, moves twice what you moved at thirty, and has started finishing your sentences on the radio. Everyone says he's ready. Nobody says for what.",
+    left: {
+      label: "Give him a seat beside you.",
+      meters: { loyalty: "+m", fear: "-l" },
+      result: "{kid.first} thanks you with real feeling. Then he starts taking the calls you used to take, and the men stop calling you first."
+    },
+    right: {
+      label: "Dress him down at the table.",
+      meters: { fear: "+m", loyalty: "-l" },
+      result: "You take him apart in front of everyone. {kid.first} smiles through all of it. Half the table eats dinner at his house that night."
+    }
+  },
+  {
+    id: "late_the_heart_doctor",
+    title: "The Specialist",
+    tags: ["home", "law"],
+    when: { age: { min: 55 } },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.clinic",
+    text: "The clinic in Puerto Garza listens to your chest twice and writes down the name of a heart doctor in the capital. The capital has federal police in every hotel lobby, and they all know your face.",
+    left: {
+      label: "Fly to the capital.",
+      meters: { heat: "+l", loyalty: "+s" },
+      result: "The doctor is excellent. So is the man from the federal police who reads a newspaper in the waiting room all three days."
+    },
+    right: {
+      label: "Skip the doctor. Keep working.",
+      meters: { fear: "-l", product: "+s" },
+      result: "You keep working. Some afternoons you have to sit down on the docks, and the men pretend to need a rest too."
+    }
+  },
+  {
+    id: "late_the_old_file",
+    title: "An Old File",
+    tags: ["law", "money"],
+    when: { age: { min: 55 } },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.office",
+    text: "A young prosecutor in the capital has found a box from [[the eighties|before the free port|your first years]] with your name in it. Most of the people in that box are dead. That leaves you.",
+    left: {
+      label: "Pay to lose the box.",
+      meters: { product: "-l", heat: "-m" },
+      result: "The box goes missing in a move between offices. It costs what a good season costs. The prosecutor is promoted somewhere far away."
+    },
+    right: {
+      label: "Let the lawyers fight it.",
+      meters: { heat: "+l", loyalty: "+s" },
+      result: "Your lawyers bury her in motions. It works, slowly, and every motion puts your name back in the capital's papers."
+    }
+  },
+  {
+    id: "late_the_reading_glasses",
+    title: "Small Print",
+    tags: ["money", "crew"],
+    when: { age: { min: 55 } },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.home",
+    text: "You can no longer read the numbers in the ledger without holding it at arm's length, and the men have noticed you holding it at arm's length.",
+    left: {
+      label: "Let a nephew read them to you.",
+      meters: { product: "-l", loyalty: "+s" },
+      result: "Your nephew reads beautifully. Within a year the numbers he reads are a little rounder than the ones on the page."
+    },
+    right: {
+      label: "Squint and sign.",
+      meters: { heat: "+m", fear: "-m" },
+      result: "You sign what you're handed. One of the things you sign is a lease on a warehouse the federal police already know about."
+    }
+  },
+  {
+    id: "late_the_funerals",
+    title: "Funerals",
+    tags: ["town", "rituals"],
+    when: { age: { min: 55 } },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.church",
+    text: "Everyone you started with is going now, [[one a month|two this spring|three since Easter]]. Every funeral has a man across the street with a long lens, photographing who comes.",
+    left: {
+      label: "Go to every funeral.",
+      meters: { heat: "+l", loyalty: "+m" },
+      result: "You stand at every grave. The widows remember it. So does a wall in a federal office, where your photograph now has a lot of company."
+    },
+    right: {
+      label: "Send flowers instead.",
+      meters: { loyalty: "-l", heat: "-s" },
+      result: "The wreaths are enormous. The sons of the men you buried notice that you sent wreaths."
+    }
+  },
+  {
+    id: "late_the_grandson",
+    title: "The Roof",
+    tags: ["home", "crew"],
+    when: { age: { min: 55 } },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.rooftop",
+    text: "Your [[grandson|sister's grandson|godson]] is twelve and has asked a lookout for a radio. He wants to work the roofs, the way you did. He says it like it is the family business, because it is.",
+    left: {
+      label: "Send him to school inland.",
+      meters: { fear: "-m", product: "-m" },
+      result: "The school is expensive and far away. He writes you angry letters for a year, then good ones. The street says you're getting soft."
+    },
+    right: {
+      label: "Give him a radio.",
+      meters: { loyalty: "+s", heat: "+l" },
+      result: "He's very good on the roofs. The federal police learn his name before his teachers do, and through him, your schedule."
+    }
+  },
+  {
+    id: "late_the_new_phones",
+    title: "The New Phones",
+    tags: ["loads", "watch"],
+    when: { age: { min: 55 } },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.radio",
+    text: "The young men run loads now on little phones that change every week, with codes you can't follow. When you ask how it works, they explain it slowly and kindly, which is worse.",
+    left: {
+      label: "Learn the phones.",
+      meters: { product: "-l", fear: "+s" },
+      result: "You learn them, badly, at the cost of a season's attention. The men respect the effort. The loads that season come in light."
+    },
+    right: {
+      label: "Run your loads by radio.",
+      meters: { product: "+s", heat: "+l" },
+      result: "Your loads go the old way, on the old radio, on frequencies the navy has been recording since you were young."
+    }
+  },
+  {
+    id: "late_the_successor",
+    title: "After You",
+    tags: ["orders", "rivals"],
+    when: { age: { min: 58 } },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.ranch",
+    text: "At a christening someone asks, very lightly, who will sit where you sit when you're gone. The whole patio goes quiet to hear the answer.",
+    left: {
+      label: "Name someone.",
+      meters: { fear: "-l", loyalty: "+s" },
+      result: "You name a man. From that day the men bring him their problems first and bring you his answers."
+    },
+    right: {
+      label: "Refuse to name anyone.",
+      meters: { fear: "+m", loyalty: "-l" },
+      result: "The patio laughs, because you meant it to. Several men go home and begin, quietly, to plan for that."
+    }
+  },
+  {
+    id: "late_the_storm",
+    title: "The Second Storm",
+    tags: ["town", "money"],
+    when: { age: { min: 62 } },
+    weight: { base: 72, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.beach",
+    text: "A hurricane comes in over {village} and takes the docks, half the boats, and the roof of the church. You rebuilt it all once, thirty years ago. You aren't sure you can do it twice.",
+    slots: { village: { pool: "village" } },
+    left: {
+      label: "Pay to rebuild it all.",
+      meters: { product: "-l", loyalty: "+m" },
+      result: "The docks go back up with your money and your name on nothing. The coast loves you for it. The Partners ask where the season went."
+    },
+    right: {
+      label: "Let the government rebuild.",
+      meters: { loyalty: "-l", fear: "-s" },
+      result: "The government sends tents and a minister. People wait in line for water and remember who used to bring it."
+    }
+  },
+  {
+    id: "late_chem_the_lungs",
+    title: "The Fumes",
+    tags: ["home", "loads"],
+    when: { origin: "chemist", age: { min: 50 } },
+    weight: 60,
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.clinic",
+    text: "Thirty years of cooking in sheds with the doors shut has left you coughing every morning until something gives. The clinic doctor holds your X-ray up to the window and doesn't say anything for a while.",
+    left: {
+      label: "Hand the cooking to a student.",
+      meters: { product: "-l", loyalty: "+s" },
+      result: "Your student is careful and fast, and the batches come out a little cloudy. The buyers notice before you do."
+    },
+    right: {
+      label: "Keep cooking with a mask on.",
+      meters: { fear: "-l", product: "+s" },
+      result: "The batches stay perfect. The men hear you coughing through the shed wall, and start asking {ines} questions instead of you."
+    }
+  },
+  {
+    id: "late_chem_the_recipe",
+    title: "The Recipe",
+    tags: ["rivals", "money"],
+    when: { origin: "chemist", age: { min: 54 } },
+    weight: 60,
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.ranch",
+    text: "Everyone on the coast knows you're getting older, and that your recipe lives only in your head. Two different men have offered, very respectfully, to write it down for you.",
+    left: {
+      label: "Write it down for the Company.",
+      meters: { fear: "-l", loyalty: "+s" },
+      result: "You fill a school notebook in an afternoon. After that the Company is fond of you in the way people are fond of a paid-off car."
+    },
+    right: {
+      label: "Keep it in your head.",
+      meters: { fear: "+m", loyalty: "-l" },
+      result: "You keep it. You also start checking under your truck, and you notice who at the table stops meeting your eye."
+    }
+  }
+]);

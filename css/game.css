@@ -1,0 +1,1528 @@
+/*
+ * The career screen: meters, the card, the two choices, the status lines.
+ * Layout is in docs/DESIGN.md 15.
+ */
+
+.screen-career {
+  gap: 8px;
+  /* A leaning card tilts past the edge on a narrow screen; it must not let
+     the page scroll sideways under the player's finger. */
+  overflow-x: clip;
+}
+
+/* ---- meters ------------------------------------------------------------- */
+
+.meters {
+  flex: none;
+  display: grid;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: 18px 54px minmax(0, 1fr) 76px 38px;
+  align-items: center;
+  column-gap: 6px;
+  min-height: 18px;
+  transition: opacity var(--t-fast);
+}
+
+.meter-icon {
+  width: 18px;
+  height: 18px;
+  padding: 1px;
+}
+
+.meter-name {
+  overflow: hidden;
+  color: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.meter-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Both ends of every meter end the run, so both ends carry a mark. */
+.meter-end {
+  flex: none;
+  width: 3px;
+  height: 12px;
+  background: var(--line-strong);
+}
+
+.meter-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 12px;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+}
+
+.meter-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--ink);
+  transition: width var(--t-meter) cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The stretch a choice just added or took away. Hatching, not a color. */
+.meter-ghost {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+}
+
+.meter-ghost[data-dir="up"] {
+  background: repeating-linear-gradient(135deg, rgba(13, 12, 11, 0.6) 0 2px, transparent 2px 4px);
+}
+
+.meter-ghost[data-dir="down"] {
+  background: repeating-linear-gradient(135deg, var(--ink-faint) 0 2px, transparent 2px 4px);
+}
+
+/* The promotion bar (docs/DESIGN.md 8.4). */
+.meter-notch {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+}
+
+/* The bar is met: the notch thickens. The promotion still has to be offered. */
+.meter.notch-met .meter-notch {
+  width: 4px;
+  margin-left: -2px;
+}
+
+.meter-band {
+  overflow: hidden;
+  font: italic 13px/1.2 var(--font-story);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meter-move {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 12px;
+}
+
+/* Preview arrows. One neutral color: an arrow says which way, never good or bad. */
+.meter-marks {
+  display: flex;
+  align-items: center;
+}
+
+.meter-marks:empty { display: none; }
+
+/* DESIGN.md 14.16: a running effect's drift each season, as a small boxed
+   number. Boxed, so it never reads as the bold change a choice just made.
+   It steps aside while a preview or a change is on the row. */
+.meter-drift {
+  padding: 0 3px;
+  border: 1px dashed var(--line-strong);
+  color: var(--ink-dim);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.meter.is-previewed .meter-drift,
+.meter.is-changed .meter-drift { display: none; }
+
+.arrows {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.arrow {
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.arrows-down .arrow {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* DESIGN.md 14.15: the danger assist. The move column widens while the
+   assist is on (not per lean), so the bars never jump. */
+.meters.assist-danger .meter {
+  grid-template-columns: 18px 54px minmax(0, 1fr) 76px 52px;
+}
+
+.danger-mark {
+  flex: none;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 3px;
+}
+
+.danger-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.danger-mark-shape { fill: var(--danger); }
+.danger-mark-bang { fill: #15110a; }
+
+.delta {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meter.is-previewed .meter-name,
+.meter.is-changed .meter-name {
+  color: var(--ink);
+}
+
+/* Meters a choice does not move step back. Only the bar and icon fade; the
+   words dim to a color that still reads (4.5:1), never to a low opacity.
+   meters.js sets .is-marking while any row is marked (no :has, for older
+   Firefox and Safari). */
+.meters.is-marking .meter:not(.is-previewed):not(.is-changed) .meter-icon,
+.meters.is-marking .meter:not(.is-previewed):not(.is-changed) .meter-bar {
+  opacity: 0.45;
+}
+
+.meters.is-marking .meter:not(.is-previewed):not(.is-changed) .meter-name,
+.meters.is-marking .meter:not(.is-previewed):not(.is-changed) .meter-band {
+  color: var(--ink-faint);
+}
+
+/* The danger zone. A mark, a word, and a pulse: never color alone. */
+.meter.is-danger .meter-fill {
+  background: var(--danger);
+}
+
+.meter.is-danger .meter-band {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.meter.is-danger .meter-band::before {
+  content: "! ";
+  font-style: normal;
+}
+
+/* The end the meter is close to lights up and blinks. The track keeps its
+   plain border, so an almost empty bar never looks full. */
+.meter.is-danger:not(.is-high) .meter-end-low,
+.meter.is-danger.is-high .meter-end-high {
+  width: 5px;
+  background: var(--danger);
+  animation: danger-pulse 1s steps(2, jump-none) infinite;
+}
+
+@keyframes danger-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+
+.meters-final {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+/* ---- the card ----------------------------------------------------------- */
+
+.card-zone {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+  max-height: 620px;
+}
+
+.card {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 2px solid var(--line-strong);
+  background: var(--panel);
+  box-shadow: 5px 5px 0 var(--shadow);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: 50% 130%;
+  transition: transform var(--t-fast) ease-out;
+}
+
+/* The card takes focus only so screen readers read it. Keys work on the
+   whole page, so a ring around the card would only get in the way. */
+.card:focus-visible { outline: none; }
+
+.card.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.card.lean-left { transform: translateX(-12px) rotate(-2deg); }
+.card.lean-right { transform: translateX(12px) rotate(2deg); }
+
+/* A phone has 12 px beside the card: a smaller lean keeps the card and its
+   lean label on the screen. (A drag still follows the finger.) */
+@media (max-width: 520px) {
+  .card.lean-left { transform: translateX(-4px) rotate(-1.2deg); }
+  .card.lean-right { transform: translateX(4px) rotate(1.2deg); }
+}
+
+.card.is-leaving {
+  opacity: 0;
+  transition: transform var(--t-move) ease-in, opacity var(--t-move) ease-in;
+}
+
+.card.is-leaving.to-left { transform: translateX(-110%) rotate(-10deg); }
+.card.is-leaving.to-right { transform: translateX(110%) rotate(10deg); }
+
+.card.is-entering {
+  animation: card-in 220ms ease-out;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.lean-left,
+  .card.lean-right { transform: none; }
+}
+
+/* The background fills the card. The text sits on a plate over it. */
+.card-bg {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+.card-bg.is-picture {
+  background-position: center;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.card-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.card-stage {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  min-height: calc(var(--portrait) + 24px);
+  padding: 10px 12px;
+}
+
+/* The border sits outside --portrait, so a 32-pixel sprite scales by a
+   whole number (4 at 128, 2 at 64, 6 at 192). */
+.card-portrait {
+  flex: none;
+  width: calc(var(--portrait) + 4px);
+  height: calc(var(--portrait) + 4px);
+  border: 2px solid var(--shadow);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+}
+
+.card-nameplate {
+  min-width: 0;
+  padding: 6px 9px 7px;
+  border: 2px solid var(--shadow);
+  background: rgba(13, 12, 11, 0.9);
+}
+
+.card-speaker {
+  font: 700 13px/1.25 var(--font-ui);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.card-role {
+  margin-top: 3px;
+  color: var(--accent);
+  font: italic 14px/1.25 var(--font-story);
+}
+
+.card-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* The body scrolls, which would reset the card's touch-action and let the
+     browser take a sideways swipe as a pan. Up and down only, so a finger
+     drag reaches the card's own handlers. */
+  touch-action: pan-y;
+  padding: 12px 14px 14px;
+  border-top: 2px solid var(--line-strong);
+  background: rgba(19, 17, 15, 0.95);
+}
+
+/* More text below: a shadow at the bottom edge says the card scrolls. */
+.card-body.has-more {
+  box-shadow: inset 0 -22px 14px -14px rgba(0, 0, 0, 0.9);
+}
+
+.card-because {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A lifeline: the ending this card is holding off (DESIGN.md 14.7). */
+/* The big moments get their own frame: a lifeline in the danger color,
+   a promotion offer in gold. The words on the card say it too. */
+.card[data-kind="lifeline"] { border-color: var(--danger); }
+.card[data-kind="promotion"] { border-color: var(--accent); }
+
+.card-stops {
+  margin-bottom: 8px;
+  color: var(--danger);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card-stops::before {
+  content: "! ";
+}
+
+/* The promotion and nickname moment, on the result. */
+.card-moment {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--accent);
+  background: rgba(214, 165, 69, 0.08);
+  text-align: center;
+}
+
+.card-moment-kicker {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.card-moment-title {
+  font: 700 24px/1.1 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 var(--shadow);
+}
+
+.card-moment-nick {
+  font: italic 16px/1.35 var(--font-story);
+}
+
+/* Stepping down (DESIGN.md 14.16): the reverse of a promotion. */
+.card-moment.is-down {
+  border-color: var(--line-strong);
+  background: rgba(226, 96, 63, 0.07);
+}
+
+.card-moment.is-down .card-moment-kicker { color: var(--danger); }
+
+.moment-from {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--danger);
+}
+
+.card.is-result .card-moment { animation: moment-in 360ms ease-out; }
+
+@keyframes moment-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.card-text {
+  font: calc(17px * var(--text-scale))/1.45 var(--font-story);
+  transition: color var(--t-fast);
+}
+
+.card.is-result .card-text {
+  color: var(--ink-faint);
+}
+
+.card-outcome {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--line-strong);
+}
+
+.card.is-tight .card-text,
+.card.is-tight .card-because {
+  display: none;
+}
+
+.card.is-tight .card-outcome {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* A long result with a promotion moment on a small screen (card.js). */
+.card.is-snug .card-moment { gap: 2px; margin-top: 6px; padding: 5px 10px; }
+.card.is-snug .card-moment-kicker { font-size: 10px; }
+.card.is-snug .card-moment-title { font-size: 18px; }
+.card.is-snug .card-moment-nick { font-size: 14px; line-height: 1.3; }
+
+/* The chosen side, marked with an arrow that points the way the card went. */
+.card-chosen {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--accent);
+  font: 700 12px/1.3 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card-chosen::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.card.chose-right .card-chosen {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.card.chose-right .card-chosen::before {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.card-result {
+  margin-top: 8px;
+  font: calc(17px * var(--text-scale))/1.45 var(--font-story);
+}
+
+.card-notes {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--ink-dim);
+  font-size: 11.5px;
+}
+
+.card-notes li::before {
+  content: "+ ";
+  color: var(--accent);
+}
+
+/* DESIGN.md 14.16: an effect that starts runs every season (a loop mark);
+   one that ends is ticked off. */
+.card-notes li.note-started::before { content: "\21bb  "; }
+.card-notes li.note-stopped::before { content: "\2713  "; }
+.card-notes li.note-note::before { content: "  "; }
+.card-notes li.note-started { color: var(--ink); }
+
+/* While the card leans, the label of that choice shows on the card itself,
+   because a hand on the card can cover the buttons. */
+.card-lean {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: calc(100% - 20px);
+  padding: 6px 10px;
+  border: 2px solid var(--shadow);
+  background: var(--ink);
+  color: var(--bg);
+  font: 700 15px/1.25 var(--font-story);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-fast), background-color var(--t-fast);
+}
+
+/* An arrow that points the way the card would go. */
+.card-lean::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.card-lean.is-on { opacity: 1; }
+
+/* Keep the label off the speaker's face: it sits beside the portrait. */
+.card.has-speaker .card-lean {
+  left: calc(var(--portrait) + 28px);
+  max-width: calc(100% - var(--portrait) - 38px);
+}
+
+.card.lean-right .card-lean {
+  right: 10px;
+  left: auto;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.card.lean-right .card-lean::before {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.card.is-armed .card-lean {
+  background: var(--accent);
+}
+
+/* ---- hint, choices, status ---------------------------------------------- */
+
+.hint {
+  flex: none;
+  padding: 8px 10px;
+  border: 2px solid var(--accent);
+  background: var(--panel);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.controls {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-height: 64px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 8px 10px;
+  font: 700 calc(15px * var(--text-scale))/1.2 var(--font-story);
+  text-align: left;
+}
+
+.choice-right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.choice-arrow {
+  flex: none;
+  width: 8px;
+  height: 12px;
+  fill: var(--ink-faint);
+}
+
+.choice-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.choice.is-leaning {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.choice.is-leaning .choice-arrow { fill: var(--bg); }
+
+.choice.is-armed {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* The other side while one leans. Dimmed by color, so its label still reads. */
+.choice.is-dimmed {
+  border-color: var(--line);
+  color: var(--ink-faint);
+  box-shadow: none;
+}
+
+.choice.is-dimmed .choice-arrow { opacity: 0.6; }
+
+.btn-continue {
+  grid-column: 1 / -1;
+  min-height: 64px;
+}
+
+.status {
+  flex: none;
+  display: grid;
+  gap: 2px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.status {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.status-lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+}
+
+.btn-menu {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-height: 34px;
+  padding: 0;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.status-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+/* The Ledger button: a closed book, drawn with borders. */
+.btn-ledger { position: relative; }
+
+.ledger-icon {
+  width: 14px;
+  height: 17px;
+  border: 2px solid currentColor;
+  border-left-width: 4px;
+  box-shadow: inset 0 -3px 0 -1px currentColor;
+}
+
+.ledger-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid var(--shadow);
+  background: var(--accent);
+  color: #15110a;
+  font: 700 10px/14px var(--font-ui);
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* Three bars, drawn with one element and two shadows. */
+.menu-bars {
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+}
+
+/* ---- the menu ----------------------------------------------------------- */
+
+.menu {
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 18px;
+  border: 2px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.menu::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.menu-title {
+  margin: 0 0 6px;
+  font: 700 20px/1.1 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.menu-note {
+  margin: 0 0 14px;
+  color: var(--ink-dim);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.menu-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.menu-size {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.menu-size-label {
+  color: var(--ink-dim);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.menu-size-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.menu-size-row .btn {
+  min-height: 44px;
+  padding: 6px;
+  font: 700 15px/1 var(--font-story);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.menu-size-row .btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #15110a;
+}
+
+/* Sound: two toggles, side by side (sound.js). */
+.menu-sound-row {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.menu-sound-row .btn {
+  font: 700 13px/1.2 var(--font-ui);
+  letter-spacing: 0.04em;
+}
+
+/* The footer's mute button: a speaker with waves, or with a cross when muted. */
+.sound-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sound-body { fill: currentColor; }
+
+.sound-waves,
+.sound-off {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+}
+
+.sound-off { display: none; }
+.btn-sound[aria-pressed="true"] .sound-waves { display: none; }
+.btn-sound[aria-pressed="true"] .sound-off { display: inline; }
+
+/* ---- the Ledger (ledger.js) --------------------------------------------- */
+
+.menu.ledger {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.menu.ledger[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ledger-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 10px;
+  border-bottom: 2px solid var(--line);
+}
+
+.ledger-head .menu-title { margin: 0; }
+
+.ledger-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 12px 14px 16px;
+}
+
+.ledger-body:focus { outline: none; }
+
+.ledger-body section {
+  display: grid;
+  gap: 6px;
+}
+
+.ledger-none {
+  color: var(--ink-dim);
+  font: italic calc(15px * var(--text-scale))/1.4 var(--font-story);
+}
+
+.ledger-list {
+  display: grid;
+}
+
+.ledger-entry {
+  padding: 7px 0 7px 10px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger-entry.is-settled { border-left-color: var(--line-strong); }
+
+.ledger-entry.is-settled .ledger-text { color: var(--ink-dim); }
+
+.ledger-text {
+  font: calc(15px * var(--text-scale))/1.35 var(--font-story);
+  overflow-wrap: anywhere;
+}
+
+.ledger-meta {
+  margin-top: 2px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.ledger-person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger-name {
+  font: 700 calc(15px * var(--text-scale))/1.25 var(--font-story);
+  overflow-wrap: anywhere;
+}
+
+.ledger-phrase {
+  grid-column: 1 / -1;
+  color: var(--ink-dim);
+  font: italic calc(14px * var(--text-scale))/1.35 var(--font-story);
+}
+
+.ledger-kind {
+  color: var(--ink);
+  font: 700 11px/1 var(--font-ui);
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* With a portrait: the face on the left, across the name and phrase rows. */
+.ledger-person.has-face {
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+}
+
+.ledger-face {
+  grid-row: span 2;
+  align-self: start;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--shadow);
+  outline: 1px solid var(--line-strong);
+}
+
+.ledger-person.has-face .ledger-phrase {
+  grid-column: 2 / -1;
+}
+
+.ledger-person.is-grudge .ledger-kind { color: var(--danger); }
+.ledger-person.is-favor .ledger-kind { color: var(--accent); }
+
+/* Bond: seven cells from -3 to +3, and the number, so color is not the only cue. */
+.bond {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bond-cells {
+  display: flex;
+  gap: 2px;
+}
+
+.bond-cell {
+  width: 6px;
+  height: 10px;
+  border: 1px solid var(--line-strong);
+}
+
+.bond-cell.is-mid { width: 2px; border-color: var(--ink-faint); background: var(--ink-faint); }
+.bond-cell.is-up { background: var(--accent); border-color: var(--accent); }
+.bond-cell.is-down { background: var(--danger); border-color: var(--danger); }
+
+.bond-num {
+  min-width: 2ch;
+  color: var(--ink-dim);
+  font-size: 11px;
+  text-align: right;
+}
+
+.menu-help {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.menu-help summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* As a flex box the summary loses its marker: draw it back. */
+.menu-help summary::-webkit-details-marker { display: none; }
+.menu-help summary::before { content: "\25B8"; font-size: 11px; }
+.menu-help[open] summary::before { content: "\25BE"; }
+
+.menu-help ul {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--ink-dim);
+  font: 15px/1.4 var(--font-story);
+}
+
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status-line span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* When space runs short, the name and the date give way first: the rank and
+   the Legacy on the right keep their full text. */
+.status-line span:last-child {
+  flex: 0 0 auto;
+  max-width: 62%;
+  text-align: right;
+}
+
+/* ---- small screens ------------------------------------------------------ */
+
+@media (max-height: 599px) {
+  .card-text,
+  .card-result { font-size: calc(16px * var(--text-scale)); }
+  .card-body { padding: 10px 12px 10px; }
+  .card-speaker { font-size: 12px; }
+  .card-role { font-size: 13px; }
+  .choice,
+  .btn-continue { min-height: 52px; }
+  .controls { min-height: 52px; }
+  .card-moment { gap: 2px; margin-top: 8px; padding: 6px 10px; }
+  .card-moment-title { font-size: 20px; }
+  .card-moment-nick { font-size: 15px; line-height: 1.3; }
+}
+
+@media (max-width: 359px) {
+  .meter { grid-template-columns: 18px 52px minmax(0, 1fr) 72px 40px; column-gap: 4px; }
+  .meter-name { letter-spacing: 0.02em; }
+  .card-text,
+  .card-result { font-size: calc(16px * var(--text-scale)); }
+  .choice { font-size: calc(14px * var(--text-scale)); }
+}
+
+@media (max-width: 419px) {
+  .status { letter-spacing: 0.02em; column-gap: 8px; }
+  .status-line { gap: 8px; }
+  /* Three footer buttons (sound, Ledger, menu) leave the date room. */
+  .status-buttons { gap: 4px; }
+  .btn-menu { width: 30px; }
+}
+
+/* The narrowest phones: the footer text at 10px so the date fits beside
+   three buttons. After the 419px rule, so it wins. */
+@media (max-width: 359px) {
+  .status { font-size: 10px; letter-spacing: 0; }
+}
+
+/* ---- choosing your origin (chooser.js, DESIGN.md 14.14) ------------------- */
+
+.chooser-body {
+  gap: 8px;
+}
+
+.chooser-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choose-life {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: start;
+  column-gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.choose-life:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  button.choose-life:hover { border-color: var(--ink-dim); }
+}
+
+.choose-life.is-current {
+  border-color: var(--accent);
+}
+
+.choose-face {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--shadow);
+  outline: 1px solid var(--line-strong);
+}
+
+.choose-face svg,
+.choose-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.choose-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.choose-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.choose-title {
+  font: 700 calc(16px * var(--text-scale))/1.25 var(--font-story);
+  overflow-wrap: anywhere;
+}
+
+.choose-mark {
+  padding: 1px 6px;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.choose-blurb {
+  color: var(--ink-dim);
+  font: italic calc(14px * var(--text-scale))/1.35 var(--font-story);
+  overflow-wrap: anywhere;
+}
+
+.choose-stats {
+  color: var(--ink-faint);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.choose-item.is-closed .choose-life {
+  border-style: dashed;
+  background: none;
+  cursor: default;
+}
+
+.choose-item.is-closed .choose-face {
+  background: var(--panel-2);
+  border-color: transparent;
+  outline-color: var(--line);
+}
+
+.choose-item.is-closed .choose-title {
+  color: var(--ink-faint);
+  font: 700 11px/1.3 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.choose-hint {
+  color: var(--ink-dim);
+  font: italic calc(14px * var(--text-scale))/1.35 var(--font-story);
+  overflow-wrap: anywhere;
+}
+
+/* ---- assists in the menu (DESIGN.md 14.15) ------------------------------- */
+
+.menu-switches {
+  display: grid;
+  gap: 8px;
+}
+
+.menu-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px 8px 12px;
+  font: 700 13px/1.25 var(--font-ui);
+  letter-spacing: 0.02em;
+  text-align: left;
+  text-transform: none;
+}
+
+.switch-text { min-width: 0; }
+
+.switch-state {
+  flex: none;
+  min-width: 44px;
+  padding: 3px 6px;
+  border: 2px solid var(--line-strong);
+  color: var(--ink-dim);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.menu-switch[aria-checked="true"] .switch-state {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #15110a;
+}
+
+/* Results that move on by themselves: a bar under Continue runs down the
+   reading time, and stops while a dialog is open. */
+.btn-continue.is-auto {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-continue.is-auto::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: currentColor;
+  transform-origin: left center;
+  animation: auto-drain var(--auto-ms, 3000ms) linear forwards;
+}
+
+.btn-continue.is-auto.is-paused::after { animation-play-state: paused; }
+
+@keyframes auto-drain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-continue.is-auto::after { animation: none; }
+}
+
+@media (hover: hover) {
+  .menu-switch:hover .switch-state { border-color: currentColor; color: inherit; }
+  .menu-switch[aria-checked="true"]:hover .switch-state { border-color: var(--accent); color: #15110a; }
+}
+
+/* ---- flavor text (DESIGN.md 14.17) ----------------------------------------- */
+
+/* The mark beside reworded text: small, quiet, and the way back to the
+   written words. */
+.card-reworded {
+  align-self: flex-start;
+  margin-top: 6px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-faint);
+  font: 700 11px/1.2 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.card-reworded[aria-pressed="true"] {
+  border-style: solid;
+  color: var(--ink-dim);
+}
+
+@media (hover: hover) {
+  .card-reworded:hover { border-color: var(--ink-dim); color: var(--ink); }
+}
+
+.card.is-tight .card-reworded { display: none; }
+
+/* A deal waiting on its rewrite, after a moment: three quiet dots where the
+   card will land. */
+.card-zone { position: relative; }
+
+body.is-dealing .card-zone::after {
+  content: "\2026";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-faint);
+  font: 700 28px/1 var(--font-ui);
+  animation: dealing-pulse 900ms ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes dealing-pulse {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.is-dealing .card-zone::after { animation: none; }
+}
+
+.flavor-about,
+.flavor-note,
+.flavor-gpu,
+.flavor-status {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.flavor-note { color: var(--ink-faint); }
+
+.flavor-gpu.is-bad,
+.flavor-status.is-bad { color: var(--danger); }
+
+.flavor-panel {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 2px solid var(--line);
+}
+
+.flavor-panel[hidden],
+.flavor-box[hidden] { display: none; }
+
+.flavor-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.flavor-way {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font: 700 13px/1.2 var(--font-ui);
+  cursor: pointer;
+}
+
+.flavor-way input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+
+.flavor-box {
+  display: grid;
+  gap: 8px;
+}
+
+.flavor-field {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-dim);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.flavor-field .field {
+  width: 100%;
+  font: 14px/1.2 var(--font-ui);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+
+.flavor-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.flavor-row .btn { min-height: 44px; padding: 6px 10px; }
+
+.flavor-row .btn:disabled {
+  border-style: dashed;
+  color: var(--ink-faint);
+  box-shadow: none;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .flavor-row .btn:disabled:hover { background: var(--panel-2); color: var(--ink-faint); }
+}
+
+.flavor-progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+
+/* ---- phones (DESIGN.md 14.19) ------------------------------------------------ */
+
+/* Move progress: the same frame as the Ledger, short. */
+.mover-summary {
+  margin: 0 0 10px;
+  font: calc(15px * var(--text-scale))/1.45 var(--font-story);
+}
+
+.mover-confirm {
+  padding: 12px;
+  border: 2px solid var(--accent);
+}
+
+.mover-confirm[hidden] { display: none; }
+
+.mover-status {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--ink-dim);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mover-status.is-bad { color: var(--danger); }
+
+/* A phone held sideways: one quiet panel in place of a squeezed game.
+   Phones only: a short screen with a finger for a pointer. Tablets and
+   desktops are never this short. */
+.turn-phone { display: none; }
+
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .app { display: none; }
+  dialog[open] { display: none !important; }
+  .turn-phone {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    box-sizing: border-box;
+    color: var(--ink-dim);
+    text-align: center;
+  }
+  .turn-phone-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--accent);
+    animation: turn-phone 2.4s ease-in-out infinite;
+  }
+  .turn-phone-text {
+    margin: 0;
+    max-width: 22em;
+    font: calc(17px * var(--text-scale))/1.4 var(--font-story);
+  }
+}
+
+@keyframes turn-phone {
+  0%, 30% { transform: rotate(-90deg); }
+  60%, 100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-phone-icon { animation: none; }
+}
+
+/* A finger needs 44 by 44 (DESIGN.md 14.19). A mouse keeps the smaller
+   controls, so a PC looks as it did. */
+@media (pointer: coarse) {
+  .btn-menu { width: 44px; min-height: 44px; }
+  /* The wider buttons take room from the date: no letter spacing gives it back. */
+  .status { letter-spacing: 0; }
+  .status-buttons { gap: 4px; }
+  .flavor-way { min-height: 44px; }
+  .card-reworded { min-height: 44px; }
+}
