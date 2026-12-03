@@ -77,11 +77,11 @@ Game.pack("cityhall").pools({
   // ---- Names ----
 
   "name.first.m": [
-    { text: "Eddie" }, { text: "Stan" }, { text: "Leon" }, { text: "Marty" }, { text: "Ray" }, { text: "Walt" },
+    { text: "Eddie" }, { text: "Stan" }, { text: "Leon" }, { text: "Marty" }, { text: "Ray" },
     { text: "Dennis" }, { text: "Hector" }, { text: "Andre" }, { text: "Gus" }, { text: "Phil" }, { text: "Tomasz" },
     { text: "Curtis" }, { text: "Frankie" }, { text: "Luis" }, { text: "Norm" }, { text: "Vince" }, { text: "Darnell" },
     { text: "Kevin" }, { text: "Ted" }, { text: "Ricky" }, { text: "Bernard" }, { text: "Mike" }, { text: "Jerry" },
-    { text: "Augie" }, { text: "Benny" }, { text: "Carl" }, { text: "Desmond" }, { text: "Emil" }, { text: "Floyd" },
+    { text: "Augie" }, { text: "Benny" }, { text: "Carl" }, { text: "Emil" }, { text: "Floyd" },
     { text: "Gene" }, { text: "Hal" }, { text: "Iggy" }, { text: "Jimmy" }, { text: "Kaz" }, { text: "Lloyd" },
     { text: "Manny" }, { text: "Nate" }, { text: "Orrin" }, { text: "Pete" }, { text: "Rudy" }, { text: "Sal" },
     { text: "Terry" }, { text: "Victor" }, { text: "Wendell" }, { text: "Abe" }, { text: "Dwayne" }, { text: "Chet" }
@@ -91,7 +91,7 @@ Game.pack("cityhall").pools({
     { text: "Yolanda" }, { text: "Peg" }, { text: "Marisa" }, { text: "Denise" }, { text: "Halina" }, { text: "Rose" },
     { text: "Tamika" }, { text: "Joanne" }, { text: "Lucy" }, { text: "Wanda" }, { text: "Fran" }, { text: "Angela" },
     { text: "Ruthie" }, { text: "Connie" },
-    { text: "Agnes" }, { text: "Barb" }, { text: "Cheryl" }, { text: "Delores" }, { text: "Edna" }, { text: "Flo" },
+    { text: "Barb" }, { text: "Cheryl" }, { text: "Delores" }, { text: "Edna" }, { text: "Flo" },
     { text: "Gina" }, { text: "Hattie" }, { text: "Ilona" }, { text: "Janine" }, { text: "Kay" }, { text: "Lori" },
     { text: "Maxine" }, { text: "Nadia" }, { text: "Opal" }, { text: "Patrice" }, { text: "Rita" }, { text: "Sylvia" },
     { text: "Teresa" }, { text: "Valerie" }, { text: "Bea" }, { text: "Midge" }, { text: "Lupe" }, { text: "Shirley" }
@@ -100,7 +100,7 @@ Game.pack("cityhall").pools({
     { text: "Novak" }, { text: "Dombrowski" }, { text: "Hennessy" }, { text: "Szabo" }, { text: "Okafor" }, { text: "Castellano" },
     { text: "Wojcik" }, { text: "Gallagher" }, { text: "Ruiz" }, { text: "Petrakis" }, { text: "Brennan" }, { text: "Lindgren" },
     { text: "Kaminski" }, { text: "Tully" }, { text: "Pasko" }, { text: "Haddad" }, { text: "Ferraro" }, { text: "Coyle" },
-    { text: "Jablonski" }, { text: "Whitaker" }, { text: "Delgado" }, { text: "Mroz" }, { text: "Tobin" }, { text: "Ambrose" },
+    { text: "Jablonski" }, { text: "Whitaker" }, { text: "Delgado" }, { text: "Mroz" }, { text: "Tobin" },
     { text: "Greer" }, { text: "Stanek" }, { text: "Fitzgibbon" }, { text: "Oyelaran" },
     { text: "Abel" }, { text: "Bialek" }, { text: "Carmody" }, { text: "Duda" }, { text: "Esposito" }, { text: "Flannery" },
     { text: "Grabowski" }, { text: "Hollis" }, { text: "Ianello" }, { text: "Jankowski" }, { text: "Keogh" }, { text: "Lisowski" },

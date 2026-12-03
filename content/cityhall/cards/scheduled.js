@@ -12,7 +12,7 @@ Game.pack("cityhall").cards([
     speaker: "teddy",
     background: "bg.precinct",
     warning: "{teddy} says he is looking forward to Tuesday.",
-    text: "It is four in the afternoon on election day and your precinct is [[sixty|forty-five|eighty]] votes short of the number you gave {teddy}. A man from the Club arrives with a list of voters who have [[moved away|not been seen in years|died]].",
+    text: "Four p.m. election day, [[sixty|forty-five|eighty]] votes short of your promise to {teddy}. A Club man brings voters who have [[moved away|vanished|died]]. Voting the list [[risks scandal|invites scandal|risks a scandal]]. Coming in short [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Let him vote the list.",
       meters: { party: "+m", scandal: "+m" },
@@ -36,7 +36,7 @@ Game.pack("cityhall").cards([
     slots: { builder: { person: "builder" }, contract: { pool: "contract" } },
     background: "bg.court",
     warning: "{teddy} says the company that lost {contract} has hired lawyers.",
-    text: "The company that lost {contract} has sued the city, and its lawyers have subpoenaed everything with your signature on it. {builder} calls to say he is sure it will be fine, from a pay phone.",
+    text: "The company that lost {contract} sued, subpoenaing everything you signed. {builder} calls from a pay phone: it'll be fine. Lindqvist [[costs money|costs cash|costs you money]]. The city's lawyers risk scandal.",
     left: {
       label: "Hire Howard Lindqvist.",
       meters: { chest: "-m", scandal: "-s" },

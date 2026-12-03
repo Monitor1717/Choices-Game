@@ -14,7 +14,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "teddy",
     background: "bg.office",
-    text: "{teddy} asks you to drop the ward's timesheets at the water department. You read them on the bus. [[Six|Four|Seven]] of the names on them belong to people you have never seen, and one belongs to a man you helped bury in March.",
+    text: "On the bus you read the timesheets {teddy} sent: [[six|four|seven]] strangers, and a man you helped bury in March. Delivering [[risks scandal|invites scandal|risks a scandal]]. Asking Teddy [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Deliver the timesheets.",
       meters: { party: "+m", scandal: "+s" },
@@ -41,8 +41,8 @@ Game.pack("cityhall").cards([
     background: "bg.diner",
     text: [
       { when: { flags: { has: ["vol_signed"] } },
-        say: "{delia} buys you a coffee you did not ask for. She is working on a story about the water department, and someone told her you carry the Ninth Ward's timesheets. She asks if you ever read them." },
-      "{delia} buys you a coffee you did not ask for. She is working on a story about the water department, and she has heard you asked a question about it. She would like to hear the question."
+        say: "{delia} buys you a coffee you did not ask for. She is working on a story about the water department, and someone told her you carry the Ninth Ward's timesheets. Do you read them? Playing dumb costs votes. Telling her risks scandal." },
+      "{delia} buys you a coffee you did not ask for. She is working on a story about the water department, and she has heard you asked a question about it. She wants to hear it. Playing dumb costs votes. Telling her risks scandal."
     ],
     left: {
       label: "Say you only carry them.",
@@ -67,7 +67,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "delia",
     background: "bg.newsroom",
-    text: "{delia} has everything except proof. Her editor will not run it without a document. You have a copy of the timesheets in a shoebox in your closet. You made it on the bus, the day you started counting.",
+    text: "{delia} has everything but proof, and you have a timesheet copy in a closet shoebox. Giving it costs the Club entirely. Keeping it closed [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Give her the timesheets.",
       meters: { party: "-l", scandal: "+m" },
@@ -93,7 +93,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { pol: { person: "pol" } },
     background: "bg.club",
-    text: "You have made coffee at the Club every Tuesday for [[two months|ten weeks|three months]]. Today {pol}, a ward boss from across the river, tells you it is the best coffee in the building and asks if you would like to work for {pol.him} instead.",
+    text: "You have made coffee at the Club every Tuesday for [[two months|ten weeks|three months]]. Today {pol}, a ward boss from across the river, offers you a job that pays better. Staying costs you the raise. Asking costs {teddy}'s favor.",
     left: {
       label: "Stay with Teddy.",
       meters: { party: "+m", chest: "-s" },
@@ -115,7 +115,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "A law school you applied to before you met {teddy} has written back. They would be pleased to have you in the fall. The letter is very thick, which you have been told is good news.",
+    text: "A law school you applied to before you met {teddy} has written back. They would be pleased to have you in the fall. Holding your place costs a deposit, and {teddy} will hear. The drawer costs you the other life.",
     left: {
       label: "Put it in a drawer.",
       meters: { party: "+m", approval: "-s" },

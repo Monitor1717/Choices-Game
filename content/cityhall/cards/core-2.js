@@ -10,7 +10,7 @@ Game.pack("cityhall").cards([
     speaker: "voter",
     slots: { voter: { person: "voter" }, street: { pool: "street" } },
     background: "bg.street",
-    text: "A moving van on {street}: {voter} and [[three kids|a dog the size of a pony|a grandmother]] from across the river, where the other side runs things. They have never had a precinct captain knock. They are not sure they want one.",
+    text: "A moving van on {street}: {voter} and [[three kids|a pony-sized dog|a grandmother]] from across the river, never canvassed before. A casserole [[costs money|costs cash|costs you money]]. Registering them first [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Bring a casserole.",
       meters: { approval: "+m", chest: "-s" },
@@ -30,7 +30,7 @@ Game.pack("cityhall").cards([
     speaker: "voter",
     slots: { voter: { person: "voterman" } },
     background: "bg.club",
-    text: "{voter} owns the bar on Brewer's Row and his liquor license is up [[next week|on Friday|at the end of the month]]. The neighbors have complained about [[the noise|the parking|the fights]]. He has hosted every Club fundraiser for nine years.",
+    text: "{voter}'s Brewer's Row bar license is up [[next week|on Friday|month's end]]. Neighbors complain of [[noise|parking|fights]]; he's hosted nine years of Club fundraisers. Making him answer [[costs Club favor|costs you Club favor|costs Club goodwill]]. Renewing [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Make him answer the neighbors.",
       meters: { approval: "+m", party: "-s", chest: "-s" },
@@ -49,7 +49,7 @@ Game.pack("cityhall").cards([
     when: { rank: { max: "captain" } },
     speaker: "teddy",
     background: "bg.club",
-    text: "{teddy} hands you [[two hundred|three hundred|a hundred and fifty]] tickets for the Club's spring dinner at fifty dollars each. Every captain sells their share. Captains who do not sell their share [[buy it|explain why|are remembered]].",
+    text: "{teddy} hands you [[two hundred|three hundred|a hundred fifty]] dinner tickets at fifty dollars. Captains who don't sell [[buy them|explain why|are remembered]]. Selling them all [[costs votes|costs you votes|costs some votes]]. Buying the rest [[costs money|costs cash|costs you money]].",
     left: {
       label: "Sell every ticket.",
       meters: { party: "+m", approval: "-s" },
@@ -69,7 +69,7 @@ Game.pack("cityhall").cards([
     speaker: "voter",
     slots: { voter: { person: "voter" } },
     background: "bg.home",
-    text: "{voter} has an eviction notice from a landlord who [[gives to the Club|owns half the block|is a deacon at Saint Casimir's]]. {voter.he|cap} has lived in the apartment for [[nineteen|twenty-six|thirty-one]] years and does not know where else to go.",
+    text: "{voter}, [[nineteen|twenty-six|thirty-one]] years in one apartment, has an eviction from a landlord who [[gives to the Club|owns half the block|is a deacon]]. A new place [[costs money|costs cash|costs you money]]. Leaning on him [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Find {voter.him} a new place.",
       meters: { chest: "-s", party: "+s" },
@@ -90,7 +90,7 @@ Game.pack("cityhall").cards([
     when: { rank: { min: "alderman", max: "council_president" } },
     speaker: "narrator",
     background: "bg.office",
-    text: "The council's transportation committee is going to [[study light rail in Portugal|look at bridges in Italy|see a parking garage in Hawaii]] for nine days. The trip is paid for by companies that would like to build those things here. There is room for one more.",
+    text: "The transportation committee is going to [[study light rail in Portugal|look at bridges in Italy|see a parking garage in Hawaii]] for nine days, paid for by companies that want to build here. Going risks scandal. Staying home costs Club favor.",
     left: {
       label: "Stay home and say why.",
       meters: { approval: "+m", party: "-m", scandal: "-s" },
@@ -110,7 +110,7 @@ Game.pack("cityhall").cards([
     speaker: "pol",
     slots: { pol: { person: "pol" }, ward: { pool: "ward" } },
     background: "bg.chamber",
-    text: "{pol} from {ward} stands up during the Tuesday meeting and accuses you, by name, of [[stealing a parking lot|lying about a sewer|hiring a dead man]]. It is partly true. The gallery is full, and so is the press row.",
+    text: "{pol} from {ward} accuses you at council of [[stealing a parking lot|lying about a sewer|hiring a dead man]]. Partly true; the press row is full. The gavel [[costs votes|costs you votes|costs some votes]]. Answering [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Have the gavel shut it down.",
       meters: { party: "+m", approval: "-m", scandal: "-s" },
@@ -131,7 +131,7 @@ Game.pack("cityhall").cards([
     speaker: "builder",
     slots: { builder: { person: "builder" } },
     background: "bg.street",
-    text: "{builder} wants to tear down the old [[movie palace|bank building|train station]] for a parking deck. The preservation society wants it landmarked. It has been empty for twelve years, and the pigeons have voted to keep it.",
+    text: "{builder} wants to raze the old [[movie palace|bank building|train station]] for parking. Preservationists want it landmarked; it's been empty twelve years. Landmarking [[costs money|costs cash|costs you money]]. Demolition [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Landmark it.",
       meters: { approval: "+m", chest: "-s" },
@@ -171,7 +171,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { spot: { pool: "spot" } },
     background: "bg.club",
-    text: "Your office holiday party is at {spot}, and [[four|six|eleven]] city contractors have asked to come. Each one has offered to [[pay for the bar|bring a ham|hire the band]]. The invitations are already printed.",
+    text: "Your holiday party is at {spot}, and [[four|six|eleven]] contractors offer to [[pay for the bar|bring a ham|hire the band]]. Letting them [[risks scandal|invites scandal|risks a scandal]]. Paying yourself [[costs money|costs cash|costs you money]].",
     left: {
       label: "Let them pay.",
       meters: { chest: "+m", scandal: "+s" },
@@ -193,7 +193,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { cop: { person: "cop" } },
     background: "bg.hall",
-    text: "Your police chief, {cop}, has been in the job for [[eleven|nine|fourteen]] years and knows where everyone in the Club parks. The papers say {cop.he} has to go after [[a bad raid|a bad summer|a very bad press conference]].",
+    text: "Chief {cop}, [[eleven|nine|fourteen]] years in, knows where the Club parks. The papers want {cop.him} out after [[a bad raid|a bad summer|a bad press conference]]. Firing [[costs Club favor|costs you Club favor|costs Club goodwill]]. Standing by [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Fire the chief.",
       meters: { approval: "+m", party: "-m", scandal: "+s" },
@@ -213,7 +213,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { street: { pool: "street" } },
     background: "bg.waterfront",
-    text: "A national [[dentists'|insurance|veterinarians']] convention could come to Port Calder next summer, if the city builds the hotel on {street} it promised in [[1989|1991|1993]]. Twelve thousand visitors, each with an expense account and a weakness for steak.",
+    text: "A [[dentists'|insurance|veterinarians']] convention could come to Port Calder next summer, if the city builds the hotel it promised on {street} in [[1989|1991|1993]]. Building it costs money. Letting it go costs the restaurant owners' votes.",
     left: {
       label: "Let the convention go.",
       meters: { chest: "+m", approval: "-m" },
@@ -232,7 +232,7 @@ Game.pack("cityhall").cards([
     when: { rank: "mayor" },
     speaker: "kubiak",
     background: "bg.club",
-    text: "{kubiak} wants to know if you are running again. The Club needs to know by [[Easter|the first of the month|the spring dinner]], so the ward bosses can be told what they think. He asks it like a doctor asking where it hurts.",
+    text: "{kubiak} must know by [[Easter|the first|the spring dinner]] if you run again, asked like a doctor asking where it hurts. Making him wait [[costs Club favor|costs you Club favor|costs Club goodwill]]. Yes today [[costs money|costs cash|costs you money]].",
     left: {
       label: "Make him wait.",
       meters: { party: "-m", scandal: "+s" },
@@ -251,7 +251,7 @@ Game.pack("cityhall").cards([
     when: { rank: "mayor" },
     speaker: "ada",
     background: "bg.office",
-    text: "{ada} says the city is [[forty|sixty|eighty]] million short, and the state will not help. She can raise property taxes, close firehouses, or stop paying the Club's patronage hires. She has a chart for each.",
+    text: "{ada} says the city is [[forty|sixty|eighty]] million short: raise property taxes, close firehouses, or cut Club patronage. Taxes cost a lot of votes. Patronage costs a lot of Club favor.",
     left: {
       label: "Raise property taxes.",
       meters: { chest: "+m", approval: "-l" },
@@ -272,7 +272,7 @@ Game.pack("cityhall").cards([
     speaker: "pol",
     slots: { pol: { person: "pol" } },
     background: "bg.street",
-    text: "{pol}, an alderman you made, is telling the papers {pol.he} might run against you in the primary. {pol.he|cap} says it is [[about the schools|about the snow|about time]]. Everybody knows it is about the Club's slate.",
+    text: "{pol}, an alderman you made, tells the papers {pol.he} might run against you. Everybody knows it is about the Club's slate. A committee buys {pol.him} off, and costs money. A dare costs Club favor and risks scandal.",
     left: {
       label: "Give {pol.him} a committee.",
       meters: { party: "+s", chest: "-m", scandal: "-s" },

@@ -76,6 +76,7 @@
   let autoLeft = null;      // ms left on a paused auto-advance, or null
   let assistHinted = false; // the first career's assist hint has been shown
   let saved = null;         // what Game.savedRun said when the title was drawn
+  let savedDaily = null;    // the same for the daily slot (DESIGN.md 14.25)
   let confirming = false;   // the New career button is asking before it replaces a save
   let introCount = 0;
   // DESIGN.md 14.17: the rewrite asked for the card being dealt.
@@ -234,6 +235,22 @@
       dom.setText(button.querySelector(".switch-state"), t(on ? "ui.on" : "ui.off"));
     });
     dom.byId("career-meters").classList.toggle("assist-danger", assists.danger);
+  }
+
+  // ---- high contrast (DESIGN.md 14.27) ----------------------------------------
+
+  function drawContrastControl() {
+    const button = dom.byId("menu-contrast");
+    const on = document.documentElement.getAttribute("data-contrast") === "high";
+    button.setAttribute("aria-checked", on ? "true" : "false");
+    dom.setText(button.querySelector(".switch-text"), t("ui.menu.highContrast"));
+    dom.setText(button.querySelector(".switch-state"), t(on ? "ui.on" : "ui.off"));
+  }
+
+  function setContrast(on) {
+    UI.shell.set("contrast", on ? "high" : undefined);
+    UI.shell.applyContrast();
+    drawContrastControl();
   }
 
   function setAssist(key, on) {
@@ -665,6 +682,16 @@
     }
   }
 
+  function safeSavedDaily() {
+    if (!UI.daily.available()) return null;
+    try {
+      const out = Game.savedRun(packId, { daily: true });
+      return out && typeof out === "object" ? out : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function safeSaved() {
     try {
       const out = typeof Game.savedRun === "function" ? Game.savedRun(packId) : null;
@@ -696,6 +723,7 @@
       // The heading over the origins in Records (DESIGN.md 14.22).
       origins: typeof w.origins === "string" && w.origins.trim() ? w.origins.trim() : t("ui.word.origins")
     };
+    if (UI.meters.setTurnWord) UI.meters.setTurnWord(words.turn);
     screens.setPlurals({
       run: words.run, runs: typeof w.run === "string" && w.run ? w.runs : t("ui.word.runs"),
       turn: words.turn, turns: typeof w.turn === "string" && w.turn ? w.turns : t("ui.word.turns")
@@ -836,11 +864,130 @@
       packs: packChoices(), onPick: pickPack, titleArt: titleArt()
     });
     drawPackLanguage(packTitle || gameTitle);
+    drawDailyTitle();
     problems.forEach(function (line) { if (window.console && console.warn) console.warn("[content] " + line); });
     const picked = typeof focusPack === "string" && Array.prototype.find.call(document.querySelectorAll("#pack-list .pack-choice"), function (b) {
       return b.getAttribute("data-pack") === focusPack;
     });
-    (picked || (saved ? el.resume : el.start)).focus();
+    (picked || (saved ? el.resume : savedDaily ? el.resumeDaily : el.start)).focus();
+  }
+
+  // ---- the daily career (DESIGN.md 14.25) ----------------------------------
+
+  /** The title's daily buttons: Continue for a daily in progress, and Daily. */
+  function drawDailyTitle() {
+    savedDaily = safeSavedDaily();
+    // The engine says { daily: { date } }; a plain date is read too.
+    const savedDate = savedDaily ? savedDaily.date || (savedDaily.daily && savedDaily.daily.date) || "" : "";
+    const today = UI.daily.today();
+    const resume = el.resumeDaily;
+    dom.show(resume, !!savedDaily);
+    if (savedDaily) {
+      const cal = savedDaily.calendar || {};
+      dom.setText(dom.byId("btn-resume-daily-label"), t("ui.daily.continue", { run: words.run }));
+      dom.setText(dom.byId("btn-resume-daily-detail"), [
+        // Today's needs no date; one left from an earlier day says which.
+        savedDate && savedDate !== today ? UI.daily.longDate(savedDate) : "",
+        savedDaily.origin && savedDaily.origin.title,
+        cal.season && cal.year ? t("ui.date.seasonYear", { season: cal.season, year: cal.year }) : ""
+      ].filter(Boolean).join("  \u00b7  "));
+      resume.setAttribute("aria-label", dom.byId("btn-resume-daily-label").textContent + ": " + dom.byId("btn-resume-daily-detail").textContent);
+    }
+    // Continue comes first; with only a daily saved, that Continue leads.
+    resume.classList.toggle("btn-primary", !!savedDaily && !saved);
+    if (savedDaily && !saved) el.start.classList.remove("btn-primary");
+
+    // Today's daily, unless today's is the one in progress.
+    const daily = el.daily;
+    const show = !!today && savedDate !== today;
+    dom.show(daily, show);
+    if (!show) return;
+    const played = UI.daily.playedToday(UI.daily.record(packId));
+    dom.setText(dom.byId("btn-daily-label"), t("ui.daily.button", { run: words.run }));
+    dom.setText(dom.byId("btn-daily-detail"), played
+      ? t("ui.daily.playedDetail", { date: UI.daily.longDate(today), result: UI.daily.resultLine(played, words) })
+      : UI.daily.longDate(today));
+    daily.setAttribute("aria-label", dom.byId("btn-daily-label").textContent + ": " + dom.byId("btn-daily-detail").textContent);
+  }
+
+  function startDaily() {
+    if (locked()) return;
+    const today = UI.daily.today();
+    if (!today) return;
+    const before = safeRecords();
+    firstCareer = !!before && before.careers === 0;
+    introCount = 0;
+    assistHinted = false;
+    loadWords();
+    try {
+      // The name is part of the daily: everyone gets the same one.
+      run = Game.newRun({ pack: packId, daily: today });
+      const first = run.view();
+      drawnOrigin = null;
+      draw(first);
+    } catch (error) {
+      fatal(error);
+    }
+  }
+
+  function continueDaily() {
+    if (locked() || !savedDaily) return;
+    const before = safeRecords();
+    firstCareer = !!before && before.careers === 0;
+    introCount = 0;
+    assistHinted = false;
+    loadWords();
+    try {
+      run = Game.resumeRun(packId, { daily: true });
+      drawnOrigin = null;
+      draw(run.view());
+    } catch (error) {
+      fatal(error);
+    }
+  }
+
+  function isDaily() {
+    return !!view && typeof view.daily === "string" && !!view.daily;
+  }
+
+  /** The origin screen's line for a daily career. */
+  function drawDailyOrigin() {
+    const line = dom.byId("origin-daily");
+    const on = isDaily();
+    dom.setText(line, on ? t("ui.daily.originLine", { date: UI.daily.longDate(view.daily), run: words.run }) : "");
+    dom.show(line, on);
+  }
+
+  /** The ending's share line, and the practice tag for a second try. */
+  function drawDailyEnding() {
+    const box = dom.byId("ending-share");
+    const daily = view.ending && view.ending.daily && typeof view.ending.daily === "object" ? view.ending.daily : null;
+    const on = isDaily() || !!daily;
+    dom.show(box, on);
+    dom.setText(dom.byId("ending-share-status"), "");
+    if (!on) return;
+    const date = (daily && daily.date) || view.daily;
+    dom.setText(dom.byId("ending-share-text"), UI.daily.shareLine({
+      pack: (packInfo && packInfo.title) || "",
+      date: date,
+      ending: view.ending && view.ending.title,
+      seasons: view.turn,
+      rank: view.rank && view.rank.title,
+      legacy: view.legacy
+    }, words));
+    if (daily && daily.practice) {
+      const tags = dom.byId("ending-tags");
+      tags.appendChild(dom.el("li", { class: "tag", text: t("ui.daily.practice") }));
+      dom.show(tags, true);
+    }
+  }
+
+  function copyShare() {
+    const text = dom.byId("ending-share-text").textContent;
+    const status = dom.byId("ending-share-status");
+    UI.daily.copy(text).then(function (ok) {
+      dom.setText(status, t(ok ? "ui.daily.copied" : "ui.daily.copyFailed"));
+    });
   }
 
   // ---- language (DESIGN.md 14.24) ------------------------------------------
@@ -904,6 +1051,8 @@
     recordsFrom = from === "career" ? "career" : "title";
     stopConfirming();
     screens.records(safeRecords(), words, safeEndings());
+    UI.daily.drawRecords(packId, words);
+    UI.commend.drawRecords(packId, packInfo);
     dom.byId("records-title").focus();
   }
 
@@ -993,7 +1142,7 @@
 
   /** From the second career on, with two or more lives open, and an engine that takes `chosen`. */
   function canChoose() {
-    if (!run || !view || view.phase !== "origin" || firstCareer) return false;
+    if (!run || !view || view.phase !== "origin" || firstCareer || isDaily()) return false;
     const records = safeRecords();
     return !!records && records.careers > 0 && UI.chooser.openCount(records) > 1;
   }
@@ -1163,7 +1312,7 @@
   // ---- the name, on the origin screen ---------------------------------------
 
   function canRename() {
-    return !!run && typeof run.rename === "function" && !!view && view.phase === "origin";
+    return !!run && typeof run.rename === "function" && !!view && view.phase === "origin" && !isDaily();
   }
 
   /**
@@ -1219,7 +1368,8 @@
     dangerBefore = {};
     (view.meters || []).forEach(function (m) { if (m && m.danger) dangerBefore[m.id] = true; });
     screens.origin(view, words);
-    dom.show(dom.byId("origin-name-input").closest(".origin-name"), !!run && typeof run.rename === "function");
+    dom.show(dom.byId("origin-name-input").closest(".origin-name"), canRename());
+    drawDailyOrigin();
     drawChooseButton();
     lock(WAIT.result);
     dom.byId("origin-title").focus();
@@ -1355,11 +1505,20 @@
     lock(WAIT.newCard);
     announce((data.stops && data.stops.title ? t("ui.card.stops", { title: data.stops.title }) + " " : "") +
       (data.speaker ? data.speaker.name + ". " : "") + (reworded ? reworded.text + " " + t("ui.card.rewordedSpoken") : data.text) +
-      " " + t("ui.card.sidesSpoken", { left: data.left.label, right: data.right.label }));
+      " " + t("ui.card.sidesSpoken", { left: sideSpoken("left"), right: sideSpoken("right") }));
     // Keep keyboard and screen reader users on the card, not lost on the page.
     if (hadFocus || focusLost()) card.node.focus();
     // A mouse that is already resting on a button leans the new card at once.
     if (hoverSide) setLean(hoverSide, "hover", false);
+  }
+
+  /** A choice in words with what it moves (DESIGN.md 14.27): "Pay him: Heat up, small." */
+  function sideSpoken(side) {
+    const choice = view && view.card && view.card[side];
+    if (!choice) return "";
+    const slots = { label: choice.label, moves: UI.meters.describeMoves(shownMoves(previewOf(side)), meterNames()) };
+    // A label that already ends a sentence takes no colon after it.
+    return t(/[.!?\u2026:;"\u201d\u2019)]$/.test(String(choice.label).trim()) ? "ui.card.sideSpokenEnds" : "ui.card.sideSpoken", slots);
   }
 
   function drawResult() {
@@ -1426,9 +1585,28 @@
     // A life this one opened (DESIGN.md 14.13) gets its own small moment.
     if (view.ending && Array.isArray(view.ending.opened) && view.ending.opened.length) sfx("sfx.nickname", newRecords ? 2.4 : 1.4);
     screens.ending(view, safeRecords(), words);
+    drawDailyEnding();
+    UI.commend.drawEnding(view, packInfo);
     UI.ledger.looseEnds(dom.byId("ending-loose"), view, packInfo);
     lock(WAIT.ending);
     dom.byId("ending-title").focus();
+    // Said once with the focus on the title (DESIGN.md 14.27).
+    announce(endingSpoken());
+  }
+
+  function endingSpoken() {
+    const e = view.ending || {};
+    // The name, then the kind of end, the text, and the epitaph (DESIGN.md 14.27).
+    const sentence = function (x) { x = String(x || "").trim(); return x && !/[.!?\u2026"\u201d]$/.test(x) ? x + "." : x; };
+    const parts = [sentence(e.title), sentence(dom.byId("ending-type").textContent), e.text || "", e.epitaph || ""];
+    const met = Array.isArray(e.commendations) ? e.commendations.filter(function (c) { return c && c.title; }) : [];
+    if (met.length) {
+      parts.push(t("ui.commend.spoken", { head: t("ui.commend.earnedHead", { n: met.length }), list: met.map(function (c) { return c.title; }).join(", ") }));
+    }
+    (Array.isArray(e.opened) ? e.opened : []).forEach(function (o) {
+      if (o && o.title) parts.push(t("ui.ending.opened.one", { title: o.title }));
+    });
+    return parts.filter(Boolean).join(" ");
   }
 
   // ---- leaning and choosing ------------------------------------------------
@@ -1640,6 +1818,7 @@
     } else if (screen === "title" && confirm) {
       event.preventDefault();
       if (saved) continueCareer();
+      else if (savedDaily) continueDaily();
       else startCareer();
     } else if (screen === "title" && key === "Escape") {
       stopConfirming();
@@ -1659,6 +1838,8 @@
     el.start = dom.byId("btn-start");
     el.nameInput = dom.byId("origin-name-input");
     el.resume = dom.byId("btn-resume");
+    el.resumeDaily = dom.byId("btn-resume-daily");
+    el.daily = dom.byId("btn-daily");
     el.begin = dom.byId("btn-begin");
     el.again = dom.byId("btn-again");
     el.retry = dom.byId("btn-retry");
@@ -1690,6 +1871,9 @@
     el.start.addEventListener("click", pressNew);
     el.start.addEventListener("blur", stopConfirming);
     el.resume.addEventListener("click", continueCareer);
+    el.resumeDaily.addEventListener("click", continueDaily);
+    el.daily.addEventListener("click", startDaily);
+    dom.byId("btn-share-copy").addEventListener("click", copyShare);
     dom.byId("btn-records").addEventListener("click", function () { showRecords("title"); });
     dom.byId("btn-roll-name").addEventListener("click", rollName);
     el.nameInput.addEventListener("change", applyName);
@@ -1756,6 +1940,8 @@
     const savedAssists = keptAssists && typeof keptAssists === "object" ? keptAssists : {};
     assists = { advance: savedAssists.advance === true, danger: savedAssists.danger === true };
     drawAssistControls();
+    dom.byId("menu-contrast").addEventListener("click", function () { setContrast(document.documentElement.getAttribute("data-contrast") !== "high"); });
+    drawContrastControl();
     dom.byId("menu-assist-advance").addEventListener("click", function () { setAssist("advance", !assists.advance); });
     dom.byId("menu-assist-danger").addEventListener("click", function () { setAssist("danger", !assists.danger); });
     wireFlavorControls();
@@ -1778,13 +1964,15 @@
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", fitStatus);
 
-    UI.lang.apply();
-    drawLanguages();
-
     Game.ready(function () {
       try {
+        // The tables are in now: words drawn before this were still keys.
         UI.lang.apply();
         drawLanguages();
+        drawSoundControls();
+        drawAssistControls();
+        drawContrastControl();
+        drawPhoneWords();
         settlePack();
         showTitle(UI.shell.takePicked());
       } catch (error) { fatal(error); }

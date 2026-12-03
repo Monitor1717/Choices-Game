@@ -33,7 +33,7 @@ Game.pack("velden").cards([
     text: "It's your [[anniversary|birthday|night off]], and {home} has booked a table [[at the Hungarian place|by the river|at the old hotel]]. A source wants an urgent meeting at {spot} at the same hour. Dinner leaves the source alone. The source leaves {home} alone, again.",
     left: {
       label: "Go to dinner.",
-      meters: { assets: "-m", trust: "+s", suspicion: "-s" },
+      meters: { assets: "-s", trust: "+s", suspicion: "-s" },
       cast: { home: { bond: 1 } },
       result: "{home} talks about the garden all evening and you listen to every word. The source waits two hours in the rain, and doesn't wait next time."
     },
@@ -71,16 +71,16 @@ Game.pack("velden").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["small"] } },
     background: "bg.flat",
-    text: "Your [[brother|cousin|uncle]] is in [[money|gambling|tax]] trouble and has guessed what you do. The ask is {sum}, or a word in the right ear. Lending costs you. Refusing leaves family who know what you do and have no reason to keep quiet.",
+    text: "Your [[brother|cousin|uncle]] is in [[debt|gambling|tax]] trouble and has guessed what you do. The ask is {sum}, or a word in the right ear. Lending costs you. Refusing leaves family who know what you do and have no reason to keep quiet.",
     left: {
-      label: "Lend the money.",
-      meters: { assets: "-m", suspicion: "-m" },
-      result: "You're paid back in a year, mostly. The questions about what you do stop, which is what you were paying for."
-    },
-    right: {
       label: "Refuse him.",
       meters: { assets: "+m", suspicion: "+m" },
       result: "There's anger, and drink, and talk. A month later a security officer asks you very politely about your family."
+    },
+    right: {
+      label: "Lend the money.",
+      meters: { assets: "-m", suspicion: "-m" },
+      result: "You're paid back in a year, mostly. The questions about what you do stop, which is what you were paying for."
     }
   },
   {
@@ -99,7 +99,7 @@ Game.pack("velden").cards([
     },
     right: {
       label: "Send nothing.",
-      meters: { assets: "-m", trust: "+s" },
+      meters: { assets: "-s", trust: "+s" },
       result: "Your sources get through the winter on their own. In the spring one of them asks, without heat, what the West is for."
     }
   },
@@ -147,18 +147,26 @@ Game.pack("velden").cards([
     id: "all_the_lotte_story",
     title: "The Story",
     tags: ["press", "mole"],
+    maxPerRun: 2,
+    cooldown: 30,
     speaker: "lotte",
     slots: { secret: { pool: "secret" } },
     background: "bg.cafe",
-    text: "{lotte} is about to print a story that the Service has a mole, and she has [[two|three|four]] details right, including {secret}. One false detail would bury the story, and make her a fool in print. She'd remember who did it.",
+    text: [
+      { when: { flags: { has: ["lotte_story_once"] } },
+        say: "{lotte} is back with a second mole story, [[sharper|longer|better sourced]] than the first, and this time she has {secret} right. Feeding her a false detail again costs you her for good. Letting it run costs your name in the Service." },
+      "{lotte} is about to print a story that the Service has a mole, with [[two|three|four]] details right, including {secret}. A false detail from you buries it and costs you her friendship. Letting it run costs your name in the Service."
+    ],
     left: {
       label: "Feed her the false detail.",
+      set: ["lotte_story_once"],
       meters: { suspicion: "-s", trust: "-s" },
       cast: { lotte: { bond: -1, remember: "lied_to_her" } },
       result: "The story runs with the wrong detail and is denied in an afternoon. {lotte} spends the next year finding out where it came from."
     },
     right: {
       label: "Let the story run.",
+      set: ["lotte_story_once"],
       meters: { suspicion: "+m", reputation: "-m", trust: "+m" },
       result: "The story runs. The Service denies it. Ashgrove reads it twice and starts a new file, with a new list of names."
     }
@@ -172,14 +180,14 @@ Game.pack("velden").cards([
     background: "bg.station",
     text: "You have [[two weeks|ten days|a month]] of leave and a ticket to the [[mountains|lakes|sea]]. The station is short, and a source on {east} has gone quiet. Taking the leave lets the source go quieter. Cancelling costs you the only rest you'll get this year.",
     left: {
-      label: "Take the leave.",
-      meters: { trust: "+s", assets: "-l", suspicion: "-s" },
-      result: "Days of rain and card games in a guesthouse. You come back rested. The quiet source has gone silent, and then gone."
-    },
-    right: {
       label: "Cancel it and work.",
       meters: { assets: "+m", reputation: "+m", suspicion: "+m" },
       result: "You find the source, frightened, in a hospital in the East. You get the source out, on paper. You don't sleep for weeks."
+    },
+    right: {
+      label: "Take the leave.",
+      meters: { trust: "+s", assets: "-l", suspicion: "-s" },
+      result: "Days of rain and card games in a guesthouse. You come back rested. The quiet source has gone silent, and then gone."
     }
   },
   {
@@ -189,7 +197,7 @@ Game.pack("velden").cards([
     speaker: "narrator",
     slots: { secret: { pool: "secret" } },
     background: "bg.church",
-    text: "The [[priest|organist|sexton]] at Sankt Ursula in the East hides things for people who need them hidden, and offers to hide {secret}. Police search a church last. It's also a church, and [[the priest|the parish|the choir]] would pay for it.",
+    text: "The [[priest|organist|sexton]] at Sankt Ursula in the East hides things for people who need them hidden, and offers to hide {secret}. Police search a church last. Using it costs trust if [[the priest|the parish|the choir]] pays. Refusing costs the hiding place.",
     left: {
       label: "Use the church.",
       meters: { assets: "+m", trust: "-s" },
@@ -229,15 +237,15 @@ Game.pack("velden").cards([
     background: "bg.quay",
     text: "At {rival}'s promotion drinks, {rival.first} has had [[four gins|a bottle of wine|too many brandies]] and is telling a story about a source on {east} that should never be told. Stopping {rival.him} makes a scene. Letting it go makes the room a witness.",
     left: {
+      label: "Let the story run.",
+      meters: { reputation: "+l", suspicion: "+m" },
+      result: "{rival.first} tells it beautifully. By Monday it's been retold in the East, beautifully, with the source's name in it."
+    },
+    right: {
       label: "Steer the story away.",
       meters: { trust: "+m", reputation: "-s" },
       cast: { vos: { bond: 1 } },
       result: "You spill a drink, loudly, and ask about the football. {rival.first} glares. {vos} catches your eye and almost smiles."
-    },
-    right: {
-      label: "Let the story run.",
-      meters: { reputation: "+l", suspicion: "+m" },
-      result: "{rival.first} tells it beautifully. By Monday it's been retold in the East, beautifully, with the source's name in it."
     }
   },
 
@@ -258,7 +266,7 @@ Game.pack("velden").cards([
     },
     right: {
       label: "Close the shop.",
-      meters: { assets: "-m", trust: "-s" },
+      meters: { assets: "-s", trust: "-s" },
       result: "The sellers go to the allies, who pay more. The Committee asks why the allies suddenly know so much more than you do."
     }
   },
@@ -293,7 +301,7 @@ Game.pack("velden").cards([
     text: "Everyone in the East knows you bring people over through {crossing} if they ask nicely. Now everyone asks. Helping costs you safe houses and money. Turning them away costs you the name that brought you your best sources.",
     left: {
       label: "Bring one more family over.",
-      meters: { assets: "-m", suspicion: "+m" },
+      meters: { assets: "-s", suspicion: "+m" },
       add: { style_generous: 1 },
       result: "A family of four crosses in a laundry van. The youngest is sick on your shoes, and you have never been prouder of a pair of shoes."
     },

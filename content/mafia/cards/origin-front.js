@@ -15,7 +15,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.booth",
-    text: "{crumbs} brings papers to [[the corner booth|the bar|table six]]: ten percent of the restaurant, in exchange for this month's vig. [[Just paperwork, he says.|Just paperwork, he says.|A formality, he says.]] [[Partners should have paperwork.|Partners sign things.|Every partner has papers.]]",
+    text: "{crumbs} brings papers to [[the corner booth|the bar|table six]]: ten percent of the restaurant for this month's vig. [[Just paperwork, he says.|A formality, he says.]] Signing [[costs face|costs you face|costs some face]] and a piece of the place. Paying cash costs money.",
     left: {
       label: "Pay the vig in cash.",
       meters: { cash: "-m", loyalty: "-s" },
@@ -39,7 +39,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.booth",
-    text: "The vig has grown, the way vig does. {crumbs} has new papers: forty percent, and the menu. The family would like the veal to cost more, and the wine to come from a cousin.",
+    text: "The vig has grown, the way vig does. {crumbs} has new papers: forty percent, and the menu, with dearer veal and a cousin's wine. Signing [[costs face|costs you face|costs some face]]. Fighting for the menu [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Sign for forty.",
       meters: { cash: "+s", respect: "-s" },
@@ -65,7 +65,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "crumbs",
     background: "bg.booth",
-    text: "One more paper: the deed, the liquor license, and the name on the awning, which was your father's. {crumbs} says you can stay on and run the floor. He has already had an apron made.",
+    text: "One more paper: the deed, the liquor license, and the name on the awning, your father's. {crumbs} has had an apron made for you. Signing pays and [[draws heat|brings heat|draws attention]]. Refusing [[costs money|costs cash|costs you money]] and face.",
     left: {
       label: "Sign the rest.",
       meters: { cash: "+s", heat: "+m" },
@@ -91,7 +91,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { counter: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{counter}, who counts for the family, wants to run their cash through your register: fake covers on slow nights, real money in the deposit. Restaurants are wonderful that way.",
+    text: "{counter} wants to run the family's cash through your register: fake covers on slow nights, real money in the deposit. A second drawer pays and [[draws heat|brings heat|draws attention]]. Clean books cost loyalty.",
     left: {
       label: "Open a second drawer.",
       meters: { cash: "+m", heat: "+s" },
@@ -114,7 +114,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.bar",
-    text: "Saturday at eight, every table full. A busboy says there are men in raincoats in the parking lot, and it isn't raining. The family's books are in your office, in your handwriting.",
+    text: "Saturday at eight, every table full. A busboy says men in raincoats are in the lot, and it isn't raining. The family's books are in your office, in your hand. Burning them costs a fortune and loyalty. Serving on risks it all.",
     left: {
       label: "Burn the books.",
       meters: { cash: "-l", loyalty: "-m" },
@@ -139,7 +139,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "crumbs",
     background: "bg.booth",
-    text: "{crumbs} would like the private room in back, every Wednesday, for a [[card game|card game, high stakes|game of his own]]. Your [[anniversary parties|birthday parties|anniversary dinners]] book that room on Wednesdays. Your anniversary parties aren't partners.",
+    text: "{crumbs} wants the private room in back every Wednesday, for [[a card game|a card game, high stakes|a game of his own]]. Your [[anniversary parties|birthday parties|anniversary dinners]] book it Wednesdays. Giving it [[costs face|costs you face|costs some face]]. Keeping it [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Give them the room.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -162,7 +162,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { cousin: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{cousin} sells wine now, to every restaurant the family has a piece of. It's worse than your wine and costs more. He brought a sample, and two friends to help you taste it.",
+    text: "{cousin} sells wine now, to every restaurant the family has a piece of. It's worse than yours and costs more. He brought two friends to help you taste it. Switching [[costs money|costs you money|costs cash]]. Refusing [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Switch to the cousin.",
       meters: { cash: "-m", loyalty: "+m" },
@@ -184,7 +184,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { regular: { person: "townie" } },
     background: "bg.bar",
-    text: "{regular} has eaten at your restaurant every Friday for twenty years. Tonight {regular.he} asks, quietly, if the men in the back booth are who {regular.he} thinks they are.",
+    text: "{regular} has eaten here every Friday for twenty years. Tonight {regular.he} asks, quietly, if the men in the back booth are who {regular.he} thinks. The truth [[costs money|costs cash|costs you money]], a regular. A lie [[costs face|costs you face|costs some face]].",
     left: {
       label: "Tell the truth.",
       meters: { respect: "+s", cash: "-s" },
@@ -205,7 +205,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "crumbs",
     background: "bg.bar",
-    text: "{crumbs} needs something kept cold [[overnight|until Monday|for a night or two]] in your walk-in. It's wrapped in [[a tablecloth|butcher paper|a garbage bag and a tablecloth]], it's about the size of a man's arm, and he'd rather you not unwrap it.",
+    text: "{crumbs} needs something kept cold [[overnight|until Monday|for a night or two]] in your walk-in, wrapped in [[a tablecloth|butcher paper]], the size of a man's arm. Storing it [[draws heat|brings heat|draws attention]]. Refusing costs loyalty.",
     left: {
       label: "Store it. Don't look.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -229,7 +229,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { cook: { person: "townsman" } },
     background: "bg.bar",
-    text: "{cook} has run your kitchen for nine years. Last night he told one of the family's men to get out of his kitchen. This morning he's in Saint Brendan's with his wrist in a cast.",
+    text: "{cook} ran your kitchen nine years. Last night he threw one of the family's men out of it. This morning his wrist is in a cast. A new cook [[costs face|costs you face|costs some face]]. Paying his bills [[costs money|costs cash|costs you money]].",
     left: {
       label: "Hire a new cook.",
       meters: { respect: "-m", loyalty: "+s" },
@@ -250,7 +250,7 @@ Game.pack("mafia").cards([
     cooldown: 18,
     speaker: "narrator",
     background: "bg.street",
-    text: "The [[Ledger|Ledger|Sunday Ledger]] gives your restaurant [[three|two and a half|three]] stars: the [[veal|osso buco|clams]], the bread, and, in the last line, “a colorful clientele.” The family has read the last line [[several times|aloud, at the club|more than once]].",
+    text: "The [[Ledger|Sunday Ledger]] gives you [[three|two and a half]] stars: the [[veal|osso buco|clams]], the bread, and “a colorful clientele.” The family read that [[several times|aloud, at the club]]. Framing it [[draws heat|brings heat|draws attention]]. Ads to bury it cost money.",
     left: {
       label: "Call the editor. Complain.",
       meters: { cash: "-m", heat: "-s" },
@@ -272,7 +272,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { debtor: { person: "townsman" } },
     background: "bg.booth",
-    text: "{debtor}, who runs the bakery that supplies your bread, owes the family. {crumbs} thinks it would mean more coming from you. You've never hit anybody in your life.",
+    text: "{debtor}, who runs the bakery that supplies your bread, owes the family. {crumbs} thinks it would mean more from you, and you've never hit anybody. Hitting him [[draws heat|brings heat|draws the heat]]. Talking [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Talk to the baker.",
       meters: { loyalty: "-s", cash: "-s" },
@@ -298,8 +298,8 @@ Game.pack("mafia").cards([
     background: "bg.booth",
     text: [
       { when: { flags: { has: ["arc_front_most"] } },
-        say: "[[Friday|Friday night|End of the week]]. {crumbs} owns [[forty|forty|forty-one]] percent of the restaurant and still collects the vig on the loan, from the register, in front of [[the staff|the busboys|a table of regulars]]." },
-      "[[Friday|Friday night|End of the week]]. {crumbs} collects the vig from the register himself, in front of [[the staff|the busboys|a table of regulars]]. The loan has not gotten any [[smaller|smaller|smaller in a year]]. The vig has gotten [[larger|larger|bigger]]."
+        say: "[[Friday|Friday night|End of the week]]. {crumbs} owns [[forty|forty|forty-one]] percent of the restaurant and still takes the vig from the register, in front of [[the staff|the busboys|a table of regulars]]. Paying empties the register. Asking for a week puts his men at your bar." },
+      "[[Friday|Friday night|End of the week]]. {crumbs} takes the vig from the register, in front of [[the staff|the busboys|a table of regulars]]. The loan never shrinks. The vig gets [[larger|larger|bigger]]. Paying empties the register. Asking for a week puts his men at your bar."
     ],
     left: {
       label: "Ask for a week.",
@@ -321,7 +321,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "bernie",
     background: "bg.bar",
-    text: "[[Eleven|Nine|Fourteen]] covers on a [[Saturday|Friday|Saturday night]]. {bernie} reads the register tape [[twice|three times|again]] and says the dining room is starting to look like a place the family eats, and nobody else does.",
+    text: "[[Eleven|Nine|Fourteen]] covers on a [[Saturday|Friday]]. {bernie} says the room looks like a place only the family eats. A special [[costs money|costs cash|costs you money]]. Waiting it out [[costs face|costs you face|costs some face]].",
     left: {
       label: "Do nothing. Wait it out.",
       meters: { cash: "-s", respect: "-m" },
@@ -343,7 +343,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { landlord: { person: "civilian" } },
     background: "bg.office",
-    text: "{landlord}, who owns your building, has heard who eats in your back booth. {landlord.he|cap} would like a new lease: double the rent, or the family can find its own restaurant.",
+    text: "{landlord}, who owns your building, has heard who eats in your back booth, and wants double the rent, or the family can find its own restaurant. Paying [[costs money|costs you money|costs cash]] and face. Having the family lean [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Have the family lean on {landlord.him}.",
       meters: { loyalty: "-m", cash: "-s" },
@@ -367,7 +367,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.street",
     slots: { dev: { person: "townsman" } },
-    text: "{dev}, a developer, wants the whole block for [[condominiums|a parking garage|an office tower|a supermarket]], your restaurant included. The family wants the money. You want the restaurant. Only one of those three things matters to the family.",
+    text: "{dev} wants the whole block for [[condominiums|a parking garage|an office tower|a supermarket]], your restaurant too. The family wants the money. Selling costs your name on the street. Holding out costs real loyalty.",
     left: {
       label: "Hold out.",
       meters: { loyalty: "-xl", cash: "+s" },
@@ -388,7 +388,7 @@ Game.pack("mafia").cards([
     cooldown: 6,
     speaker: "bernie",
     background: "bg.bar",
-    text: "The walk-in died in [[August|July|the heat wave]]. The stove is older than {bernie}. The health department has started using your kitchen as a teaching example, [[and not a good one|and not in a good way|of what not to do]].",
+    text: "The walk-in died in [[August|July|the heat wave]], and the health department uses your kitchen as a teaching example, [[and not a good one|of what not to do]]. Patching it again [[costs face|costs you face|costs some face]]. Rebuilding costs a fortune.",
     left: {
       label: "Patch it again.",
       meters: { respect: "-l", heat: "+s" },
@@ -412,7 +412,7 @@ Game.pack("mafia").cards([
     speaker: "inspector",
     slots: { inspector: { person: "townsman" } },
     background: "bg.booth",
-    text: "{inspector} from the health department finds a mouse in your pantry, which is fair, and wants an envelope, which is new. He has heard the restaurant has partners now. He'd like to be one.",
+    text: "{inspector} from the health department finds a mouse in your pantry, which is fair, and wants an envelope, which is new. He'd like to be a partner. Paying him [[costs money|costs cash|costs you money]]. Telling the family [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Pay him.",
       meters: { cash: "-m", heat: "-s" },
@@ -433,7 +433,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.booth",
-    text: "The family books your whole restaurant for a [[niece's|nephew's|goddaughter's]] wedding: [[two hundred|two hundred and forty|a hundred and eighty]] guests, the veal, an open bar until [[two|three|close]]. Nobody has mentioned a deposit. Nobody is going to mention one.",
+    text: "The family books your whole place for a [[niece's|nephew's|goddaughter's]] wedding, [[two hundred|a hundred and eighty]] guests and an open bar. Nobody mentions a deposit. Hosting free costs a fortune. Sending a bill costs loyalty.",
     left: {
       label: "Host it free, as a gift.",
       meters: { cash: "-l", loyalty: "+m" },
@@ -455,7 +455,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { waiter: { person: "townie" } },
     background: "bg.booth",
-    text: "{crumbs} says {waiter} lingers too long at the back booth, refilling water nobody asked for. He'd like {waiter.him} gone. He doesn't say gone where. He lets you pick.",
+    text: "{crumbs} says {waiter} lingers too long at the back booth, and wants {waiter.him} gone. He lets you pick where. Firing {waiter.him} [[costs money|costs cash|costs you money]]. Moving {waiter.him} to lunches costs loyalty.",
     left: {
       label: "Fire the waiter.",
       meters: { cash: "-m", respect: "-s" },
@@ -478,7 +478,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "table",
     background: "bg.booth",
-    text: "The Table would like to hold its sit-downs at your restaurant from now on: neutral ground, good [[veal|veal|clams]], a back room nobody has bugged [[yet|yet|so far]]. You'd host, and serve, and hear everything.",
+    text: "The Table wants its sit-downs at your restaurant: neutral ground, good [[veal|veal|clams]], a back room nobody has bugged [[yet|yet|so far]]. Hosting [[costs money|costs you money|costs cash]], a closed room every week. Refusing [[costs face|costs you face|costs some face]] with the Table.",
     left: {
       label: "Host the Table.",
       meters: { respect: "+m", loyalty: "+m", cash: "-m" },
@@ -499,7 +499,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "narrator",
     background: "bg.booth",
-    text: "Two captains are at war over a vending route, and both would like to settle it in your back room, over dinner, with you at the head of the table. Nobody else in the family would be trusted with the knives.",
+    text: "Two captains are at war over a vending route, and want to settle it in your back room, over dinner, with you at the head. Sitting at the head [[draws heat|brings heat|draws the heat]]. Just serving [[costs face|costs you face|costs some face]], and the tip.",
     left: {
       label: "Just serve dinner.",
       meters: { respect: "-s", cash: "-s" },
@@ -520,7 +520,7 @@ Game.pack("mafia").cards([
     cooldown: 6,
     speaker: "narrator",
     background: "bg.booth",
-    text: "Your knees go before the walk-in does. Saturdays take you until [[Tuesday|Wednesday|Monday night]] to recover. {bernie} says, gently, that there's a difference between running a restaurant and dying in one.",
+    text: "Your knees go before the walk-in does. Saturdays take until [[Tuesday|Wednesday]] to recover. {bernie} says running a restaurant isn't dying in one. One more year [[draws heat|brings heat|draws attention]] on your health. Closing costs a fortune.",
     left: {
       label: "Keep cooking one more year.",
       meters: { heat: "+xl", respect: "-m" },
@@ -541,7 +541,7 @@ Game.pack("mafia").cards([
     cooldown: 6,
     speaker: "crumbs",
     background: "bg.booth",
-    text: "{crumbs} offers to buy you out, finally: one dollar, and you keep eating free for life. He has the papers. He has a pen. He has had the papers for a long time.",
+    text: "{crumbs} offers to buy you out: one dollar, and you eat free for life. He has had the papers a long time. Signing costs the restaurant and your pride. Refusing costs real loyalty, and [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Refuse to sell.",
       meters: { loyalty: "-xl", heat: "+m" },

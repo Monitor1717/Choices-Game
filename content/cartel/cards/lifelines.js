@@ -11,7 +11,7 @@ Game.pack("cartel").cards([
     when: { origin: "chemist", flags: { has: ["chemist_second_lab"] } },
     speaker: "narrator",
     background: "bg.night",
-    text: "A friend at the clinic calls at midnight: the federal police have a warrant for the back room and they're coming at dawn. They don't know about the chicken farm inland. Nobody knows about the chicken farm.",
+    text: "A clinic friend calls at midnight: the federal police raid the back room at dawn. Nobody knows the chicken farm inland. Burning the room costs a year of product. Framing a rival's lab [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Burn the back room tonight.",
       meters: { heat: "-l", product: "-xl" },
@@ -31,7 +31,7 @@ Game.pack("cartel").cards([
     when: { flags: { has: ["cartel_has_lawyer"] } },
     speaker: "narrator",
     background: "bg.office",
-    text: "The extradition papers are signed and the helicopter is fueled. Your lawyer has known since [[Tuesday|midnight|yesterday]], because you pay [[to know things early|a retainer|every month]]. There's a judge in the capital who owes [[a favor|money|a lot]].",
+    text: "The extradition is signed, the helicopter fueled. Your lawyer heard before the ink dried, because you pay [[to hear first|a retainer]]. A judge owes [[a favor|money]]. Paying him costs a fortune. Pleading [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Pay the judge.",
       meters: { heat: "-l", product: "-xl" },
@@ -51,7 +51,7 @@ Game.pack("cartel").cards([
     when: { cast: { ines: { status: "active", bond: { min: 1 } } } },
     speaker: "ines",
     background: "bg.office",
-    text: "The load is gone and the Company wants to know where. {ines} finds you first. She has [[already moved some numbers|a ledger open|a pencil behind her ear]]. “I can make this look like weather,” she says. “Weather is expensive.”",
+    text: "The load is gone and the Company wants to know where. {ines} has [[already moved some numbers|a ledger open]]. “I can make this weather. Weather is expensive.” Her help [[costs loyalty|costs you loyalty|costs some loyalty]]. Selling the house [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Let her move the numbers.",
       meters: { product: "+l", loyalty: "-m" },
@@ -72,7 +72,7 @@ Game.pack("cartel").cards([
     when: { cast: { tavo: { status: "active", bond: { min: 2 } } } },
     speaker: "tavo",
     background: "bg.ranch",
-    text: "The Company has decided about you, and {tavo} has heard. He drives up to the ranch [[in his good shirt|with a bottle|without calling first]] and says your name to people who didn't want to hear it again.",
+    text: "The Company has decided about you. {tavo} drives to the ranch [[in his good shirt|with a bottle|without calling]] to say your name. Letting him vouch [[costs fear|costs you fear|costs some fear]]. Going up yourself [[costs product|costs you product|costs some product]] and [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Let him vouch.",
       meters: { loyalty: "+l", fear: "-m" },
@@ -93,7 +93,7 @@ Game.pack("cartel").cards([
     when: { cast: { anselmo: { status: "active", bond: { min: 1 } } } },
     speaker: "anselmo",
     background: "bg.church",
-    text: "The men who think you're soft are coming tonight. {anselmo} [[opens the sacristy|unlocks the bell tower|lights every candle in the church]] and says you can stay as long as you like. “Even they still come to Mass,” he says.",
+    text: "The men who think you're soft come tonight. {anselmo} [[opens the sacristy|unlocks the bell tower]] for you. Hiding [[costs loyalty|costs you loyalty|costs some loyalty]]. The church steps draw heat, and need a gun.",
     left: {
       label: "Hide in the church.",
       meters: { fear: "+l", loyalty: "-m" },

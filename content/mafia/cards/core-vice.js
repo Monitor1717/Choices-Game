@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     weight: 24,
     speaker: "narrator",
     background: "bg.street",
-    text: "Since you paid every slip on 4-4-4, [[half the neighborhood|half the Flats|every grandmother on the block]] plays your numbers and the other half is thinking about it. The [[candy store|newsstand|candy store]] needs a second runner, a bigger drawer, and somebody to watch the door.",
+    text: "Since you paid every slip on 4-4-4, [[half the neighborhood|half the Flats|every grandmother on the block]] plays your numbers. Taking every bet means a bigger drawer and a curious patrolman. Passing big bets on costs points and looks scared.",
     left: {
       label: "Take every bet yourself.",
       meters: { cash: "+l", heat: "+m" },
@@ -34,7 +34,7 @@ Game.pack("mafia").cards([
     weight: 24,
     speaker: "narrator",
     background: "bg.street",
-    text: "Since you paid half on 4-4-4, the old women on Ferry Street play their numbers with a runner from across the bridge. He wears [[a carnation|a straw hat|a red carnation]] and waves at you from [[the candy store|the newsstand|the bus stop]]. {tramontana} sends his regards.",
+    text: "Since you paid half on 4-4-4, the old women on Ferry Street play with a runner from across the bridge in [[a carnation|a straw hat|a red carnation]]. Running him off means a fight with {tramontana}. Letting them go costs the book.",
     left: {
       label: "Run the rival runner off.",
       meters: { respect: "+l", heat: "+m", loyalty: "-s" },
@@ -63,7 +63,7 @@ Game.pack("mafia").cards([
       trade: { pool: "trade" }
     },
     background: "bg.booth",
-    text: "{lucky}, {trade}, has won your Tuesday card game six weeks running. The regulars watch {lucky.his} hands now instead of their cards. The dealer says {lucky.he} is just lucky, which is what dealers say.",
+    text: "{lucky}, {trade}, has won your Tuesday game six weeks running, and the regulars watch {lucky.his} hands now. Searching {lucky.him} insults a customer if {lucky.he}'s clean. Letting {lucky.him} play costs the game.",
     left: {
       label: "Have {lucky.him} searched.",
       meters: { respect: "+m", cash: "+s", heat: "+s" },
@@ -88,7 +88,7 @@ Game.pack("mafia").cards([
       bar:   { pool: "bar" }
     },
     background: "bg.bar",
-    text: "The poker machines in the back of {bar} say FOR AMUSEMENT ONLY and pay out in cash from the register. {owner}, who runs the place, hears the state is sending inspectors and wants them gone by Friday.",
+    text: "The poker machines at {bar} say FOR AMUSEMENT ONLY and pay from the register. {owner} hears inspectors come Friday. Pulling them costs their income. Paying off the inspector keeps them, and him.",
     left: {
       label: "Leave them. Pay the inspector.",
       meters: { cash: "+m", heat: "+m" },
@@ -109,7 +109,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" } },
     speaker: "narrator",
     background: "bg.night",
-    text: "A customer from [[the Heights|Quarry Hill|across the bridge]] had a heart attack in the back room of the crew's after-hours club on Kiln Street, [[with his pants half on|in his socks|with his shoes in his hand]]. He lived. His [[wife's brother|brother-in-law|wife's cousin]] is a state senator, and wants to know what kind of club it is.",
+    text: "A customer had a heart attack in the back room of the crew's club on Kiln Street, [[with his pants half on|in his socks|with his shoes in his hand]]. He lived. His [[wife's brother|brother-in-law|wife's cousin]], a state senator, is asking. Closing costs a season's take. Staying open dares him.",
     left: {
       label: "Close it for a season.",
       meters: { cash: "-l", heat: "-m" },
@@ -130,7 +130,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.home",
     slots: { lady: { pool: "name.town.last" } },
-    text: "Old Mrs. {lady}, who runs the numbers bank from her kitchen, has carried every bet in her head for [[thirty|forty|twenty-five]] years. Now she forgets her grandchildren's names, but not one number. She wants to retire before that changes.",
+    text: "Old Mrs. {lady} has run the numbers from her kitchen for [[thirty|forty|twenty-five]] years, every bet in her head. Now she forgets her grandchildren, not yet a number. A pension costs you monthly. Keeping her on risks her first mistake.",
     left: {
       label: "Give her a pension.",
       meters: { cash: "-m", loyalty: "+s", respect: "+s" },

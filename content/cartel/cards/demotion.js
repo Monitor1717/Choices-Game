@@ -12,7 +12,7 @@ Game.pack("cartel").cards([
     tags: ["crew", "orders"],
     speaker: "tavo",
     background: "bg.rooftop",
-    text: "{tavo} says the packages have been coming back light and late, and the drivers have stopped waiting for you. He has a roof for you, a good one, with a chair. He wants the truck keys first.",
+    text: "{tavo} says your packages come back light and late, and the drivers stopped waiting. He has a roof for you, with a chair. Handing over the keys costs your rank. Keeping them [[costs fear|costs you fear|costs some fear]] and loyalty.",
     left: {
       label: "Hand over the keys.",
       rank: "down",
@@ -32,7 +32,7 @@ Game.pack("cartel").cards([
     tags: ["crew", "orders"],
     speaker: "evaristo",
     background: "bg.ranch",
-    text: "{evaristo} says the drivers on your route have started calling him directly, which a route should never do. He has a young man for it, from El Ancla. He wants you to drive for that young man.",
+    text: "{evaristo} says your drivers call him directly now. He has a young man from El Ancla for your route. Driving for him costs your rank. Refusing [[costs fear|costs you fear|costs some fear]] and loyalty, and the route anyway.",
     left: {
       label: "Drive for the young man.",
       rank: "down",
@@ -52,7 +52,7 @@ Game.pack("cartel").cards([
     tags: ["orders", "town"],
     speaker: "evaristo",
     background: "bg.ranch",
-    text: "{evaristo} says the plaza is paying, but it isn't paying you. The cops, the bars, the boys on the corners all bring their envelopes to someone else now. He'd rather you stepped down than found out who.",
+    text: "{evaristo} says the plaza pays, but not you: the envelopes go to someone else. Stepping down costs your rank. Finding out who [[costs loyalty|costs you loyalty|costs some loyalty]] and [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Step down to a route.",
       rank: "down",
@@ -72,7 +72,7 @@ Game.pack("cartel").cards([
     tags: ["orders", "rivals"],
     speaker: "partners",
     background: "bg.ranch",
-    text: "The Partners hold a dinner and don't invite you. In the morning {ines} brings their letter, in very good handwriting. They thank you for your years in the chair. They offer you the plaza, and a pension, and a nice view.",
+    text: "The Partners dined without you. {ines} brings their letter, thanking you for your years and offering the plaza and a pension. Stepping down costs the chair. Staying [[costs fear|costs you fear|costs some fear]] and loyalty.",
     left: {
       label: "Step down to the plaza.",
       rank: "down",
@@ -98,7 +98,7 @@ Game.pack("cartel").cards([
     speaker: "tavo",
     slots: { village: { pool: "village" } },
     background: "bg.road",
-    text: "A truck you sent north is gone, driver and all, somewhere past {village}. {tavo} says the Partners want a name for it. He says he can give them yours, or the driver's, and the driver has [[four kids|a sick mother|a new baby]].",
+    text: "A truck you sent north is gone past {village}, driver and all. The Partners want a name: yours, or the driver's, who has [[four kids|a sick mother|a new baby]]. Blaming him [[costs loyalty|costs you loyalty|costs some loyalty]]. Taking it costs your rank.",
     left: {
       label: "Blame the driver.",
       meters: { fear: "+m", loyalty: "-m" },
@@ -121,7 +121,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "marisol",
     background: "bg.clinic",
-    text: "{marisol} is sick, the slow kind, the kind with a specialist in the capital. She doesn't ask you for anything. The specialist does: [[a month|every other week|Tuesdays and Fridays]], in a waiting room, for a year.",
+    text: "{marisol} is sick, the slow kind, with a specialist in the capital [[every month|every other week|Tuesdays and Fridays]] for a year. A driver costs her loyalty. Going yourself costs your rank and product.",
     left: {
       label: "Send her with a driver.",
       meters: { fear: "+s", loyalty: "-s", product: "+m" },
@@ -167,7 +167,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.cantina",
-    text: "{tavo} buys you a beer and says there are no hard feelings, three times, which is two more than a man says when there are none. He wants to know if you're angry. He wants to know who with.",
+    text: "{tavo} buys you a beer and says no hard feelings, three times. He wants to know who you're angry with. Blaming yourself [[costs fear|costs you fear|costs some fear]]. Silence [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Say you're angry at yourself.",
       meters: { loyalty: "+m", fear: "-s" },
@@ -188,7 +188,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.street",
-    text: "The man at the [[pharmacy|bakery|gas station]] has stopped giving you the discount. The priest still nods. The women at the bus stop talk about you a little louder than before, the way people talk about the weather.",
+    text: "The man at the [[pharmacy|bakery|gas station]] stopped your discount, and the bus stop talks about you louder. Paying full price [[costs product|costs you product|costs some product]]. Demanding it [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Pay full price, politely.",
       meters: { loyalty: "+s", product: "-m", heat: "-s" },
@@ -208,7 +208,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "ines",
     background: "bg.office",
-    text: "{ines} shows you your line in the ledger. It has moved down the page, between [[a man who sells tires|the bus company|a dentist]] and a man who cleans the pool. She says the page doesn't care. She says she does.",
+    text: "{ines} shows your ledger line, moved down between [[a tire seller|the bus company|a dentist]] and the pool man. Saying you like it [[costs fear|costs you fear|costs some fear]]. Asking how to climb back [[costs product|costs you product|costs some product]].",
     left: {
       label: "Say you like it down here.",
       meters: { fear: "-s", heat: "-s", product: "+m" },
@@ -229,7 +229,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.night",
-    text: "The second time up is slower, and you know the steps. You know which men will push and which will only watch. The young ones who passed you on the way down aren't sure yet what you're going to do about it.",
+    text: "The second climb is slower. The young ones who passed you on the way down wait to see what you'll do. Reminding them [[draws heat|brings heat|draws attention]]. Leaving them be [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Remind them who you were.",
       meters: { fear: "+m", heat: "+m" },

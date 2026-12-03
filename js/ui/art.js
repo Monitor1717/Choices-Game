@@ -582,7 +582,7 @@
   }
 
   // The title's scene, below this many CSS pixels tall, is left out (refit).
-  const TITLE_LEAST = 72;
+  const TITLE_LEAST = 48;
 
   function watch(box, fit) {
     box.__pixels = fit;
@@ -856,7 +856,27 @@
     dom.swap(box, [silhouetteSvg(art)]);
   }
 
+  /**
+   * A picture shown on its own (DESIGN.md 14.27) is described by the alt the
+   * engine gives with its art; without one it is hidden from screen readers.
+   * List thumbnails beside a name stay hidden and do not call this.
+   */
+  function describe(node, art) {
+    if (!node) return;
+    const alt = art && typeof art === "object" && typeof art.alt === "string" ? art.alt.trim() : "";
+    if (alt) {
+      node.setAttribute("role", "img");
+      node.setAttribute("aria-label", alt);
+      node.removeAttribute("aria-hidden");
+    } else {
+      node.removeAttribute("role");
+      node.removeAttribute("aria-label");
+      node.setAttribute("aria-hidden", "true");
+    }
+  }
+
   UI.art = {
+    describe: describe,
     portrait: portrait,
     silhouette: silhouette,
     background: background,

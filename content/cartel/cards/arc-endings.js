@@ -11,7 +11,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "partners",
     background: "bg.ranch",
-    text: "The Partners have stopped coming to dinner. [[Two|Three]] families send their regrets on the same afternoon, on the same stationery. {ines} says she has heard there will be a vote, somewhere, about you.",
+    text: "The Partners have stopped coming to dinner. [[Two|Three]] families send regrets on the same stationery, and {ines} hears there will be a vote about you. A route to each family costs a fortune in product. Waiting [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Give each family a route.",
       meters: { product: "-xl", loyalty: "+l" },
@@ -34,7 +34,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "{dunleavy} wants to settle next year's price face to face, in Port Calder, [[in a warehouse on the docks|over clam chowder|in her late husband's office]]. She won't come south again. “I'm too old for your heat,” she says, on the phone, “and you're too young for my cold.”",
+    text: "{dunleavy} wants to settle next year's price face to face in Port Calder, [[in a warehouse on the docks|over clam chowder|in her late husband's office]]. Sending your best man [[costs product|costs you product|costs some product]]. Going north yourself brings heat.",
     left: {
       label: "Send your best man.",
       meters: { product: "-m", fear: "-s", heat: "-s" },

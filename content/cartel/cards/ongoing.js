@@ -14,7 +14,7 @@ Game.pack("cartel").cards([
     speaker: "lender",
     slots: { lender: { person: "townie" } },
     background: "bg.street",
-    text: "A load you were holding went missing [[on your watch|while you slept|on the way north]], and the Company wants it paid back by [[Friday|the first|Sunday]]. {lender}, who lends money behind the market, says {lender.he} can have it for you tonight.",
+    text: "A load went missing [[on your watch|while you slept|on the way north]], owed back by [[Friday|the first|Sunday]]. {lender} behind the market can lend it tonight. A loan [[costs loyalty|costs you loyalty|costs some loyalty]] and interest. Selling your truck [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Borrow from {lender.first}.",
       meters: { product: "+l", loyalty: "-s" },
@@ -36,7 +36,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["mid"] } },
     background: "bg.office",
-    text: "A [[bad month on the road|slow month at the port|month of storms]], and Friday's envelopes for your men come up {sum} short. A banker in the free port offers to cover it by Friday, as a friend of the Company. Friends of the Company charge [[four|five|six]] percent a week.",
+    text: "A [[bad month on the road|slow month at the port|month of storms]], and payroll is {sum} short. A free port banker will cover it at [[four|five|six]] percent a week. Borrowing [[costs product|costs you product|costs some product]] every week. Shorting the men [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Borrow to make payroll.",
       meters: { product: "+l", loyalty: "+s" },
@@ -57,7 +57,7 @@ Game.pack("cartel").cards([
     weight: 30, cooldown: 8,
     speaker: "narrator",
     background: "bg.street",
-    text: "The lender [[has|suddenly has|now has]] a [[daughter getting married|new boat to pay for|sudden need]], [[it seems|you hear|so you're told]], and would take it as [[a kindness|a favor|a courtesy]] if you paid the rest now, all of it, [[in cash|by Sunday|before the wedding]].",
+    text: "The lender [[has|suddenly has|now has]] a [[daughter getting married|new boat to pay for|sudden need]], and would take it as [[a kindness|a favor|a courtesy]] if you paid the rest now, [[in cash|by Sunday|before the wedding]]. Paying [[costs product|costs you product|costs some product]]. Weekly [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Keep paying weekly.",
       meters: { fear: "-m", loyalty: "-s" },
@@ -80,7 +80,7 @@ Game.pack("cartel").cards([
     weight: 12, cooldown: 200,
     speaker: "ruelas",
     background: "bg.base",
-    text: "{ruelas} is [[tired of dinners|getting fat on dinners|bored of lobster]]. He'd like something regular: [[a monthly envelope|a salary|a pension, as he puts it]], and in return [[the patrol boats|the navy's boats|his boats]] will be [[somewhere else|on the other side of the bay|in for repairs]] whenever you [[need the water|call|have a boat out]].",
+    text: "{ruelas} is [[tired of dinners|bored of lobster|getting fat on dinners]] and wants [[a monthly envelope|a salary|a pension, as he puts it]] to keep the patrol boats [[somewhere else|in for repairs|across the bay]]. Dinners [[draw heat|bring heat|draw attention]]. A salary [[costs product|costs you product|costs some product]] monthly.",
     left: {
       label: "Keep paying for dinners.",
       meters: { heat: "+s", product: "-s" },
@@ -101,7 +101,7 @@ Game.pack("cartel").cards([
     weight: 30, cooldown: 8,
     speaker: "ruelas",
     background: "bg.base",
-    text: "{ruelas} [[says he|tells you he|lets you know he]] has [[a new boat to look after|a new admiral to worry about|three children in private school]], and would like [[a raise|a little more|a raise, a small one]]. He mentions it the way [[a man|a doctor|a priest]] mentions [[the weather|the rain|a storm]] to someone with a leaky roof.",
+    text: "{ruelas} [[says he|tells you he|lets you know he]] has [[a new boat to look after|a new admiral to worry about|three children in private school]], and would like [[a raise|a little more|a raise, a small one]]. Cutting him off [[draws heat|brings heat|draws the heat]]. Paying [[costs product|costs you product|costs some product]].",
     left: {
       label: "Cut him off.",
       meters: { heat: "+m", fear: "+s" },
@@ -124,7 +124,7 @@ Game.pack("cartel").cards([
     weight: 12, cooldown: 200,
     speaker: "narrator",
     background: "bg.street",
-    text: "A gray car has been parked across from your house [[for a week|since Tuesday|every night this month]]. [[Two men|Two men in suits|Two men in short sleeves]] in it, [[eating sandwiches|reading the paper|not eating anything]]. They don't look like [[Ruelas's people|anybody local|the state police]]. They look like they [[came on a plane|flew in|came a long way]].",
+    text: "A gray car has sat across from your house [[for a week|since Tuesday|every night]], [[two men|two men in suits|two men in short sleeves]] inside, [[eating sandwiches|reading the paper|not eating]]. Not local. Moving house [[costs product|costs you product|costs some product]]. Waving [[costs nothing, until it does|is free, for now|costs nothing yet]].",
     left: {
       label: "Move house for a while.",
       meters: { product: "-m", fear: "-s" },
@@ -145,7 +145,7 @@ Game.pack("cartel").cards([
     weight: 30, cooldown: 8,
     speaker: "tavo",
     background: "bg.home",
-    text: "{tavo} has found [[a man|a man from the capital|an electrician]] who can sweep a house for [[microphones|wires|anything that listens]]. He charges like [[a surgeon|a lawyer|a dentist from the capital]]. He also says the gray car can be [[moved along|made to lose interest|given something better to watch]], for [[a little more|a little extra|the same again]].",
+    text: "{tavo} has found [[a man|a man from the capital|an electrician]] who can sweep a house for [[microphones|wires|anything that listens]] and lose the gray car, for [[a surgeon's fee|a lawyer's fee|a fortune]]. The sweep [[costs product|costs you product|costs some product]]. Living with the tail [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Live with the tail.",
       meters: { loyalty: "-s", heat: "+s" },
@@ -168,7 +168,7 @@ Game.pack("cartel").cards([
     weight: 12, cooldown: 200,
     speaker: "ines",
     background: "bg.docks",
-    text: "{ines} has found an ice house [[on the docks|by the fish market|at the end of the pier]] that's [[for sale|going under|losing money honestly]]. [[Every boat on the coast|Every fisherman on the coast|Every boat that comes in]] needs ice. Every peso of yours could [[freeze in it|go in with the fish|sit in it a while]], she says, and come out [[clean|cold and clean|washed]].",
+    text: "{ines} has found an ice house [[on the docks|by the fish market|at the end of the pier]] that's [[for sale|going under|losing money honestly]]. Your money could go in with the fish and come out [[clean|cold and clean|washed]]. Buying [[costs product|costs you product|costs some product]]. Passing [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Pass on the ice house.",
       meters: { heat: "+s", loyalty: "-s" },
@@ -190,7 +190,7 @@ Game.pack("cartel").cards([
     speaker: "inspector",
     slots: { inspector: { person: "cop" } },
     background: "bg.docks",
-    text: "{inspector}, from the tax office in the capital, has come to see how an ice house on a small dock moves [[so much ice|so much money|ice in the dry season]]. {inspector.he|cap} has brought a calculator and [[a lunch|a thermos|an assistant]].",
+    text: "{inspector} from the tax office wants to know how a small ice house moves [[so much ice|so much money|ice in the dry season]], with a calculator and [[a lunch|a thermos|an assistant]]. Selling [[costs product|costs you product|costs some product]]. The books draw heat.",
     left: {
       label: "Sell it quietly.",
       meters: { product: "-s", fear: "-s" },
@@ -213,7 +213,7 @@ Game.pack("cartel").cards([
     weight: 12, cooldown: 200,
     speaker: "narrator",
     background: "bg.church",
-    text: "There are [[seven|nine|eleven]] women in Puerto Garza whose husbands [[died working for you|died on your trucks|didn't come home from your work]]. They sit together [[at Mass|at the noon Mass|on Sundays]], in the third row. {anselmo} has [[mentioned it|brought it up|noticed it aloud]], [[twice|once, loudly|in a homily]].",
+    text: "[[Seven|Nine|Eleven]] widows of your men sit together [[at Mass|on Sundays|at the noon Mass]] in the third row, and {anselmo} has [[mentioned it|noticed it aloud]] [[twice|in a homily]]. Flowers [[cost loyalty|cost you loyalty|cost some loyalty]]. A monthly envelope [[costs product|costs you product|costs some product]].",
     left: {
       label: "Send flowers to each.",
       meters: { loyalty: "-s", fear: "+s" },
@@ -234,7 +234,7 @@ Game.pack("cartel").cards([
     weight: 30, cooldown: 8,
     speaker: "ines",
     background: "bg.office",
-    text: "{ines} shows you the [[line|page|column]] for the widows. It has [[grown|gotten longer|doubled]]: [[four new names this year|a mother as well as a wife|a girlfriend nobody knew about]]. She says [[the Partners have asked|the Partners want to know|two of the Partners have asked]] whether the Company is [[a business or a parish|a company or a church|in the charity business]].",
+    text: "{ines} shows you the widows' [[line|page|column]]: it has [[grown|doubled]], [[four new names this year|a girlfriend nobody knew about]]. [[The Partners ask|Two Partners ask]] if this is [[a business or a parish|a charity]]. Paying yourself [[costs product|costs you product|costs some product]]. Stopping [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Pay them yourself.",
       meters: { product: "-m", loyalty: "+s" },
@@ -257,7 +257,7 @@ Game.pack("cartel").cards([
     weight: 12, cooldown: 200,
     speaker: "tailor",
     background: "bg.road",
-    text: "{tailor} has [[a checkpoint|men with a rope|a roadblock]] now at the bend past [[La Salina|Tres Palmas|the old mill]]. He offers your trucks a toll: [[a few kilos a truck|a small envelope a month|one truck in twenty]], and nobody [[gets hurt|has to get hurt|gets a flat tire]]. He calls it [[a courtesy|a kindness|good manners]].",
+    text: "{tailor} has [[a checkpoint|a roadblock]] at the bend past [[La Salina|Tres Palmas|the old mill]], and offers a toll: [[a few kilos a truck|one truck in twenty]]. He calls it [[a courtesy|good manners]]. Going around [[costs product|costs you product|costs some product]]. Paying [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Go around by the hills.",
       meters: { product: "-m", heat: "+s" },
@@ -278,7 +278,7 @@ Game.pack("cartel").cards([
     weight: 30, cooldown: 8,
     speaker: "tavo",
     background: "bg.road",
-    text: "{tavo} has counted what the toll has [[cost so far|cost you|eaten]], [[on a napkin|in his head|twice]]. He says [[the checkpoint at the bend|the thing at the bend|the Tailor's checkpoint]] is [[four boys and a shed|six men and a radio|a shack and a dog]]. He says it could be [[gone by morning|gone by Sunday|a bad memory]].",
+    text: "{tavo} has counted what the toll has [[cost so far|cost you|eaten]]. [[The checkpoint at the bend|The thing at the bend|The Tailor's checkpoint]] is [[four boys and a shed|six men and a radio|a shack and a dog]], and could be [[gone by morning|gone by Sunday|a bad memory]]. Wiping it out [[draws heat|brings heat|draws the heat]]. Paying [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Wipe out the checkpoint.",
       meters: { heat: "+m", fear: "+m" },
@@ -301,7 +301,7 @@ Game.pack("cartel").cards([
     weight: 12, cooldown: 200,
     speaker: "narrator",
     background: "bg.cantina",
-    text: "A band from [[the hills|El Ancla|the capital]] has written a song about you. It has [[an accordion|a tuba|very good trumpets]] and your [[nickname|name|initials]] in the chorus. The [[bandleader|singer|accordion player]] wants your blessing, and a little money to [[press the record|make the tape|go on the radio]].",
+    text: "A band from [[the hills|El Ancla|the capital]] wrote a song with your [[nickname|name|initials]] in the chorus, and wants money to [[press the record|go on the radio|make the tape]]. Paying [[draws attention|brings attention|draws eyes]] up north. Asking them to drop it [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Ask the band to drop it.",
       meters: { fear: "-m", loyalty: "+s" },
@@ -322,7 +322,7 @@ Game.pack("cartel").cards([
     weight: 30, cooldown: 8,
     speaker: "narrator",
     background: "bg.radio",
-    text: "The song [[about you|with your name|they wrote about you]] is [[number one|still playing|on the radio every hour]]. A man from [[the state government|the governor's office|the capital]] has asked the stations to [[stop playing it|take it off the air|stop]]. The stations have [[asked you|quietly asked you|sent someone to ask]] what you'd like them to do.",
+    text: "Your song is [[number one|still playing|on every hour]]. A man from [[the state government|the governor's office|the capital]] wants it off the air, and the stations [[asked you|sent someone to ask]]. Letting it play [[draws heat|brings heat|draws attention]]. Stopping it [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Let it play.",
       meters: { heat: "+s", fear: "+s" },
@@ -345,7 +345,7 @@ Game.pack("cartel").cards([
     weight: 12, cooldown: 200,
     speaker: "narrator",
     background: "bg.clinic",
-    text: "Your [[mother's|father's|aunt's]] [[kidneys are failing|kidneys are giving out|kidneys are tired]]. The clinic [[in Puerto Garza|in town|down the road]] can do [[nothing|a little|what it can]]. A specialist in the capital can do more, every two weeks, for a price [[that's in dollars|in dollars|nobody says out loud]].",
+    text: "Your [[mother's|father's|aunt's]] kidneys are [[failing|giving out]]. The clinic in [[Puerto Garza|town]] can do [[nothing|a little]]. A specialist in the capital costs dollars every two weeks. The Company's help [[costs loyalty|costs you loyalty|costs some loyalty]]. Paying yourself [[costs product|costs you product|costs some product]].",
     left: {
       label: "Ask the Company for help.",
       meters: { loyalty: "-m", fear: "-s" },
@@ -389,7 +389,7 @@ Game.pack("cartel").cards([
     weight: 12, cooldown: 200,
     speaker: "narrator",
     background: "bg.night",
-    text: "The buyers [[up north|in Port Calder|across the border]] have started complaining about [[the batches|the last batch|the purity]]. The only way to know for sure is to [[taste it|test it on yourself|try a little]]. You've done it [[twice now|three times now|twice this month]]. [[You didn't hate it.|It wasn't bad.|You liked it, a little.]]",
+    text: "The buyers [[up north|in Port Calder|across the border]] complain about the batches. You've tested them on yourself [[twice now|three times now]]. [[You didn't hate it.|It wasn't bad.]] Testing on [[costs loyalty|costs you loyalty|costs some loyalty]], and you. A tester [[costs product|costs you product|costs some product]].",
     left: {
       label: "Keep testing it yourself.",
       meters: { product: "+m", loyalty: "-s" },
@@ -410,7 +410,7 @@ Game.pack("cartel").cards([
     weight: 30, cooldown: 8,
     speaker: "narrator",
     background: "bg.home",
-    text: "You haven't slept a full night in [[a month|six weeks|a long time]]. Your men have started [[finishing your sentences|repeating things|speaking slowly]] for you, kindly. There's a [[clinic|convent|house]] in the hills run by nuns who [[don't ask what you do|ask nothing|have heard everything]].",
+    text: "You haven't slept a full night in [[a month|six weeks|a long time]], and your men [[finish your sentences|speak slowly|repeat things]] for you. Nuns in the hills [[ask nothing|have heard everything]]. Pushing through [[draws heat|brings heat|draws attention]]. The nuns [[cost product|cost you product|cost some product]].",
     left: {
       label: "Push through.",
       meters: { fear: "-s", heat: "+s" },

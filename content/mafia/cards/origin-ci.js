@@ -17,7 +17,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "okoro",
     background: "bg.precinct",
-    text: "{okoro} hears [[you're close to being made|your name has gone up|they're about to make you]]. Nobody has ever taped a making ceremony[[| in Port Calder| here]]. She has a wire the size of [[a stamp|a dime|a shirt button]], and she'd like to be the first.",
+    text: "{okoro} hears [[you're close to being made|your name has gone up|they're about to make you]]. Nobody has ever taped a making ceremony. Wearing her wire to it costs your crew's trust. Refusing [[draws heat|brings heat|draws attention]] from her.",
     left: {
       label: "Refuse to tape it.",
       meters: { heat: "+s", respect: "+s" },
@@ -43,7 +43,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "okoro",
     background: "bg.precinct",
-    text: "The tape is perfect: the oath, the blood, every name in the room. {okoro} plays it twice at the laundromat. She says you can come in now. She says it like a door closing.",
+    text: "The tape is perfect: the oath, the blood, every name in the room. {okoro} says you can come in now, like a door closing. Coming in costs the life. Staying undercover [[draws heat|brings heat|draws attention]] and costs face.",
     left: {
       label: "Come in. Leave the life.",
       meters: { heat: "-s", loyalty: "-m" },
@@ -72,7 +72,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { debtor: { person: "townsman" } },
     background: "bg.street",
-    text: "{crumbs} needs {debtor} taught a lesson about paying on time, tonight. {okoro} has told you twice: no violence she hasn't signed off on. She's very hard to reach at night.",
+    text: "{crumbs} needs {debtor} taught a lesson tonight. {okoro} said no violence she hasn't signed off on, and she's hard to reach at night. Calling her first costs loyalty. Teaching it [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Call her first.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -97,7 +97,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "narrator",
     background: "bg.precinct",
-    text: "A county detective has one of the men you taught a lesson, and the man is talking. You get one phone call. {okoro}'s number is written inside your shoe.",
+    text: "A county detective has one of the men you taught a lesson, and the man is talking. One call. Okoro's number is in your shoe. The family's lawyer [[costs money|costs cash|costs you money]]. Calling Okoro [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Call the family's lawyer.",
       meters: { cash: "-m", loyalty: "-s" },
@@ -123,7 +123,7 @@ Game.pack("mafia").cards([
     speaker: "okoro",
     background: "bg.street",
     slots: { day: { pool: "day" } },
-    text: "{day} at the laundromat on Pell Street. {okoro} folds her [[towels|sheets|towels and sheets]] and asks what you have for her [[this week|today|lately]]. You have a basket of [[shirts|shirts and socks|work clothes]] and not much else.",
+    text: "{day} at the laundromat on Pell Street. {okoro} folds [[towels|sheets|towels and sheets]] and asks what you have [[this week|today|lately]]. Giving her a little costs your crew's trust. Giving nothing [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Give her nothing.",
       meters: { heat: "+s", respect: "+s" },
@@ -147,7 +147,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "Poker night. {soldier} bets his shoes, then yours, as a joke, and reaches for your left foot. {okoro}'s number is written inside the left shoe.",
+    text: "Poker night. {soldier} bets his shoes, then yours, and reaches for your left foot. {okoro}'s number is inside the left shoe. Playing along [[draws heat|brings heat|draws attention]]. Flipping the table costs loyalty.",
     left: {
       label: "Play along. Risk the shoe.",
       meters: { respect: "-s", heat: "+s" },
@@ -171,7 +171,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rat: { person: "wiseguy" } },
     background: "bg.street",
-    text: "You see {rat} come out of the laundromat on Pell Street on a Tuesday, with no laundry. {okoro} has more than one of you. The family would pay a great deal to know that.",
+    text: "You see {rat} come out of the laundromat on Pell Street on a Tuesday, with no laundry. {okoro} has more than one of you. Telling the family [[draws heat|brings heat|draws the heat]] on everyone. Keeping it [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Give him to the family.",
       meters: { loyalty: "+l", heat: "+m" },
@@ -194,7 +194,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "okoro",
     background: "bg.street",
-    text: "{okoro} [[tells you|calls to tell you|leaves word for you]] to stay home Thursday night. She doesn't say why[[| and she hangs up|, and you don't ask]]. Thursday night is the crew's card game, and you [[deal|always deal|run the bank]].",
+    text: "{okoro} [[tells you|calls to tell you|leaves word for you]] to stay home Thursday night. Thursday is the crew's card game, and you [[deal|always deal|run the bank]]. Staying home quietly costs loyalty. Warning the crew [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Stay home. Warn nobody.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -217,7 +217,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "okoro",
     background: "bg.office",
-    text: "{okoro} hands you an envelope [[across the table|in the laundromat|on a park bench]]. The Bureau pays [[informants|informants|its informants]] expenses, in cash, with a receipt you have to sign. [[Your name, on a federal receipt.|Your signature, on federal paper.|Your name, in a federal file.]]",
+    text: "{okoro} hands you an envelope [[across the table|in the laundromat|on a park bench]]: Bureau expense money, with a receipt to sign. [[Your name, on a federal receipt.|Your signature, on federal paper.]] Signing pays and costs loyalty. Refusing [[costs money|costs cash|costs you money]].",
     left: {
       label: "Refuse to sign.",
       meters: { cash: "-s", respect: "+s" },
@@ -240,7 +240,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your mother saw a car outside her house [[all week|since Sunday|three days running]], a [[gray|tan|blue]] one, with a woman in it reading [[the paper|a paperback|the racing form]]. She'd like to know [[whether to be proud of you or afraid for you|whether to be proud or afraid|if she should be proud or afraid|whether to be proud, or afraid for you]].",
+    text: "Your mother has seen a [[gray|tan|blue]] car outside her house [[all week|since Sunday|three days running]], a woman in it reading [[the paper|a paperback|the racing form]]. Asking Okoro to move it costs loyalty. Telling your mother to be proud [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Ask Okoro to move the car.",
       meters: { heat: "-s", loyalty: "-s" },
@@ -262,7 +262,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "okoro",
     background: "bg.precinct",
-    text: "{okoro} mentions, folding towels, that Washington has an opening. Her replacement would review every file. Yours is very thin. She isn't threatening you. She's warning you.",
+    text: "{okoro} mentions, folding towels, that Washington has an opening. Her replacement would review every file, and yours is thin. Feeding her more [[draws heat|brings heat|draws the heat]] and [[costs loyalty|costs you loyalty|costs some loyalty]]. Letting her go [[costs money|costs you money|costs cash]]: the new one may want some.",
     left: {
       label: "Give her more to report.",
       meters: { heat: "+m", loyalty: "-s" },
@@ -287,7 +287,7 @@ Game.pack("mafia").cards([
     speaker: "agent",
     slots: { agent: { person: "townsman" } },
     background: "bg.street",
-    text: "{okoro} is in Washington for a week. Her new partner, {agent}, meets you instead, in a sport coat that says Bureau from a block away. He'd like to skip the laundromat and talk in his car.",
+    text: "{okoro} is in Washington, and her new partner, {agent}, in a sport coat that says Bureau, wants to talk in his car. Getting in costs loyalty if you're seen. Waiting for Okoro [[costs money|costs cash|costs you money]].",
     left: {
       label: "Wait for Okoro.",
       meters: { cash: "-s", respect: "+s" },
@@ -311,7 +311,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "Before the sit-down, {soldier} pats everybody down, captains included, because somebody in the family is talking. He gets to you last. He takes his time.",
+    text: "Before the sit-down, {soldier} pats everyone down, captains too, because somebody is talking. He gets to you last. Letting him [[costs face|costs you face|costs some face]]. Patting him down first costs loyalty.",
     left: {
       label: "Let him frisk you.",
       meters: { respect: "-m", heat: "-s" },
@@ -355,7 +355,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "A birthday card [[comes|arrives|turns up]] at your mother's house, unsigned, with a laundromat token taped inside. Your mother thinks it's from a girl. Your [[cousin|aunt|cousin from upstairs]], who was over for coffee, thinks it's something else.",
+    text: "An unsigned birthday card [[comes|arrives|turns up]] at your mother's with a laundromat token taped inside. Your [[cousin|aunt]] thinks it's something else. Laughing it off [[costs face|costs you face|costs some face]]. Telling Okoro never again [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Tell Okoro: never again.",
       meters: { heat: "+s", cash: "-s" },
@@ -365,7 +365,7 @@ Game.pack("mafia").cards([
     right: {
       label: "Laugh it off.",
       meters: { respect: "-m", heat: "-s" },
-      result: "You say it's from a girl you met at a laundromat. Your mother is thrilled. Your cousin laughs, and keeps looking at the token."
+      result: "You say it's from a girl you met at a laundromat. Your mother is thrilled. The family laughs. One of them keeps looking at the token."
     }
   },
   {
@@ -377,7 +377,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.booth",
-    text: "{crumbs} has decided somebody in the crew is talking. He wants you to find out who, [[quietly|by Sunday|before Christmas]], because you're the one he trusts. He says it with his hand on the back of your neck, like [[a father|an uncle|a priest]].",
+    text: "{crumbs} has decided somebody is talking, and wants you to find out who, [[quietly|by Sunday|before Christmas]], his hand on your neck like [[a father|an uncle|a priest]]. Naming somebody else [[draws heat|brings heat|draws attention]]. Insisting nobody's talking costs his trust.",
     left: {
       label: "Insist nobody's talking.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -400,7 +400,7 @@ Game.pack("mafia").cards([
     speaker: "okoro",
     slots: { friend: { person: "wiseguy" } },
     background: "bg.street",
-    text: "{okoro} wants {friend} on tape selling something, anything, to a man she'll send. {friend} stood up at your ceremony. He has two kids and a bad back and no idea.",
+    text: "{okoro} wants {friend} on tape selling something, anything. He stood up at your ceremony, and has two kids and a bad back. Setting him up costs your loyalty. Refusing costs face and [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Refuse to set him up.",
       meters: { heat: "+s", respect: "-m" },
@@ -424,7 +424,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.street",
-    text: "{okoro} leaves a brochure in your [[glove box|mailbox|coat pocket]]: a town in Arizona, a [[hardware store|diner|bait shop]] for sale, a new name she has already picked out. It's a nice town. It's very far from your mother.",
+    text: "{okoro} leaves a brochure in your [[glove box|mailbox|coat pocket]]: a town in Arizona, a [[hardware store|diner|bait shop]], a new name. It's far from your mother. Keeping it [[costs face|costs you face|costs some face]]. Throwing it out risks a soldier finding it.",
     left: {
       label: "Keep it. Consider leaving.",
       meters: { heat: "-s", respect: "-m" },
@@ -470,7 +470,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.street",
-    text: "The pay phone outside the social club is where you call {okoro}. Tonight {soldier} is waiting behind you to use it, close enough to hear the dial tone, and counting the clicks.",
+    text: "The pay phone outside the social club is where you call {okoro}. Tonight {soldier} waits close behind, counting the clicks. Hanging up costs loyalty. Faking a call to your mother [[costs face|costs you face|costs some face]].",
     left: {
       label: "Hang up and walk.",
       meters: { loyalty: "-m", heat: "+s" },
@@ -495,7 +495,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" }, bar: { pool: "bar" }, sum: { pool: "sum" } },
     background: "bg.bar",
-    text: "At {bar}, {soldier} says the crew sees how often you [[step out to the pay phone|go for cigarettes|take a walk]] after a sit-down. A [[bookie|fence|shylock]] owes {sum}, and nobody will collect. Somebody should.",
+    text: "{soldier} says the crew notices how often you [[step out to the pay phone|go for cigarettes|take a walk]] after sit-downs. A [[bookie|fence|shylock]] owes {sum} nobody will collect. Collecting means heat. Leaving it feeds the talk.",
     left: {
       label: "Collect the debt yourself.",
       meters: { loyalty: "+m", heat: "+m" },
@@ -517,7 +517,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" }, bar: { pool: "bar" }, mark: { person: "townsman" } },
     background: "bg.bar",
-    text: "At {bar}, {mark}, a [[dockworker|cab driver|bartender's cousin]], does you [[asking permission|counting change|apologizing to a waiter]]. The room laughs. {soldier} doesn't laugh. He watches to see [[what you do|if you do anything|how long you take]].",
+    text: "At {bar}, {mark}, a [[dockworker|cab driver|bartender's cousin]], does you [[asking permission|counting change|apologizing to a waiter]], and {soldier} watches. Laughing along costs you face. Hitting him in front of everyone draws heat.",
     left: {
       label: "Laugh along with the room.",
       meters: { respect: "-s", loyalty: "+s" },

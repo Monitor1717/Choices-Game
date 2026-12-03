@@ -9,7 +9,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron" },
     speaker: "partners",
     background: "bg.ranch",
-    text: "The Partners come to [[dinner|Sunday dinner|a birthday dinner]] at the ranch, [[all five families|four families and a lawyer|five families and their wives]]. [[Over dessert|Over coffee|Between courses]] the oldest of them asks, [[mildly|politely|very gently]], whether the coast is being run for the Company or for you. [[Everyone keeps eating.|Nobody stops eating.|The forks keep moving.]]",
+    text: "The Partners dine at the ranch, [[all five families|four families and a lawyer|with wives]]. [[Over dessert|Over coffee|Between courses]] the oldest asks [[mildly|gently]] if the coast runs for the Company or for you. [[The forks keep moving.|Nobody stops eating.]] A bigger share [[costs product|costs you product|costs some product]]. Pushing back [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Raise their share.",
       meters: { product: "-m", loyalty: "+m" },
@@ -29,7 +29,7 @@ Game.pack("cartel").cards([
     speaker: "banker",
     slots: { banker: { person: "american" }, sum: { pool: "sum", tags: ["big"] } },
     background: "bg.office",
-    text: "{banker}, from a bank in a country with no taxes and a great many palm trees, flies down to explain that {banker.he} can take {sum} a month, clean, for [[eleven|twelve|fourteen]] percent. {banker.he|cap} brought a brochure.",
+    text: "{banker}, from a tax-free country with palm trees, will take {sum} a month, clean, for [[eleven|twelve|fourteen]] percent, and brought a brochure. Signing [[costs product|costs you product|costs some product]] and loyalty. Cash in the walls [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Keep the money at home.",
       meters: { product: "+m", heat: "+m" },
@@ -48,7 +48,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron" },
     speaker: "ruelas",
     background: "bg.base",
-    text: "There's a new admiral [[above|over]] {ruelas}, from [[the capital|the north|a navy family]], who [[doesn't drink|goes to Mass every day|has no family on the coast]]. {ruelas} says the admiral can't be [[bought|bought, or frightened|reached]]. {ruelas} says it with [[the look|the face|the smile]] of a man about to be very expensive.",
+    text: "A new admiral over {ruelas}, from [[the capital|the north|a navy family]], [[doesn't drink|goes to Mass daily|has no family here]]. {ruelas} says he can't be [[bought|reached]], with [[the look|the smile]] of an expensive man. Waiting [[costs product|costs you product|costs some product]]. Digging [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Wait the admiral out.",
       meters: { product: "-m", heat: "-s" },
@@ -68,7 +68,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron", age: { min: 45 } },
     speaker: "partners",
     background: "bg.ranch",
-    text: "[[The Partners|Two of the Partners|The oldest Partners]] would like to know, [[as friends|for planning purposes|purely as a courtesy]], who sits in [[the chair|your chair|the big chair]] after you. Nobody has asked you that [[since you sat down|to your face|in years]]. [[Everyone at the table has|Every man at the table has|Each of them has]] already decided who they think it should be.",
+    text: "[[The Partners|Two of the Partners|The oldest Partners]] would like to know, [[as friends|for planning purposes|purely as a courtesy]], who sits in [[the chair|your chair|the big chair]] after you. Naming nobody [[costs loyalty|costs you loyalty|costs some loyalty]]. Naming your plaza boss [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Name nobody.",
       meters: { fear: "+s", loyalty: "-m", heat: "-s" },
@@ -88,7 +88,7 @@ Game.pack("cartel").cards([
     speaker: "peralta",
     slots: { sum: { pool: "sum", tags: ["big"] } },
     background: "bg.office",
-    text: "{peralta} wants to be governor. It will cost {sum}, he says, and he'll [[remember who paid|not forget who paid|remember it]]. He has brought a [[map of the state|road map|map from a gas station]] with your roads already drawn on it, [[in pencil|in red ink|lightly, in pencil]].",
+    text: "{peralta} wants to be governor. It will cost {sum}, he says, and he'll [[remember who paid|not forget who paid|remember it]]. Paying [[costs product|costs you product|costs some product]] and [[draws heat|brings heat|draws the heat]]. Staying out [[costs fear|costs you fear|costs some fear]], because he will remember that too.",
     left: {
       label: "Stay out of politics.",
       meters: { fear: "-m", heat: "-s", product: "+m" },
@@ -107,7 +107,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "plaza_boss" } },
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "{dunleavy}, who buys [[at the northern end|for the north]] in Port Calder, has come down herself, [[in a raincoat, in the heat|in a wool coat, in August|with an umbrella, in May]]. She'd like [[a better price|a lower price|ten percent off]]. She mentions that the Tailor's people have [[offered one|offered her one|made an offer]], and doesn't [[raise her voice once|smile once|touch her coffee]].",
+    text: "{dunleavy}, buying for Port Calder, came down herself [[in a raincoat, in the heat|in a wool coat, in August]]. She wants [[a better price|ten percent off]]; the Tailor has [[offered one|made an offer]]. A better price [[costs fear|costs you fear|costs some fear]]. Refusing [[costs product|costs you product|costs some product]].",
     left: {
       label: "Give her the better price.",
       meters: { product: "+m", loyalty: "+s", fear: "-m" },

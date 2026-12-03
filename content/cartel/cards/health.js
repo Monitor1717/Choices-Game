@@ -12,7 +12,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "You faint in the [[market|plaza|church]] on the hottest day of the year, in front of [[half the town|the bishop|a federal agent buying mangoes]]. The doctor says it's the heat, and your heart, and your age, in that order.",
+    text: "You faint in the [[market|plaza|church]] on the hottest day, in front of [[half the town|the bishop|a federal agent]]. The doctor says heat, heart, age. Working Monday [[draws heat|brings heat|draws attention]]. Resting [[costs product|costs you product|costs some product]] and fear.",
     left: {
       label: "Be back at work by Monday.",
       meters: { fear: "+s", heat: "+s", product: "+m" },
@@ -35,7 +35,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "You call your [[grandson|driver|plaza boss]] by the name of a man who has been dead for [[twenty|fifteen|thirty]] years. He answers to it, politely. Then he goes outside and makes a phone call you can see through the window.",
+    text: "You call your [[grandson|driver|plaza boss]] by a man dead [[twenty|fifteen|thirty]] years. He answers politely, then makes a call you see through the window. Asking who [[costs loyalty|costs you loyalty|costs some loyalty]]. Laughing [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Ask who he called.",
       meters: { fear: "+s", loyalty: "-m" },
@@ -58,7 +58,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.clinic",
-    text: "A week in the clinic you paid for, under your [[name|plaque|initials]] over the door. The nurse is [[the daughter of a man you killed|a girl from your street|a nun]], and very gentle. Every day in this bed, the Partners count who's running the coast.",
+    text: "A week in the clinic with your [[name|plaque|initials]] over the door, the nurse [[the daughter of a man you killed|a girl from your street|a nun]]. The Partners count your days. Going home [[draws heat|brings heat|draws attention]]. Staying [[costs product|costs you product|costs some product]].",
     left: {
       label: "Ask to go home.",
       meters: { fear: "+s", heat: "+s", product: "+m" },
@@ -81,7 +81,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "This time the clinic doctor doesn't argue with you. They hang a hammock on the porch for you, facing the water, and the family takes turns sitting beside it, [[pretending not to count|bringing cold drinks|with the radio on low]].",
+    text: "This time the doctor doesn't argue. A hammock faces the water, and the family sits by it, [[pretending not to count|bringing cold drinks|radio on low]]. The family [[costs product|costs you product|costs some product]]. The priest [[costs product|costs you product|costs some product]], and buys fear.",
     left: {
       label: "Send for the family.",
       meters: { loyalty: "+s", product: "-s" },

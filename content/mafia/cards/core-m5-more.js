@@ -10,7 +10,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" } },
     speaker: "narrator",
     background: "bg.precinct",
-    text: "[[A grand jury subpoena|A subpoena|A federal subpoena]] with your name on it, in a case about a man you met [[once|once, maybe twice|one time]], at a [[christening|wake|wedding]]. The family's lawyer will be [[there with you|in the hall|there, for the family]]. The family's lawyer works for the family, not for you.",
+    text: "[[A grand jury subpoena|A subpoena|A federal subpoena]] names you, in a case about a man you met once at a [[christening|wake|wedding]]. The family's lawyer works for the family. Your own lawyer [[costs money|costs cash|costs you money]], and looks like distrust.",
     left: {
       label: "Get your own lawyer.",
       meters: { cash: "-m", loyalty: "-s" },
@@ -30,7 +30,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" }, rival: { pool: "rival.crew" } },
     background: "bg.bar",
-    text: "{kid}, who runs errands for {rival}, wants to switch sides and run them for you. He says his crew treats him like a dog. He has brought information, as a gift, about a truck.",
+    text: "{kid}, who runs errands for {rival}, wants to run them for you instead, and brings a tip about a truck. Using it starts trouble with his crew. Sending him back costs the truck.",
     left: {
       label: "Send him back.",
       meters: { cash: "-s", respect: "+s" },
@@ -49,7 +49,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" }, season: "spring" },
     speaker: "narrator",
     background: "bg.church",
-    text: "Easter Sunday, and every man on the crew is in church with his mother. The capo has asked you to stand at the back and watch the door, [[in case|just in case|in case of anything]]. Your own mother is in the [[third|second|fourth]] pew, saving you a seat.",
+    text: "On Easter the capo wants you at the back of the church, watching the door. Your mother is in the [[third|second|fourth]] pew, saving you a seat. Sitting with her costs the capo's trust. The door costs her.",
     left: {
       label: "Watch the door.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -69,7 +69,7 @@ Game.pack("mafia").cards([
     speaker: "detective",
     slots: { detective: { person: "townsman" } },
     background: "bg.booth",
-    text: "Detective {detective} sits down at your table in the diner, uninvited, and orders coffee. He just wants to talk, he says. He knows your mother. He knows your car. He'd like to know your capo.",
+    text: "Detective {detective} sits down at your diner table, uninvited, and says he knows your mother and your car, and would like to know your capo. Chatting looks odd to the crew. Walking out puts you on his list.",
     left: {
       label: "Chat. Tell him nothing.",
       meters: { respect: "-s", heat: "-s" },
@@ -89,7 +89,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { mark: { person: "townsman" } },
     background: "bg.street",
-    text: "Your capo wants {mark} taught a lesson tonight. You know {mark.first}: he owes nothing, he insulted nobody, and he's dating the capo's ex-wife. That's the whole lesson.",
+    text: "Your capo wants {mark} taught a lesson tonight. You know {mark.first}: he owes nothing, he insulted nobody, and he's dating the capo's ex-wife. Warning him off disobeys the capo. Doing it costs you some pride.",
     left: {
       label: "Warn him off instead.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -109,7 +109,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" }, season: "winter" },
     speaker: "narrator",
     background: "bg.street",
-    text: "At Christmas, every shop on the route gives the crew a bigger envelope, out of gratitude, the story goes. This year [[one shop|the shoemaker|the tailor]] gives you a fruitcake instead. The owner has a new sign: [[closing at the end of the month|closing for good|everything must go]].",
+    text: "At Christmas every shop on the route gives a bigger envelope. This year [[the shoemaker|the tailor|one shop]] gives you a fruitcake. The shop is closing. Collecting from him shames you. The fruitcake costs your envelope.",
     left: {
       label: "Collect the envelope.",
       meters: { cash: "+s", respect: "-m" },
@@ -130,7 +130,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "capo", max: "underboss" } },
     speaker: "narrator",
     background: "bg.office",
-    text: "A [[friend|cousin|neighbor]] at the phone company says your crew's phones may be tapped, all of them, and has been [[for some time|since spring|for months]]. Your soldiers have been on those phones every day, saying [[things|things|names|everything]].",
+    text: "A [[friend|cousin|neighbor]] at the phone company says your crew's phones may be tapped, all of them, and has been [[for some time|since spring|for months]]. Feeding them stories is clever, and risky. New phones cost money and slow business.",
     left: {
       label: "Feed them stories.",
       meters: { respect: "+s", heat: "+s" },
@@ -150,7 +150,7 @@ Game.pack("mafia").cards([
     speaker: "inspector",
     slots: { inspector: { person: "townsman" } },
     background: "bg.office",
-    text: "{inspector}, a new building inspector, refused an envelope from your crew this morning and put it in his report, with the date and the amount. He's new, and young, and has a newborn.",
+    text: "{inspector}, a new building inspector, refused an envelope from your crew this morning and put it in his report, with the date and the amount. Another inspector costs money. Leaning on this one brings heat, and he has a newborn.",
     left: {
       label: "Find another inspector.",
       meters: { cash: "-m", heat: "-s" },
@@ -170,7 +170,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" }, swag: { pool: "swag" } },
     background: "bg.yard",
-    text: "You were moving {swag} down the turnpike, and {rival} stopped it and took a tax, ten percent of the load. They let the rest go. They call it a toll. It's the second time this month.",
+    text: "{rival|cap} stopped your {swag} on the turnpike and took ten percent as a toll, for the second time this month. Taxing them back means heat. Changing the route costs time and face.",
     left: {
       label: "Tax them back.",
       meters: { cash: "+m", heat: "+s" },
@@ -190,7 +190,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { candidate: { person: "townsman" } },
     background: "bg.docks",
-    text: "The teamsters local is electing a president. Your family's candidate is {candidate}, a reliable drunk. The reform candidate is sober, honest, and ahead. The ballots are counted in a back room.",
+    text: "The teamsters local is electing a president. Your candidate, {candidate}, is a reliable drunk. The reformer is sober and ahead. Rigging the count brings the Labor Department. An honest count loses the pension fund.",
     left: {
       label: "Let the vote count honestly.",
       meters: { cash: "-m", respect: "-s" },
@@ -210,7 +210,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { twin: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{twin} and his twin brother both work for your crew. They have stopped speaking, over money, and each has asked you separately to deal with the other. They look exactly alike. It's very confusing.",
+    text: "{twin} and his twin brother both work for you, have stopped speaking over money, and each wants you to deal with the other. Sitting them down costs an afternoon. Keeping one costs you the other.",
     left: {
       label: "Sit them down together.",
       meters: { cash: "-s", respect: "+s" },
@@ -230,7 +230,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { changed: { pool: "changed" } },
     background: "bg.bar",
-    text: "The building your crew's social club has been in for [[forty|fifty|thirty-five]] years has been sold. It will be {changed} by spring. The crew wants a new club. The old men want you to buy the building.",
+    text: "The building your social club has used for [[forty|fifty|thirty-five]] years is sold, to be {changed} by spring. The old men want you to buy it, at any price. Moving [[costs their loyalty|loses their loyalty|costs you their loyalty]].",
     left: {
       label: "Buy the building.",
       meters: { cash: "-l", loyalty: "+m" },
@@ -251,7 +251,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "table",
     background: "bg.booth",
-    text: "A boss at the Table has died, and his family has two men who want his seat. The Table wants your opinion. One of the men has been sending you very good wine. The other has been sending you nothing.",
+    text: "A boss at the Table has died, and two men want his seat. The Table wants your opinion. One sends you very good wine. The other sends nothing. Backing the wine means owing favors. Backing the other costs the wine.",
     left: {
       label: "Back the one with the wine.",
       meters: { cash: "+s", respect: "-s" },
@@ -271,7 +271,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.precinct",
-    text: "{capo}, one of your captains, has been arrested. The government has offered him five years instead of thirty, for one name. Everyone at the Table assumes you know which name. Everyone is watching him.",
+    text: "{capo}, one of your captains, is offered five years instead of thirty, for one name. The Table assumes it's yours. Silencing him brings heat. Paying his family's bills [[costs money|costs cash|costs you money]], and means trusting him.",
     left: {
       label: "Have him silenced.",
       meters: { loyalty: "-m", heat: "+m" },
@@ -291,7 +291,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.docks",
-    text: "The garbage haulers have been on strike for three weeks, and the city stinks. The mayor's office would like the strike over. The union would like it to go on. Both pay your family. The smell is getting into everything.",
+    text: "The garbage haulers have been on strike three weeks, and the city stinks. The mayor wants it over, the union wants it to run, and both pay your family. Ending it [[costs money|costs you money|costs cash]]. Another week [[costs face|costs you face|costs some face]].",
     left: {
       label: "End it fairly.",
       meters: { cash: "-s", respect: "+m" },
@@ -311,7 +311,7 @@ Game.pack("mafia").cards([
     speaker: "old",
     slots: { old: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{old} is the last man alive who was in the family when it began. He's ninety-one and wants to tell you how it really started, before he dies. Some of it isn't in anyone's interest to know.",
+    text: "{old}, ninety-one, the last man from the family's start, wants to tell you how it really began before he dies. Listening means knowing things nobody should. Refusing turns away the family's oldest man.",
     left: {
       label: "Refuse to hear it.",
       meters: { respect: "-s", loyalty: "+s" },
@@ -332,7 +332,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "underboss" } },
     speaker: "narrator",
     background: "bg.office",
-    text: "Your accountant suggests a charitable foundation: scholarships, a hospital wing, a plaque with your name on it. It would wash a great deal of money, and it would make your name sound like a hospital.",
+    text: "Your accountant suggests a charitable foundation: scholarships, a wing, a plaque with your name on it. A real charity [[costs money|costs you money|costs cash]]. Using it to wash money [[costs face|costs you face|costs some face]] if anyone looks.",
     left: {
       label: "Run it as a real charity.",
       meters: { cash: "-m", heat: "-m" },
@@ -351,7 +351,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "underboss" } },
     speaker: "narrator",
     background: "bg.office",
-    text: "[[Your lawyer|Your lawyer|The family's lawyer]] says the government is close to an indictment, and the best defense is a boring year. No new business, no violence, no [[meetings|weddings|meetings, not even weddings]]. Your captains say a boring year is how families starve.",
+    text: "[[Your lawyer|Your lawyer|The family's lawyer]] says an indictment is close, and the best defense is a boring year: no new business, no [[meetings|weddings|meetings, not even weddings]]. Shutting down [[costs loyalty|costs you loyalty|costs some loyalty]]. Business as usual [[costs face|costs you face|costs some face]] if they come.",
     left: {
       label: "Business as usual.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -370,7 +370,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.office",
-    text: "Your son-in-law has a plan to take the family's money fully legitimate in ten years: real estate, parking, linen, all of it clean. He has spreadsheets. Your captains don't know what a spreadsheet is.",
+    text: "Your son-in-law has a plan to take the family's money fully legitimate in ten years: real estate, parking, linen, all of it clean. He has spreadsheets. Starting it tries the captains' patience. Ignoring it costs your son-in-law.",
     left: {
       label: "Thank him. Ignore the plan.",
       meters: { loyalty: "+s", cash: "-s" },
@@ -390,7 +390,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.booth",
-    text: "{rival|cap} sends you an invitation to the wedding of their boss's daughter, with a seat at [[the head table|the second table|the family table|the bride's table]]. It's a peace offering, or it's the safest place in the world to find you.",
+    text: "{rival|cap} invites you to the wedding of their boss's daughter, with a seat at [[the head table|the second table|the family table|the bride's table]]. Going could be peace, or the easiest place to find you. Sending a gift instead is a snub they'll note.",
     left: {
       label: "Go, unarmed.",
       meters: { respect: "+m", loyalty: "-s" },
@@ -410,7 +410,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{capo}, your oldest captain, wants to retire to Florida and give his crew to his son. His son is thirty, and soft, and has never collected a dollar. The crew would rather have anyone else.",
+    text: "{capo}, your oldest captain, wants to retire to Florida and leave his crew to his son, who is thirty and soft. The son [[costs loyalty|costs you loyalty|costs some loyalty]]. The crew's own choice [[costs face|costs you face|costs some face]].",
     left: {
       label: "Give it to the son.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -448,7 +448,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "underboss" }, age: { min: 50 } },
     speaker: "narrator",
     background: "bg.home",
-    text: "In a drawer, a photograph: you at nineteen, on a corner, laughing. Everyone else in it is dead or in prison. Your grandson wants it for the hall. Your captains would see a boss getting sentimental.",
+    text: "In a drawer, a photograph: you at nineteen, on a corner, laughing. Everyone else in it is dead or in prison. Your grandson wants it for the hall. Hanging it [[costs face|costs you face|costs some face]]. The drawer costs him, and loyalty.",
     left: {
       label: "Put it back in the drawer.",
       meters: { respect: "+s", loyalty: "-s" },
@@ -468,7 +468,7 @@ Game.pack("mafia").cards([
     speaker: "guard",
     slots: { guard: { person: "wiseguy" } },
     background: "bg.yard",
-    text: "{guard}, who has driven you and stood behind you for nine years, is falling asleep at red lights. His wife is sick. He'll never ask for time off. He'd rather die at the wheel.",
+    text: "{guard}, who has driven you for nine years, is falling asleep at red lights. His wife is sick, and he'll never ask for time off. Letting him drive risks a crash. A month off leaves you driving yourself.",
     left: {
       label: "Let him keep driving.",
       meters: { loyalty: "-s", heat: "-s" },

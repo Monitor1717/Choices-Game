@@ -14,7 +14,7 @@ Game.pack("mafia").cards([
     speaker: "boss",
     slots: { boss: { role: "superior" } },
     background: "bg.street",
-    text: "{boss|cap} has a truck of [[frozen turkeys|frozen turkeys, about six hundred|Butterball turkeys]] that fell off another truck. You're to give one to every family on [[Mercer Street|Pell Street|Halyard Street]], with the crew's compliments, and remember who says thank you.",
+    text: "{boss|cap} has a truck of [[frozen turkeys|frozen turkeys, about six hundred|Butterball turkeys]] for every family on [[Mercer Street|Pell Street|Halyard Street]]. Delivering them all wins the street, in front of the cops. Selling a few short costs you [[with the crew|with your crew|with the men]].",
     left: {
       label: "Knock on every door.",
       meters: { respect: "+s", heat: "+s" },
@@ -36,7 +36,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { man: { person: "townsman" } },
     background: "bg.street",
-    text: "Two feet of snow, and the city plows haven't come to your street in three days. {man} drives a city plow, and he'd plow anything for a man who asked nicely and paid in cash.",
+    text: "Two feet of snow, and no city plow on your street in three days. {man} drives one and takes cash. Plowing the whole street wins the neighbors. Plowing only your driveway costs the same money and their goodwill.",
     left: {
       label: "Plow the whole street.",
       meters: { cash: "-s", respect: "+s" },
@@ -56,7 +56,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.bakery",
-    text: "Christmas is when [[the shops|the stores|the shops]] on the route give a little extra, for the holidays. It's also when [[everybody on the route is broke|the route is broke|nobody has a dime]]. The list of who gave what will be [[read|read out|gone over]] in January.",
+    text: "Christmas is when [[the shops|the stores|the shops]] on the route give a little extra, and when [[everybody on the route is broke|the route is broke|nobody has a dime]]. Asking for the usual extra squeezes them in public. Taking what they offer comes up short.",
     left: {
       label: "Take what they offer.",
       meters: { cash: "-s", respect: "+s" },
@@ -97,7 +97,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { swag: { pool: "swag" } },
     background: "bg.docks",
-    text: "The harbor froze at pier nine for the first time in twelve years, and a ship carrying {swag} is stuck in the ice. The crew could walk out to it tonight. The ice might hold.",
+    text: "The harbor froze at pier nine, and a ship carrying {swag} is stuck in the ice. The crew could walk out tonight, if the ice holds. Walking out [[draws heat|brings heat|draws the heat]]. Waiting [[costs money|costs you money|costs cash]] and face.",
     left: {
       label: "Wait for the thaw.",
       meters: { cash: "-s", respect: "-s" },
@@ -117,7 +117,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.bar",
-    text: "New Year's Eve at the Anchor Room. Your crew wants to know where you'll be at midnight, because wherever that is, that's where the year starts. The boss's table has a chair open.",
+    text: "New Year's Eve at the Anchor Room, and the boss's table has a chair open. Wherever you are at midnight, the year starts there. Midnight with the boss costs your crew's feelings. Midnight with your crew costs his notice.",
     left: {
       label: "Midnight with your crew.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -138,7 +138,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { landlord: { person: "townsman" } },
     background: "bg.home",
-    text: "The old couple downstairs from your mother have no heat. Their landlord, {landlord}, says the boiler is fine. They've been sleeping in their coats for a week.",
+    text: "The old couple downstairs from your mother have no heat, and their landlord, {landlord}, says the boiler is fine. Leaning on him fixes it and gets talked about. A space heater [[costs money|costs cash|costs you money]] and fixes nothing.",
     left: {
       label: "Lean on the landlord.",
       meters: { respect: "+m", heat: "+s" },
@@ -159,7 +159,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.street",
     slots: { day: { pool: "day" } },
-    text: "A blizzard closes Port Calder for [[four|three|five]] days. Nobody is open, nobody is earning, and the envelope still goes upstairs on {day}. The snow doesn't count as an excuse. [[Nothing counts as an excuse.|Nothing ever does.|Nothing has ever counted.|Nothing counts.|Nothing ever will.]]",
+    text: "A blizzard closes Port Calder for [[four|three|five]] days, and the envelope still goes upstairs on {day}. [[Nothing counts as an excuse.|Nothing ever does.|Nothing has ever counted.]] Covering it yourself [[costs savings|costs your savings|empties your savings]]. Collecting in the snow makes the route hate you.",
     left: {
       label: "Cover it yourself.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -180,7 +180,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid}, about eleven, hit your car with a snowball that had a rock in it. The whole street saw. His father owns the bakery on the corner, and his father is watching from the window.",
+    text: "{kid}, about eleven, dented your car with a rock in a snowball, and his father, who owns the bakery, watched. So did the street. Making the father pay looks hard. Laughing it off [[looks soft|looks weak|reads as soft]].",
     left: {
       label: "Make his father pay.",
       meters: { respect: "+s", cash: "+s", heat: "+s" },
@@ -202,7 +202,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.home",
-    text: "It's Lent. Your mother has given up [[meat|meat and television|sweets]], and would like you to give up something too. She suggests the people you work for. She's only [[half joking|partly joking|a little joking]]. She suggests [[chocolate|cigarettes|chocolate, or cursing]] as a backup.",
+    text: "It's Lent. Your mother has given up [[meat|meat and television|sweets]], and would like you to give up something too. She suggests the people you work for. She's only [[half joking|partly joking|a little joking]]. She suggests [[chocolate|chocolate, at least|chocolate, or cursing]] as a backup.",
     left: {
       label: "Give up chocolate.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -222,7 +222,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.home",
-    text: "Easter dinner at your [[aunt's|grandmother's|godmother's]]. [[Twenty-two|Nineteen|Twenty-six]] people, [[two lambs|two lambs and a ham|a lamb the size of a dog]], and your [[cousin|second cousin|youngest cousin]], who's out on bail and would like a word with you on the porch, during dessert, about a lawyer.",
+    text: "Easter at your [[aunt's|grandmother's|godmother's]]: [[twenty-two|nineteen|twenty-six]] people, [[two lambs|two lambs and a ham|a lamb the size of a dog]], and your [[cousin|second cousin|youngest cousin]], out on bail, who wants a word on the porch about a lawyer. The porch [[draws heat|brings heat|draws the heat]]. Avoiding him [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Stay inside. Avoid him.",
       meters: { loyalty: "-s", heat: "-s" },
@@ -242,7 +242,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.bar",
-    text: "Opening day for the baseball season, and every bar in Port Calder is taking bets on [[every pitch|every inning|every at-bat]]. The book is busier than it has been since [[October|October|the Series]]. So is [[a detective|a sergeant|a new detective]] from the gambling squad.",
+    text: "Opening day, and every bar in Port Calder is taking bets on [[every pitch|every inning|every at-bat]]. So is [[a detective|a sergeant|a new detective]] from the gambling squad, watching. Taking every bet [[pays well|pays nicely|pays handsomely]] and draws him. Keeping it small leaves money on the table.",
     left: {
       label: "Keep the book small.",
       meters: { cash: "-s", heat: "-s" },
@@ -262,7 +262,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.office",
-    text: "Tax day. Your [[accountant|tax man|bookkeeper]] would like to know what you did for a living [[last year|last year|in the last twelve months]]. Something has to go on the line that says [[occupation|occupation|“occupation”]], and the IRS reads that line [[very closely|with a magnifying glass|twice]].",
+    text: "Tax day. Your [[accountant|tax man|bookkeeper]] needs something for the line that says [[occupation|occupation|“occupation”]], and the IRS reads it [[very closely|with a magnifying glass|twice]]. Self-employed [[draws heat|brings heat|draws the heat]]. A real job [[costs money|costs you money|costs cash]].",
     left: {
       label: "Lie. Say self-employed.",
       meters: { heat: "+s", respect: "+s" },
@@ -303,7 +303,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.yard",
-    text: "Every spring the crew cleans out the [[warehouse|garage|storage shed]] in the back of the yard. This spring there are [[four|three|five]] things in it [[nobody will admit to owning|nobody remembers buying|that nobody will claim]], including one that would be very hard to explain.",
+    text: "Every spring the crew cleans the [[warehouse|garage|storage shed]] out back. This spring there are [[four|three|five]] things in it [[nobody will admit to owning|nobody remembers buying|that nobody will claim]], one very hard to explain. Selling [[draws heat|brings heat|draws the heat]]. The harbor [[costs money|costs you money|costs cash]].",
     left: {
       label: "Throw it all in the harbor.",
       meters: { cash: "-s", heat: "-m" },
@@ -324,7 +324,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { kid: { person: "kid" } },
     background: "bg.church",
-    text: "{kid}, your sister's son, graduates from Saint Brendan's High. He has a scholarship to a college upstate and an offer from your crew. He wants to know what you think, and he means it.",
+    text: "{kid}, your sister's son, has a scholarship to a college upstate and an offer from your crew, and asks what you think. The crew [[draws heat|brings heat|draws the heat]] on a boy. College [[costs loyalty|costs you loyalty|costs some loyalty]] with men who wanted him.",
     left: {
       label: "Tell him to join the crew.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -344,7 +344,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.church",
-    text: "The Saint Joseph's Day table at the church hall: bread shaped like [[crosses|crowns|beards]], [[fava beans|fava beans and lemons|zeppole]], and a line of poor families [[out the door|around the block|down the steps]]. The women running it are short of money, and they know who to ask.",
+    text: "The Saint Joseph's Day table: bread shaped like [[crosses|crowns|beards]], [[fava beans|fava beans and lemons|zeppole]], and poor families [[out the door|around the block|down the steps]]. Paying for the bread is cheap and quiet. Paying for everything costs a month's money, and makes your name.",
     left: {
       label: "Pay for the bread.",
       meters: { cash: "-s", respect: "+s" },
@@ -365,7 +365,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { business: { pool: "business" } },
     background: "bg.street",
-    text: "Spring rain flooded the basement of {business}. The insurance company says it was the wrong kind of water. The owner says the family's protection should cover acts of God.",
+    text: "Spring rain flooded {business}. The insurer says it was the wrong kind of water, and the owner says protection covers acts of God. Paying for pumps [[costs money|costs cash|costs you money]]. Leaning on the adjuster [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Pay for the pumps.",
       meters: { cash: "-s", loyalty: "+s" },

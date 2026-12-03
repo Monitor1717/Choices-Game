@@ -16,7 +16,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "gloria",
     background: "bg.street",
-    text: "{gloria} announces on the City Hall steps that she is running a reform slate, and that your [[ward|precinct|seat]] is first on her list. She names you in the second sentence. She spells your name correctly, which you somehow mind more.",
+    text: "{gloria} announces a reform slate on the City Hall steps, your [[ward|precinct|seat]] first, your name spelled right. Agreeing [[costs Club favor|costs you Club favor|costs Club goodwill]]. Calling her a crank [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Say she has a point.",
       meters: { approval: "+m", party: "-m" },
@@ -44,7 +44,7 @@ Game.pack("cityhall").cards([
     speaker: "gloria",
     slots: { street: { pool: "street" } },
     background: "bg.chamber",
-    text: "The League of Women Voters holds a debate in a [[high school gym|library basement|veterans' hall]] on {street}. {gloria} has note cards with your votes on them, color-coded. The moderator asks about [[the snowplows|the pension fund|the towing lots]].",
+    text: "The League debate is in a [[high school gym|library basement|veterans' hall]] on {street}. {gloria} has your votes on color-coded cards. The question: [[the snowplows|the pension fund|the towing lots]]. Agreeing [[costs Club favor|costs you Club favor|costs Club goodwill]]. Attacking [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Agree with her on one thing.",
       meters: { approval: "+m", party: "-m" },
@@ -69,7 +69,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "teddy",
     background: "bg.club",
-    text: "{teddy} has a file on {gloria}: her husband's [[parking tickets|tax lien|unpaid water bill]] and a nephew with a city job. None of it is much. All of it would be in the Ledger by Friday if somebody left it on {delia}'s desk.",
+    text: "{teddy} has a file on {gloria}: her husband's [[parking tickets|tax lien|unpaid water bill]] and a nephew with a city job. Left on {delia}'s desk, it runs Friday, and risks scandal for whoever left it. Burning it costs {teddy}'s favor.",
     left: {
       label: "Leave it on the desk.",
       meters: { party: "+m", scandal: "+m" },
@@ -94,7 +94,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "teddy",
     background: "bg.precinct",
-    text: "{teddy} has [[two hundred|three hundred|ninety]] absentee ballots from a nursing home, filled out in very neat handwriting, all for your slate. The residents, he says, were very clear. Some of them were very asleep.",
+    text: "{teddy} has [[two hundred|three hundred|ninety]] nursing home ballots in very neat handwriting, all yours. Some residents were very asleep. Tossing them [[costs Club favor|costs you Club favor|costs Club goodwill]]. Counting them [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Throw them out.",
       meters: { party: "-m", approval: "+s" },
@@ -117,7 +117,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "gloria",
     background: "bg.court",
-    text: "{gloria} brings the nursing home list to the elections board, with a handwriting expert and [[a nun|a daughter of one of the residents|the home's night nurse]]. The board asks you to explain the neat handwriting.",
+    text: "{gloria} brings the nursing home list to the board with a handwriting expert and [[a nun|a resident's daughter|the night nurse]]. Naming {teddy} [[costs Club favor|costs you Club favor|costs Club goodwill]]. Standing firm risks real scandal.",
     left: {
       label: "Say {teddy} did it.",
       meters: { party: "-l", scandal: "-m" },
@@ -141,7 +141,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "gloria",
     background: "bg.precinct",
-    text: "You beat {gloria}'s slate in every ward but hers. At two in the morning she walks into your victory party alone, in her raincoat, and holds out her hand. She says she will be back in four years, and that she is never wrong about that.",
+    text: "You beat {gloria}'s slate everywhere but her ward. At two a.m. she walks into your party alone and offers her hand. Shaking it [[costs Club favor|costs you Club favor|costs Club goodwill]]. Sending her home [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Shake her hand.",
       meters: { approval: "+m", party: "-s" },
@@ -169,7 +169,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "gloria",
     background: "bg.diner",
-    text: "{gloria} asks you to coffee at a diner where nobody from the Club eats. She does not want your ward. She wants you on her ticket, for [[council president|comptroller|the seat next to hers]], against the Club, in the open.",
+    text: "{gloria} wants you on her ticket for [[council president|comptroller|the seat beside hers]], against the Club. Talking on [[costs Club favor|costs you Club favor|costs Club goodwill]]. Refusing [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Keep talking.",
       meters: { approval: "+m", party: "-m" },
@@ -194,7 +194,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "gloria",
     background: "bg.hall",
-    text: "The filing deadline is noon. {gloria} waits on the City Hall steps with the reform ticket's petitions and a pen. Your name is on the second line, typed, waiting for a signature. {kubiak|cap} is watching from a car across the street.",
+    text: "Filing closes at noon. {gloria} waits on the steps with your name typed on the reform petition. {kubiak|cap} watches from a car. Signing costs the Club entirely. Walking past [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Sign it.",
       meters: { party: "-xl", approval: "+m" },
@@ -220,7 +220,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.chamber",
-    text: "{gloria}'s ethics bill has died in committee eight years running. You run the council now. You could bring it to the floor under your own name: no envelopes, no turkeys, no jobs for anyone's nephew. The Club would never forgive it.",
+    text: "{gloria}'s ethics bill has died in committee eight years running. You run the council now, and could bring it to the floor: no envelopes, no turkeys, no jobs for nephews. The Club would never forgive it. Burying it again costs votes.",
     left: {
       label: "Bring it to the floor.",
       meters: { approval: "+m", party: "-l" },
@@ -243,7 +243,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "kowal",
     background: "bg.precinct",
-    text: "It is November, and for the first time in fifty years nobody brings turkeys to the ward. {kowal} wants to know where hers is. The ethics law, you explain. Then she will vote for the ethics law, she says, since it runs things now.",
+    text: "November, and no turkeys for the first time in fifty years. {kowal} wants hers. The ethics law, you explain. Standing by it costs many votes. Buying them yourself costs a lot of money.",
     left: {
       label: "Stand by the law.",
       meters: { approval: "-l", party: "-m" },
@@ -267,7 +267,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.office",
-    text: "The state party wants you for governor. The polls like you. {kubiak|cap} does not: a governor from Port Calder is a governor the Club cannot reach. He says so over breakfast, very calmly, the way he says everything that matters.",
+    text: "The state party wants you for governor. {kubiak|cap} doesn't: a governor the Club can't reach. Running costs the Club entirely. Staying [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Run for governor.",
       meters: { party: "-xl", approval: "+m" },
@@ -289,7 +289,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "kubiak",
     background: "bg.club",
-    text: "{kubiak|cap} is sick, the kind that is not going to get better. He asks you upstairs and offers you the Club: the room, the ledger, the ward bosses. A mayor cannot run the Club, he says. Someone has to choose which job is the real one.",
+    text: "{kubiak|cap} is dying and offers you the Club: the room, the ledger, the bosses. A mayor can't run both. Taking the Club costs many votes. Keeping the city [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Take the Club.",
       meters: { party: "+xl", approval: "-l" },

@@ -13,7 +13,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "mazzeo",
     background: "bg.bakery",
-    text: "{mazzeo} has decided that half of anything you make on [[Mercer Street|Gantry Street|Ferry Street]] is his, for the use of the air. He tells you this at [[the bakery counter|the lunch counter|the deli counter]], loudly, while [[picking his teeth|cleaning his nails|tapping the counter]] with one of your receipts.",
+    text: "{mazzeo} says half of anything you make on [[Mercer Street|Gantry Street|Ferry Street]] is his, for the air. He says it loudly at [[the bakery counter|the lunch counter|the deli counter]]. Paying him costs money and face. Going to {crumbs} costs loyalty.",
     left: {
       label: "Pay him.",
       meters: { cash: "-m", respect: "-m" },
@@ -38,7 +38,7 @@ Game.pack("mafia").cards([
     speaker: "mazzeo",
     slots: { bar: { pool: "bar" } },
     background: "bg.night",
-    text: "{mazzeo} catches you outside {bar} with the whole corner watching. He shoots his cuffs, then slaps you, open hand, [[the way you'd correct a dog|the way you correct a dog|like correcting a dog]]. “Now say thank you.”",
+    text: "{mazzeo} slaps you outside {bar}, open hand, [[the way you'd correct a dog|like correcting a dog]], with the corner watching. “Now say thank you.” Saying it costs real face. Holding his eye costs loyalty.",
     left: {
       label: "Say thank you.",
       meters: { respect: "-xl", loyalty: "+m" },
@@ -64,7 +64,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "renzo",
     background: "bg.bakery",
-    text: "{renzo} finds you in the flour room. “{mazzeo} went to {crumbs}. Said you put hands on him. {crumbs} said do what you have to do.” He looks at [[the door|the window|his shoes]]. “He's out [[front|back|on the corner]]. He wants the block to see it.”",
+    text: "{renzo} finds you in the flour room. {mazzeo} told {crumbs} you put hands on him, and {crumbs} said do what you have to. He's out [[front|front, by the curb|on the corner out front]] for the block to see. Facing him [[draws heat|brings heat|draws attention]]. The back door costs real face.",
     left: {
       label: "Out the back. Find {crumbs}.",
       meters: { respect: "-xl", cash: "-m", loyalty: "+m" },
@@ -89,7 +89,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.bakery",
-    text: "Four made guys at the card table want four different [[sandwiches|subs|heroes]] from four different [[places|delis|places across town]], and nobody hands you money. It's a test, or it's {day}. With this crew it's [[hard to tell|hard to say|never clear]].",
+    text: "Four made guys want four [[sandwiches|subs|heroes]] from four [[places|delis|places across town]], and nobody hands you money. It's a test, or it's {day}. Paying yourself [[costs money|costs cash|costs you money]]. Asking for money costs loyalty.",
     left: {
       label: "Hold out your hand for money.",
       meters: { cash: "+s", respect: "+s", loyalty: "-m" },
@@ -115,7 +115,7 @@ Game.pack("mafia").cards([
       sum:   { pool: "sum", tags: ["small"] }
     },
     background: "bg.home",
-    text: "You rent a room over {shop}. {owner}, who owns the building, wants {sum} by Friday and has started leaving the radiator off as a comment.",
+    text: "You rent a room over {shop}. {owner} wants {sum} by Friday and leaves the radiator off as a comment. Paying [[costs money|costs cash|costs you money]]. Dropping who you work for [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Mention who you work for.",
       meters: { respect: "+s", heat: "+s" },
@@ -137,7 +137,7 @@ Game.pack("mafia").cards([
     speaker: "pal",
     slots: { pal: { person: "kid" } },
     background: "bg.street",
-    text: "The guys you used to stand with are still on the corner by the payphone, in the same jackets. {pal} asks if you can get him in with {crumbs}. He calls you “boss,” and only mostly as a joke.",
+    text: "Your old crowd is still on the corner. {pal} asks you to get him in with {crumbs}, and calls you “boss,” mostly as a joke. Vouching costs loyalty if he's trouble. Turning him down [[costs face|costs you face|costs some face]].",
     left: {
       label: "Turn him down.",
       meters: { loyalty: "+s", respect: "-m" },
@@ -157,7 +157,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "narrator",
     background: "bg.precinct",
-    text: "Two nights in the [[Fourth|Ninth|Second]] Precinct holding cell for [[standing on a corner|loitering|standing near a fight]]. You get one phone call, and you realize there's nobody whose job it is to answer.",
+    text: "Two nights in the [[Fourth|Ninth|Second]] Precinct for [[standing on a corner|loitering]], and one phone call, with nobody whose job it is to answer. Calling the bakery [[costs money|costs cash|costs you money]] and loyalty. Sitting it out [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Sit it out. Say nothing.",
       meters: { heat: "+s", respect: "+s", loyalty: "+m" },
@@ -181,7 +181,7 @@ Game.pack("mafia").cards([
     speaker: "bernie",
     slots: { shop: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
-    text: "{bernie} works the register at {shop} and has watched you collect there for a year. Tonight {bernie} hands you change and says, “You could ask me to dinner. Or you could keep pretending you come in for the gum.”",
+    text: "{bernie} works the register at {shop} and has watched you collect for a year. Tonight {bernie} hands you change: “You could ask me to dinner.” Dinner [[costs money|costs you money|costs cash]]. Declining [[costs face|costs you face|costs some face]].",
     left: {
       label: "Just buy the gum. Decline.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -203,7 +203,7 @@ Game.pack("mafia").cards([
     speaker: "renzo",
     slots: { swag: { pool: "swag" } },
     background: "bg.street",
-    text: "{renzo} has {swag} in a borrowed truck and nobody to move it. You know every corner on Mercer Street and every shop that pays you. The truck has to be empty by Sunday, and so does the borrowing.",
+    text: "{renzo} has {swag} in a borrowed truck, to empty by Sunday, and you know every shop that pays you. Selling to the shops pays and [[costs face|costs you face|costs some face]]. Selling on the corner [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Sell it to the shops.",
       meters: { cash: "+l", respect: "-m" },
@@ -224,7 +224,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "renzo",
     background: "bg.street",
-    text: "For the first time in your life you have real money, and it's in [[a coffee can under a floorboard|a coffee can under your bed|a sock in the radiator]]. {renzo} says a man is judged by his shoes. {renzo} is wearing [[new shoes|new shoes, Italian|new shoes, two-tone]].",
+    text: "For once you have real money, in [[a coffee can under a floorboard|a sock in the radiator]]. {renzo}, in [[new shoes|new shoes, Italian|new shoes, two-tone]], says a man is judged by his shoes. Buying them [[draws heat|brings heat|draws attention]]. Skipping them [[costs face|costs you face|costs some face]].",
     left: {
       label: "Save it. Skip the shoes.",
       meters: { respect: "-m", heat: "-s" },
@@ -246,7 +246,7 @@ Game.pack("mafia").cards([
     maxPerRun: 2,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "The room you rent has [[no heat|no heat and no lock|a broken radiator]], so you've been sleeping in the bakery's flour room, between the sacks. This morning {crumbs} opens the door at [[five|four-thirty|a quarter to five]] and finds you there.",
+    text: "Your room has [[no heat|no heat and no lock|a broken radiator]], so you've slept in the bakery's flour room. At [[five|four-thirty]] {crumbs} opens the door and finds you. The truth [[costs face|costs you face|costs some face]]. A lie costs his trust.",
     left: {
       label: "Tell him the truth.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -269,7 +269,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.street",
-    text: "{crumbs} hands you the week's envelope to carry to the linen plant, sealed. It's the first time. It's [[thick|thick|heavy]], and the walk is [[eleven|nine|twelve]] blocks, and the seal is only glue.",
+    text: "{crumbs} hands you the week's envelope for the linen plant, sealed, for the first time. It's [[thick|heavy]], the walk is [[eleven|nine|twelve]] blocks, and the seal is only glue. Steaming it open risks real loyalty. Carrying it straight costs nerve.",
     left: {
       label: "Carry it straight there.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -290,7 +290,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "renzo",
     background: "bg.church",
-    text: "A made man died, and the whole crew will be at the wake. You don't own a suit. {renzo} has one, two sizes wrong, that smells of his father's cigars.",
+    text: "A made man died, and the whole crew will be at the wake. You don't own a suit. {renzo}'s is two sizes wrong and smells of cigars. Buying one on credit [[costs money|costs cash|costs you money]]. Wearing his [[costs face|costs you face|costs some face]].",
     left: {
       label: "Buy one on credit.",
       meters: { cash: "-m", respect: "+s" },
@@ -313,7 +313,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { business: { pool: "business" } },
     background: "bg.street",
-    text: "You're the lookout while two of the crew empty the back of {business}. A patrol car turns onto the block, slowly, with its window down. You have a whistle and about four seconds.",
+    text: "You're lookout while two of the crew empty {business}. A patrol car turns onto the block, window down. You have a whistle and four seconds. Whistling [[draws heat|brings heat|draws attention]]. Distracting them [[costs face|costs you face|costs some face]].",
     left: {
       label: "Ask the cops for directions.",
       meters: { heat: "-s", respect: "-m" },
@@ -357,7 +357,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid}, fourteen, the little brother of a boy you went to school with, wants to run numbers for you. He has seen your shoes. He thinks you're somebody, which is new.",
+    text: "{kid}, fourteen, a schoolmate's little brother, wants to run numbers for you. He's seen your shoes. Putting him to work pays and [[draws heat|brings heat|draws attention]]. Sending him home [[costs face|costs you face|costs some face]].",
     left: {
       label: "Send him home.",
       meters: { respect: "-m", cash: "-s" },
@@ -379,7 +379,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{soldier} hands you a paper bag that's heavier than it should be and asks you to hold onto it for a week. Not at the club. At your place. He doesn't say what it is. You can guess.",
+    text: "{soldier} hands you a paper bag, heavier than it should be, to keep at your place for a week. He doesn't say what it is. You can guess. Holding it [[draws heat|brings heat|draws attention]]. Refusing costs loyalty.",
     left: {
       label: "Hold it at your place.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -400,7 +400,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your mother works nights at [[a laundry|a bakery|a hospital laundry]] in the Flats. You leave money in her coat pocket every [[Sunday|Sunday night|week]]. This [[Sunday|week]] it's still there, [[folded|folded small|untouched]], with a note: where did you get this.",
+    text: "Your mother works nights at [[a laundry|a bakery|a hospital laundry]]. You leave money in her coat every [[Sunday|week]]. This [[Sunday|week]] it's still there, with a note: where did you get this. The truth [[costs face|costs you face|costs some face]]. A lie costs money to keep up.",
     left: {
       label: "Say it's a job at the docks.",
       meters: { cash: "-m", heat: "-s" },

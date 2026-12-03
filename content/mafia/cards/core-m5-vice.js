@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "The crew's card game floats: a different back room [[every week|every weekend|every few nights]] so the police never find it. This week it's upstairs at {bar}, and the owner has started charging rent nobody agreed to.",
+    text: "The crew's card game floats so the police never find it. This week it's upstairs at {bar}, and the owner wants rent nobody agreed to. Paying [[costs money|costs cash|costs you money]]. Leaning on him [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Pay the rent.",
       meters: { cash: "-m", heat: "-s" },
@@ -31,7 +31,7 @@ Game.pack("mafia").cards([
     speaker: "runner",
     slots: { runner: { person: "kid" } },
     background: "bg.street",
-    text: "{runner}, who carries numbers slips for the crew, comes in light again, two days running. He says the bag ripped. He has a new jacket.",
+    text: "{runner}, who carries [[the crew's|your crew's|the men's]] numbers slips, came in light two days running. He says the bag ripped. He has a new jacket. Docking his pay costs little. Taking the jacket shames him.",
     left: {
       label: "Take it from his pay.",
       meters: { cash: "-s", respect: "-s" },
@@ -52,7 +52,7 @@ Game.pack("mafia").cards([
     speaker: "tipster",
     slots: { tipster: { person: "wiseguy" }, sum: { pool: "sum", tags: ["mid"] } },
     background: "bg.bar",
-    text: "{tipster} has a horse in the fifth at the track that can't lose, because the other jockeys have been spoken to. He wants {sum} from you, to bet for both of you. He's very sure.",
+    text: "{tipster} has a horse in the fifth that can't lose: the other jockeys have been spoken to. He wants {sum} to bet for both of you. A fixed race [[draws heat|brings heat|draws the heat]]. Passing [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Put it all in.",
       meters: { cash: "+m", heat: "+m" },
@@ -72,7 +72,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { cop: { person: "townsman" } },
     background: "bg.bar",
-    text: "The after-hours club is packed at four in the morning when {cop}, a patrolman in uniform, walks in alone and sits at the bar. He doesn't order. He waits to see who comes over.",
+    text: "At four in the morning {cop}, a patrolman in uniform, walks into the packed after-hours club and sits at the bar, waiting. Closing costs the night's take. Pouring him a drink starts a habit.",
     left: {
       label: "Close the bar.",
       meters: { cash: "-m", respect: "+s" },
@@ -92,7 +92,7 @@ Game.pack("mafia").cards([
     speaker: "borrower",
     slots: { borrower: { person: "townie" }, trade: { pool: "trade" }, sum: { pool: "sum", tags: ["small"] } },
     background: "bg.booth",
-    text: "{borrower}, {trade}, needs {sum} until Friday, at the crew's rate: five for six, every week, until it's paid. {borrower.he|cap} has never borrowed money in {borrower.his} life and is shaking.",
+    text: "{borrower}, {trade}, needs {sum} until Friday and is shaking. The crew's rate is five for six a week, and will bury {borrower.him}. A friend's rate costs you the interest, and the crew can't know.",
     left: {
       label: "Charge the crew's rate.",
       meters: { cash: "+m", heat: "+s" },
@@ -134,7 +134,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { business: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
-    text: "Football season. The crew's parlay cards go out through {business}, two hundred a week. The owner's son has been filling some out himself, at the counter, with a pencil, after the games are over.",
+    text: "The crew's parlay cards go out through {business}, and the owner's son fills some out himself after the games end. Telling his father is gentle and [[costs money|costs cash|costs you money]]. Scaring the son [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Tell his father. Go easy.",
       meters: { respect: "-s", cash: "-s" },
@@ -155,7 +155,7 @@ Game.pack("mafia").cards([
     speaker: "cheat",
     slots: { cheat: { person: "townsman" } },
     background: "bg.bar",
-    text: "{cheat} has won nine hands in a row at the crew's game, and the ninth card came out of his cuff. Every man at the table saw it. They're all looking at you, because you run the game.",
+    text: "{cheat} won nine hands at your game, and the ninth card came out of his cuff. The whole table saw. Breaking his wrist is a lesson, and a story for the emergency room. Refunding every pot comes out of the house.",
     left: {
       label: "Break his wrist.",
       meters: { respect: "+m", heat: "+m" },
@@ -176,7 +176,7 @@ Game.pack("mafia").cards([
     speaker: "vendor",
     slots: { vendor: { person: "wiseguy" }, bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "{vendor} wants to put a video poker machine in {bar}, the kind that pays out in cash under the counter. The bar is on your route. {vendor.first} is from another crew, and smiling.",
+    text: "{vendor}, from another crew, wants a video poker machine in {bar}, which is on your route. Taking a cut without asking crosses {crumbs}. Asking first costs time, and the cut.",
     left: {
       label: "Take a cut.",
       meters: { cash: "+m", loyalty: "-m" },
@@ -197,7 +197,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "capo", max: "underboss" }, season: "winter" },
     speaker: "narrator",
     background: "bg.office",
-    text: "Super Bowl week. Your book has taken far too much on one side, and if the favorite covers, the crew pays out more than it made all year. You could lay some off with another family. They'd know.",
+    text: "Super Bowl week, and your book is heavy on one side. If the favorite covers, the crew pays out more than it made all year. Laying it off [[costs money|costs you money|costs cash]] and face. Riding it out [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Lay it off on another family.",
       meters: { cash: "-m", respect: "-s" },
@@ -217,7 +217,7 @@ Game.pack("mafia").cards([
     speaker: "lender",
     slots: { lender: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{lender}, who runs your crew's loans, has a borrower in the hospital and two more who have stopped answering the door. He wants to go harder. The street is already saying your crew is out of control.",
+    text: "{lender}, who runs your loans, has a borrower in the hospital and two hiding. He wants to go harder. That collects, and sends someone to the DA. Writing off the worst costs money, and the street calls you soft.",
     left: {
       label: "Write off the worst.",
       meters: { cash: "-m", respect: "-s" },
@@ -278,7 +278,7 @@ Game.pack("mafia").cards([
     speaker: "gambler",
     slots: { gambler: { person: "wiseguy" }, sum: { pool: "sum", tags: ["big"] } },
     background: "bg.bar",
-    text: "{gambler}, one of your own soldiers, owes your book {sum}. He bets every game, and loses every game, and he earns well for you on the street. He wants more credit. He has a system now.",
+    text: "{gambler}, one of your soldiers, owes your book {sum}, loses every game, and earns well on the street. Now he has a system. More credit [[costs money|costs you money|costs cash]]. Cutting him off [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Extend the line.",
       meters: { cash: "-m", loyalty: "+m" },
@@ -298,7 +298,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.office",
-    text: "{rival|cap} has opened a sports book on your side of the bridge and charges less juice than yours. [[Half your bettors|A third of your bettors|Half your regulars|Your best bettors]] have moved. The other half are asking for the same price.",
+    text: "{rival|cap} opened a sports book on your side of the bridge with cheaper juice, and [[half your bettors|a third of your bettors|your best bettors]] moved. Closing it [[brings heat|draws heat|brings the police]]. Matching their price [[costs money|costs cash|costs you money]].",
     left: {
       label: "Close their book.",
       meters: { respect: "+m", heat: "+s" },
@@ -319,7 +319,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "table",
     background: "bg.booth",
-    text: "The Table is divided. Two families want into the powder business, where the money is now. Two say it brings the government down on everyone. They want your vote, and your vote decides it.",
+    text: "The Table is split on the powder business, and your vote decides it. Yes makes enormous money, and brings a federal task force. No keeps your hands clean and your soldiers poor, and two families go ahead anyway.",
     left: {
       label: "Vote yes.",
       meters: { cash: "+l", heat: "+m" },
@@ -339,7 +339,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.office",
-    text: "Every card game, book, and loan in the city pays your family a piece. {rival|cap} has stopped paying theirs, and [[three|four|two|five]] other operators are waiting to see whether that's allowed.",
+    text: "Every game, book and loan in the city pays your family a piece. {rival|cap} has stopped, and [[three|four|two|five]] other operators are watching. A polite reminder looks soft. A lesson works, and draws heat.",
     left: {
       label: "Send a reminder.",
       meters: { cash: "-s", respect: "-s" },
@@ -359,7 +359,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "underboss" } },
     speaker: "narrator",
     background: "bg.office",
-    text: "The state has started its own numbers game, with [[television drawings|drawings on Channel 4|a lady on television]] and better odds than yours. Your runners' bags are lighter [[every week|every Friday|by the week]]. Somebody suggests betting on the state's number, at your price.",
+    text: "The state's new numbers game has [[television drawings|a lady on television]] and better odds than yours, and your runners' bags get lighter. Letting your game die costs the runners. Booking the state's number risks heat.",
     left: {
       label: "Let the numbers die.",
       meters: { cash: "-m", loyalty: "-s" },

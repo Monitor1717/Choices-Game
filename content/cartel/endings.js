@@ -202,7 +202,7 @@ Game.pack("cartel").endings([
     type: "betrayal",
     title: "Protected Witness",
     art: "end.protected_witness",
-    text: "Nine days on the stand. Twenty-two convictions. A new name, a house in a town up north where it snows in April, and a job at a hardware store. Every Friday you tune the radio to a station that can't reach that far, and listen to the static anyway.",
+    text: "Nine days on the stand. Twenty-two convictions. A new name, a house in a town up north where it snows in April, and a job at a lumberyard. Every Friday you tune the radio to a station that can't reach that far, and listen to the static anyway.",
     epitaph: "Lives somewhere cold, under somebody else's name."
   },
   {
@@ -305,6 +305,7 @@ Game.pack("cartel").endings([
   // ---- Story endings: the coast ----
   {
     id: "in_the_hammock",
+    natural: true,
     type: "death",
     title: "In the Hammock",
     art: "end.in_the_hammock",

@@ -9,7 +9,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron" },
     speaker: "tailor",
     background: "bg.road",
-    text: "{tailor} has put [[forty|sixty|a hundred]] men on the coast road between [[La Salina|Tres Palmas|El Ancla]] and the bridge. Your trucks [[turn back at|are stopped at|are burned at]] his checkpoints. Your [[plaza bosses|men|captains]] want to know [[by Friday|tonight|before the Partners do]] whether the Company is at war.",
+    text: "{tailor} has [[forty|sixty|a hundred]] men on the road from [[La Salina|Tres Palmas|El Ancla]] to the bridge, and your trucks [[turn back at|are burned at]] his checkpoints. Your [[plaza bosses|captains]] want war [[by Friday|tonight]]. A priest [[costs product|costs you product|costs some product]] and fear. War [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Send the priest to negotiate.",
       meters: { fear: "-m", product: "-m", heat: "-s" },
@@ -29,7 +29,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron" },
     speaker: "narrator",
     background: "bg.ranch",
-    text: "Your [[eldest|youngest|only]] child is [[home|back]] from a university up north, with [[an accent|a degree in economics|a fiancé you've never met]], and wants to know [[what the family business is|what the family does|where the money comes from]]. [[Everyone at the ranch is|The whole table is|The whole ranch is]] waiting to hear what you say.",
+    text: "Your [[eldest|youngest|only]] child is [[home|back]] from a university up north with [[an accent|a degree in economics|a fiancé]], asking [[what the family does|where the money comes from]]. [[The whole table|The whole ranch]] waits. The books draw heat. Silence [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Keep them out of it.",
       meters: { loyalty: "-m", fear: "-s", heat: "-m" },
@@ -49,7 +49,7 @@ Game.pack("cartel").cards([
     speaker: "engineer",
     slots: { engineer: { person: "townie" }, sum: { pool: "sum", tags: ["big"] } },
     background: "bg.office",
-    text: "{engineer}, a mining engineer [[from the mountains|with a gold tooth|who never takes off a hard hat]], has a plan for a tunnel under the free port. It will cost {sum} and [[a year|eighteen months|two years]]. Nobody on the coast has ever done it.",
+    text: "{engineer}, a mining engineer [[from the mountains|with a gold tooth|who never takes off a hard hat]], has a plan for a tunnel under the free port: {sum} and [[a year|eighteen months|two years]]. It costs a fortune and [[draws heat|brings heat|draws the heat]]. Boats [[cost product|cost you product|cost some product]] too.",
     left: {
       label: "Keep using the boats.",
       meters: { product: "-s", fear: "-s", loyalty: "+s" },
@@ -69,7 +69,7 @@ Game.pack("cartel").cards([
     speaker: "lawyer",
     slots: { lawyer: { person: "american" } },
     background: "bg.office",
-    text: "{lawyer}, a lawyer from up north [[in a seersucker suit|with a briefcase full of nothing|who smiles like a dentist]], says the Americans would consider [[a deal|an arrangement|a conversation]]: the Tailor's whole company, in exchange for leaving yours alone for [[five years|a while|ten years]].",
+    text: "{lawyer}, a lawyer from up north [[in a seersucker suit|with a briefcase full of nothing|who smiles like a dentist]], offers [[a deal|an arrangement|a conversation]]: the Tailor's whole company for [[five years|a while|ten years]] of peace. Taking it [[costs loyalty|costs you loyalty|costs some loyalty]]. Refusing [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Give them the Tailor.",
       meters: { heat: "-l", loyalty: "-m", fear: "+s" },
@@ -89,7 +89,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron" },
     speaker: "anselmo",
     background: "bg.church",
-    text: "The bishop is [[coming to|visiting|on his way to]] Puerto Garza [[for the feast of the Virgin|to bless the new church|for the first time in twenty years]]. {anselmo} says the bishop has asked, [[privately|in a letter|through his secretary]], whether the Company will [[be in the front pew|sit in front|be sitting up front]]. {anselmo} [[hopes not|would rather not|prays not]].",
+    text: "The bishop is [[coming to|visiting|on his way to]] Puerto Garza [[for the feast of the Virgin|to bless the new church|for the first time in twenty years]], and has asked whether the Company will sit up front. The front pew [[draws heat|brings heat|draws the heat]]. The back [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Take the front pew.",
       meters: { fear: "+m", heat: "+m", loyalty: "+s" },
@@ -108,7 +108,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron" },
     speaker: "partners",
     background: "bg.ranch",
-    text: "One of the [[five|four]] families of the Partners has started moving its own loads [[through the Tailor's port|on its own boats|north by air]], and [[keeping the difference|keeping the profit|not mentioning it]]. The other families have [[noticed|noticed, too|all noticed]]. They want to see [[how you notice|what you do about it|whether you notice]].",
+    text: "One of the [[five|four]] Partner families moves loads [[through the Tailor's port|on its own boats|by air]] and keeps [[the difference|the profit]]. The others [[noticed|all noticed]] and watch [[what you do|whether you notice]]. Burning boats [[draws heat|brings heat|draws attention]]. Dinner [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Burn the family's boats.",
       meters: { fear: "+m", loyalty: "-m", heat: "+m" },
@@ -128,7 +128,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron" },
     speaker: "narrator",
     background: "bg.street",
-    text: "A [[film crew|camera crew]] from [[Europe|the capital|a television network up north]] is in Puerto Garza [[making a documentary|shooting a film|filming]] about [[the coast|the war on drugs|the fishermen]]. They've been [[interviewing your neighbors|filming the ranch gate|asking for you by name]].",
+    text: "A [[film crew|camera crew]] from [[Europe|the capital|up north]] is in Puerto Garza [[making a documentary|filming]] about [[the coast|the drug war|the fishermen]], [[interviewing your neighbors|filming the ranch gate|asking for you]]. An interview brings heat. Ignoring them [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Give them an interview.",
       meters: { fear: "+m", heat: "+l", loyalty: "-s" },
@@ -147,7 +147,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron" },
     speaker: "tavo",
     background: "bg.ranch",
-    text: "{tavo} is [[old now|sick now|tired]], and has asked [[to see you|for you|to see you alone]]. [[He was your first boss.|He gave you your first job.|He was your first boss, once.]] He wants [[a house in the mountains|his grandson in a good school|to retire, and live]]. He knows more about you than [[anyone alive|your mother|your priest]].",
+    text: "{tavo} is [[old now|sick now|tired]] and asks [[to see you|for you alone]]. [[He was your first boss.|He gave you your first job.]] He wants [[a house in the mountains|his grandson in a good school|to retire]], and knows more than [[anyone alive|your priest]]. Yes [[costs product|costs you product|costs some product]]. Doubt [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Give him what he asks.",
       meters: { product: "-m", loyalty: "+m", heat: "-s" },

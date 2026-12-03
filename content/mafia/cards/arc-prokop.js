@@ -17,7 +17,7 @@ Game.pack("mafia").cards([
     speaker: "prokop",
     background: "bg.booth",
     slots: { nm: { pool: "name.town.last" } },
-    text: "{prokop} has a proposal, over [[pie|pie and coffee|cherry pie]] at {nm}'s. A monthly envelope, [[the same day every month|the first of the month|regular as rent]], and certain complaints never leave his desk. He has [[three alimonies|three ex-wives|two alimonies]], he explains, and a great deal of desk.",
+    text: "{prokop} has a proposal, over [[pie|pie and coffee|cherry pie]] at {nm}'s. A monthly envelope, [[the same day every month|the first of the month|regular as rent]], and certain complaints never leave his desk. Shaking on it costs cash every month. Saying no sends the complaints downtown.",
     left: {
       label: "Shake on it.",
       meters: { heat: "-m", cash: "-m" },
@@ -44,7 +44,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "prokop",
     background: "bg.street",
-    text: "The envelope by the reservoir isn't enough [[anymore|these days|for him now]]. {prokop}'s [[third|second|newest]] ex-wife has a lawyer, and the lawyer has [[a boat|a boat and a lake house|two boats]]. He'd like half again as much, starting this month, and he's [[sorry, truly|very sorry|sorry about it, he says]].",
+    text: "The envelope by the reservoir isn't enough [[anymore|these days|for him now]]. {prokop}'s [[third|second|newest]] ex-wife has a lawyer, and the lawyer has [[a boat|a boat and a lake house|two boats]]. He'd like half again as much. Paying costs you. [[Refusing|Saying no|Turning it down]] sends patrol cars after your crew.",
     left: {
       label: "Refuse the raise.",
       meters: { cash: "+s", heat: "+m" },
@@ -71,7 +71,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "prokop",
     background: "bg.night",
-    text: "Internal Affairs has {prokop}'s bank records and a photograph of a bench by the reservoir. He calls you from a payphone at [[two|three|one]] in the morning. He wants to run, to [[Costa Rica|Panama|Belize]]. He needs money to run with.",
+    text: "Internal Affairs has {prokop}'s bank records and a photo of the reservoir bench. He calls you at [[two|three|one]] in the morning, wanting to run to [[Costa Rica|Panama|Belize]]. Paying for it costs a fortune. Letting him fall leaves him time to think, and your name.",
     left: {
       label: "Pay for his retirement.",
       meters: { cash: "-l", heat: "-s" },
@@ -101,7 +101,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { fixer: { person: "wiseguy" } },
     background: "bg.night",
-    text: "{prokop} is talking to the U.S. Attorney, a little at a time, saving the best for last. {fixer} says it could stop. A cop on a federal witness list has a very short life expectancy, if somebody allows it.",
+    text: "{prokop} is talking to the U.S. Attorney, a little at a time. {fixer} says it could stop, if somebody allows it. A hit on a federal witness draws all the heat there is. Forbidding it [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Allow the hit.",
       meters: { heat: "+xl", respect: "+m" },
@@ -127,7 +127,7 @@ Game.pack("mafia").cards([
     speaker: "prokop",
     background: "bg.street",
     warning: "{renzo} says Prokop got out on bail, and has been very friendly with everybody.",
-    text: "{prokop} is out on bail and wants to meet at the bench by the reservoir, for old times' sake. One last envelope, he says. He needs it for the lawyer. He keeps his coat buttoned, in July.",
+    text: "{prokop} is out on bail and wants to meet at the bench by the reservoir, for old times' sake. One last envelope, he says. He needs it for the lawyer. His coat is buttoned, in July. Going risks a wire. Not going tells him you know.",
     left: {
       label: "Bring the envelope.",
       meters: { loyalty: "+s", cash: "-s" },

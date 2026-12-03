@@ -14,7 +14,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "The Local votes on a strike at pier six, by [[show of hands|a show of hands|hands, the old way]], with {dunleavy} counting from the stage. {crumbs} has a [[ship|freighter|banana boat]] due at pier six on [[Friday|Thursday|the weekend]]. Both of them are looking at your hand.",
+    text: "The Local votes on a strike at pier six by [[show of hands|hands, the old way]], {dunleavy} counting. {crumbs} has a [[ship|freighter|banana boat]] due there [[Friday|Thursday]]. Both watch your hand. Voting to strike costs his loyalty. Keeping it down [[costs face|costs you face|costs some face]].",
     left: {
       label: "Vote to strike.",
       meters: { loyalty: "-m", respect: "+s" },
@@ -40,7 +40,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "{dunleavy} pours you tea and asks who on the pier is talking to the family. She asks it kindly, the way she asked when you were nine who broke the hall window. You broke the window. You're the one talking.",
+    text: "{dunleavy} pours you tea and asks, kindly, who on the pier talks to the family, the way she asked at nine who broke the hall window. It's you, both times. The truth costs the family's trust. Naming someone [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Tell her it's you.",
       meters: { loyalty: "-m", respect: "+s" },
@@ -66,7 +66,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.docks",
-    text: "The Local is on strike, and {crumbs}'s ship has to come off tonight. He needs somebody who can run a crane. There's one gate, and {dunleavy} is standing at it, in the rain, with your father's old picket sign.",
+    text: "The Local is on strike, and {crumbs}' ship must come off tonight. He needs a crane man. {dunleavy} stands at the one gate, in the rain, with your father's old picket sign. Crossing [[draws heat|brings heat|draws attention]]. Standing with her costs loyalty and face.",
     left: {
       label: "Cross the line.",
       meters: { loyalty: "+s", heat: "+m" },
@@ -91,7 +91,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "narrator",
     background: "bg.street",
-    text: "{crumbs} wants you on [[pier nine|pier four|the coal pier]] Saturday night for [[a delivery|a boat|a pickup]]. {dunleavy} wants you at the union hall Saturday night for the Local's [[dance|dinner dance|anniversary dance]], where she's giving out your father's plaque.",
+    text: "{crumbs} wants you on [[pier nine|pier four|the coal pier]] Saturday night for [[a delivery|a boat|a pickup]]. {dunleavy} is giving out your father's plaque at the Local's [[dance|dinner dance]] the same night. The dance costs loyalty. The pier job [[costs face|costs you face|costs some face]].",
     left: {
       label: "Go to the dance.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -114,7 +114,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "crumbs",
     background: "bg.docks",
-    text: "You help pick the gangs at the hiring hall now[[|, mornings|, at six]]. {crumbs} has [[three nephews|two nephews and a godson|a son-in-law and two cousins]] who would like to be longshoremen, at least on paper, at least on payday. None of them has ever lifted anything heavier than a [[sandwich|racing form|beer]].",
+    text: "You help pick the gangs at the hiring hall now[[|, mornings|, at six]]. {crumbs} has [[three nephews|two nephews and a godson|a son-in-law and two cousins]] who want to be longshoremen on payday only. Listing them [[costs face|costs you face|costs some face]] and [[draws heat|brings heat|draws the heat]]. Union men first [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Put them on the list.",
       meters: { loyalty: "+m", respect: "-s", heat: "+s" },
@@ -137,7 +137,7 @@ Game.pack("mafia").cards([
     speaker: "inspector",
     slots: { inspector: { person: "civilian" } },
     background: "bg.docks",
-    text: "{inspector}, the new customs inspector on pier nine, sat behind you in homeroom at Saint Brendan's. Now {inspector.he} has a seal-cutter, and is walking toward the one container you'd rather nobody opened.",
+    text: "{inspector}, the new customs inspector on pier nine, sat behind you in homeroom, and is walking toward the one container you'd rather stayed shut. A round of drinks [[costs money|costs cash|costs you money]]. Letting it open [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Buy a round. Distract {inspector.him}.",
       meters: { cash: "-m", heat: "-s" },
@@ -159,7 +159,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { swag: { pool: "swag" } },
     background: "bg.night",
-    text: "{crumbs} would like {swag} to fall off a ship tonight, into the harbor, where some divers he knows will find it at four in the morning. You run the crane. Cranes, he says, have accidents.",
+    text: "{crumbs} wants {swag} to fall off a ship tonight, into the harbor, where his divers will find it at four. You run the crane. Dropping it [[draws heat|brings heat|draws the heat]]. Refusing [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Refuse. Not off your crane.",
       meters: { loyalty: "-m", respect: "+s" },
@@ -182,7 +182,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { dead: { person: "townsman" } },
     background: "bg.docks",
-    text: "{dead} worked pier four for forty years, and his wake is at the union hall. The Local sits on the left. The family sends a wreath the size of a car and sits on the right. There's one chair left in the middle.",
+    text: "{dead} worked pier four forty years. At the wake the Local sits left, the family right behind a huge wreath, and one chair is left in the middle. The Local's side costs loyalty. The family's side [[costs face|costs you face|costs some face]].",
     left: {
       label: "Sit with the Local.",
       meters: { respect: "+s", loyalty: "-s" },
@@ -205,7 +205,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "A rival local from across the river is trying to organize [[pier nine|pier four|the coal pier]]. {dunleavy} asks [[if|whether]] your new friends might be willing to discourage them. She asks it like she is asking you to pick up [[milk|bread|her dry cleaning]].",
+    text: "A rival local is organizing [[pier nine|pier four|the coal pier]]. {dunleavy} asks [[if|whether]] your new friends might discourage them, like asking for [[milk|bread|her dry cleaning]]. Asking {crumbs} [[draws heat|brings heat|draws the heat]]. Staying out [[costs face|costs you face|costs some face]] and money.",
     left: {
       label: "Keep the family out of it.",
       meters: { respect: "-s", cash: "-s" },
@@ -229,7 +229,7 @@ Game.pack("mafia").cards([
     speaker: "oldman",
     slots: { oldman: { person: "townie" } },
     background: "bg.bar",
-    text: "{oldman} stops you outside the Anchor Room. Your father ran numbers off pier four, {oldman.he} says, and paid out on everything but one bet in 1971. {oldman.he|cap} kept the slip, for this.",
+    text: "{oldman} stops you outside the Anchor Room. Your father ran numbers off pier four and paid on every bet but one, in 1971. {oldman.he|cap} kept the slip. Paying it [[costs money|costs cash|costs you money]]. Refusing [[costs face|costs you face|costs some face]].",
     left: {
       label: "Pay the slip.",
       meters: { cash: "-m", respect: "+s" },
@@ -250,7 +250,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "crumbs",
     background: "bg.office",
-    text: "{crumbs} has started a [[freight company|trucking company|shipping agency]]. It needs a president, and the president needs a clean name and a union card. He has the papers [[ready|ready, in triplicate|in his coat]]. He has already spelled your name right, which is how you know he planned it.",
+    text: "{crumbs} started a [[freight company|trucking company|shipping agency]] and needs a president with a clean name and a union card. He has the papers, your name spelled right. Signing pays and [[draws heat|brings heat|draws attention]]. Your cousin's name instead costs loyalty.",
     left: {
       label: "Sign as president.",
       meters: { cash: "+m", heat: "+m", loyalty: "+s" },
@@ -272,7 +272,7 @@ Game.pack("mafia").cards([
     speaker: "cousin",
     slots: { cousin: { person: "kid" } },
     background: "bg.home",
-    text: "{cousin}, your cousin, is nineteen and has seen your car. He wants what you have. Either a union card, which takes {dunleavy}'s signature, or an introduction to {crumbs}, which takes yours.",
+    text: "{cousin}, nineteen, has seen your car and wants what you have: a union card, which takes {dunleavy}'s signature, or {crumbs}, which takes yours. The card [[costs face|costs you face|costs some face]]. {crumbs} [[draws heat|brings heat|draws attention]] on him.",
     left: {
       label: "Get him a union card.",
       meters: { cash: "-s", respect: "-s" },
@@ -297,7 +297,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.docks",
-    text: "Your father's cargo hook still hangs in your kitchen, the handle worn [[smooth|smooth|pale]] where his hand went. {crumbs} saw it [[at a card game|when he came for coffee|at your Christmas party]] and wants it for [[the club wall|the wall behind the bar|his office]]. He says it would [[mean something|mean something to the men|be an honor]].",
+    text: "Your father's cargo hook hangs in your kitchen, the handle worn [[smooth|smooth|pale]]. {crumbs} saw it [[at a card game|when he came for coffee|at your Christmas party]] and wants it for [[the club wall|the wall behind the bar|his office]]. Giving it [[costs face|costs you face|costs some face]]. Keeping it [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Give it to the club.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -319,7 +319,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { gang: { person: "townsman" } },
     background: "bg.docks",
-    text: "A pallet came down in hold three and broke {gang}'s legs. It came down because the crane was rushed, because the crate on it was the family's, and they wanted it off before customs woke up.",
+    text: "A pallet came down in hold three and broke {gang}'s legs, because the crane was rushed for a family crate before customs woke. Telling the inspectors costs loyalty. Calling it an accident [[costs face|costs you face|costs some face]].",
     left: {
       label: "Tell the inspectors.",
       meters: { loyalty: "-m", heat: "+s" },
@@ -341,7 +341,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { swag: { pool: "swag" } },
     background: "bg.docks",
-    text: "Container forty came in with {swag} and a seal that's already broken. Nobody on the manifest wants to claim it. It will sit on pier six until someone does, or until someone moves it at night.",
+    text: "Container forty came in with {swag} and a broken seal, and nobody on the manifest claims it. Moving it at night pays and [[draws heat|brings heat|draws attention]]. Reporting it costs loyalty.",
     left: {
       label: "Move it at night.",
       meters: { cash: "+m", heat: "+m" },
@@ -363,7 +363,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { old: { person: "townsman" } },
     background: "bg.docks",
-    text: "Six in the morning at the shape-up. {old}, who worked beside your father, is sixty-three and slow, and the gangs keep passing him over. He's looking at you. You have one slot left.",
+    text: "Six a.m. at the shape-up. {old}, who worked beside your father, is sixty-three and slow, and keeps getting passed over. You have one slot. Picking him [[costs money|costs cash|costs you money]]. Picking {crumbs}' nephew [[costs face|costs you face|costs some face]].",
     left: {
       label: "Pick him.",
       meters: { cash: "-s", respect: "+s" },
@@ -384,7 +384,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "[[Pier nine|Pier four|The coal pier]] has walked out without {dunleavy}'s say-so, a wildcat strike. She wants it stopped by [[Friday|the weekend|Monday]]. The family wants it to go on, because a stopped pier is a pier nobody is watching.",
+    text: "[[Pier nine|Pier four|The coal pier]] walked out without {dunleavy}'s say-so. She wants it stopped by [[Friday|Monday]]. The family wants it to go on, because nobody watches a stopped pier. Letting it run [[draws heat|brings heat|draws attention]]. Stopping it costs loyalty.",
     left: {
       label: "Let it run.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -407,7 +407,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.docks",
-    text: "You haven't worked a full shift on the piers in [[a year|over a year|two years]]. Your union dues are still paid, every month, by someone at the Local. Your card is the last thing tying you to the waterfront. [[People ask why you keep it.|{crumbs} asks why you keep it.|Your crew asks why you keep it.]]",
+    text: "You haven't worked a full pier shift in [[a year|two years]], but someone at the Local still pays your dues. [[{crumbs} asks why you keep it.|Your crew asks why you keep it.]] Letting it lapse [[costs face|costs you face|costs some face]] on the waterfront. Keeping it costs loyalty.",
     left: {
       label: "Let it lapse.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -428,7 +428,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.docks",
-    text: "Fog so thick on the harbor that [[the ships are blowing horns every minute|you can't see the end of the pier|the gulls are walking]]. {crumbs} calls: a [[boat|trawler|launch]] is coming in without lights, and somebody has to meet it at the end of pier six, alone, [[now|now|right now]].",
+    text: "Fog so thick [[the ships blow horns every minute|you can't see the end of the pier|the gulls are walking]]. {crumbs} calls: a [[boat|trawler|launch]] is coming in dark, and somebody must meet it alone at pier six. Meeting it [[draws heat|brings heat|draws attention]]. Refusing costs loyalty.",
     left: {
       label: "Refuse. Too much fog.",
       meters: { loyalty: "-m", heat: "-s" },

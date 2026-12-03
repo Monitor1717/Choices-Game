@@ -94,7 +94,7 @@ Game.pack("velden").cards([
     text: "{ashgrove} asks you for a list of everyone in the station who has seen {secret} in the [[East Section|cipher room|registry]]. Writing it puts your friends in a counterintelligence file. Refusing puts you there instead.",
     left: {
       label: "Write the list.",
-      meters: { trust: "+m", assets: "-m" },
+      meters: { trust: "+m", assets: "-s" },
       cast: { ashgrove: { bond: 1 } },
       result: "You write fourteen names, including your own, because he'd notice. Three of the fourteen stop speaking to you by Christmas."
     },
@@ -135,16 +135,16 @@ Game.pack("velden").cards([
     background: "bg.bridge",
     text: "{reinholt} offers to trade a Service officer held in the East for a Directorate man the West caught [[last year|in the spring|two winters ago]]. The trade, at {crossing}, gets your officer home. It also gives {reinholt} back the [[best|bravest|oldest]] agent he ever ran.",
     left: {
-      label: "Make the trade.",
-      meters: { trust: "+l", assets: "-m" },
-      cast: { reinholt: { bond: 1 } },
-      result: "The two men cross the bridge at dawn, ten meters apart, and neither looks across. Your officer weeps in the car. {reinholt} raises a hand from his side."
-    },
-    right: {
       label: "Hold out for more.",
       meters: { reputation: "+s", trust: "-m" },
       cast: { reinholt: { bond: -1 } },
       result: "You ask for two more names. {reinholt} gives you one, after a winter. Your officer comes home in spring, thinner, and doesn't thank you."
+    },
+    right: {
+      label: "Make the trade.",
+      meters: { trust: "+l", assets: "-m" },
+      cast: { reinholt: { bond: 1 } },
+      result: "The two men cross the bridge at dawn, ten meters apart, and neither looks across. Your officer weeps in the car. {reinholt} raises a hand from his side."
     }
   },
   {
@@ -159,7 +159,7 @@ Game.pack("velden").cards([
     left: {
       label: "Have the typist watched.",
       meters: { suspicion: "-m", trust: "-s" },
-      result: "The mystery friend turns out to be a married dentist. The gift was his. The whole pool knows you had {typist.first} followed by Monday."
+      result: "The mystery man turns out to be a married dentist. The gift was his. The whole pool knows you had {typist.first} followed by Monday."
     },
     right: {
       label: "Trust the pool.",
@@ -178,7 +178,7 @@ Game.pack("velden").cards([
     text: "A minister from {committee} wants to see the wall, and meet a source at {spot}, on [[Tuesday|Friday|Sunday]]. Showing him a real source risks the source. A fake one risks him finding out, and ministers [[always|eventually|usually]] find out.",
     left: {
       label: "Show him a real source.",
-      meters: { reputation: "+s", assets: "-m" },
+      meters: { reputation: "+s", assets: "-s" },
       result: "The minister shakes the source's hand and asks very loud questions. The source is reassigned in the East within the month, to a farm."
     },
     right: {
@@ -197,14 +197,14 @@ Game.pack("velden").cards([
     background: "bg.office",
     text: "A source sends [[photographs|three photographs|a contact sheet]] of {officer}, your officer, meeting a Directorate man at {spot}. Confronting {officer.him} [[warns|tips off|alerts]] {officer.him} if it's true. Watching costs months, and all {officer.he} touches.",
     left: {
-      label: "Confront the officer.",
-      meters: { trust: "+s", assets: "-m", reputation: "-s" },
-      result: "{officer.first} says {officer.he} was recruiting the man, and has notes to prove it. The notes are dated after the photographs."
-    },
-    right: {
       label: "Watch and wait.",
       meters: { suspicion: "+s", reputation: "+l" },
       result: "You watch for four months. {officer.first} does nothing wrong at all, which is either innocence or very good training."
+    },
+    right: {
+      label: "Confront the officer.",
+      meters: { trust: "+s", assets: "-m", reputation: "-s" },
+      result: "{officer.first} says {officer.he} was recruiting the man, and has notes to prove it. The notes are dated after the pictures were taken."
     }
   },
   {
@@ -239,7 +239,7 @@ Game.pack("velden").cards([
     left: {
       label: "Bring the old source out.",
       add: { style_generous: 1 },
-      meters: { assets: "-m", trust: "+s", reputation: "+s" },
+      meters: { assets: "-s", trust: "+s", reputation: "+s" },
       result: "{src.first} crosses in the boot of a diplomatic car, cramped and furious and happy. Every New Year a card arrives from {src.him}, unsigned."
     },
     right: {
@@ -276,7 +276,7 @@ Game.pack("velden").cards([
     speaker: "narrator",
     slots: { target: { person: "east" }, east: { pool: "east" } },
     background: "bg.night",
-    text: "A Directorate officer, {target}, is lonely, posted to {east}, and has a weakness for [[cards|chess|horses]]. A friend could be arranged at the [[card table|club|track]]. It would work. You'd also have to keep doing it.",
+    text: "A Directorate officer, {target}, is lonely, posted to {east}, and has a weakness for [[cards|chess|horses]]. A friend could be arranged at the [[card table|club|track]]. It would work, and cost trust at home. Leaving {target.him} costs a source.",
     left: {
       label: "Arrange the friend.",
       meters: { assets: "+m", trust: "-m" },

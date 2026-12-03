@@ -15,7 +15,7 @@ Game.pack("mafia").cards([
       shop:   { pool: "business", tags: ["protected"] },
       excuse: { pool: "excuse.short" }
     },
-    text: "{owner} from {shop} is short again. {owner.he|cap} {excuse}. The crew is watching to see what you do about it.",
+    text: "{owner} from {shop} is short again. {owner.he|cap} {excuse}. Giving {owner.him} a week looks soft to the crew. An example closes the shop and brings heat.",
     left: {
       label: "Give {owner.him} a week.",
       meters: { respect: "-l", cash: "-s" },
@@ -44,7 +44,7 @@ Game.pack("mafia").cards([
       barter: { pool: "barter" }
     },
     background: "bg.booth",
-    text: "{debtor}, {trade}, owes {sum} and has brought {barter} instead. “It's worth double,” {debtor.he} says. It isn't. {crumbs} wants the sheet clean by tonight.",
+    text: "{debtor}, {trade}, owes {sum} and has brought {barter} instead. Marking it paid costs you the difference. Cash on top [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Take it. Mark it paid.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -70,7 +70,7 @@ Game.pack("mafia").cards([
       sum:  { pool: "sum", tags: ["mid"] }
     },
     background: "bg.church",
-    text: "{dead} died owing {sum}, in the middle of a card game, holding a decent hand. The wake is tonight. {crumbs} points out that the family will have a room full of envelopes by nine.",
+    text: "{dead} died owing {sum}. At tonight's wake the family will have a room full of envelopes by nine. Collecting at a wake shames you. Writing it off costs your end.",
     left: {
       label: "Collect at the wake.",
       meters: { cash: "+l", loyalty: "+s", respect: "-m" },
@@ -95,7 +95,7 @@ Game.pack("mafia").cards([
       shop:  { pool: "business", tags: ["protected"] },
       rival: { pool: "rival.crew" }
     },
-    text: "{owner} at {shop} has been paying twice: once to you, and once to {rival}, who said you had retired. {owner.he|cap} would like to know which of you is lying, and to pay only one.",
+    text: "{owner} at {shop} pays twice: you, and {rival}, who said you'd retired. Going after {rival} [[draws heat|brings heat|draws the heat]]. Taking it to {crumbs} [[costs face|costs you face|costs some face]].",
     left: {
       label: "Go and find them.",
       meters: { respect: "+l", heat: "+s", loyalty: "-s" },
@@ -120,7 +120,7 @@ Game.pack("mafia").cards([
       sum: { pool: "sum", tags: ["mid"] }
     },
     background: "bg.precinct",
-    text: "{cop}, a patrol officer from the Fourth Precinct, owes the book {sum} and has stopped answering {cop.his} pager. A cop who owes is an asset or a problem, depending on who holds the paper. Now it's you.",
+    text: "{cop}, a Fourth Precinct patrolman, owes the book {sum} and has stopped answering {cop.his} pager. You hold the paper now. Forgiving it buys a cop. Collecting makes an enemy in uniform.",
     left: {
       label: "Forgive it. Keep the marker.",
       meters: { cash: "-m", heat: "-m" },
@@ -143,7 +143,7 @@ Game.pack("mafia").cards([
     weight: 20,
     speaker: "narrator",
     background: "bg.precinct",
-    text: "The cop whose marker you're holding is working the desk at the Fourth Precinct the night [[two|two|three]] detectives bring you in. The cop looks at you, then at the [[logbook|logbook|blotter]], then at the [[clock|clock|door]].",
+    text: "The cop whose marker you're holding is working the desk at the Fourth Precinct the night [[two|two|three]] detectives bring you in. Using the marker gets you out tonight and spends it. A night in the cell saves it for something bigger.",
     left: {
       label: "Use the cop to get out.",
       meters: { heat: "-l", loyalty: "-s" },
@@ -170,7 +170,7 @@ Game.pack("mafia").cards([
       driver: { person: "townsman" }
     },
     background: "bg.night",
-    text: "{renzo} has a driver who will leave {swag} at the rest stop past the bridge, keys in the visor, for a fifth of the take. The driver is {driver}. The driver has also told his brother-in-law.",
+    text: "{renzo}'s driver, {driver}, will leave {swag} at the rest stop for a fifth. He has also told his brother-in-law. Taking it means heat if he talks. Passing [[looks timid|looks scared|reads as timid]].",
     left: {
       label: "Pass. Too many mouths.",
       meters: { respect: "-s", heat: "-s" },
@@ -192,7 +192,7 @@ Game.pack("mafia").cards([
     weight: 24,
     speaker: "narrator",
     background: "bg.precinct",
-    text: "The driver from the rest stop job has been questioned [[twice|twice now|two times this month]]. The second time they kept him [[six|seven|five]] hours and bought him [[lunch|lunch|a steak sandwich]]. Nobody buys you lunch for nothing in the Fourth Precinct.",
+    text: "The driver from the rest stop job has been questioned [[twice|twice now|two times this month]]. The second time they kept him [[six|seven|five]] hours and bought him [[lunch|lunch|a steak sandwich]]. A word with him means hurting him. A lawyer [[costs money|costs cash|costs you money]] and keeps him sweet.",
     left: {
       label: "Have a word with him.",
       meters: { heat: "+s", respect: "+m" },
@@ -218,7 +218,7 @@ Game.pack("mafia").cards([
       swag:  { pool: "swag" }
     },
     background: "bg.docks",
-    text: "You're sitting on {swag} in a garage. {fence} offers thirty cents on the dollar, today. The docks would pay fifty, and then the docks would know what you have.",
+    text: "You're sitting on {swag} in a garage. {fence} offers thirty cents on the dollar, today, which [[costs face|costs you face|costs some face]]. The docks pay fifty, and cost loyalty when {crumbs} hears.",
     left: {
       label: "Take the thirty cents.",
       meters: { cash: "+m", respect: "-s" },
@@ -239,7 +239,7 @@ Game.pack("mafia").cards([
     speaker: "guard",
     slots: { guard: { person: "townsman" } },
     background: "bg.docks",
-    text: "{guard}, a night watchman at the cold storage on Gantry Street, says the alarm has been broken since [[March|the flood|the last guy quit]] and nobody has told the owners. He wants a third. Watchmen always want a third.",
+    text: "{guard}, a watchman at the cold storage on Gantry Street, says the alarm has been broken since [[March|the flood|the last guy quit]] and he wants a third. A third keeps him happy. A tenth keeps more, and gives him a reason to talk.",
     left: {
       label: "Give him his third.",
       meters: { cash: "+m", heat: "+s" },
@@ -261,7 +261,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.night",
     slots: { day: { pool: "day" } },
-    text: "The [[house|big house|split-level]] on [[Quarry Hill|Linden Avenue|the Heights]] is supposed to be empty until {day}. You're in the upstairs hall with [[a pillowcase|a laundry bag|a gym bag]] when a light comes on downstairs and a man's voice asks the dog what it's barking at.",
+    text: "The [[house|big house|split-level]] on [[Quarry Hill|Linden Avenue|the Heights]] should be empty until {day}. You're in the upstairs hall with a pillowcase when a man downstairs asks the dog what it's barking at. Going down [[means heat|brings heat|means trouble]]. The window means [[leaving empty|leaving with nothing|going home empty]].",
     left: {
       label: "Go down and deal with him.",
       meters: { cash: "+l", heat: "+l" },
@@ -283,7 +283,7 @@ Game.pack("mafia").cards([
     speaker: "renzo",
     slots: { day: { pool: "day" } },
     background: "bg.night",
-    text: "{renzo} knows a card game on Tannery Row run by [[nobody|a retired fireman|two brothers|a dentist|a priest's cousin]], protected by nobody, with [[eight|nine|eleven]] thousand on the table most {day}s. He wants to take it off, the two of you, and not mention it to {crumbs}.",
+    text: "{renzo} knows a card game on Tannery Row run by [[a retired fireman|two brothers|a dentist]], with [[eight|nine|eleven]] thousand on the table most {day}s. He wants it, [[just you two|just the two of you|no one else]]. Skipping {crumbs} doubles your end and cheats him. Asking first [[costs a third|costs you a third|gives up a third]].",
     left: {
       label: "Rob it quietly. Split two ways.",
       meters: { cash: "+l", loyalty: "-l" },
@@ -307,7 +307,7 @@ Game.pack("mafia").cards([
     weight: 24,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} has heard about a card game on Tannery Row that got taken off by two guys. He tells the crew over coffee that he'd love to meet them. He's looking at the sugar when he says it. {renzo} is looking at you.",
+    text: "{crumbs} heard two guys took off a card game on Tannery Row, and tells the crew he'd love to meet them. {renzo} is looking at you. Confessing costs the cut and your pride. Silence keeps the money and the risk.",
     left: {
       label: "Confess. Hand over his cut.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -330,7 +330,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["big"] } },
     background: "bg.night",
-    text: "The car you were sent to take off Kiln Street has a [[gym bag|bowling bag|paper sack]] in the trunk: {sum}, rubber-banded, and [[a betting slip|two betting slips|a betting ledger]] from a book that isn't yours. Somebody is having [[a very bad night|a very bad week|the worst night of his life]].",
+    text: "The car you took off Kiln Street has a [[gym bag|bowling bag|paper sack]] in the trunk: {sum} and [[a betting slip|two betting slips|a betting ledger]] from a book that isn't yours. Keeping it means the other book [[comes asking|comes looking|starts asking]]. Handing it over [[earns trust|earns you trust|buys trust]], and a tenth.",
     left: {
       label: "Bring it to {crumbs}.",
       meters: { cash: "+s", loyalty: "+m", respect: "-s" },
@@ -358,7 +358,7 @@ Game.pack("mafia").cards([
       shop:  { pool: "business", tags: ["protected"] }
     },
     background: "bg.street",
-    text: "Christmas on the route. Every shop has an envelope ready, with a card signed by the family. {owner} at {shop} hands over the thickest one and asks if you could see your way to skipping January.",
+    text: "Christmas on the route. {owner} at {shop} hands over the thickest envelope and asks to skip January. Keeping January [[costs face|costs you face|costs some face]]. Skipping it [[costs loyalty|costs you loyalty|costs some loyalty]] upstairs.",
     left: {
       label: "Take it. January stays due.",
       meters: { cash: "+l", respect: "-s" },
@@ -385,7 +385,7 @@ Game.pack("mafia").cards([
       bar:  { pool: "bar" }
     },
     background: "bg.bar",
-    text: "At {bar}, {loud} tells a story about you with the whole room listening. In the story you [[cry|run|pay full price|ask permission]]. It isn't a true story, mostly.",
+    text: "At {bar}, {loud} tells a story about you with the whole room listening. In the story you [[cry|run|pay full price|ask permission]]. Laughing along [[costs face|costs you face|costs some face]]. Hitting him costs heat.",
     left: {
       label: "Let him finish. Laugh.",
       meters: { respect: "-l", loyalty: "+s" },
@@ -411,7 +411,7 @@ Game.pack("mafia").cards([
       sum:   { pool: "sum", tags: ["small"] }
     },
     background: "bg.bakery",
-    text: "{crumbs} hears your side, hears the other side, eats a [[roll|pastry|piece of somebody's birthday cake]] slowly, and rules against you. You're to pay {other} {sum} and shake his hand in front of everyone.",
+    text: "{crumbs} hears both sides over a [[roll|pastry|cannoli]] and rules against you. You're to pay {other} {sum} and shake his hand. Shaking makes you look small. [[Refusing|Saying no|Turning it down]] defies the ruling.",
     left: {
       label: "Pay, and shake his hand.",
       meters: { cash: "-s", loyalty: "+m", respect: "-s" },
@@ -436,7 +436,7 @@ Game.pack("mafia").cards([
       day: { pool: "day" }
     },
     background: "bg.bakery",
-    text: "{a} and {b.first} {b.last} have forty years in the crew between them and haven't spoken since {day}, over a parking space. {crumbs} made it your problem, because it's beneath him and you aren't.",
+    text: "{a} and {b.first} {b.last} haven't spoken since {day}, over a parking space. {crumbs} made it your problem. Giving up your own space costs you. Scolding them costs their goodwill.",
     left: {
       label: "Give up your own space.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -458,7 +458,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" } },
     speaker: "crumbs",
     background: "bg.night",
-    text: "{crumbs} hands you a shovel and an address [[in the marsh past the rail yard|out past the county dump|on the old landfill road]]. The trunk is already [[loaded|loaded and wrapped|loaded, and heavy]]. “Deep,” he says. “Last time somebody did shallow, a [[dog|beagle|fox]] found a hand, and I had to hear about it at Mass.”",
+    text: "{crumbs} hands you a shovel and an address [[in the marsh past the rail yard|out past the county dump|on the old landfill road]]. The trunk is already [[loaded|loaded and wrapped|loaded, and heavy]]. “Deep,” he says. Deep takes all night. Shallow gets you home by two, and gets found.",
     left: {
       label: "Dig deep. Take all night.",
       meters: { loyalty: "+l", cash: "-m" },
@@ -500,7 +500,7 @@ Game.pack("mafia").cards([
     weight: 24,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} takes the shoebox back and turns it over in his hands, looking at the [[tape|tape|packing tape]]. “You didn't look,” he says. It's [[almost a question|nearly a question|not quite a question]].",
+    text: "{crumbs} takes the shoebox back and turns it over in his hands, looking at the [[tape|tape|packing tape]]. “You didn't look,” he says. It's [[almost a question|nearly a question|not quite a question]]. A lie works only if he believes it. The truth [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Say you didn't look.",
       meters: { loyalty: "+s", respect: "-m" },
@@ -527,7 +527,7 @@ Game.pack("mafia").cards([
       kid:  { person: "kid" }
     },
     background: "bg.street",
-    text: "{crumbs} has a sister-in-law flying in from [[Tampa|Phoenix|Buffalo]] who needs to be collected, driven to four stores, and listened to. It will take the whole day, and today is the day {shop} pays.",
+    text: "{crumbs}'s sister-in-law flies in from [[Tampa|Phoenix|Buffalo]] and needs driving to four stores, all day, the day {shop} pays. Driving her costs the collection. Sending {kid.first} insults {crumbs}'s family.",
     left: {
       label: "Drive her.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -551,7 +551,7 @@ Game.pack("mafia").cards([
       day:  { pool: "day" }
     },
     background: "bg.night",
-    text: "The owner of {shop} is three months behind and has decided, with {crumbs}, that the place is worth more as a fire. They want it done {day} night. There are two apartments upstairs. One has a piano.",
+    text: "The owner of {shop} is three months behind, and {crumbs} agrees it's worth more as a fire, {day} night. Two families live upstairs. Burning it brings heat and risks the tenants. Stalling costs your piece.",
     left: {
       label: "Burn it {day} night.",
       meters: { loyalty: "+m", cash: "+m", heat: "+l" },
@@ -572,7 +572,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { target: { person: "kid" } },
     background: "bg.home",
-    text: "{target} said something about {crumbs}'s mother at a christening, and it got back. You're to break something of his that he uses. You've known {target.first} since second grade. He taught you to ride a bike.",
+    text: "{target} insulted {crumbs}'s mother at a christening. You're to break something he uses. You've known {target.first} since second grade. Warning him off betrays {crumbs}. Doing it costs you a friend.",
     left: {
       label: "Tell him to leave town.",
       meters: { loyalty: "-l", heat: "-s" },

@@ -38,14 +38,14 @@ Game.pack("velden").cards([
     background: "bg.cafe",
     text: "At {spot} an East officer walks in and you're [[halfway out of your chair|on your feet|reaching for your cap]] before you catch yourself. Two people [[noticed|saw it|are staring]]. Leaving now looks guilty. Staying means sitting under their eyes.",
     left: {
-      label: "Leave, calmly.",
-      meters: { suspicion: "-m", assets: "-l" },
-      result: "You leave a tip, a newspaper, and a source who'd been waiting twenty minutes to talk to you."
-    },
-    right: {
       label: "Stay and finish your coffee.",
       meters: { suspicion: "+s", reputation: "+m" },
       result: "You finish it slowly. The officer finishes his first and leaves without looking at you once. That's how you know he saw."
+    },
+    right: {
+      label: "Leave, calmly.",
+      meters: { suspicion: "-m", assets: "-l" },
+      result: "You leave a tip, a newspaper, and a source who'd been waiting twenty minutes to talk to you."
     }
   },
   {
@@ -81,7 +81,7 @@ Game.pack("velden").cards([
     speaker: "narrator",
     slots: { src: { person: "source" }, east: { pool: "east" } },
     background: "bg.night",
-    text: "{src} is blown and hiding in a cellar on {east}. The exfiltration team needs [[a week|ten days|two weeks]]; the police need a day. Going through the wire yourself is fast. It's also nobody's plan but yours.",
+    text: "{src} is blown and hiding in a cellar on {east}. The team needs [[a week|ten days|two weeks]]; the police need a day. The wire is fast, and nobody's plan but yours. Waiting gives the police their day.",
     left: {
       label: "Go through the wire yourself.",
       meters: { reputation: "+l", trust: "-s" },

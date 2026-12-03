@@ -14,7 +14,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.bar",
     slots: { seller: { person: "townsman" } },
-    text: "{seller}, a man with a [[warehouse|garage|basement]] full of cigarette machines would like a partner. Every bar in Port Calder needs one. Every bar in Port Calder will take one, if the right partner asks.",
+    text: "{seller} has a [[warehouse|garage|basement]] full of cigarette machines and wants a partner. Every bar in Port Calder will take one, if asked right. Every bar [[draws heat|brings heat|draws the heat]]. A few bars [[costs face|costs you face|costs some face]].",
     left: {
       label: "Push them on every bar.",
       meters: { cash: "+l", heat: "+m" },
@@ -37,7 +37,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.office",
     slots: { steward: { person: "townsman" }, day: { pool: "day" } },
-    text: "The county is building [[a hospital|a high school|a courthouse|a parking garage]], and the concrete has to come from somebody. {steward}, the union steward, would like to know whose concrete. He'd like to know by {day}.",
+    text: "The county is building [[a hospital|a high school|a courthouse|a parking garage]], and {steward}, the union steward, wants to know whose concrete by {day}. Either way [[costs loyalty|costs you loyalty|costs some loyalty]] with the other bidders. The whole job [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Take the whole concrete job.",
       meters: { cash: "+l", heat: "+m", loyalty: "-m" },
@@ -59,7 +59,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { man: { person: "wiseguy" } },
     background: "bg.street",
-    text: "{man} runs the cash booths at four parking garages downtown. Nobody counts the cars. He'd like to know how much of the uncounted money you'd like.",
+    text: "{man} runs the cash booths at four downtown garages, and nobody counts the cars. Skimming heavy pays well until the owners start counting. Skimming light is safe, and {man.first} decides you're soft.",
     left: {
       label: "Skim heavy.",
       meters: { cash: "+l", loyalty: "-m" },
@@ -81,7 +81,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.yard",
-    text: "Garbage carting routes on the [[east|west|north|south]] side are coming up, and {rival} wants them too. Every restaurant pays for carting. Nobody shops around for a garbage man twice.",
+    text: "Carting routes on the [[east|west|north|south]] side are up, and {rival} wants them too. Every restaurant pays for carting. Taking them all means burning trucks and heat. Splitting them costs half the money, and looks soft.",
     left: {
       label: "Take them all.",
       meters: { cash: "+l", respect: "+m", heat: "+m" },
@@ -146,7 +146,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.office",
-    text: "Your accountant has found a car dealership, two laundromats, and a funeral home that would all like a silent partner. Silent partners pay taxes. Taxes are the one thing the government believes.",
+    text: "Your accountant has found a car dealership, two laundromats, and a funeral home that want a silent partner. Going in clean [[costs face|costs you face|costs some face]], and taxes. Skimming the funeral home [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Go in clean. Pay the taxes.",
       meters: { cash: "+m", heat: "-m", respect: "-m" },
@@ -167,7 +167,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.linen",
-    text: "Every captain's tribute comes in the same week[[| of December| before Christmas]], in envelopes, by hand. One captain sends a little extra and a note asking for [[a favor|a favor for his son|a favor, a small one]]. The others send exactly what they owe.",
+    text: "Every captain's tribute comes in the same week[[| of December| before Christmas]]. One sends extra, with a note asking [[a favor|a favor for his son|a favor, a small one]]. Keeping it puts you up for sale. Returning it insults him.",
     left: {
       label: "Keep it. Grant the favor.",
       meters: { cash: "+l", loyalty: "-m" },

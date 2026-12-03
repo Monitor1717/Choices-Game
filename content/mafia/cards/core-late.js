@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     weight: { base: 12, mods: [{ when: { turn: { min: 28 } }, mul: 2 }, { when: { turn: { min: 44 } }, mul: 2 }, { when: { turn: { min: 64 } }, mul: 2 }, { when: { turn: { min: 90 } }, mul: 2 }] },
     speaker: "narrator",
     background: "bg.office",
-    text: "A [[cousin|neighbor|nephew]] who [[cleans offices|mops floors|empties the trash]] in the federal building says your face is on a corkboard on the ninth floor now, with a [[red|green|blue]] string running from you to {crumbs}. The string is [[new|new this month|fresh|new since spring]]. The corkboard isn't.",
+    text: "A [[cousin|neighbor|nephew]] who cleans the federal building says your face is on a ninth-floor corkboard now, with [[a string|a red string|a line]] to {crumbs}. Ignoring it keeps you [[working|earning|busy]], and watched. Cutting back [[costs money|costs cash|costs you money]].",
     left: {
       label: "Ignore it. Keep working.",
       meters: { heat: "+xl", respect: "+m" },
@@ -33,7 +33,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "renzo",
     background: "bg.night",
-    text: "{renzo} [[knows|plays cards with|drinks with]] a man in the racetrack counting room. The [[Labor Day|Fourth of July|Memorial Day]] take goes to the bank in one armored car, [[two guards|one guard|three guards]], [[same road|same route|same streets|same bridge]], every year. Nobody in Port Calder has ever done anything this big. That's the point.",
+    text: "{renzo} knows a man in the [[racetrack|track's|racetrack's]] counting room. The [[Labor Day|Fourth of July|Memorial Day]] take goes to the bank in one armored car, same road, [[every year|year after year|every single year]]. Running it is huge money and huge heat. A quiet cut is [[safer|smaller and safer|safer, and less]].",
     left: {
       label: "Run the whole thing.",
       meters: { cash: "+xl", heat: "+l", respect: "+m" },
@@ -55,7 +55,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.docks",
-    text: "{crumbs} is giving you the docks on top of what you have: [[the fish market|the fish auction|the ice house]], the bait shop, [[the chandlery|the net loft|the fuel dock]], and a [[crane operator|harbor pilot|tugboat captain]] who pays to be left alone. The money [[doubles|doubles, nearly|about doubles|more than doubles]]. So does everything else.",
+    text: "{crumbs} is giving you the docks on top of what you have: [[the fish market|the ice house]], the bait shop, and a [[crane operator|tugboat captain]] who pays. The money [[doubles|doubles overnight|goes up twice]], and so does the heat. Sharing with {renzo} [[costs half|costs you half|halves it]].",
     left: {
       label: "Take all of it.",
       meters: { cash: "+xl", heat: "+m" },
@@ -78,7 +78,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "Kids on Mercer Street comb their hair like you and say your name the way you used to say {crumbs}'s. {kid}, sixteen, wants to work for you. Not for the crew. For you.",
+    text: "Kids on Mercer Street comb their hair like you. {kid}, sixteen, wants to work for you, not the crew. Hiring him builds your name and [[brings heat|draws heat|brings the police]]. Sending him back to school [[costs money|costs cash|costs you money]].",
     left: {
       label: "Put him to work.",
       meters: { respect: "+xl", loyalty: "-m", heat: "+s" },
@@ -99,7 +99,7 @@ Game.pack("mafia").cards([
     weight: { base: 12, mods: [{ when: { turn: { min: 28 } }, mul: 2 }, { when: { turn: { min: 44 } }, mul: 2 }, { when: { turn: { min: 64 } }, mul: 2 }, { when: { turn: { min: 90 } }, mul: 2 }] },
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} needs somebody to hold [[a gun that has been used|the second set of books|four hundred thousand in old bills|a dead man's ledger]] for [[a year|a while|six months]]. Somebody [[reliable|reliable|reliable, he says]]. He says reliable [[the way other men say beautiful|the way other men say amen|like other men say beautiful]].",
+    text: "{crumbs} needs somebody reliable to hold [[a gun that has been used|the second set of books|four hundred thousand in old bills]] for [[a while|a few months|the winter]]. Keeping it in your walls [[brings heat|draws heat|brings the police]]. Stashing it [[costs money|costs cash|costs you money]].",
     left: {
       label: "Hold it at your place.",
       meters: { loyalty: "+xl", heat: "+s" },
@@ -119,7 +119,7 @@ Game.pack("mafia").cards([
     weight: { base: 12, mods: [{ when: { turn: { min: 28 } }, mul: 2 }, { when: { turn: { min: 44 } }, mul: 2 }, { when: { turn: { min: 64 } }, mul: 2 }, { when: { turn: { min: 90 } }, mul: 2 }] },
     speaker: "narrator",
     background: "bg.office",
-    text: "The [[linen contract|trucking local|parking lots|union pension loans]] dried up over [[the winter|the spring|one bad season]], and [[the new mall|a new casino|the new highway]] across the bridge took what was left. Everybody's envelope is [[light|thin|short]]. Yours has to go up anyway.",
+    text: "The [[linen contract|trucking local|parking lots]] dried up over [[the winter|the spring|one bad season]]. Every envelope is light, and yours goes up [[anyway|regardless|full anyway]]. Covering your runners [[costs you|costs you money|comes out of your pocket]]. Shorting them [[costs their loyalty|loses their loyalty|costs you their loyalty]].",
     left: {
       label: "Cover them yourself.",
       meters: { cash: "-xl", loyalty: "+m" },
@@ -143,7 +143,7 @@ Game.pack("mafia").cards([
     speaker: "younger",
     slots: { younger: { person: "wiseguy" } },
     background: "bg.bakery",
-    text: "{younger}, who's thirty-one and has never done a day inside, has been given the Dock Road crew. The whole street notices that it wasn't you. {crumbs} asks you to drive him around and show him the stops.",
+    text: "{younger}, thirty-one and never inside, got the Dock Road crew instead of you, and {crumbs} wants you to show him the stops. Doing it swallows your pride. [[Refusing|Saying no|Turning it down]] costs {crumbs}.",
     left: {
       label: "Send somebody else.",
       meters: { respect: "-m", loyalty: "-m" },
@@ -165,7 +165,7 @@ Game.pack("mafia").cards([
     speaker: "tramontana",
     background: "bg.booth",
     slots: { bar: { pool: "bar" } },
-    text: "Over lunch at {bar}, {tramontana} [[offered|has offered|is offering]] you your own crew across the bridge, a real end, and a car. You haven't said yes. You haven't said no. {crumbs} has already heard that he asked, and he's wondering why you.",
+    text: "{tramontana} has offered you your own crew across the bridge, a real end, and a car, and {crumbs} has already heard. Taking the meeting looks like a man halfway out the door. Turning it down loudly still leaves {crumbs} wondering why you.",
     left: {
       label: "Turn him down, loudly.",
       meters: { loyalty: "-s", respect: "+m" },
@@ -188,7 +188,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.street",
-    text: "The agent who carried your file for [[years|a decade|eleven years]] has retired to [[Arizona|Florida|a lake in Maine]]. [[The new one|His replacement|The new agent]] has a different file, and you aren't in it. For the first time since you started, nobody is watching you [[at all|that you know of|that you can see|at all, it seems]].",
+    text: "The agent who carried your file has retired to [[Arizona|Florida|Maine]], and the new one has a different file. For once nobody [[seems to be|is|appears to be]] watching. Easing up [[may be a trap|could be a trap|might be a trap]]. Staying careful [[costs money|costs cash|costs you money]].",
     left: {
       label: "Ease up and enjoy it.",
       meters: { heat: "-xl", loyalty: "-m" },
@@ -213,7 +213,7 @@ Game.pack("mafia").cards([
       shop: { pool: "business", tags: ["protected"] }
     },
     background: "bg.office",
-    text: "{dead}, who paid you three points a week for eleven years, has died and left you {shop} in his will. {lindqvist} can't tell whether it was gratitude or spite. The deed has your name on it, in full.",
+    text: "{dead}, who paid you three points a week for eleven years, left you {shop} in his will, in your full name. Selling fast looks greedy. Running it puts your name on a business the law can see.",
     left: {
       label: "Sell it fast.",
       meters: { cash: "+xl", respect: "-s" },
@@ -233,7 +233,7 @@ Game.pack("mafia").cards([
     weight: { base: 12, mods: [{ when: { turn: { min: 28 } }, mul: 2 }, { when: { turn: { min: 44 } }, mul: 2 }, { when: { turn: { min: 64 } }, mul: 2 }, { when: { turn: { min: 90 } }, mul: 2 }] },
     speaker: "narrator",
     background: "bg.street",
-    text: "A crew of [[kids|teenagers|young punks|boys]] from the Heights has been sticking up your blocks: the pharmacy, [[the luncheonette|the shoe store|the deli]], [[the candy store|the bakery|the dry cleaner]]. Nobody told them whose blocks these are. [[Everybody is waiting|The whole street is waiting|The owners are waiting]] to see if somebody will.",
+    text: "A crew of [[kids|teenagers|young punks]] from the Heights has been [[sticking up|robbing|knocking over]] your blocks, and the street is waiting to see what you do. Handling it yourself [[brings heat|draws heat|brings the police]]. Leaving it to {crumbs} costs you [[the street|the block|the neighborhood]].",
     left: {
       label: "Handle it yourself.",
       meters: { respect: "+m", heat: "+m" },
@@ -254,7 +254,7 @@ Game.pack("mafia").cards([
     weight: { base: 12, mods: [{ when: { turn: { min: 28 } }, mul: 2 }, { when: { turn: { min: 44 } }, mul: 2 }, { when: { turn: { min: 64 } }, mul: 2 }, { when: { turn: { min: 90 } }, mul: 2 }] },
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "Another family's trial has [[every agent in the city|half the FBI|every agent in the state]] sitting in a courtroom downtown for the season. For [[three months|three months|a whole season]] nobody is watching anybody. {crumbs} [[says not to trust it|calls it a trap|smells a setup]], and then goes [[on vacation|to Florida|fishing]].",
+    text: "Another family's trial has half the FBI in a courtroom all season, and nobody is watching anybody. Doing business now pays, if it isn't a trap. Staying home [[costs money|costs cash|costs you money]].",
     left: {
       label: "Do some business.",
       meters: { heat: "-l", cash: "+l", loyalty: "-s" },
@@ -277,7 +277,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid}, maybe nineteen, calls you “Pop” in front of his friends on the corner. Not to be cute. He has no idea who you are, and neither do his friends, and none of them get up.",
+    text: "{kid}, maybe nineteen, calls you “Pop” in front of his friends on the corner, and none of them get up. Teaching them who you are [[brings heat|draws heat|brings the police]]. Laughing it off tells the corner you're old.",
     left: {
       label: "Teach them who you are.",
       meters: { respect: "-l", heat: "+m" },
@@ -298,7 +298,7 @@ Game.pack("mafia").cards([
     weight: { base: 12, mods: [{ when: { turn: { min: 28 } }, mul: 2 }, { when: { turn: { min: 44 } }, mul: 2 }, { when: { turn: { min: 64 } }, mul: 2 }, { when: { turn: { min: 90 } }, mul: 2 }] },
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "The count at [[the bakery|the club|the social club]] has come up short [[three|four|two]] weeks running, and you're one of [[four|five|three]] people with a key to the office. {crumbs} hasn't accused anyone. He has started counting [[with the door open|out loud|in front of everybody|with the door open, slowly]].",
+    text: "The count at the [[bakery|club]] has come up short [[three|four|two]] weeks running, and you're one of [[four|five]] people with a key. Finding the thief yourself [[brings heat|draws heat|brings the police]]. Opening your books [[costs {crumbs}'s trust|loses {crumbs}'s trust|costs you {crumbs}'s trust]].",
     left: {
       label: "Find the thief yourself.",
       meters: { loyalty: "-m", respect: "+m", heat: "+m" },

@@ -13,7 +13,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.office",
-    text: "Every Friday, every captain's envelope passes through your hands on its way up. {capo}'s is twice as fat as usual this week. He says business is good. Business is never that good.",
+    text: "Every Friday the captains' envelopes pass through your hands. {capo}'s is twice as fat this week, and business is never that good. Passing it up makes you part of it. Asking [[costs his goodwill|loses his goodwill|sours him on you]].",
     left: {
       label: "Pass it up. Ask nothing.",
       meters: { heat: "+s", loyalty: "+s" },
@@ -34,7 +34,7 @@ Game.pack("mafia").cards([
     speaker: "boss",
     slots: { boss: { role: "superior" }, nephew: { person: "kid" } },
     background: "bg.linen",
-    text: "{boss|cap} would like {nephew}, a nephew, to have a crew. {nephew.first} has lost two cars, a truck, and a cousin's wedding ring, all in the same month. It's your job to make this work.",
+    text: "{boss|cap} wants {nephew}, a nephew, to have a crew. {nephew.first} lost two cars, a truck, and a wedding ring in one month. A crew [[costs face|costs you face|costs some face]] when he fails. A restaurant instead [[costs money|costs you money|costs cash]].",
     left: {
       label: "Give him a crew.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -55,7 +55,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { one: { person: "wiseguy" }, two: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "A bookmaker died in his sleep, which nobody quite believes. {one} and {two} both say his book is theirs. His widow says it's hers. Everybody waits for you to say whose.",
+    text: "A bookmaker died in his sleep, which nobody believes. {one} and {two} both claim his book, and so does his widow. Giving it to her costs a cut. Splitting it costs her.",
     left: {
       label: "Give it to the widow.",
       meters: { cash: "-s", respect: "+m" },
@@ -115,7 +115,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your family has rented a house at the shore for the last two weeks of August and told everyone. The last underboss who took two weeks at the shore came back to find a captain sitting in his chair, eating his lunch.",
+    text: "Your family has rented a house at the shore for two weeks in August. The last underboss who went came back to a captain in his chair. Going leaves your chair empty. Staying costs you the house, and the family's August.",
     left: {
       label: "Go to the shore.",
       meters: { heat: "-s", respect: "-m" },
@@ -136,7 +136,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" }, soldier: { person: "wiseguy" } },
     background: "bg.night",
-    text: "{capo} is sure {soldier}, one of his soldiers, is talking to the FBI. He has no proof, just a feeling and a new pair of shoes. He wants permission, tonight.",
+    text: "{capo} is sure {soldier} talks to the FBI. No proof, just a feeling and new shoes. He wants permission tonight. Approving may kill an innocent man. Refusing costs {capo.first}.",
     left: {
       label: "Demand proof first.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -158,7 +158,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.church",
-    text: "Two funerals on the same Saturday morning, across town from each other: {capo}'s mother, and the boss's barber of forty years. The boss is going to the barber's. Everybody is watching where you go.",
+    text: "Two funerals Saturday: {capo}'s mother, and the boss's barber of forty years. The boss goes to the barber's. The mother's honors {capo.first} and snubs the boss. The barber's snubs {capo.first}.",
     left: {
       label: "Attend the mother's funeral.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -180,7 +180,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.office",
-    text: "The mayor of Port Calder is running again. He'd like a large contribution, and he'd like it never to have come from you. He sends a man to say so, who refers to you throughout as “our friend.”",
+    text: "The mayor wants a large contribution that never came from you, and sends a man who calls you “our friend.” Making him ask in person costs his pride, and maybe yours. A front [[costs money|costs cash|costs you money]], quietly.",
     left: {
       label: "Make him ask in person.",
       meters: { respect: "+m", cash: "-s" },
@@ -200,7 +200,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.church",
-    text: "The Feast of Saint Brendan. The boss has always paid for the fireworks over the harbor, since before the war. Nobody says the boss pays. Everybody knows. The fireworks are very expensive this year.",
+    text: "The boss has always paid for the harbor fireworks at the Feast of Saint Brendan, and everybody knows it. This year they're [[very|awfully|quite]] expensive. Paying [[costs money|costs cash|costs you money]]. Skipping them [[costs face|costs you face|costs some face]].",
     left: {
       label: "Pay for the fireworks.",
       meters: { cash: "-s", respect: "+m" },
@@ -220,7 +220,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "table",
     background: "bg.booth",
-    text: "Another family would like to kill a man who lives in your territory. They're asking first, as a courtesy, which they'd like you to notice. The man owes them a great deal of money. He also owes you.",
+    text: "Another family would like to kill a man in your territory, and asks first, as a courtesy. He owes them a great deal, and owes you too. Refusing costs their loyalty. Allowing it [[costs face|costs you face|costs some face]], and his debt.",
     left: {
       label: "Refuse the courtesy.",
       meters: { respect: "+m", loyalty: "-m" },
@@ -241,7 +241,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.bakery",
-    text: "{soldier} did twenty years upstate and never said a word. He comes home today, sixty years old, to a family run by somebody he has never met. He was promised a great deal, by a man who's now dead.",
+    text: "{soldier} did twenty years upstate without a word and comes home to a family he doesn't know. A dead man promised him a great deal. Paying it [[costs a fortune|costs a small fortune|costs a great deal]]. A job instead [[costs his loyalty|loses his loyalty|costs you his loyalty]].",
     left: {
       label: "Pay what he was promised.",
       meters: { cash: "-m", loyalty: "+m" },
@@ -262,7 +262,7 @@ Game.pack("mafia").cards([
     speaker: "driver",
     slots: { driver: { person: "wiseguy" } },
     background: "bg.street",
-    text: "{driver} has driven you for nineteen years, through two wars and a christening. He'd like to retire to Arizona, where his daughter lives. You've never once worried about who was behind the wheel.",
+    text: "{driver} has driven you for nineteen years and wants to retire to Arizona, near his daughter. Keeping him one more year [[costs his goodwill|loses his goodwill|sours him on you]]. Letting him go puts a stranger at your wheel.",
     left: {
       label: "Ask for one more year.",
       meters: { loyalty: "-s", heat: "-s" },
@@ -282,7 +282,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.street",
-    text: "Every room in Port Calder is wired, so you hold your meetings walking in Riverside Park. It's January. Your captains are in their sixties, in thin coats, and they'd like to meet indoors, just once.",
+    text: "Every room in Port Calder is wired, so you meet walking in Riverside Park, in January. Your captains are sixty, in thin coats. Meeting indoors risks the wire. Walking on costs their goodwill.",
     left: {
       label: "Meet indoors, once.",
       meters: { heat: "+s", respect: "+s" },
@@ -303,7 +303,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{capo}, one of the young captains, wants into something the old rules forbid. The money is enormous, he says. The Deacon's rule was that the money was always enormous, and that was the problem.",
+    text: "{capo}, a young captain, wants into something the old rules forbid. The money is enormous. Looking away makes you rich and brings heat. Keeping the rule costs that money, and the young captains' patience.",
     left: {
       label: "Look the other way.",
       meters: { cash: "+m", heat: "+s", loyalty: "-s" },
@@ -324,7 +324,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.church",
-    text: "Saint Brendan's Hospital is building a children's wing, and the board would be honored by a gift. The board would be even more honored, privately, if the name on the wall were somebody else's.",
+    text: "Saint Brendan's is building a children's wing, and the board would be honored by a gift, and more honored, privately, if the name on the wall were somebody else's. Your name costs more money. Anonymous costs less, and earns no face.",
     left: {
       label: "Put your name on it.",
       meters: { cash: "-m", respect: "+m" },
@@ -345,7 +345,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{capo} has stopped sending your share of his gambling. The old boss let him keep it, he says, for services in 1974 that nobody will describe. He has the old boss's word, and the old boss is gone.",
+    text: "{capo} has stopped sending your share of his gambling, on the old boss's word, for services nobody will describe. Honoring a dead man's word [[costs money|costs cash|costs you money]]. Collecting costs {capo.first}.",
     left: {
       label: "Honor the old word.",
       meters: { respect: "-m", loyalty: "+s" },
@@ -365,7 +365,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.church",
-    text: "The young priest at Saint Brendan's stops you on the steps after Mass and invites you to confession. He has no idea who you are. Half the parish does, and they're watching to see if you go in.",
+    text: "The young priest at Saint Brendan's invites you to confession, with no idea who you are. Half the parish knows, and watches. Going in [[looks soft|looks weak|reads as soft]] to some. [[Refusing|Saying no|Turning it down]] looks like you have plenty to say.",
     left: {
       label: "Go to confession.",
       meters: { cash: "-s", respect: "-s" },

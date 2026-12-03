@@ -13,7 +13,7 @@ Game.pack("mafia").cards([
     speaker: "boss",
     slots: { boss: { role: "superior" }, day: { pool: "day" } },
     background: "bg.bakery",
-    text: "Your first envelope as a made member goes up to {boss} on {day}. [[Everybody knows|Everybody in the family knows|The whole crew knows]] what the first envelope says about a man. It's the one they'll measure [[the rest|every other one|the next ten years|all the others|you]] against.",
+    text: "Your first envelope as a made member goes up to {boss} on {day}. [[Everybody knows|Everybody in the family knows|The whole crew knows]] what the first envelope says about a man. Padding it [[costs you now|costs you|costs money now]] and sets the bar. The real number [[may look light|might look light|could look thin]].",
     left: {
       label: "Send the real number.",
       meters: { loyalty: "-s", cash: "+s" },
@@ -34,7 +34,7 @@ Game.pack("mafia").cards([
     speaker: "cousin",
     slots: { cousin: { person: "wiseguy" } },
     background: "bg.street",
-    text: "{cousin}, a cousin, wants you to put money into a pharmacy that sells mostly to people without prescriptions. The family has rules about that. The family also has a lot of members who break them.",
+    text: "{cousin}, a cousin, wants you in on a pharmacy that sells mostly without prescriptions. The family has rules about that. Investing [[pays well|pays nicely|pays handsomely]] and breaks them. Staying out [[costs the money|costs the cash|loses the money]].",
     left: {
       label: "Put in a little.",
       meters: { cash: "+m", heat: "+m", loyalty: "-s" },
@@ -56,7 +56,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{capo}, a captain who isn't yours, wants to borrow you for a job on Saturday. He already asked your captain, he says. Your captain hasn't mentioned it.",
+    text: "{capo}, a captain who isn't yours, wants to borrow you Saturday and says your captain agreed. Your captain hasn't said so. Checking costs {capo.first}'s goodwill. Going risks your captain's.",
     left: {
       label: "Check with your captain.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -77,7 +77,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "Since you were made, the bartender at {bar} won't take your money. The drinks are free, the [[steaks|clams|veal chops]] are free, and the bartender's brother has a problem he'd like to tell you about.",
+    text: "Since you were made, the bartender at {bar} won't take your money. The drinks are free, the [[steaks|clams|veal chops]] are free, and the bartender's brother has a problem. Hearing it means owing work. Paying anyway offends him.",
     left: {
       label: "Hear out the brother's problem.",
       meters: { respect: "+s", heat: "+s" },
@@ -118,7 +118,7 @@ Game.pack("mafia").cards([
     speaker: "boss",
     slots: { boss: { role: "superior" }, mark: { person: "wiseguy" } },
     background: "bg.night",
-    text: "{boss|cap} writes a name on a napkin, {mark}, shows it to you, and burns it in the ashtray. Nobody says anything else. Nobody has to. This is what the button was for.",
+    text: "{boss|cap} writes a name on a napkin, {mark}, shows it to you, and burns it in the ashtray. This is what the button was for. Doing it [[brings heat|draws heat|brings the police]]. Waiting costs {boss}'s trust.",
     left: {
       label: "Do the hit.",
       meters: { respect: "+m", heat: "+m" },
@@ -140,7 +140,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid}, an associate who has run errands for you for two years, wants you to put his name forward. He's loyal. He's also not very smart, and when he goes wrong, you go wrong with him.",
+    text: "{kid}, who has run your errands for two years, wants you to put his name forward. He's loyal, and not very smart, and if he goes wrong, so do you. Sponsoring him [[costs face|costs you face|costs some face]]. Not yet [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Tell him not yet.",
       meters: { respect: "+s", loyalty: "-s" },
@@ -161,7 +161,7 @@ Game.pack("mafia").cards([
     speaker: "friend",
     slots: { friend: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{friend} came up with you, robbed the same trucks, ran from the same cops. You got made. He didn't. He buys you a drink to celebrate and doesn't finish his own.",
+    text: "{friend} came up with you, robbed the same trucks, ran from the same cops. You got made. He didn't. Over a drink, he asks quietly for a loan. Lending [[costs money|costs cash|costs you money]]. Pulling rank costs a friend.",
     left: {
       label: "Lend him money.",
       meters: { cash: "-s", loyalty: "+s" },
@@ -182,7 +182,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { one: { person: "wiseguy" }, two: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "At a sitdown, {one} says you were there when {two} promised him half a parking lot. You weren't there. {one.first} is in your crew. {two.first} isn't.",
+    text: "At a sitdown, {one} says you heard {two} promise him half a parking lot. You didn't. {one.first} is in your crew. Lying for him costs your word. The truth costs his loyalty.",
     left: {
       label: "Say you were there.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -202,7 +202,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.street",
-    text: "You borrowed your captain's Cadillac to pick up [[his dry cleaning|his mother|a cake]] and backed it into [[a fire hydrant|a mailbox|a parking meter]]. [[That|The other thing|Whatever you hit]] is fine. The Cadillac isn't. He gets back from [[Florida|Atlantic City|his cousin's wedding]] tomorrow.",
+    text: "You borrowed your captain's Cadillac to pick up [[his dry cleaning|his mother|a cake]] and backed it into [[a fire hydrant|a mailbox|a parking meter]]. [[That|The other thing|Whatever you hit]] is fine. The Cadillac isn't. He's back tomorrow. Blaming a valet is a lie he may check. Paying costs plenty.",
     left: {
       label: "Blame the valet.",
       meters: { heat: "+s", loyalty: "-s" },
@@ -223,7 +223,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { debtor: { person: "townsman" }, trade: { pool: "trade" } },
     background: "bg.street",
-    text: "You run your own loan book now. {debtor}, {trade}, owes three weeks of interest and keeps showing you photographs of his grandchildren.",
+    text: "You run your own loan book now. {debtor}, {trade}, owes three weeks of interest and keeps showing you his grandchildren. Collecting today looks cruel. Another week [[looks soft|looks weak|reads as soft]].",
     left: {
       label: "Collect today.",
       meters: { cash: "+s", heat: "+s" },
@@ -245,7 +245,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { old: { person: "wiseguy" } },
     background: "bg.church",
-    text: "At a wake, {old}, who has been made for forty years, tells a long story about the night you got your button. He gets the details wrong on purpose, and waits to see if you correct him.",
+    text: "At a wake, {old}, made forty years, tells the story of your button night with the details wrong on purpose, and waits. Letting it stand costs your pride. Correcting him [[costs his goodwill|loses his goodwill|sours him on you]].",
     left: {
       label: "Let the story stand.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -267,7 +267,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { dentist: { person: "townsman" } },
     background: "bg.booth",
-    text: "{dentist}, a dentist, has lost eleven thousand at the Thursday game and wants to put up the deed to his house. The house is nice. His wife doesn't know about Thursdays.",
+    text: "{dentist}, a dentist, has lost eleven thousand at the Thursday game and wants to put up the deed to his house. The house is nice. His wife doesn't know. Taking it invites her lawyer. Cutting him off costs you the house.",
     left: {
       label: "Take the deed.",
       meters: { cash: "+m", heat: "+s", respect: "-s" },
@@ -288,7 +288,7 @@ Game.pack("mafia").cards([
     speaker: "fence",
     slots: { fence: { person: "wiseguy" }, swag: { pool: "swag" } },
     background: "bg.yard",
-    text: "{fence} will take {swag} off your hands at a third of what it's worth, cash, tonight. The man who will pay half is out of town until Tuesday, and Tuesday is a long way off.",
+    text: "{fence} pays a third for {swag}, cash, tonight. The man who pays half is back Tuesday. Selling now leaves money on the table. Waiting means days with hot goods.",
     left: {
       label: "Take a third tonight.",
       meters: { cash: "+s", respect: "-s" },
@@ -308,7 +308,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.street",
     slots: { nb: { pool: "name.town.last" } },
-    text: "Mrs. {nb} from the [[third|fourth|second]] floor had her car stolen, a [[green|blue|brown]] sedan with a rosary on the mirror. The police said they'd look into it. She has come to you instead.",
+    text: "Mrs. {nb} from the [[third|fourth|second]] floor had her car stolen, a [[green|blue|brown]] sedan with a rosary on the mirror. The police said they'd look into it. She has come to you. Calls cost you a favor. A new car [[costs money|costs cash|costs you money]].",
     left: {
       label: "Make some calls.",
       meters: { loyalty: "-s", respect: "+m" },
@@ -328,7 +328,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { one: { person: "townsman" }, two: { person: "townsman" } },
     background: "bg.booth",
-    text: "Two brothers, {one} and {two}, inherited their father's deli and haven't spoken since the funeral. One wants to sell it. One wants to keep it. Both want you to tell the other one.",
+    text: "Two brothers, {one} and {two}, inherited their father's deli and haven't spoken since. One wants to sell, one to keep. Making them partners [[costs face|costs you face|costs some face]]. Buying it yourself [[costs money|costs cash|costs you money]].",
     left: {
       label: "Make them partners.",
       meters: { respect: "-s", loyalty: "+s" },
@@ -348,7 +348,7 @@ Game.pack("mafia").cards([
     speaker: "owner",
     slots: { owner: { person: "civilian" } },
     background: "bg.booth",
-    text: "{owner} runs a restaurant that has paid you in food for six weeks running: veal, lasagna, a cake on your birthday. The food is excellent. Your envelope upstairs isn't made of lasagna.",
+    text: "{owner}'s restaurant has paid you in food for six weeks: veal, lasagna, a birthday cake. Your envelope upstairs isn't made of lasagna. Keeping the food means paying the envelope yourself. Asking for cash sours a friend.",
     left: {
       label: "Cash from now on.",
       meters: { cash: "+s", respect: "-s" },
@@ -368,7 +368,7 @@ Game.pack("mafia").cards([
     speaker: "guard",
     slots: { guard: { person: "townsman" } },
     background: "bg.night",
-    text: "{guard}, a night guard at a jewelry store on Mercer Street, is selling the alarm code for five thousand dollars. He has the code. He also has very bad debts, and debts make men talk.",
+    text: "{guard}, a night guard at a Mercer Street jeweler, sells the alarm code for five thousand. He also has bad debts, and debts make men talk. Buying it ties you to a talker. Passing leaves the score to someone else.",
     left: {
       label: "Buy the code.",
       meters: { cash: "+m", heat: "+m" },

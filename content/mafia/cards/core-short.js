@@ -13,7 +13,7 @@ Game.pack("mafia").cards([
     speaker: "owner",
     slots: { owner: { person: "civilian" } },
     background: "bg.street",
-    text: "{owner} at the flower stall says roses went up, so the envelope went down. {owner.he|cap} hands you a rose to make up the difference.",
+    text: "{owner} at the flower stall says roses went up, so the envelope is short, and offers a rose. Taking it [[costs face|costs you face|costs some face]]. The bucket makes a scene.",
     left: {
       label: "Take the rose.",
       meters: { cash: "-s", respect: "-s" },
@@ -33,7 +33,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.office",
-    text: "The dentist on [[Ferry Street|Mercer Street|Kiln Street]] owes the book [[two thousand|eighteen hundred|three grand]] and [[offers to pay it|wants to pay it|offers to settle up|would like to pay]] in fillings. You have a molar that has been talking to you [[all winter|since Easter|for a month]].",
+    text: "The dentist on [[Ferry Street|Mercer Street|Kiln Street]] owes the book [[two thousand|eighteen hundred|three grand]] and [[offers to pay it|wants to pay it|offers to settle up|would like to pay]] in fillings. Fillings cost money. Cash first [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Take the fillings.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -54,7 +54,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "The bartender at {bar} has been pouring the crew free drinks and calling it the envelope. The crew drinks [[a lot|plenty|freely]]. The math doesn't work.",
+    text: "The bartender at {bar} pays the envelope in free drinks for the crew. Letting it ride [[costs the envelope|costs the cash|loses the envelope]]. Cash costs the crew its drinks.",
     left: {
       label: "Let the crew drink.",
       meters: { loyalty: "+m", cash: "-m" },
@@ -76,7 +76,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.docks",
-    text: "Forty cases of [[cigarettes|Canadian cigarettes|menthols]] are sitting in a container at [[the docks|pier six|the rail yard]] with the seal already cut. Somebody cut it for [[somebody|someone|a reason]]. Maybe you.",
+    text: "Forty cases of [[cigarettes|menthols|Canadian smokes]] sit at [[the docks|pier six|the rail yard]], seal already cut, maybe for you, maybe as bait. Taking them [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Walk past.",
       meters: { cash: "-s", heat: "-m" },
@@ -97,7 +97,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.night",
-    text: "[[The parking authority|The city parking office|The meter department]] counts its meter coins in a room with [[one guard|one old guard|one bored guard]] and [[a radio|a transistor radio|a radio and a sandwich]]. The guard listens to the ballgame [[very loudly|at full volume|with the door open|all afternoon]].",
+    text: "The city counts meter coins with [[one guard|one old guard|one bored guard]] and a ballgame on. Robbing it is [[easy money|quick money|easy cash]], and heat. Passing leaves it to someone else.",
     left: {
       label: "Pass. Not worth it.",
       meters: { respect: "-s", heat: "-m" },
@@ -120,7 +120,7 @@ Game.pack("mafia").cards([
     speaker: "other",
     slots: { other: { person: "wiseguy" } },
     background: "bg.street",
-    text: "{other} backed into your car outside the bakery and is now explaining, at length, that your car was parked aggressively.",
+    text: "{other} backed into your car and says you parked aggressively. Taking his money [[looks soft|looks weak|reads as soft]]. Ramming him back [[makes a scene|causes a scene|draws a crowd]].",
     left: {
       label: "Let him pay for it.",
       meters: { respect: "-s", cash: "+s" },
@@ -141,7 +141,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.booth",
     slots: { day: { pool: "day" } },
-    text: "A man at your {day} game has a card up his sleeve. You know it, he knows it, and the [[man|dentist|butcher]] he's beating doesn't know it [[yet|so far|yet, or ever|yet, quite|yet, at least]].",
+    text: "A man at your {day} game has a card [[up his sleeve|in his sleeve|up his cuff]]. Exposing him at the table [[spooks the game|scares the game|spooks the players]]. Doing it quietly hides that you protect them.",
     left: {
       label: "Take him outside. Quietly.",
       meters: { respect: "+s", cash: "-s" },
@@ -164,7 +164,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} gives you a [[shoebox|hatbox|cake box]] tied with string and an address in [[the Flats|the Heights|Quarry Hill]]. “Don't open it,” he says. The box is [[warm|heavier than it looks|damp]].",
+    text: "{crumbs} hands you a [[shoebox|hatbox|cake box]] for an address in [[the Flats|the Heights|Quarry Hill]]. “Don't open it.” Opening it risks {crumbs}. Delivering blind risks the rest.",
     left: {
       label: "Deliver it. Don't ask.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -184,7 +184,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "crumbs",
     background: "bg.night",
-    text: "{crumbs} calls at [[four|three|five]] in the morning. A man needs a ride from [[the hospital|a vet's office|a dentist's office]], [[and no questions|no questions asked|and no talking|and no questions, please]]. He has [[a towel|a dish towel|somebody's shirt]] around his hand.",
+    text: "{crumbs} calls at [[four|three|five]] in the morning: a man with a towel round his hand needs a ride. Driving him [[risks heat|risks the police|risks trouble]]. [[Refusing|Saying no|Turning it down]] costs {crumbs}'s trust.",
     left: {
       label: "Drive him. Ask nothing.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -206,7 +206,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.bakery",
-    text: "It's {crumbs}'s birthday. He has been [[thirty-nine for six years|forty for five years|thirty-nine since you met him]]. The crew has bought [[a cake|a cannoli cake|a rum cake]] and needs [[someone|somebody|a volunteer]] to carry it in.",
+    text: "It's {crumbs}'s birthday, and someone has to carry in the cake. Carrying it costs dignity. Cash instead [[costs money|costs cash|costs you money]].",
     left: {
       label: "Carry the cake.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -227,7 +227,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.bakery",
-    text: "{kid} has your old job holding the door and is doing it badly. He holds it for everybody, including a meter maid.",
+    text: "{kid} has your old job on the door and holds it for everyone. Teaching him costs face. Leaving him to {crumbs} costs the kid.",
     left: {
       label: "Show him how.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -249,7 +249,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.home",
-    text: "[[Your neighbor's dog|The dog next door|The upstairs dog]] barks every night from [[eleven until two|midnight until four|ten until three]]. [[The neighbor|Its owner|The owner]] says that's your problem. The neighbor doesn't know what you do.",
+    text: "[[The dog next door|The upstairs dog]] barks every night until [[two|three|four]], and its owner says that's your problem. Earplugs cost sleep. Threats draw attention.",
     left: {
       label: "Buy earplugs.",
       meters: { respect: "-s", cash: "-s" },
@@ -269,7 +269,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.home",
-    text: "The furnace dies in [[January|February|the first cold snap]]. The repairman wants [[eleven hundred|nine hundred|twelve hundred]], [[cash|cash only|in cash|cash, up front]], and says the part is coming from [[Ohio|Buffalo|the factory]], slowly.",
+    text: "The furnace dies in [[January|February|a cold snap]], and the repairman wants [[eleven hundred|nine hundred|twelve hundred]] cash. A stolen furnace costs less, and [[can be traced|could be traced|might be traced]].",
     left: {
       label: "Pay the man.",
       meters: { cash: "-m", heat: "-s" },
@@ -292,7 +292,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.precinct",
-    text: "Your car has [[forty-one|thirty-eight|fifty-two]] unpaid parking tickets. [[A city marshal|A marshal|A city marshal in a parka]] has put a boot on it outside the bakery, [[in front of everyone|at lunch hour|on a {day}]].",
+    text: "Your car has [[forty-one|thirty-eight|fifty-two]] unpaid tickets, and now a boot, outside the bakery. Paying costs [[an afternoon|a morning|a day]]. Cutting it off costs heat.",
     left: {
       label: "Pay every ticket.",
       meters: { cash: "-m", heat: "-s" },
@@ -312,7 +312,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.street",
-    text: "A process server in a [[good|tan|wet]] raincoat is waiting outside your [[building|mother's building|club]] with [[an envelope|a fat envelope|a long envelope|a brown envelope]] with your name on it. He has a very [[patient|kind|forgettable]] face.",
+    text: "A process server in a [[tan|wet|good]] raincoat waits outside your [[building|club]] with an envelope. Taking it [[starts something|starts trouble|starts a case]]. Dodging it means [[a month|weeks|a season]] of back doors.",
     left: {
       label: "Accept the subpoena.",
       meters: { heat: "-s", respect: "-s" },
@@ -334,7 +334,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.booth",
-    text: "[[A trainer|A groom|A jockey's agent]] at the track says a horse called [[Second Mortgage|Alimony Pending|Father's Pension]] will win [[the fourth|the sixth|the second race]] tomorrow. He says it's fixed. He says this to [[everyone|everyone|anyone]].",
+    text: "A [[trainer|groom|jockey's agent]] swears [[Second Mortgage|Alimony Pending|Father's Pension]] is fixed. A big bet draws the racing board. A small one loses with everyone else.",
     left: {
       label: "Bet a little.",
       meters: { cash: "-s", loyalty: "+s" },
@@ -355,7 +355,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "{bar} wants to stay open after hours and sell [[the good bottles|the top shelf|the good scotch]] to people who should go home. They want you to stand at the door.",
+    text: "{bar} wants to sell [[the good bottles|the top shelf]] after hours, with you on the door. It pays well, and brings the police. Saying no [[costs the money|costs the cash|loses the money]].",
     left: {
       label: "Turn the bar down.",
       meters: { cash: "-s", heat: "-m" },
@@ -377,7 +377,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.street",
-    text: "Somebody has opened a [[bakery|pastry shop|bakery and café]] [[two blocks|three blocks|a block]] from {crumbs}'s, and it's better. He's taking it personally. So are the [[cannoli|sfogliatelle|zeppole]].",
+    text: "A new bakery [[two blocks|three blocks|a block]] from {crumbs}'s is better, and he's taking it personally. Scouting it costs an afternoon. Closing it [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Scout it. Report back.",
       meters: { loyalty: "+s", cash: "-s" },
@@ -399,7 +399,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.street",
-    text: "[[Two|Three]] of your shops say they already paid this week, to {rival}. The shops look [[embarrassed for you|sorry for you|embarrassed|apologetic]].",
+    text: "[[Two|Three]] of your shops already paid this week, to {rival}. Telling {crumbs} gets it fixed [[over your head|without you|above you]]. Taking it back yourself brings heat.",
     left: {
       label: "Tell {crumbs}.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -422,7 +422,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.church",
-    text: "A [[widow|mother|grandmother]] from the parish wants her son in [[the good Catholic school|Saint Brendan's school|the Jesuit school]]. There's a [[waiting list|long waiting list|list, and a fee]]. The monsignor owes the family a favor.",
+    text: "A [[widow|mother|grandmother]] wants her son in [[Saint Brendan's|the Jesuit school]]. The monsignor could fix it, and you'd owe him. The tuition [[costs money|costs cash|costs you money]].",
     left: {
       label: "Ask the monsignor.",
       meters: { loyalty: "-s", respect: "+m" },
@@ -444,7 +444,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.office",
-    text: "A cousin of a cousin wants a liquor license for a [[restaurant|bar and grill|steakhouse]] on [[Ferry Street|Mercer Street|Gantry Street]]. [[The city clerk|The deputy clerk|The man at City Hall]] who issues them [[likes to fish|loves to fish|lives to fish|fishes a lot]].",
+    text: "A cousin [[needs|wants|awaits]] a liquor license for a restaurant. The clerk [[who issues them|at the desk|in charge]] loves to fish. A fishing trip [[is a bribe|is bribery|is a payoff]]. The city's way [[takes months|takes forever|takes a season]].",
     left: {
       label: "Let it go through the city.",
       meters: { loyalty: "-s", heat: "-s" },
@@ -466,7 +466,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.street",
-    text: "A car wash on [[Dock Road|Pell Street|Gantry Street]] is for sale, [[cheap|for a song|with the hoses]]. A car wash takes cash, and nobody counts the [[cars|vans|trucks]]. Nobody ever counts the cars.",
+    text: "A car wash on [[Dock Road|Pell Street|Gantry Street]] is for sale, cheap. Nobody counts the cars, which washes money. It also draws the state's accountants.",
     left: {
       label: "Pass on the car wash.",
       meters: { cash: "-s", heat: "-s" },
@@ -510,7 +510,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.church",
     slots: { day: { pool: "day" } },
-    text: "The feast of the patron saint is {day}. The crew carries [[the statue|the saint|the statue, as always|the big statue|the saint again]]. People pin [[money|dollars|twenties]] to it as it goes by.",
+    text: "At the feast the crew carries the saint while people pin money to it. Carrying costs [[a hot day|a long day|a hot afternoon]]. Skimming [[costs you with|risks you with|crosses]] the monsignor.",
     left: {
       label: "Carry the statue.",
       meters: { loyalty: "+m", cash: "-s" },

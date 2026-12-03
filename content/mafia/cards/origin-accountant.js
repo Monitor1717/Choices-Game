@@ -38,7 +38,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "archie",
     background: "bg.office",
-    text: "{archie} is waiting at your desk with your [[shoebox lid|shoebox lid|box lid]] in his hand[[|, turning it over|, holding it like a tray]]. Just the lid. “My [[sister's kid|cousin's girl|wife's nephew]] cleans your building,” he says. “Tell me what was in a box this size.”",
+    text: "{archie} waits at your desk holding your [[shoebox lid|box lid]]. Just the lid. “My [[sister's kid|cousin's girl|wife's nephew]] cleans your building. Tell me what was in a box this size.” Burning the copy [[costs face|costs you face|costs some face]]. Denying it costs his trust.",
     left: {
       label: "Burn the copy in front of him.",
       meters: { loyalty: "+m", respect: "-l" },
@@ -64,7 +64,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "archie",
     background: "bg.night",
-    text: "{archie} wants to close out the year at his place on the lake, just the two of you, the way you did it your first year. “Bring the pencils,” he says. “I'll bring the coffee.” He hasn't invited you anywhere since the box.",
+    text: "{archie} wants to close out the year at his lake place, just you two, like your first year. He hasn't invited you anywhere since the box. Going may not end well. Pleading the flu costs money, face, and his trust.",
     left: {
       label: "Plead the flu. Mail the books.",
       meters: { respect: "-l", cash: "-m", loyalty: "+m" },
@@ -89,7 +89,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} has noticed the sports book runs [[a little light|a few hundred light|a hair light]], every week, forever. He asks you to go through {decimal}'s figures. He says it while {decimal} is in the room, pouring [[the coffee|the espresso|the anisette]].",
+    text: "{crumbs} has noticed the sports book runs [[a little light|a hair light]], every week, and asks you to check {decimal}'s figures, with {decimal} pouring [[the coffee|the espresso|the anisette]]. Showing the page [[draws heat|brings heat|draws attention]]. Covering costs {crumbs}' trust.",
     left: {
       label: "Show {crumbs} the page.",
       meters: { loyalty: "+m", respect: "+s", heat: "+s" },
@@ -113,7 +113,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} doesn't like his end to have cents in it. He doesn't like it to end in a [[seven|three|nine]], either. He'd like it to be a round number, and he'd like the number to be [[bigger|a lot bigger|bigger every month]].",
+    text: "{crumbs} doesn't like cents in his end, or a [[seven|three|nine]] at the end of it. He wants it round, and [[bigger|a lot bigger|bigger every month]]. Rounding up out of {archie}'s end [[costs money|costs cash|costs you money]]. Explaining the math costs loyalty.",
     left: {
       label: "Refuse. Explain the math.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -134,7 +134,7 @@ Game.pack("mafia").cards([
     speaker: "wiseguy",
     slots: { wiseguy: { person: "wiseguy" }, sum: { pool: "sum", tags: ["big"] } },
     background: "bg.office",
-    text: "{wiseguy} puts a shoebox on your desk: {sum}, in fives and tens, some of them damp. He wants it to be a car dealership's money by the end of the month. “You're the genius,” he says.",
+    text: "{wiseguy} puts a shoebox on your desk: {sum} in damp fives and tens, to be a car dealership's money by month's end. Laundering it pays and [[draws heat|brings heat|draws attention]]. Refusing [[costs face|costs you face|costs some face]].",
     left: {
       label: "Launder it through the shop.",
       meters: { cash: "+m", heat: "+m" },
@@ -156,7 +156,7 @@ Game.pack("mafia").cards([
     speaker: "spouse",
     slots: { spouse: { person: "civilian" } },
     background: "bg.home",
-    text: "{spouse} was married to a soldier in the crew until his heart stopped in the bakery. {spouse.he|cap} has the envelopes and a pencil, and wants to know what his end was really supposed to be.",
+    text: "{spouse}'s husband, a soldier, died in the bakery. {spouse.he|cap} has his envelopes and a pencil, and wants to know what his end really was. The true figure costs real loyalty. A lie [[costs face|costs you face|costs some face]].",
     left: {
       label: "Tell the true figure.",
       meters: { respect: "+m", loyalty: "-l", cash: "+s" },
@@ -178,7 +178,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { mark: { person: "townie" }, sum: { pool: "sum", tags: ["mid"] } },
     background: "bg.street",
-    text: "Everyone is busy, so {crumbs} sends you to collect {sum} from {mark}. You've never hit anyone. {crumbs} knows this. {renzo} offers you his brass knuckles, handle first.",
+    text: "Everyone is busy, so {crumbs} sends you to collect {sum} from {mark}. You've never hit anyone. {renzo} offers his brass knuckles. Using them [[draws heat|brings heat|draws attention]]. Paying it from your end costs a fortune.",
     left: {
       label: "Take the knuckles.",
       meters: { respect: "+l", heat: "+m", loyalty: "-s" },
@@ -200,7 +200,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "narrator",
     background: "bg.office",
-    text: "The government writes to [[the dry cleaner|the dry cleaner on Pell Street|the laundry]]. It would like to discuss [[the shirts|the collars|the starch]]. It encloses [[a form, a list of questions|a form and forty questions|two forms, a list of questions]], and the name of an auditor who has never lost a case in her life.",
+    text: "The government writes to [[the dry cleaner|the dry cleaner on Pell Street|the laundry]] about [[the shirts|the collars|the starch]], with [[a form, a list of questions|a form and forty questions|two forms, a list of questions]] and an auditor who never loses. Either answer [[costs money|costs you money|costs cash]]. Answering yourself earns face.",
     left: {
       label: "Answer every question.",
       meters: { heat: "-m", cash: "-m", respect: "+s" },
@@ -221,7 +221,7 @@ Game.pack("mafia").cards([
     maxPerRun: 2,
     speaker: "archie",
     background: "bg.office",
-    text: "[[Nine|Eight|Eleven]] years at the same desk for the same envelope. You know to the dollar what {archie} makes off you, and he knows [[you know|you know|it]]. You have the figure written on [[a card|an index card|the back of a receipt]] in your pocket.",
+    text: "[[Nine|Eight|Eleven]] years at the same desk for the same envelope. You know to the dollar what {archie} makes off you, written on [[a card|the back of a receipt]] in your pocket. Asking for more costs loyalty. Saying nothing [[costs face|costs you face|costs some face]].",
     left: {
       label: "Ask for a bigger cut.",
       meters: { cash: "+l", loyalty: "-m", respect: "+s" },
@@ -243,7 +243,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "narrator",
     background: "bg.bakery",
-    text: "The card game at the bakery runs every [[Thursday|Thursday night|Thursday, late]]. You've kept score at it for [[two years|three years|eighteen months]] and never been dealt in. Tonight there's an empty chair [[by the window|by the door|next to the dealer]], and the whole table is waiting to see if you notice it.",
+    text: "You've kept score at the bakery's [[Thursday|Thursday night]] game for [[two years|three years|eighteen months]], never dealt in. Tonight a chair sits empty [[by the window|next to the dealer]]. Sitting down [[costs money|costs cash|costs you money]]. Staying out [[costs face|costs you face|costs some face]].",
     left: {
       label: "Keep score. Stay out.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -263,7 +263,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "archie",
     background: "bg.office",
-    text: "{archie}'s brother-in-law has taken from the [[drawer|register|petty cash]] [[again|for the third time|twice this month]]. It's [[not much|a few hundred|under a thousand]], and he cries when {archie} asks about it. {archie} wants it to come out of somewhere, and you're the somewhere.",
+    text: "{archie}'s brother-in-law took from the [[drawer|register|petty cash]] [[again|twice this month]], [[not much|a few hundred]], and cries when asked. {archie} wants you to bury it. Burying it [[costs money|costs cash|costs you money]]. Telling {crumbs} costs {archie}'s trust.",
     left: {
       label: "Tell {crumbs}.",
       meters: { respect: "+m", loyalty: "-m" },
@@ -289,7 +289,7 @@ Game.pack("mafia").cards([
     speaker: "archie",
     slots: { day: { pool: "day" } },
     background: "bg.office",
-    text: "{archie} has bought a computer, [[beige, the size of an oven|beige, the size of a dishwasher|gray, the size of an oven]], for the book. [[Nobody else in the crew|Nobody on the crew|Nobody else|Nobody in the building|Not one man on the crew]] can turn it on. He'd like everything on it by {day}, and nothing on paper ever again.",
+    text: "{archie} bought a computer, [[beige, the size of an oven|gray, the size of an oven]], for the book, and nobody else can turn it on. He wants everything on it by {day}. The machine pays and [[draws heat|brings heat|draws attention]]: files can be copied. Paper costs money and his trust.",
     left: {
       label: "Keep it on paper.",
       meters: { cash: "-s", loyalty: "-s" },
@@ -310,7 +310,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.office",
-    text: "It's April, and [[half the crew|the whole crew|half the neighborhood]] has found out you can do taxes. They bring them in [[shoeboxes|paper bags|cigar boxes]], with receipts for things that don't exist and none for the things that do.",
+    text: "It's April, and [[half the crew|half the neighborhood]] knows you do taxes. They bring [[shoeboxes|paper bags|cigar boxes]] of receipts for things that don't exist. Charging pays and costs goodwill. Doing them free [[costs money|costs cash|costs you money]].",
     left: {
       label: "Charge for it.",
       meters: { cash: "+m", loyalty: "-s" },
@@ -354,7 +354,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { mark: { person: "townsman" } },
     background: "bg.street",
-    text: "{crumbs} takes you along to see {mark} about a late payment. He says you should understand what the numbers in your book mean, out here, on the sidewalk. He takes off his rings.",
+    text: "{crumbs} takes you along to see {mark} about a late payment, so you understand what your numbers mean on the sidewalk. He takes off his rings. Watching costs your stomach and some face. Looking away costs loyalty.",
     left: {
       label: "Watch the beating.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -376,7 +376,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" }, rival: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{capo}, a captain across the bridge, wants you to look over {rival}'s numbers, quietly, as a favor. He says he wants to be sure nobody is short. He wants somebody to be short.",
+    text: "{capo}, from across the bridge, wants you to check {rival}'s numbers, quietly. He wants somebody short. Cooking it costs loyalty. Reporting clean [[costs face|costs you face|costs some face]].",
     left: {
       label: "Report it clean.",
       meters: { respect: "-m", cash: "-s" },
@@ -398,7 +398,7 @@ Game.pack("mafia").cards([
     speaker: "manager",
     slots: { manager: { person: "civilian" } },
     background: "bg.office",
-    text: "{manager}, who manages the bank branch on Halyard Street, has noticed your deposits come in at nine thousand dollars, never ten. {manager.he|cap} would like to keep not noticing, for a fee.",
+    text: "{manager}, who runs the bank on Halyard Street, has noticed your deposits come in at nine thousand dollars, never ten. {manager.he|cap} would keep not noticing, for a fee. Paying [[costs money|costs cash|costs you money]]. Changing banks [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Pay the fee.",
       meters: { cash: "-s", heat: "-s" },
@@ -420,7 +420,7 @@ Game.pack("mafia").cards([
     cooldown: 6,
     speaker: "narrator",
     background: "bg.office",
-    text: "The numbers have started to swim. You hold the ledger at arm's length, then farther. A kid from the Heights with a business degree and a computer has offered to read them for you.",
+    text: "The numbers have started to swim. You hold the ledger at arm's length, then farther. A kid from the Heights offers to read them for you. Letting him costs your standing. Stronger glasses cost money, and any mistake costs loyalty.",
     left: {
       label: "Let the kid read them.",
       meters: { respect: "-xl", loyalty: "+s" },
@@ -441,7 +441,7 @@ Game.pack("mafia").cards([
     cooldown: 6,
     speaker: "narrator",
     background: "bg.office",
-    text: "The family has a condo in Florida and a pension for men who know where everything is. They'd like you to take both. They'd also like you to write down where everything is, first.",
+    text: "The family has a Florida condo and a pension for men who know where everything is, and wants you to take both, after you write down where everything is. Writing it down [[draws heat|brings heat|draws attention]]. Keeping it in your head costs their trust.",
     left: {
       label: "Keep it in your head.",
       meters: { loyalty: "-xl", heat: "+s" },

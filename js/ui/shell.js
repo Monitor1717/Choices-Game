@@ -5,7 +5,7 @@
  * game.shell:
  *
  *   { pack: "<the last pack played>",
- *     textScale, muted, quiet, assists: { advance, danger },
+ *     textScale, muted, quiet, assists: { advance, danger }, contrast,
  *     flavor: { on, way, model, server, serverModel },
  *     lang: "<language code>" }
  *
@@ -171,7 +171,20 @@
     }
   }
 
+  /**
+   * High contrast (DESIGN.md 14.27): "high" or unset. Set on the page before
+   * anything is drawn, so the game never flashes in the normal colors.
+   */
+  function applyContrast() {
+    const on = all().contrast === "high";
+    if (on) document.documentElement.setAttribute("data-contrast", "high");
+    else document.documentElement.removeAttribute("data-contrast");
+    return on;
+  }
+  applyContrast();
+
   UI.shell = {
+    applyContrast: applyContrast,
     get: get,
     set: set,
     choosePack: choosePack,

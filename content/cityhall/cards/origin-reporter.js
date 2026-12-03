@@ -14,7 +14,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "You still write everything down at night: who said what at the Club, who paid for lunch, which ward boss cried at a funeral. The notebooks are piling up on the closet shelf. If the Club ever learns they exist, you are a reporter again.",
+    text: "You still write everything down at night: who said what at the Club, who paid for lunch, who cried at a funeral. If the Club learns the notebooks exist, it costs Club favor and risks scandal. Burning them costs the only honest record.",
     left: {
       label: "Keep writing.",
       meters: { party: "-m", scandal: "+s" },
@@ -60,7 +60,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "The manuscript is finished. It is four hundred pages, and it is the best thing you have ever written, and it names every man upstairs at the bakery. The publisher wants it by Friday. The Club does not know it exists.",
+    text: "Your manuscript is done: four hundred pages naming every man above the bakery, due Friday. The Club doesn't know. Sending it costs the Club entirely. Returning the advance costs a fortune.",
     left: {
       label: "Send it in.",
       meters: { party: "-l", scandal: "+m" },
@@ -70,7 +70,7 @@ Game.pack("cityhall").cards([
     right: {
       label: "Give back the advance.",
       meters: { chest: "-l", party: "+s" },
-      result: "You return every dollar. The manuscript goes into the closet, with the notebooks. Some nights you take it out and read a chapter."
+      result: "You return every dollar. The manuscript goes into the closet, with the notebooks. Now and then, late, you read a chapter."
     }
   },
 
@@ -84,7 +84,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "ada",
     background: "bg.office",
-    text: "{ada} used to be your best source. Now you are on the other side of her desk, and she still talks to you the same way: flatly, with numbers. She has found [[forty|twenty-six|thirty-one]] names on a payroll in your ward that nobody has ever met.",
+    text: "{ada}, your old source, has found [[forty|twenty-six|thirty-one]] payroll names in your ward that nobody's met. Asking her to wait [[risks scandal|invites scandal|risks a scandal]]. Cleaning it up [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Ask her to wait a year.",
       meters: { party: "+m", scandal: "+s" },
@@ -107,7 +107,7 @@ Game.pack("cityhall").cards([
     cooldown: 10,
     speaker: "narrator",
     background: "bg.newsroom",
-    text: "The newsroom has stopped calling you for comment. Your old desk belongs to a [[kid from the suburbs|sports writer|night editor]] who has never heard of you. For a reporter, nobody calling is the loudest thing there is.",
+    text: "The newsroom stopped calling. A [[kid from the suburbs|sports writer|night editor]] has your desk. For a reporter, silence is loud. Enjoying it [[costs Club favor|costs you Club favor|costs Club goodwill]]. Calling your editor invites scandal.",
     left: {
       label: "Enjoy the quiet.",
       meters: { scandal: "-m", party: "-s" },
@@ -128,7 +128,7 @@ Game.pack("cityhall").cards([
     cooldown: 8,
     speaker: "narrator",
     background: "bg.newsroom",
-    text: "The paper runs a piece on reporters who went into politics. You are the last paragraph, and they spell your name wrong. An old colleague on the [[copy desk|city desk|night desk]] calls to ask if you want a correction.",
+    text: "A piece on reporters turned politicians puts you in the last paragraph, misspelled. The [[copy desk|city desk|night desk]] offers a correction. Letting it go [[costs Club favor|costs you Club favor|costs Club goodwill]]. A correction invites scandal.",
     left: {
       label: "Clip it and let it go.",
       meters: { scandal: "-l", party: "-s" },

@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.yard",
-    text: "{soldier} has a man inside the airport cargo terminal and a plan on a cocktail napkin. Four trucks, one night, no guns. He wants your blessing. The napkin is very detailed.",
+    text: "{soldier} has a man at the airport cargo terminal and a plan on a napkin: four trucks, one night, no guns. Green-lighting it pays and makes the papers. Sending it upstairs costs you the job.",
     left: {
       label: "Green-light it.",
       meters: { cash: "+m", heat: "+s" },
@@ -32,7 +32,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.home",
-    text: "{soldier}'s wife comes to your house, which wives don't do. He's gambling the rent away at a game you run. She'd like you to know that, and she'd like you to look at her while she says it.",
+    text: "{soldier}'s wife comes to your house, which wives don't do. He's gambling the rent away at your game. Paying the rent quietly [[costs money|costs cash|costs you money]]. Barring him costs the game's take and his goodwill.",
     left: {
       label: "Pay the rent, quietly.",
       meters: { cash: "-s", loyalty: "+s" },
@@ -53,7 +53,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "wiseguy" }, capo: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{kid}, an earner in {capo}'s crew, wants to move over to yours. He brings a book, two trucks, and a long list of things {capo.first} has done wrong. Some of it is true.",
+    text: "{kid}, an earner in {capo}'s crew, wants to move to yours with a book, two trucks, and complaints. Taking him pays and angers {capo.first}. Sending him back [[costs face|costs you face|costs some face]].",
     left: {
       label: "Take him.",
       meters: { cash: "+s", loyalty: "-m" },
@@ -74,7 +74,7 @@ Game.pack("mafia").cards([
     speaker: "inspector",
     slots: { inspector: { person: "civilian" } },
     background: "bg.office",
-    text: "A city fire inspector, {inspector}, would like to inspect your social club. Nobody has inspected the club since 1962. There's a card table in the back room that seats twelve and is never empty.",
+    text: "A fire inspector, {inspector}, wants to see your social club, uninspected since 1962, with a card table in back that's never empty. A bribe [[costs money|costs you money|costs cash]]. Letting {inspector.him} in [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Bribe {inspector.him} to skip it.",
       meters: { cash: "-s", heat: "-s" },
@@ -95,7 +95,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.bakery",
-    text: "Your envelope goes upstairs on Friday. {soldier}'s piece of it hasn't come in, and he isn't answering the phone. The envelope goes upstairs on Friday either way. It's Thursday night.",
+    text: "Your envelope goes upstairs Friday, and {soldier}'s piece isn't in. He isn't answering the phone. It's Thursday night. Sending it light costs you upstairs. Covering it costs your money.",
     left: {
       label: "Send it light.",
       meters: { loyalty: "-m", cash: "+s" },
@@ -116,7 +116,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" }, victim: { person: "townsman" } },
     background: "bg.street",
-    text: "{soldier} put {victim}, a schoolteacher, in the hospital over a parking spot. It was a good spot. The newspaper has a photograph of the teacher's car, and of {soldier.first}, and of your social club.",
+    text: "{soldier} put {victim}, a schoolteacher, in the hospital over a parking spot, and the paper ran photos of him and your club. Paying the teacher [[costs money|costs cash|costs you money]]. Backing your man [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Pay the teacher.",
       meters: { cash: "-s", heat: "-s" },
@@ -137,7 +137,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.bar",
-    text: "The crew's Christmas party: twenty men, their wives, a priest who's also somebody's cousin, and a Santa who used to be a bookmaker. The other captains will hear exactly how much you spent.",
+    text: "The crew's Christmas party: twenty men, their wives, a priest who's somebody's cousin, and a Santa who used to be a bookmaker. A big party costs money and draws a van. Envelopes instead cost as much, and look cheap to the other captains.",
     left: {
       label: "Throw a big one.",
       meters: { cash: "-s", loyalty: "+m" },
@@ -158,7 +158,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { old: { person: "wiseguy" }, young: { person: "wiseguy" }, bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "Two of your bookmakers both claim {bar}. {old} has taken bets there since Korea. {young} takes three times as much, on a phone with a long cord.",
+    text: "Two bookies claim {bar}: {old}, there since Korea, and {young}, who takes three times as much. Keeping the old man costs money. The earner costs respect.",
     left: {
       label: "The old man keeps it.",
       meters: { respect: "+s", cash: "-s" },
@@ -178,7 +178,7 @@ Game.pack("mafia").cards([
     cooldown: 18,
     speaker: "narrator",
     background: "bg.street",
-    text: "The [[Sunday Ledger|Evening Call|Sunday Call]] runs a chart of the Port Calder family, with photographs. You're on it, in a square, with lines up to the boss and down to your crew. The FBI reads the paper too. Your mother has bought [[six|ten|eight]] copies.",
+    text: "The [[Sunday Ledger|Evening Call|Sunday Call]] runs a chart of the family with photographs, and you're on it. Your mother bought [[six|ten|eight]] copies. So did the FBI. Framing it for the club [[draws heat|brings heat|draws attention]]. Hiding [[costs money|costs cash|costs you money]].",
     left: {
       label: "Frame it for the club.",
       meters: { respect: "+s", heat: "+s" },
@@ -199,7 +199,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.home",
-    text: "{soldier} is doing five years upstate and hasn't said a word. He has a wife, two kids, and a mortgage. Every soldier in your crew is watching what happens to the mortgage.",
+    text: "{soldier} is doing five years upstate and hasn't said a word. He has a wife, two kids, and a mortgage. Paying it monthly [[costs money|costs cash|costs you money]]. Paying less tells every soldier what silence is worth.",
     left: {
       label: "Pay it every month.",
       meters: { cash: "-s", loyalty: "+m" },
@@ -220,7 +220,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{capo}, a captain from Ferry Street, would like to borrow two of your soldiers for a job on Saturday. He doesn't mention a cut. He mentions, twice, how well the two of you've always gotten along.",
+    text: "{capo}, a captain from Ferry Street, wants two of your soldiers for Saturday, and doesn't mention a cut. Asking for one [[costs loyalty|costs you loyalty|costs some loyalty]]. Lending them free [[costs money|costs you money|costs cash]].",
     left: {
       label: "Ask for a cut.",
       meters: { cash: "+s", loyalty: "-s" },
@@ -240,7 +240,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.linen",
-    text: "Word is you're being looked at for something [[bigger|bigger|upstairs]][[| soon|, maybe this year]]. The underboss has heard [[the word|it|the word]] too. He has stopped saying hello [[at the club|at Mass|at the bakery]], and started saying your full name, slowly, like he is reading it off a list.",
+    text: "Word is you're being looked at for something [[bigger|upstairs]][[| soon|, maybe this year]]. The underboss has stopped saying hello [[at the club|at Mass|at the bakery]]. Kissing his ring [[costs face|costs you face|costs some face]]. Letting the rumor run [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Kiss the ring.",
       meters: { loyalty: "+s", respect: "-s" },

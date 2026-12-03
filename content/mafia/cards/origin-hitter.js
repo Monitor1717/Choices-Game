@@ -15,7 +15,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { changed: { pool: "changed" } },
     background: "bg.bakery",
-    text: "The slip {crumbs} hands you has a name on it you know. He [[ran the gym|ran the boxing gym|owned the gym]] on [[Kiln Street|Pell Street|Halyard Street]] where you learned to throw a punch, and let you sleep on the mats the winter your [[father left|mother got sick|father went inside]].",
+    text: "The slip has a name you know. He [[ran the gym|owned the gym]] on [[Kiln Street|Pell Street|Halyard Street]] where you learned to punch, and let you sleep on the mats the winter your [[father left|mother got sick|father went inside]]. Doing it [[draws heat|brings heat|draws attention]]. A week costs {crumbs}' trust.",
     left: {
       label: "Ask {crumbs} for a week.",
       meters: { loyalty: "-m", respect: "-s" },
@@ -39,7 +39,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "The week is up. {crumbs} doesn't ask. He just puts the slip back on the counter with the date circled and goes to wash his hands. The old man at the gym is still opening up at six every morning.",
+    text: "The week is up. {crumbs} puts the slip back on the counter with the date circled. The old man at the gym still opens at six every morning. Doing it tonight brings real heat. Refusing costs {crumbs}' trust.",
     left: {
       label: "Do it tonight.",
       meters: { loyalty: "+m", heat: "+l" },
@@ -67,7 +67,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.night",
-    text: "{kid}, whom you taught to hold a gun so it wouldn't jump, is on your stoop with a box of pastries. He wants to go for a drive and talk about the old days. He's holding the box in the wrong hand.",
+    text: "{kid}, whom you taught to shoot, is on your stoop with pastries, wanting a drive. He holds the box in the wrong hand. Running costs everything you own. Going with him may be the last drive you take.",
     left: {
       label: "Run. Out the back, for good.",
       meters: { cash: "-xl", loyalty: "-m", heat: "-m" },
@@ -92,7 +92,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "tramontana",
     background: "bg.bar",
-    text: "Since you held out for full price, people have been talking about your price[[| in other places| in the Flats]]. {tramontana} sends [[a man|a kid|his driver]] across the bridge with an envelope, a name, and a figure higher than anything the Vescaris have paid.",
+    text: "People talk about your price[[| in other places| in the Flats]] now. {tramontana} sends [[a man|a kid|his driver]] with an envelope, a name, and a bigger figure than the Vescaris pay. Taking it pays big and costs loyalty. Turning it down [[costs money|costs cash|costs you money]].",
     left: {
       label: "Turn the offer down.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -117,7 +117,7 @@ Game.pack("mafia").cards([
     speaker: "wiseguy",
     slots: { wiseguy: { person: "wiseguy" }, sum: { pool: "sum", tags: ["small"] } },
     background: "bg.booth",
-    text: "{wiseguy} wants a neighbor dealt with over a parking space. He offers you {sum} and calls it the family rate. He has thought about this a lot. He has drawn a map.",
+    text: "{wiseguy} wants a neighbor dealt with over a parking space, offers {sum}, and has drawn a map. Breaking the neighbor's car pays and [[draws heat|brings heat|draws attention]]. Refusing costs his goodwill.",
     left: {
       label: "Refuse. It's a parking space.",
       meters: { respect: "+m", loyalty: "-m" },
@@ -138,7 +138,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.booth",
     slots: { wname: { pool: "name.first.f" } },
-    text: "{wname}, the waitress at [[the diner on Dock Road|the Harbor Diner|the all-night diner on Kiln Street]], poured your coffee the night of the job on Tannery Row. Now there's a detective in the [[third|corner|back]] booth, and she keeps [[looking|glancing]] from him to you.",
+    text: "{wname}, the waitress at [[the diner on Dock Road|the Harbor Diner]], poured your coffee the night of the Tannery Row job. A detective sits in the [[third|corner|back]] booth. A big tip draws her memory. Staring her silent costs loyalty.",
     left: {
       label: "Leave a big tip.",
       meters: { cash: "-s", heat: "+s" },
@@ -162,7 +162,7 @@ Game.pack("mafia").cards([
     speaker: "prokop",
     background: "bg.precinct",
     slots: { dead: { person: "townsman" } },
-    text: "They pulled {dead} out of the river [[by the ferry slip|under the Kiln Street bridge|off pier six]] [[this morning|last night|at dawn]]. {prokop} buys you [[a coffee|a cruller|breakfast]] you didn't ask for and wonders aloud whether a person in your line of work hears things.",
+    text: "They pulled {dead} from the river [[by the ferry slip|under the Kiln Street bridge|off pier six]]. {prokop} buys you [[a coffee|a cruller|breakfast]] and wonders if you hear things. Hearing nothing [[draws heat|brings heat|draws attention]]. Paying him [[costs money|costs cash|costs you money]].",
     left: {
       label: "Claim you heard nothing.",
       meters: { heat: "+s", loyalty: "+m" },
@@ -185,7 +185,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid} has been following you for a month at a respectful distance. Today he catches up. He wants to learn the work. He says it like other kids say they want to be a fireman.",
+    text: "{kid} has followed you for a month, and today he asks to learn the work, like other kids want to be firemen. Teaching him [[draws heat|brings heat|draws attention]]. Sending him home [[costs face|costs you face|costs some face]].",
     left: {
       label: "Send him home.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -206,7 +206,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "narrator",
     background: "bg.church",
-    text: "The family of the man from the Tannery Row job is holding the [[wake|funeral|rosary]] at [[the church on Ferry Street|Saint Brendan's|Our Lady of the Harbor]]. [[The whole crew is expected to go.|{crumbs} expects the whole crew there.|Everybody in the crew is going.]] You're the one person in the crew who shouldn't.",
+    text: "The family of the Tannery Row man holds the [[wake|funeral|rosary]] at [[Saint Brendan's|Our Lady of the Harbor]], and [[the whole crew is expected|{crumbs} expects the whole crew]]. You're the one who shouldn't go. Going [[draws heat|brings heat|draws attention]]. Flowers cost face.",
     left: {
       label: "Send flowers.",
       meters: { cash: "-s", respect: "-m" },
@@ -226,7 +226,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "narrator",
     background: "bg.home",
-    text: "The rule is that the gun goes in the river the same night. You kept this one[[|. Just this one|. For once]]. It's a good gun, it fits your hand, and it has been under your sink for [[a month|six weeks|a month]], next to the [[drain cleaner|dish soap|bleach]].",
+    text: "The rule is the gun goes in the river the same night. You kept this one[[|. Just this one|. For once]], under your sink for [[a month|six weeks]]. Keeping it [[draws heat|brings heat|draws attention]]. Throwing it away costs a good gun and some nerve.",
     left: {
       label: "Throw it in the river.",
       meters: { heat: "-l", respect: "-s" },
@@ -247,7 +247,7 @@ Game.pack("mafia").cards([
     cooldown: 18,
     speaker: "renzo",
     background: "bg.bar",
-    text: "Friday at {bar}. The crew has pushed [[two|three]] tables together, and there's a space at the end with nobody near it. {renzo} waves you over. Then he looks at the others, and nobody moves.",
+    text: "Friday at {bar}. The crew has pushed [[two|three]] tables together, with an empty space at the end. {renzo} waves you over, and nobody moves. Sitting [[costs face|costs you face|costs some face]]. Drinking alone costs loyalty.",
     slots: { bar: { pool: "bar" } },
     left: {
       label: "Drink at the bar alone.",
@@ -270,7 +270,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { sum: { pool: "sum", tags: ["big"] } },
     background: "bg.bakery",
-    text: "The slip from last month was for somebody the old man had been waiting on for [[a long time|a long time|years]]. The envelope {crumbs} slides across the counter holds {sum}, and he doesn't count it first, which is [[a first|new|a first, for him]].",
+    text: "The last slip was a man the old man had waited on for [[a long time|years]]. {crumbs} slides you {sum} without counting it, [[a first|a first, for him]]. Banking it all [[draws heat|brings heat|draws attention]] at the bank. Kicking some back [[costs money|costs cash|costs you money]].",
     left: {
       label: "Bank all of it.",
       meters: { cash: "+l", heat: "+s" },
@@ -292,7 +292,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "Money is [[tight|short|slow]] upstairs, so the slips have started coming with smaller figures on them. {crumbs} says it's temporary. The last thing he said was temporary was his [[first marriage|second marriage|hairpiece]].",
+    text: "Money is [[tight|short|slow]] upstairs, so the slips carry smaller figures. {crumbs} says it's temporary, like his [[first marriage|second marriage|hairpiece]]. Working at the new rate [[costs money|costs cash|costs you money]]. Refusing costs real loyalty.",
     left: {
       label: "Refuse work at that rate.",
       meters: { cash: "-s", respect: "+m", loyalty: "-l" },
@@ -315,7 +315,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your hands have started to shake in the mornings, a little, until the [[second coffee|second coffee|first drink]]. Nobody has noticed[[| yet|. So far]]. In your line of work, somebody always notices eventually.",
+    text: "Your hands shake in the mornings now, until the [[second coffee|first drink]]. Nobody has noticed[[| yet|. So far]]. In your line, somebody always does. A doctor [[costs money|costs cash|costs you money]] and face. Hiding it costs loyalty when it shows.",
     left: {
       label: "See a doctor.",
       meters: { cash: "-m", respect: "-s" },
@@ -358,7 +358,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.street",
-    text: "The man on the slip has a [[dog|beagle|German shepherd|mutt]], an old one, that waits for him on the porch every night. [[The job is tonight.|The slip says tonight.|It has to be tonight.]] The dog will wait on the porch tomorrow night too, and the night after.",
+    text: "The man on the slip has an old [[dog|beagle|German shepherd|mutt]] that waits for him every night. [[The job is tonight.|It has to be tonight.]] Taking the dog after [[draws heat|brings heat|draws attention]]. Calling the pound [[costs money|costs cash|costs you money]] and loyalty.",
     left: {
       label: "Do it. Take the dog after.",
       meters: { heat: "+s", respect: "-m" },
@@ -380,7 +380,7 @@ Game.pack("mafia").cards([
     speaker: "oldpro",
     slots: { oldpro: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{oldpro} did your work for the family for thirty years before you. Now he drinks at the end of the bar and tells anyone who will listen that you're sloppy. He isn't entirely wrong.",
+    text: "{oldpro} did your work for thirty years before you, and now tells the bar you're sloppy. He isn't entirely wrong. Buying him a drink [[costs money|costs cash|costs you money]]. Having him warned costs loyalty.",
     left: {
       label: "Buy him a drink.",
       meters: { cash: "-m", respect: "-s" },
@@ -402,7 +402,7 @@ Game.pack("mafia").cards([
     speaker: "witness",
     slots: { witness: { person: "townie" } },
     background: "bg.booth",
-    text: "{witness}, who runs the late counter at the diner, will swear you were there all night eating pie, every night you need. {witness.he|cap} has a price, which is reasonable, and a memory, which is long.",
+    text: "{witness}, on the diner's late counter, will swear you ate pie there all night, any night. {witness.he|cap} has a fair price, and a long memory. Paying [[costs money|costs cash|costs you money]] every month. Your own alibis [[draw heat|bring heat|draw attention]].",
     left: {
       label: "Find your own alibis.",
       meters: { heat: "+s", respect: "+m" },

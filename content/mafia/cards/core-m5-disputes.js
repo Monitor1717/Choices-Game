@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" }, other: { person: "wiseguy" } },
     background: "bg.street",
-    text: "{soldier} and {other} have fought all week over the parking spot outside the club. Today {other.first} parked a motorcycle in it. {soldier.first} wants your blessing to set it on fire.",
+    text: "{soldier} and {other} have fought all week over the club's parking spot, and now {soldier.first} wants to burn a motorcycle. Siding with one costs the other. A second spot costs face.",
     left: {
       label: "Give the spot to {soldier.first}.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -31,7 +31,7 @@ Game.pack("mafia").cards([
     speaker: "mouth",
     slots: { mouth: { person: "wiseguy" }, rival: { pool: "rival.crew" } },
     background: "bg.bar",
-    text: "{mouth}, from {rival}, said something about your mother at a christening, in front of forty people. You didn't hear it. Thirty-nine people have since told you exactly what it was.",
+    text: "{mouth}, from {rival}, insulted your mother at a christening in front of forty people. Handling it yourself [[brings heat|draws heat|brings the police]]. Taking it upstairs [[looks weak|looks soft|reads as weak]].",
     left: {
       label: "Handle it yourself.",
       meters: { respect: "+m", heat: "+s" },
@@ -52,7 +52,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" }, kid: { person: "kid" } },
     background: "bg.street",
-    text: "{rival|cap} has put {kid} on your corner with a stack of numbers slips, as if the corner had always been theirs. He's about sixteen and very nervous. He has been told to stay.",
+    text: "{rival|cap} has put {kid}, about sixteen and nervous, on your corner with numbers slips. Making him the message [[brings heat|draws heat|brings the police]]. Sending him home [[looks soft|looks weak|reads as soft]].",
     left: {
       label: "Make him the message.",
       meters: { respect: "+m", heat: "+m" },
@@ -72,7 +72,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" } },
     speaker: "narrator",
     background: "bg.church",
-    text: "At a captain's [[wedding|daughter's wedding|son's wedding]] you've been seated next to the kitchen door, behind a pillar, with the bride's cousins from [[Ohio|Scranton|Delaware]], [[by the band|by the coats|near the cake]]. [[Two soldiers|Two kids|Three soldiers]] who joined after you are at the second table.",
+    text: "At a captain's [[wedding|daughter's wedding|son's wedding]] you're seated by the kitchen door, behind a pillar, while [[two soldiers|two kids|three soldiers]] who joined after you sit up front. Moving costs the host. Staying [[costs face|costs you face|costs some face]].",
     left: {
       label: "Smile and eat.",
       meters: { respect: "-s", loyalty: "+s" },
@@ -92,7 +92,7 @@ Game.pack("mafia").cards([
     speaker: "driver",
     slots: { driver: { person: "wiseguy" } },
     background: "bg.yard",
-    text: "{driver} and a soldier from across the bridge both claim the same laundry route: forty restaurants, every tablecloth. Both trucks showed up at the first stop this morning. Both drivers are still there.",
+    text: "{driver} and a soldier from across the bridge both claim the same laundry route, forty restaurants. Both trucks are at the first stop. Keeping it all [[brings heat|draws heat|brings the police]]. Splitting it [[costs money and face|costs cash and face|costs money and pride]].",
     left: {
       label: "Keep the whole route.",
       meters: { cash: "+m", heat: "+s" },
@@ -112,7 +112,7 @@ Game.pack("mafia").cards([
     speaker: "debtor",
     slots: { debtor: { person: "townsman" }, rival: { pool: "rival.crew" } },
     background: "bg.booth",
-    text: "{debtor} owes your crew, and also owes {rival}, and has enough to pay one of them. Both collectors arrive at his kitchen door at the same time. He offers everyone coffee.",
+    text: "{debtor} owes your crew and {rival}, can pay one, and both collectors are at his door. Getting paid first [[brings heat|draws heat|brings the police]]. Letting them collect [[costs money|costs cash|costs you money]].",
     left: {
       label: "Let the other crew collect.",
       meters: { cash: "-m", respect: "-s" },
@@ -132,7 +132,7 @@ Game.pack("mafia").cards([
     speaker: "borrower",
     slots: { borrower: { person: "wiseguy" } },
     background: "bg.yard",
-    text: "{borrower} borrowed your car for one night and brought it back with a dent, a smell, and a parking ticket from a town you've never been to. He says it was like that when he got it.",
+    text: "{borrower} brought your car back with a dent, a smell, and a ticket from out of town, and says it was like that. A bill [[costs his goodwill|loses his goodwill|sours him on you]]. [[Letting it go|Letting it slide|Letting it pass]] [[costs money|costs cash|costs you money]].",
     left: {
       label: "Send him the bill.",
       meters: { respect: "+s", loyalty: "-s" },
@@ -154,7 +154,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.booth",
-    text: "A sit-down with {rival} over a [[jukebox|pinball|cigarette machine|vending]] route. Their man has brought a lawyer, which isn't done. Your soldiers are looking at the lawyer. The lawyer is looking at the door.",
+    text: "A sit-down with {rival} over a [[jukebox|pinball|cigarette machine|vending]] route. Their man has brought a lawyer, which isn't done. Your soldiers are looking at the lawyer. Dealing with a lawyer brings heat. Sending him out costs the deal.",
     left: {
       label: "Negotiate with the lawyer.",
       meters: { cash: "+m", heat: "+s" },
@@ -174,7 +174,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" }, other: { person: "wiseguy" } },
     background: "bg.linen",
-    text: "{capo} and {other} have hated each other for decades. Now their crews are fighting over a bakery. Both want you to rule, and both are sure you'll rule for them.",
+    text: "{capo} and {other} have hated each other for decades, and now their crews fight over a bakery. Both want you to rule. Picking one costs the other. Taking it yourself costs both.",
     left: {
       label: "Give it to the stronger crew.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -194,7 +194,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { business: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
-    text: "The union is picketing {business}, which pays your crew. The owner wants the picket line gone. The union pays your crew too, more. Both of them have reminded you of that this morning.",
+    text: "The union is picketing {business}, which pays your crew. The owner wants the picket line gone. The union pays your crew too, more. Brokering [[costs money|costs cash|costs you money]]. Siding with the union costs the shop.",
     left: {
       label: "Broker a deal.",
       meters: { cash: "-s", respect: "+s" },
@@ -213,7 +213,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "capo", max: "underboss" } },
     speaker: "narrator",
     background: "bg.office",
-    text: "The city redrew the [[precinct lines|ward lines|precinct and ward lines]], and nobody told the families. Now three blocks of [[Kiln Street|Pell Street|Halyard Street]] are in two precincts, two wards, and two families' territory, depending on which map you believe.",
+    text: "The city redrew the [[precinct lines|ward lines]], and nobody told the families. Now three blocks of [[Kiln Street|Pell Street|Halyard Street]] are in two precincts, two wards, and two families' territory. Claiming all three [[brings heat|draws heat|brings the police]]. Splitting them [[costs money and face|costs cash and face|costs money and pride]].",
     left: {
       label: "Claim all three.",
       meters: { cash: "+s", heat: "+s" },
@@ -233,7 +233,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{soldier} went to collect a debt and went to the wrong house. The man who lived there is a retired fireman with a lot of friends. The fireman's friends would like to have a word with your crew.",
+    text: "{soldier} went to collect a debt at the wrong house: a retired fireman with a lot of friends, who would like a word with your crew. Apologizing [[costs face|costs you face|costs some face]] and money. Standing by your man [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Apologize in person.",
       meters: { respect: "-m", cash: "-s" },
@@ -253,7 +253,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{kid}, a nephew of a boss upstate, is in town for the summer and has been collecting from your shops, in your name, without asking. He thinks it's funny. His uncle, upstate, also thinks it's funny.",
+    text: "{kid}, an upstate boss's nephew, is collecting from your shops in your name for fun, and his uncle thinks it's funny too. Calling the uncle [[costs face|costs you face|costs some face]]. Roughing the kid up risks the uncle.",
     left: {
       label: "Call his uncle.",
       meters: { respect: "-s", cash: "-s" },
@@ -275,7 +275,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "table",
     background: "bg.booth",
-    text: "Two families have been at war over the airport cargo for six months, and the Table is tired of reading about it. They want you to settle it. Whatever you decide, one family will hate you for a generation.",
+    text: "Two families have fought six months over the airport cargo, and the Table wants you to settle it. Taking the cargo yourself is rich, and both families remember. Dividing it is fair, and costs you the friends who wanted it whole.",
     left: {
       label: "Take the cargo yourself.",
       meters: { cash: "+l", heat: "+s" },
@@ -295,7 +295,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { old: { person: "wiseguy" }, other: { person: "wiseguy" } },
     background: "bg.church",
-    text: "{old} and {other} haven't spoken in forty years, over a girl who married someone else. Both are dying on the same hospital floor. Each wants the other to go first.",
+    text: "{old} and {other}, enemies for forty years over a girl, are dying on the same hospital floor. Making peace between them [[costs money|costs cash|costs you money]] and a day. Staying out costs respect.",
     left: {
       label: "Make them make peace.",
       meters: { respect: "+s", cash: "-s" },
@@ -315,7 +315,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { dead: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{dead}, an old captain, died with no will and three businesses. His widow, his brother, and his girlfriend all want them. All three have come to you, separately, with flowers and a lawyer.",
+    text: "{dead}, an old captain, died with no will and three businesses. His widow, his brother, and his girlfriend all want them. Giving it to the widow costs the family its cut. Taking a third [[costs goodwill|costs you goodwill|loses goodwill]].",
     left: {
       label: "Give it to the widow.",
       meters: { respect: "+s", cash: "-s" },

@@ -16,7 +16,7 @@ Game.pack("velden").cards([
     text: "The film you gave {src} comes back through the drop with a second roll nobody asked for. The second roll is of you. Destroying it costs you the first roll too. Keeping both means asking who took the pictures.",
     left: {
       label: "Burn both rolls.",
-      meters: { assets: "-m", suspicion: "-m" },
+      meters: { assets: "-s", suspicion: "-m" },
       result: "Both rolls go in the stove. {src.first} never mentions the second one, which is how you know {src.he} saw it."
     },
     right: {

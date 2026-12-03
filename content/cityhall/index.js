@@ -1,13 +1,13 @@
 // The City Hall pack's files, in load order. Adding a content file means adding it here and nowhere else.
 Game.pack("cityhall").files([
   "pack.js",
-  "art.js",
+  "art.js", "alt.js",
   "sound.js",
   "flavor.js",
   "pools.js",
   "cast.js",
   "origins.js",
-  "endings.js",
+  "endings.js", "commendations.js",
   "twists.js",
   "cards/intro.js",
   "cards/core-street.js",

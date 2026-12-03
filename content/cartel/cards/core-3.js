@@ -9,7 +9,7 @@ Game.pack("cartel").cards([
     when: { rank: { max: "runner" } },
     speaker: "narrator",
     background: "bg.cantina",
-    text: "The whole cantina has money on [[Sunday's final|the derby|the state cup]]. {tavo} says the referee has been [[spoken to|paid|visited]], and you could [[double|triple|nearly double]] your month on the right side. Your friends are all betting on the other side.",
+    text: "The whole cantina has money on [[Sunday's final|the derby|the state cup]]. {tavo} says the referee has been [[spoken to|paid|visited]]. Betting the fixed side costs your friends' loyalty. Betting with them costs a month's product.",
     left: {
       label: "Bet on the right side.",
       meters: { product: "+m", loyalty: "-s" },
@@ -48,7 +48,7 @@ Game.pack("cartel").cards([
     when: { rank: { max: "runner" } },
     speaker: "tavo",
     background: "bg.street",
-    text: "{tavo} offers you a motorcycle for runs, [[red|black|very loud]], almost new, from a [[runner who quit|man who left town|boy who no longer needs it]]. He doesn't say why it's free. He does say it's fast.",
+    text: "{tavo} offers you a [[red|black|very loud]] motorcycle, almost new, from a [[runner who quit|man who left town|boy who no longer needs it]]. It's fast. It's also known, and [[draws heat|brings heat|draws attention]]. Pedaling on [[costs product|costs you product|costs some product]].",
     left: {
       label: "Take the motorcycle.",
       meters: { product: "+m", heat: "+s" },
@@ -68,7 +68,7 @@ Game.pack("cartel").cards([
     speaker: "neighbor",
     slots: { neighbor: { person: "townie" } },
     background: "bg.street",
-    text: "{neighbor}, who lives next to the stash house, has started [[sweeping the porch at night|watering a dead plant|sitting outside with a radio]]. {neighbor.he|cap} watches every car. {neighbor.he|cap} says good evening to you [[every time|very politely|by name]].",
+    text: "{neighbor}, next to the stash house, has started [[sweeping the porch at night|watering a dead plant|sitting outside with a radio]], watching every car. Being friendly [[draws heat|brings heat|draws attention]]. Reporting {neighbor.him} [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Be friendly with the neighbor.",
       meters: { heat: "+s", loyalty: "+s" },
@@ -87,7 +87,7 @@ Game.pack("cartel").cards([
     when: { rank: { max: "runner" } },
     speaker: "narrator",
     background: "bg.office",
-    text: "The Company's scale is broken, and the only good one in town is in the [[high school|secondary school|technical school]] chemistry lab. The teacher leaves the window [[unlocked|open|half open]] on [[Fridays|weekends|hot nights]].",
+    text: "The Company's scale is broken. The only good one is in the [[high school|technical school]] chemistry lab, window [[unlocked|open|half open]] on [[Fridays|weekends|hot nights]]. Borrowing it [[draws heat|brings heat|draws attention]]. Waiting [[costs product|costs you product|costs some product]].",
     left: {
       label: "Sneak in and borrow the scale.",
       meters: { product: "+s", heat: "+s" },
@@ -106,7 +106,7 @@ Game.pack("cartel").cards([
     when: { rank: { max: "runner" } },
     speaker: "narrator",
     background: "bg.church",
-    text: "The hurricane is [[a day out|coming tonight|already at sea]], and the church is the shelter. You're on duty with the stash, [[two streets|four blocks|a short run]] from the church. Your mother is already inside.",
+    text: "The hurricane is [[a day out|coming tonight|already at sea]]. Your mother is in the church shelter, [[two streets|four blocks|a short run]] from the stash you guard. Staying [[draws heat|brings heat|draws attention]]. Leaving [[costs loyalty|costs you loyalty|costs some loyalty]], maybe the stash.",
     left: {
       label: "Stay with the stash.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -126,7 +126,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { tailor_shop: { pool: "business" } },
     background: "bg.street",
-    text: "You need a suit for [[a funeral|a christening|a wedding]], and you've never owned one. The man at {tailor_shop} has a [[gray one|blue one|black one]] in your size. {tavo} wears a white one, and everybody on the coast knows what a white suit means.",
+    text: "You need a suit for [[a funeral|a christening|a wedding]], and the man at {tailor_shop} has a [[gray one|blue one|black one]] in your size, for a little product. {tavo} wears white, and the coast knows what that means. White [[draws heat|brings heat|draws the heat]], and {tavo}'s eye.",
     left: {
       label: "Buy the plain one.",
       meters: { product: "-s", fear: "-s", heat: "-s" },
@@ -145,7 +145,7 @@ Game.pack("cartel").cards([
     when: { rank: { max: "runner" } },
     speaker: "narrator",
     background: "bg.ranch",
-    text: "{evaristo}'s [[old dog|favorite dog|guard dog]] has followed you home from the ranch, [[twice|three times|in the rain]]. Your men think it's a sign. {evaristo} has noticed it's missing.",
+    text: "{evaristo}'s [[old dog|favorite dog|guard dog]] has followed you home from the ranch [[twice|three times|in the rain]], and he has noticed. Keeping it a night [[costs loyalty|costs you loyalty|costs some loyalty]] upstairs. Walking it back [[costs product|costs you product|costs some product]].",
     left: {
       label: "Keep the dog for the night.",
       meters: { fear: "+s", loyalty: "-s", product: "+s" },
@@ -167,7 +167,7 @@ Game.pack("cartel").cards([
     speaker: "mechanic",
     slots: { mechanic: { person: "townie" } },
     background: "bg.road",
-    text: "{mechanic} keeps your trucks running and has [[never sent a bill|sent a bill for a year|sent one bill, for everything]]. Now {mechanic.he} wants [[a share|a truck of {mechanic.his} own|{mechanic.his} son on the payroll]].",
+    text: "{mechanic} keeps your trucks running and [[never sent a bill|sent one bill, for everything]]. Now {mechanic.he} wants [[a share|{mechanic.his} son on the payroll]]. A share [[draws heat|brings heat|draws attention]]. Paying cash [[costs product|costs you product|costs some product]].",
     left: {
       label: "Agree to {mechanic.his} terms.",
       meters: { product: "-s", heat: "+s", loyalty: "+s" },
@@ -187,7 +187,7 @@ Game.pack("cartel").cards([
     speaker: "driver",
     slots: { driver: { person: "townie" } },
     background: "bg.road",
-    text: "{driver} drives the [[clinic's|Red Cross|hospital's]] ambulance and has offered to carry a load north, lights on. Nobody stops an ambulance. {driver.he|cap} has [[four kids|a sick wife|a debt]].",
+    text: "{driver} drives the [[clinic's|Red Cross|hospital's]] ambulance and offers to carry a load north, lights on. {driver.he|cap} has [[four kids|a sick wife|a debt]]. Using it [[draws heat|brings heat|draws attention]]. Refusing [[costs product|costs you product|costs some product]] and loyalty.",
     left: {
       label: "Use the ambulance once.",
       meters: { product: "+m", heat: "+s" },
@@ -207,7 +207,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { village: { pool: "village" } },
     background: "bg.ranch",
-    text: "The farmers of the ejido at {village} own the land the Company needs for [[a strip|a warehouse|a road]]. They have voted [[not to sell|to think about it|to ask for more]]. Their president is [[an old man|a schoolteacher|a woman who doesn't scare]].",
+    text: "The ejido at {village} owns land the Company needs for [[a strip|a warehouse|a road]], and its president is [[an old man|a schoolteacher|a woman who doesn't scare]]. Paying [[costs product|costs you product|costs some product]]. Leaning on them [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Pay what they ask.",
       meters: { product: "-m", loyalty: "+s", heat: "-s" },
@@ -226,7 +226,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant", max: "plaza_boss" } },
     speaker: "anselmo",
     background: "bg.church",
-    text: "{anselmo}'s nephew has [[dropped out|been expelled|graduated, barely]] and is hanging around with the wrong people. {anselmo} would rather he hung around with you. He hates himself for asking.",
+    text: "{anselmo}'s nephew has [[dropped out|been expelled|graduated, barely]] and is running with the wrong people. {anselmo} would rather he ran with you, and hates himself for asking. Honest work costs a favor. Taking him on [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Find him honest work.",
       meters: { product: "-s", fear: "-s", heat: "-s" },
@@ -247,7 +247,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant", max: "plaza_boss" } },
     speaker: "narrator",
     background: "bg.cantina",
-    text: "[[Six|Eight|A dozen]] soldiers on leave are drinking in your men's cantina, and one of them has [[taken a man's chair|insulted the singer|knocked over a table]]. Your men are looking at you. So are the soldiers.",
+    text: "[[Six|Eight|A dozen]] soldiers on leave are in your men's cantina, and one has [[taken a man's chair|insulted the singer|knocked over a table]]. A round [[costs face|costs you face|costs some face]]. Closing the bar [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Buy the soldiers a round.",
       meters: { product: "-s", fear: "-m", heat: "-s" },
@@ -267,7 +267,7 @@ Game.pack("cartel").cards([
     speaker: "owner",
     slots: { owner: { person: "townie" } },
     background: "bg.street",
-    text: "{owner} owns the [[old|only|pink]] hotel on the malecón, and it's [[empty|failing|for sale]]. {owner.he|cap} says the Company could own it, and fill it with guests who never check in.",
+    text: "{owner} owns the [[old|only|pink]] hotel on the malecón, and it's [[empty|failing|for sale]]. {owner.he|cap} says the Company could fill it with guests who never check in. Buying it [[draws heat|brings heat|draws the heat]] from the tax office. A loan [[costs product|costs you product|costs some product]].",
     left: {
       label: "Lend {owner.him} money instead.",
       meters: { product: "-s", heat: "-s" },
@@ -287,7 +287,7 @@ Game.pack("cartel").cards([
     speaker: "rancher",
     slots: { rancher: { person: "townie" } },
     background: "bg.ranch",
-    text: "{rancher} has a [[long, flat|very long|perfectly flat]] field behind {rancher.his} cattle and would like to rent it to someone with a plane. The Tailor's people have [[asked already|made an offer|been to see it]].",
+    text: "{rancher} has a [[long, flat|very long|perfectly flat]] field behind {rancher.his} cattle and would rent it to someone with a plane. The Tailor's people have [[asked already|made an offer|been to see it]]. Outbidding them [[draws heat|brings heat|draws the heat]]. Letting them have it [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Outbid the Tailor.",
       meters: { product: "+s", heat: "+s", fear: "+s" },
@@ -306,7 +306,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant" } },
     speaker: "narrator",
     background: "bg.radio",
-    text: "The DJ on the [[afternoon|late night|Saturday]] show has started dedicating songs [[to the Tailor|to “the man from La Salina”|to the coast's new owners]]. The whole coast listens to that show.",
+    text: "The [[afternoon|late night|Saturday]] DJ dedicates songs [[to the Tailor|to “the man from La Salina”|to the coast's new owners]], and the whole coast listens. Leaning on him [[draws heat|brings heat|draws attention]]. A request of your own [[costs product|costs you product|costs some product]].",
     left: {
       label: "Lean on the DJ.",
       meters: { fear: "+m", heat: "+s", product: "+s" },
@@ -326,7 +326,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { village: { pool: "village" } },
     background: "bg.road",
-    text: "A bus went off the road outside {village} [[last night|in the rain|on the curve]]. [[Six|Nine|Four]] people dead, [[twenty|a dozen|thirty]] in the clinic. The clinic is out of blood, and out of beds.",
+    text: "A bus went off the road outside {village} [[last night|in the rain|on the curve]]. [[Six|Nine|Four]] dead, the clinic out of blood and beds. Your men in line [[draws heat|brings heat|draws attention]]. Money [[costs product|costs you product|costs some product]].",
     left: {
       label: "Send your men to give blood.",
       meters: { loyalty: "+m", heat: "+s", product: "+s" },
@@ -367,7 +367,7 @@ Game.pack("cartel").cards([
     speaker: "lawyer",
     slots: { lawyer: { person: "american" } },
     background: "bg.office",
-    text: "{lawyer}, a lawyer from up north, flies down to offer [[advice|a retainer|a plan]] for the day you're extradited. {lawyer.he|cap} says “when,” not “if.” {lawyer.he|cap} charges by the hour, in [[dollars|cash|advance]].",
+    text: "{lawyer}, a lawyer from up north, flies down to plan for the day you're extradited. {lawyer.he|cap} says “when,” not “if,” and bills in [[dollars|cash|advance]]. Hiring [[costs product|costs you product|costs some product]]. Declining leaves you exposed to heat.",
     left: {
       label: "Hire {lawyer.him}.",
       meters: { product: "-m", heat: "-s" },
@@ -386,7 +386,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "plaza_boss" } },
     speaker: "ines",
     background: "bg.office",
-    text: "{ines} has found a bank [[in the islands|on a very small island|in a country with a flag you've never seen]] that asks no questions. The banker wants to meet you [[in person|on his yacht|for lunch]], once.",
+    text: "{ines} found a bank [[in the islands|on a very small island]] that asks no questions. The banker wants you [[in person|on his yacht|for lunch]]. Going [[draws heat|brings heat|draws attention]]. Sending {ines} costs her loyalty.",
     left: {
       label: "Send Ines.",
       meters: { product: "+s", loyalty: "-s", heat: "-s" },
@@ -405,7 +405,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "plaza_boss" } },
     speaker: "narrator",
     background: "bg.church",
-    text: "The cathedral in the state capital needs a new roof, and the bishop is [[raising money|asking everyone|holding a dinner]]. The other donors are [[ranchers|bankers|a beer company]]. Your name would look strange on the plaque.",
+    text: "The cathedral in the state capital needs a new roof, and the bishop is [[raising money|asking everyone|holding a dinner]]. The other donors are [[ranchers|bankers|a beer company]]. Giving quietly [[costs product|costs you product|costs some product]]. Your name in brass [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Give without your name.",
       meters: { product: "-s", loyalty: "+s", heat: "-s" },
@@ -425,7 +425,7 @@ Game.pack("cartel").cards([
     speaker: "man",
     slots: { man: { person: "gunman" } },
     background: "bg.ranch",
-    text: "Everyone says {man} will sit in your chair one day. {man.he|cap} is [[young|good|careful]], and [[patient|loyal|popular]], and has started arriving at meetings [[a little early|before you|with {man.his} own men]].",
+    text: "Everyone says {man} will sit in your chair. {man.he|cap} is [[young|good|careful]] and arrives at meetings [[a little early|before you|with {man.his} own men]]. Naming {man.him} heir [[costs fear|costs you fear|costs some fear]]. Exile [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Name {man.him} your heir.",
       meters: { loyalty: "+m", fear: "-m" },
@@ -463,7 +463,7 @@ Game.pack("cartel").cards([
     when: { rank: "patron", cast: { tailor: { status: "active" } } },
     speaker: "narrator",
     background: "bg.church",
-    text: "The oldest families on the coast, the ones who were moving [[liquor|cattle|cigarettes]] before anyone moved product, want to host a peace between you and the Tailor [[at a christening|at a funeral|at a cockfight]].",
+    text: "The oldest coast families, who moved [[liquor|cattle|cigarettes]] before product, offer a peace with the Tailor [[at a christening|at a funeral|at a cockfight]]. Going [[costs fear|costs you fear|costs some fear]]. Skipping it costs their loyalty.",
     left: {
       label: "Skip the peace talk.",
       meters: { fear: "+m", loyalty: "-s" },
@@ -483,7 +483,7 @@ Game.pack("cartel").cards([
     tags: ["home", "rituals"],
     speaker: "narrator",
     background: "bg.street",
-    text: "An old woman at the market sells you a [[prayer card|saint's medal|lottery ticket]] and says she'll pray for you, [[every night|every Sunday|until you stop]]. She says it as if she has seen how it ends, loud enough for the whole market to hear.",
+    text: "An old woman at the market sells you a [[prayer card|saint's medal|lottery ticket]] and says she'll pray for you, as if she's seen how it ends, loudly. Asking [[costs fear|costs you fear|costs some fear]]. Walking on [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Ask her what she saw.",
       meters: { fear: "-s", loyalty: "+s", heat: "-s" },
@@ -502,7 +502,7 @@ Game.pack("cartel").cards([
     speaker: "classmate",
     slots: { classmate: { person: "townie" } },
     background: "bg.street",
-    text: "{classmate}, who sat next to you in [[the fourth grade|catechism|secondary school]], is a [[nurse|bus driver|schoolteacher]] now, with three kids. {classmate.he|cap} stops you in the street to say hello. Anyone you're friendly with becomes someone your enemies can reach.",
+    text: "{classmate}, from [[the fourth grade|catechism|secondary school]], is a [[nurse|bus driver|schoolteacher]] now, and stops you to say hello. Warmth gives enemies someone to reach and [[costs fear|costs you fear|costs some fear]]. Brief [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Be polite and brief.",
       meters: { fear: "+s", loyalty: "-s" },
@@ -520,7 +520,7 @@ Game.pack("cartel").cards([
     tags: ["home"],
     speaker: "narrator",
     background: "bg.night",
-    text: "You've been waking at [[four|three|four-fifteen]] every morning for [[a month|weeks|a season]], heart pounding, listening for [[trucks|boots|the dogs]]. The doctor offers pills. {marisol} offers to sleep with the light on.",
+    text: "You've woken at [[four|three|four-fifteen]] for [[a month|weeks|a season]], listening for [[trucks|boots|the dogs]]. The pills mean missed calls and cost fear. Working through [[costs loyalty|costs you loyalty|costs some loyalty]] at home.",
     when: { cast: { marisol: { status: "active" } } },
     left: {
       label: "Take the pills.",

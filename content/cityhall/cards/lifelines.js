@@ -12,7 +12,7 @@ Game.pack("cityhall").cards([
     when: { cast: { lindqvist: { status: "active", bond: { min: 2 } } } },
     speaker: "lindqvist",
     background: "bg.court",
-    text: "The grand jury meets Monday. {lindqvist} has been up all night and has found [[a warrant signed on the wrong date|a witness with a prior|an agent who talked to a reporter]]. He thinks it is enough. He bills by the hour.",
+    text: "The grand jury sits Monday. {lindqvist} found [[a misdated warrant|a witness with a prior|an agent who talked]], and bills hourly. The motion costs a fortune. A small plea [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Pay for the motion.",
       meters: { scandal: "-l", chest: "-xl" },
@@ -32,7 +32,7 @@ Game.pack("cityhall").cards([
     when: { cast: { ada: { status: "active", bond: { min: 2 } } } },
     speaker: "ada",
     background: "bg.office",
-    text: "The war chest is empty and the filing deadline is Friday. {ada} has found [[an unspent printing fund|a line for civic events|a consultant's contract nobody uses]]. It could pay for a mailing, she says, if nobody asks what a mailing is.",
+    text: "The war chest is empty and the filing deadline is Friday. {ada} has found [[an unspent printing fund|a line for civic events|a consultant's contract nobody uses]] that could pay for a mailing. Moving it risks scandal. A Club loan costs Club favor.",
     left: {
       label: "Let her move it.",
       meters: { chest: "+l", scandal: "+m" },
@@ -53,7 +53,7 @@ Game.pack("cityhall").cards([
     when: { cast: { kowal: { status: "active", bond: { min: 2 } } } },
     speaker: "kowal",
     background: "bg.precinct",
-    text: "The polls say you are finished. Then {kowal} stands up at the ward meeting, ninety years old, and says you kept your promise about the streetlight. She would like to know who else in this room ever kept one.",
+    text: "The polls say you are finished. Then {kowal}, ninety years old, stands up at the ward meeting and says you kept your promise about the streetlight. Letting her carry it costs Club favor. Standing beside her costs money in new promises.",
     left: {
       label: "Let her speak for you.",
       meters: { approval: "+l", party: "-m" },
@@ -74,7 +74,7 @@ Game.pack("cityhall").cards([
     when: { cast: { teddy: { status: "active", bond: { min: 2 } } } },
     speaker: "teddy",
     background: "bg.club",
-    text: "The Club has crossed you off the slate. {teddy} goes upstairs at the bakery and does not come down for two hours. When he does, he says you are back on, and you owe him the whole Ninth Ward, every election, forever.",
+    text: "The Club crossed you off the slate. {teddy} spends two hours upstairs and returns: you're back, and owe him the Ninth Ward forever. The ward [[costs votes|costs you votes|costs some votes]]. Paying the Club costs a fortune.",
     left: {
       label: "Give him the ward.",
       meters: { party: "+l", approval: "-m" },

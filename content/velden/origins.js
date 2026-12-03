@@ -83,5 +83,49 @@ Game.pack("velden").origins([
     intro: ["intro_defector_1", "intro_defector_2"],
     ends: { trust: { min: "sent_back" } },
     endings: ["sent_back", "both_sides"]
+  },
+  {
+    id: "illegal",
+    title: "The Illegal",
+    blurb: "For ten years you lived in East Velden under a name the Service made up, with a job, a flat, and neighbors who liked you. You are home now, and forty-one, and you still answer to the other name first.",
+    weight: 10,
+    art: "origin.illegal",
+    player: { age: 41, pronoun: "any" },
+    unlock: { when: { ending: ["blown"], rank: { min: "head_of_section" } }, hint: "Someone senior was caught at a checkpoint. Someone else came home." },
+    start: {
+      rank: "head_of_section",
+      meters: { suspicion: 50, assets: 40, reputation: 55, trust: 45 },
+      cast: {
+        vos:      { bond: 1, line: "Ran you for ten years by post" },
+        ashgrove: { bond: -1, line: "Wonders who came home" },
+        reinholt: { bond: 0, line: "Lived three streets from your old flat" },
+        home:     { status: "absent" }
+      }
+    },
+    intro: ["intro_illegal_1", "intro_illegal_2"],
+    ends: { reputation: { max: "no_such_person" } },
+    endings: ["no_such_person", "gone_back_under"]
+  },
+  {
+    id: "correspondent",
+    title: "The Correspondent",
+    blurb: "You write about Velden for a newspaper in the capital, which lets you go anywhere and ask anything. The Service noticed. You are thirty-eight, on half a salary from each, and both want the better story.",
+    weight: 10,
+    art: "origin.correspondent",
+    player: { age: 38, pronoun: "any" },
+    unlock: { when: { rank: { min: "station_chief" } }, hint: "Somebody ran Velden. Somebody else wrote about it." },
+    start: {
+      rank: "clerk",
+      meters: { suspicion: 40, assets: 45, reputation: 50, trust: 45 },
+      cast: {
+        vos:      { bond: 0, line: "Reads your column before your editor does" },
+        lotte:    { bond: 1, line: "Your rival, and the only one who buys you a drink" },
+        kovac:    { bond: 0, line: "Gives you quotes, and keeps a list of your questions" },
+        home:     { status: "active", line: "Reads everything you write, twice" }
+      }
+    },
+    intro: ["intro_correspondent_1", "intro_correspondent_2"],
+    ends: { suspicion: { max: "expelled" } },
+    endings: ["expelled", "the_byline"]
   }
 ]);

@@ -14,7 +14,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.diner",
-    text: "People keep finding you at the diner: a [[nurse|crossing guard|librarian]] from the Seventh, a shop teacher from the Twelfth, a retired fire captain from the [[Twentieth|Thirty-first|Forty-fourth]]. They all want to do what you did. They all want you to show them how.",
+    text: "At the diner, a [[nurse|crossing guard|librarian]], a shop teacher, and a fire captain from the [[Twentieth|Thirty-first|Forty-fourth]] want to do what you did. Teaching them [[costs Club favor|costs you Club favor|costs Club goodwill]]. Telling them to wait [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Teach them how you won.",
       meters: { approval: "+m", party: "-m" },
@@ -37,7 +37,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "club",
     background: "bg.club",
-    text: "The shop teacher calls first. The Club has offered him a job at the [[water department|sanitation board|park district]], at [[twice|three times|half again]] his salary, if he does not file. Then the fire captain calls. Then the nurse. They want to know what you think they should do.",
+    text: "The Club offers your recruits [[water department|sanitation board|park district]] jobs at [[twice|three times|half again]] their pay if they don't file. They call you. Refusing [[costs Club favor|costs you Club favor|costs Club goodwill]]. Taking the jobs [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Ask them to turn it down.",
       meters: { approval: "+m", party: "-m" },
@@ -84,7 +84,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "gloria",
     background: "bg.chamber",
-    text: "{gloria} has found three votes for the ethics bill, and needs one more. The fourth is {pol}, who will vote yes if you vote for {pol.his} parking garage. The garage is a terrible idea. The bill is a very good one.",
+    text: "{gloria} has three votes for ethics and needs {pol}, who wants your vote for {pol.his} terrible parking garage. The garage [[risks scandal|invites scandal|risks a scandal]]. A clean death [[costs votes|costs you votes|costs some votes]].",
     slots: { pol: { person: "pol" } },
     left: {
       label: "Vote for the garage.",
@@ -108,7 +108,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.office",
-    text: "You promised during the campaign to post your office's books on the door every month. It has been a year. The books show a [[catering bill|car service|florist]] that a supporter paid for and that you forgot about.",
+    text: "You promised monthly books on your door. A year on, they show a [[catering bill|car service|florist]] a supporter paid. Waiting [[costs votes|costs you votes|costs some votes]]. Posting them [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Post them next month.",
       meters: { scandal: "-s", approval: "-m" },
@@ -129,7 +129,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "teddy",
     background: "bg.street",
-    text: "{teddy} stops you on the City Hall steps. His ward needs a [[stop sign|crosswalk|speed bump]], a small thing, and the traffic committee will not move without the Fourth Ward's vote. He says he would remember it. He says it like a man who does.",
+    text: "{teddy} stops you on the City Hall steps. His ward needs a [[stop sign|crosswalk|speed bump]], and the traffic committee needs the Fourth Ward's vote. Giving it quietly costs votes at home. Making him ask in public costs his favor.",
     left: {
       label: "Give him the vote.",
       meters: { party: "+m", approval: "-s" },

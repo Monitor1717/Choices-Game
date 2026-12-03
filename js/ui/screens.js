@@ -73,6 +73,8 @@
     // Four games or more make a compact list (DESIGN.md 14.23): one line a
     // game, the pitch only under the one in play, so New stays in reach.
     dom.byId("pack-list").classList.toggle("is-compact", packs.length >= COMPACT_PICKER);
+    // Five or more go two to a row on a short screen (DESIGN.md 14.28).
+    dom.byId("pack-list").classList.toggle("is-many", packs.length >= COMPACT_PICKER + 1);
     dom.swap(dom.byId("pack-list"), packs.map(function (p) {
       const button = dom.el("button", {
         class: "pack-choice", type: "button", "data-pack": p.id,
@@ -107,6 +109,8 @@
     const head = options.gameTitle || options.packTitle || (appName && appName.getAttribute("content")) || "";
     const sub = options.gameTitle && options.packTitle && options.packTitle !== options.gameTitle ? options.packTitle : "";
     dom.setText(dom.byId("game-title"), head);
+    // Its longest line in letters, so the heading can fit it on one (screens.css).
+    dom.byId("game-title").style.setProperty("--title-ch", String(Math.max(1, String(head).length)));
     dom.setText(dom.byId("game-pack"), sub);
     dom.show(dom.byId("game-pack"), !!sub);
     packPicker(options.packs || [], options.onPick);
@@ -206,6 +210,7 @@
     dom.setText(dom.byId("origin-before"), before);
     dom.show(dom.byId("origin-before"), !!before);
     UI.art.portrait(dom.byId("origin-art"), o.art || null);
+    UI.art.describe(dom.byId("origin-art"), o.art || null);
     dom.setText(dom.byId("origin-title"), o.title || "");
     originName(view, "");
     if (!originMeters) originMeters = UI.meters.create(dom.byId("origin-meters"));
@@ -296,6 +301,18 @@
     highestRank: function (r) { return t("ui.record.highestRank", { rank: r.highestRank ? r.highestRank.title : "" }); }
   };
 
+  /**
+   * A season named inside a sentence ("hasta el verano"): the table's
+   * ui.season.inLine.<id>, found from the engine's name in either the language
+   * in play or English; any other name is used as it comes.
+   */
+  const SEASON_IDS = ["spring", "summer", "autumn", "winter"];
+  const SEASON_EN = ["Spring", "Summer", "Autumn", "Winter"];
+  function seasonInLine(name) {
+    const i = SEASON_IDS.findIndex(function (id, n) { return name === t("engine.season." + id) || name === SEASON_EN[n]; });
+    return i < 0 ? name : t("ui.season.inLine." + SEASON_IDS[i]);
+  }
+
   /** "The Bake Sale: “Buy the whole table.”": the card and the choice that ended it. */
   function causeOf(cause) {
     return cause.choice ? t("ui.ending.cardChoice", { card: cause.card, choice: cause.choice }) : cause.card;
@@ -314,6 +331,7 @@
     const cal = view.calendar || {};
 
     UI.art.endingIcon(dom.byId("ending-icon"), e.art || null, e.type);
+    UI.art.describe(dom.byId("ending-icon"), e.art || null);
     dom.byId("screen-ending").setAttribute("data-type", e.type || "");
     dom.setText(dom.byId("ending-type"), e.type ? typeOne(e.type) : t("ui.ending.theEnd"));
     dom.setText(dom.byId("ending-title"), e.title || "");
@@ -335,7 +353,7 @@
     if (view.origin) summary = summary.concat(row(t("ui.ending.origin"), view.origin.title));
     if (view.rank) summary = summary.concat(row(t("ui.ending.rank"), view.rank.title));
     summary = summary.concat(row(t("ui.ending.lasted"),
-      plural(view.turn, words.turn) + (cal.season ? t("ui.ending.lastedTo", { season: cal.season, year: cal.year }) : "") +
+      plural(view.turn, words.turn) + (cal.season ? t("ui.ending.lastedTo", { season: seasonInLine(cal.season), year: cal.year }) : "") +
       (cal.age !== undefined ? t("ui.ending.lastedAge", { age: cal.age }) : "")));
     summary = summary.concat(row(t("ui.ending.legacy"), String(view.legacy)));
     const drift = e.cause && e.cause.ongoing && typeof e.cause.ongoing === "object" ? e.cause.ongoing : null;

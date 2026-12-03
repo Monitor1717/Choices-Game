@@ -82,7 +82,7 @@ Game.pack("velden").cards([
     right: {
       label: "Take the chair. Become Chief.",
       promote: true,
-      meters: { assets: "-m", trust: "-m" },
+      meters: { assets: "-s", trust: "-m" },
       result: "You move into the corner office with the clock that runs four minutes slow. You leave it slow. Every Chief before you has."
     }
   },

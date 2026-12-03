@@ -16,7 +16,7 @@ Game.pack("cityhall").cards([
     speaker: "benedetto",
     slots: { street: { pool: "street" } },
     background: "bg.waterfront",
-    text: "{benedetto} takes you to lunch [[on his boat|at the yacht club|in a trailer on the old pier]] and unveils a model under a sheet: [[six towers|a marina and four towers|a hotel and a ballpark]] where the old docks meet {street}. All it needs, he says, is the council to rezone it.",
+    text: "{benedetto} lunches you [[on his boat|at the yacht club|in a trailer on the old pier]] and unveils [[six towers|a marina and four towers|a hotel and a ballpark]] where the docks meet {street}. Praising it [[costs votes|costs you votes|costs some votes]]. Doubting it [[costs money|costs cash|costs you money]] and Club favor.",
     left: {
       label: "Say it's beautiful.",
       meters: { chest: "+m", approval: "-m" },
@@ -44,8 +44,8 @@ Game.pack("cityhall").cards([
     background: "bg.office",
     text: [
       { when: { flags: { has: ["wf_against"] } },
-        say: "{benedetto} sends a check for your campaign anyway, for [[ten|twenty|twenty-five]] thousand dollars, with a note: “For the dockworkers.” It is the largest check your campaign has ever seen." },
-      "{benedetto} sends a check for your campaign, for [[ten|twenty|twenty-five]] thousand dollars, with a note on his letterhead: “For the future.” It is the largest check your campaign has ever seen."
+        say: "{benedetto} sends a check for your campaign anyway, for [[ten|twenty|twenty-five]] thousand dollars, with a note: “For the dockworkers.” Your biggest check ever. Depositing it [[risks scandal|invites scandal|risks a scandal]]. Returning it [[costs money|costs cash|costs you money]]." },
+      "{benedetto} sends a check for your campaign, for [[ten|twenty|twenty-five]] thousand dollars, with a note on his letterhead: “For the future.” Your biggest check ever. Depositing it [[risks scandal|invites scandal|risks a scandal]]. Returning it [[costs money|costs cash|costs you money]]."
     ],
     left: {
       label: "Deposit it.",
@@ -70,7 +70,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { dockman: { person: "voterman" } },
     background: "bg.waterfront",
-    text: "The longshoremen meet at the union hall on the pier, all [[forty|sixty|thirty-eight]] of them who are left. {dockman}, who has worked the docks since he was fifteen, asks you to stand up and say where you are on the towers.",
+    text: "The [[forty|sixty|thirty-eight]] longshoremen left meet at the pier hall. {dockman}, on the docks since fifteen, asks where you stand on the towers. New jobs talk [[costs votes|costs you votes|costs some votes]]. Standing with them [[costs money|costs cash|costs you money]].",
     left: {
       label: "Talk about the new jobs.",
       meters: { chest: "+m", approval: "-m" },
@@ -94,7 +94,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.chamber",
-    text: "The waterfront rezoning comes to the council floor. The Club is for it. The dockworkers are in the gallery in their jackets. {benedetto} is in the front row with [[his lawyers|his architect|his mother]]. Your vote decides it.",
+    text: "The waterfront rezoning hits the floor, yours the deciding vote. The Club is for it; dockworkers fill the gallery; {benedetto} sits up front with [[his lawyers|his architect|his mother]]. Yes [[costs votes|costs you votes|costs some votes]]. No [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Vote yes.",
       meters: { party: "+m", approval: "-m" },
@@ -121,7 +121,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { pol: { person: "pol" }, street: { pool: "street" } },
     background: "bg.street",
-    text: "Your next opponent is {pol}, who has never held office and has [[four hundred thousand|half a million|six hundred thousand]] dollars to spend. Every sign, every mailer, every billboard on {street} was paid for by people who work for {benedetto}.",
+    text: "Your new opponent {pol} has never held office and has [[four hundred thousand|half a million|six hundred thousand]] dollars, all {benedetto}'s people's. The Club's help [[costs Club favor|costs you Club favor|costs Club goodwill]]. Spending everything [[costs money|costs cash|costs you money]].",
     left: {
       label: "Ask the Club to help.",
       meters: { party: "-m", chest: "+m" },
@@ -143,7 +143,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.waterfront",
-    text: "The old docks become a park, with [[a fishing pier|a boat launch|a playground shaped like a tugboat]]. Parks wants you to cut the ribbon for the cameras. The longshoremen, who fought for it, would like to cut it themselves, and they will remember which.",
+    text: "The old docks become a park, with [[a fishing pier|a boat launch|a playground shaped like a tugboat]]. The longshoremen fought for it. Cutting the ribbon yourself costs Club favor. Letting them cut it costs you the photograph.",
     left: {
       label: "Cut the ribbon yourself.",
       meters: { approval: "+s", party: "-s" },
@@ -167,13 +167,13 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "benedetto",
     background: "bg.waterfront",
-    text: "{benedetto} offers you a piece of the towers: one percent, held by a company in your brother-in-law's name. Nobody would ever know, he says. He says it the way people do when they plan to remember.",
+    text: "{benedetto} offers you one percent of the towers, held by a company in your brother-in-law's name. Nobody would ever know, he says, the way people do who plan to remember. Taking it risks scandal. Refusing costs a fortune, and a friend.",
     left: {
       label: "Take the piece.",
       meters: { chest: "+l", scandal: "+m" },
       set: ["wf_owned"],
       add: { wf_money: 1 },
-      result: "The papers are signed in a lawyer's office with no sign on the door. Your brother-in-law buys a boat. You ask him to sell it. He does not."
+      result: "The papers are signed in a lawyer's office with no sign on the door. Your brother-in-law buys a lake house. You ask him to sell it. He does not."
     },
     right: {
       label: "Say the vote was enough.",
@@ -217,7 +217,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "delia",
     background: "bg.waterfront",
-    text: "A crack opens across the new pier plaza on a Sunday morning, and the first tower leans [[two inches|three inches|enough to see]] toward the water. {delia} has the buried inspection report. She wants to know when you first saw it.",
+    text: "A crack opens across the pier plaza, and the first tower leans [[two inches|three inches|visibly]] seaward. {delia} has the buried report: when did you see it? The truth [[costs votes|costs you votes|costs some votes]] and brings scandal. Blaming the contractor [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Tell her the truth.",
       meters: { approval: "-l", scandal: "+l" },
@@ -240,7 +240,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "lindqvist",
     background: "bg.office",
-    text: "{lindqvist} says a federal grand jury has subpoenaed your brother-in-law's bank. They have [[the donor checks|the deposits|every check]], and maybe more. There is still time to call it a loan and pay it back, he says, if you have the money.",
+    text: "{lindqvist} says a grand jury subpoenaed your brother-in-law's bank: [[the donor checks|the deposits|every check]]. Calling it a loan and repaying costs a fortune. Calling it a gift risks a big scandal.",
     left: {
       label: "Pay it all back.",
       meters: { chest: "-xl", scandal: "-m" },
@@ -263,7 +263,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "benedetto",
     background: "bg.waterfront",
-    text: "The towers are full. {benedetto} wants to build again, at the airport, the stadium, the old rail yards, and he wants a president for the company who knows City Hall from the inside. The salary is [[ten|twelve|fifteen]] times yours.",
+    text: "The towers are full, and {benedetto} wants a company president who knows City Hall, at [[ten|twelve|fifteen]] times your pay. Resigning [[costs Club favor|costs you Club favor|costs Club goodwill]]. Staying [[costs money|costs cash|costs you money]].",
     left: {
       label: "Resign and take it.",
       meters: { chest: "+xl", party: "-l" },

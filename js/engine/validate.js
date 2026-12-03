@@ -772,6 +772,59 @@
           warn("14.22", "manifest", "words." + key + " is empty, so the plural falls back to the singular with an s");
         }
       });
+      // Languages (DESIGN.md 14.24): each language the pack is written in
+      // needs a string table, or the shell cannot be shown in it.
+      (function () {
+        var codes = raw.manifest && Array.isArray(raw.manifest.languages) ? raw.manifest.languages : [];
+        codes.forEach(function (code) {
+          if (typeof code === "string" && typeof Game.hasLanguage === "function" && !Game.hasLanguage(code)) {
+            warn("14.24", "manifest", "languages names " + JSON.stringify(code) + ", which has no string table; add lang/" + code + ".js and list it in lang/index.js");
+          }
+        });
+      })();
+      // Art in words (DESIGN.md 14.27): every art key wants one short
+      // sentence; without one the game says a generic line.
+      (function () {
+        var bare = Object.keys(pack.art).filter(function (key) { return !pack.alt[key]; });
+        if (bare.length) {
+          warn("14.27", "alt", bare.length + " of " + Object.keys(pack.art).length + " art keys have no description, so a screen reader hears a generic line: " + bare.join(", "));
+        }
+        Object.keys(pack.alt).forEach(function (key) {
+          if (pack.alt[key].length > 120) { warn("14.27", "alt " + key, "is " + pack.alt[key].length + " characters; keep it to one short sentence (120 at most)"); }
+        });
+      })();
+
+      // Commendations (DESIGN.md 14.26): when takes only the listed keys,
+      // and ids are unique (the reader skips a second one). A pack aims for
+      // 12 to 16 (24 with many origins); a flag no card or origin sets can never be earned.
+      (function () {
+        var defs = raw.commendations || [];
+        var known = ["origin", "rank", "ending", "type", "seasons", "legacy", "flags", "daily", "streak", "natural"];
+        var ids = {};
+        defs.forEach(function (def) {
+          if (ids[def.id]) { error("14.26", "commendation " + def.id, "the id is used twice"); }
+          ids[def.id] = true;
+          if (isPlain(def.when)) {
+            Object.keys(def.when).forEach(function (key) {
+              if (known.indexOf(key) < 0) { error("14.26", "commendation " + def.id, "when has an unknown key \"" + key + "\"; the keys are " + known.join(", ")); }
+            });
+          }
+          if (typeof def.hint !== "string" || !def.hint.trim()) { warn("14.26", "commendation " + def.id, "has no hint, so Records shows nothing while it is not yet earned"); }
+        });
+        Game.problems().forEach(function (line) {
+          var m = /^\[([^\]]+)\] .*commendation id "([^"]+)" is registered twice/.exec(line);
+          if (m && m[1] === packId) { error("14.26", "commendation " + m[2], "the id is used twice; the second one was ignored"); }
+        });
+        pack.commendations.forEach(function (c) {
+          (c.when.flags || []).forEach(function (name) {
+            if (!set[name]) { warn("14.26", "commendation " + c.id, "needs the flag \"" + name + "\", which no card or origin sets"); }
+          });
+        });
+        // Up to 24 where coverage needs more: one per origin plus the
+        // others outgrows 16 once a pack has more than 8 origins.
+        var most = pack.origins.length > 8 ? 24 : 16;
+        if (defs.length && (defs.length < 12 || defs.length > most)) { warn("14.26", "commendations", "the pack has " + defs.length + "; DESIGN.md 14.26 asks for 12 to " + most + " here"); }
+      })();
       // Ending type names (DESIGN.md 14.21): words.endingTypes may rename the
       // three types for display, each with a one and a many.
       (function () {
@@ -823,6 +876,7 @@
         }
       })();
       // Reworded text (DESIGN.md 14.17): optional, so only counted.
+      counts.alt = { described: Object.keys(pack.alt).length, total: Object.keys(pack.art).length };
       counts.flavor = pack.flavor ? { examples: pack.flavor.examples.length, denylist: pack.flavor.denylist.length, maxWait: pack.flavor.maxWait } : null;
       if (!pack.ledger) {
         warn("14.8", "manifest", "the pack has no ledger words (owed, settled, people, grudge, favor, looseEnds), so the Ledger panel has no headings");
@@ -915,6 +969,7 @@
         c.ongoing.demoteRanks + " ranks call their holder in, " + c.ongoing.downs + " choices step down");
       lines.push("  origins open from the start: " + c.openOrigins.open + " of " + c.openOrigins.total);
       lines.push("  sounds: " + c.sounds.effects + " effects, " + c.sounds.endings + " ending stings, " + c.sounds.ambiences + " ambiences (" + c.sounds.files + " from files)");
+      if (c.alt) { lines.push("  art described in words: " + c.alt.described + " of " + c.alt.total); }
       lines.push("  flavor: " + (c.flavor ? c.flavor.examples + " examples, " + c.flavor.denylist + " denylist entries, waits up to " + c.flavor.maxWait + " ms" : "none, so cards are never reworded"));
     }
     return lines;

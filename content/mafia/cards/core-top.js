@@ -12,7 +12,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "Seven captains, one back room, one plate of calamari nobody touches. {capo} wants the Ferry Street route moved to his crew. Three others want it too. All seven are watching which way you lean.",
+    text: "Seven captains, one back room, cold calamari. {capo} wants the Ferry Street route, and three others want it too. Giving it to him costs the other six. Leaving it costs his respect.",
     left: {
       label: "Leave it where it is.",
       meters: { respect: "-m", loyalty: "+s" },
@@ -33,7 +33,7 @@ Game.pack("mafia").cards([
     speaker: "boss",
     slots: { boss: { role: "superior" } },
     background: "bg.linen",
-    text: "{boss|cap} is in a mood. He wants a captain demoted for being late to a christening, which isn't a thing that can happen. It's your job to make it happen, or to make him forget he asked.",
+    text: "{boss|cap} wants a captain demoted for being late to a christening. Doing it costs you with the captains. Talking him out of it risks his patience with you.",
     left: {
       label: "Make him forget.",
       meters: { loyalty: "-m", respect: "+s" },
@@ -53,7 +53,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.precinct",
-    text: "A lawyer who visits the federal building tells you they moved your photograph again. Second row from the top now, with a red string to the Deacon and a blue one to [[a florist|a dentist|a dry cleaner]] you've never met.",
+    text: "A lawyer says the feds moved your photograph up a row, with strings to the Deacon and to [[a florist|a dentist|a dry cleaner]] you've never met. Digging into it [[draws heat|brings heat|draws attention]]. Going quiet [[costs money|costs cash|costs you money]].",
     left: {
       label: "Find out about the florist.",
       meters: { heat: "+s", respect: "+s" },
@@ -74,7 +74,7 @@ Game.pack("mafia").cards([
     speaker: "pol",
     slots: { pol: { person: "townsman" } },
     background: "bg.office",
-    text: "{pol} on the city council can rezone the waterfront warehouses the family owns, which would make them worth eight times as much. He wants a campaign contribution, in cash, in a paper bag.",
+    text: "{pol} on the city council can rezone the family's waterfront warehouses to eight times their worth, for cash, in a paper bag. Filling the bag [[draws heat|brings heat|draws the heat]]. No politicians [[costs money|costs you money|costs cash]], and loyalty.",
     left: {
       label: "Fill the bag.",
       meters: { cash: "+l", heat: "+s" },
@@ -96,7 +96,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" }, target: { person: "wiseguy" } },
     background: "bg.night",
-    text: "{capo} needs permission to deal with {target}, who has been robbing the family's card games with a stocking on his head and a very recognizable limp. Permission comes from you.",
+    text: "{capo} wants permission to deal with {target}, who robs the family's card games in a stocking mask, with a famous limp. A hit costs heat and some loyalty. A beating looks soft.",
     left: {
       label: "Approve the hit.",
       meters: { respect: "+m", heat: "+s", loyalty: "-s" },
@@ -116,7 +116,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "underboss" }, season: "winter" },
     speaker: "narrator",
     background: "bg.linen",
-    text: "Every captain sends a Christmas envelope up through you. This year three are thick, three are correct, and one is so thin you can read the card through it. That one is from a captain who's popular.",
+    text: "This year's Christmas envelopes: three thick, three correct, and one thin, from a popular captain. Sending it back costs his friends' loyalty. Accepting it invites thinner ones.",
     left: {
       label: "Accept it. Say nothing.",
       meters: { cash: "-s", respect: "-s" },
@@ -138,7 +138,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "table",
     background: "bg.booth",
-    text: "The Table meets in a restaurant in a town with no restaurants. Two families want the airport freight. Everyone turns to you, because you're new, and because the new man always has to pick.",
+    text: "The Table meets in a town with no restaurants. Two families want the airport freight, and the new man has to pick. Taking a third for yourself pays and makes enemies. Splitting it [[looks weak|looks soft|reads as weak]].",
     left: {
       label: "Take a third for yourself.",
       meters: { respect: "+m", cash: "+m", heat: "+s", loyalty: "-m" },
@@ -160,7 +160,7 @@ Game.pack("mafia").cards([
     speaker: "reporter",
     slots: { reporter: { person: "townsman" } },
     background: "bg.street",
-    text: "{reporter} from the Port Calder Ledger is writing a long profile of you, with or without you. He has a photographer, your high school yearbook, and a quote from a nun who taught you.",
+    text: "{reporter} from the Ledger is writing a profile of you, with or without you, and has your yearbook and a nun. Sitting for it makes you famous to the feds. [[Refusing|Saying no|Turning it down]] lets him write it alone.",
     left: {
       label: "Refuse to talk.",
       meters: { respect: "-s", heat: "+s" },
@@ -180,7 +180,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your grandson is eleven, very smart, and has started asking what you do. His father, your son, the dentist, would like you to tell him something. Not the truth. Something.",
+    text: "Your grandson is eleven, very smart, and asking what you do. His father, your son the dentist, wants you to tell him something. Not the truth. A little truth risks heat and loyalty. A lie [[costs face|costs you face|costs some face]].",
     left: {
       label: "Tell him a little.",
       meters: { respect: "+s", heat: "+s", loyalty: "-s" },
@@ -201,7 +201,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "wiseguy" } },
     background: "bg.church",
-    text: "You run the ceremony now. {kid} kneels in a basement on Kiln Street, holding a burning saint, and looks up at you exactly the way you looked up at the old man, once, a long time ago.",
+    text: "You run the ceremony now. {kid} kneels in a basement on Kiln Street, holding a burning saint. The full old ceremony wins the old-timers and risks a microphone. A short one [[costs respect|costs you respect|loses respect]].",
     left: {
       label: "Do the full old ceremony.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -221,7 +221,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "lindqvist",
     background: "bg.office",
-    text: "A grand jury has been sitting for eight months, and {lindqvist} has counted who goes in. Two of your captains. One of your drivers. A pastry chef. He'd like a much larger retainer.",
+    text: "A grand jury has sat eight months, and {lindqvist} has counted who goes in: two captains, a driver, a pastry chef. His bigger retainer [[costs money|costs cash|costs you money]]. Dealing with the chef yourself [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Pay the retainer.",
       meters: { cash: "-m", heat: "-m" },

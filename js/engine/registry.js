@@ -25,9 +25,11 @@
   // The other engine files, in load order. This list is the only place that
   // names them.
   var ENGINE_DIR = "js/engine/";
-  var ENGINE_FILES = ["rng.js", "text-checks.js", "conditions.js", "templates.js", "compile.js", "records.js", "engine.js"];
+  var ENGINE_FILES = ["rng.js", "lang.js", "text-checks.js", "conditions.js", "templates.js", "compile.js", "records.js", "engine.js"];
   var CONTENT_DIR = "content/";
   var PACKS_FILE = "content/packs.js";
+  var LANG_DIR = "lang/";
+  var LANG_INDEX = "lang/index.js";
 
   // ---- Problems -----------------------------------------------------------
   // Loading never throws. Anything wrong is written down here instead, and
@@ -106,8 +108,8 @@
   var version = 0;                 // goes up with every registration
 
   var PACK_ID = /^[a-z][a-z0-9_-]*$/;
-  var LISTS = ["cast", "origins", "cards", "endings", "twists"];
-  var SINGULAR = { cast: "cast member", origins: "origin", cards: "card", endings: "ending", twists: "twist" };
+  var LISTS = ["cast", "origins", "cards", "endings", "twists", "commendations"];
+  var SINGULAR = { cast: "cast member", origins: "origin", cards: "card", endings: "ending", twists: "twist", commendations: "commendation" };
 
   function emptyPack(id) {
     var pack = {
@@ -119,6 +121,7 @@
       sprites: null,              // { palette, parts } for pixel art (DESIGN.md 14.10)
       sounds: null,               // { key: recipe } for the UI to play (DESIGN.md 14.12)
       flavor: null,               // { system, examples, denylist, maxWait } for reworded text (DESIGN.md 14.17)
+      alt: null,                  // { artKey: "one short sentence" } describing the art (DESIGN.md 14.27)
       from: Object.create(null)   // "cards:core_x" -> the file that registered it
     };
     var i;
@@ -253,6 +256,26 @@
         } else {
           pack.flavor = clean(flavor, here + "flavor");
           pack.from.flavor = loadingFile;
+        }
+        version++;
+        return api;
+      },
+      // Descriptions of the art, for screen readers (DESIGN.md 14.27): a
+      // map from an art key to one short sentence. Calls add up; a key given
+      // twice keeps the first.
+      alt: function (alt) {
+        var here = place(pack.id);
+        var key;
+        if (!isPlain(alt)) {
+          problem(here + "alt() needs an object: { artKey: \"one short sentence\" }.");
+        } else {
+          pack.alt = pack.alt || Object.create(null);
+          for (key in alt) {
+            if (!Object.prototype.hasOwnProperty.call(alt, key)) { continue; }
+            if (key in pack.alt) { problem(here + "alt() describes \"" + key + "\" twice. The second one was ignored."); continue; }
+            pack.alt[key] = alt[key];
+            pack.from["alt:" + key] = loadingFile;
+          }
         }
         version++;
         return api;
@@ -432,8 +455,9 @@
   };
 
   // ---- The loader -----------------------------------------------------------
-  // Files load one at a time, in order: the engine, content/packs.js, then for
-  // each pack its index.js and every file the index lists.
+  // Files load one at a time, in order: the engine, lang/index.js and the
+  // string tables, content/packs.js, then for each pack its index.js and
+  // every file the index lists.
   //
   // options.load(path, done) loads one file by its path from the repository
   // root and calls done(error). The browser version adds a script tag. The
@@ -451,7 +475,8 @@
   var loadedFiles = [];
 
   // The repository paths of registry.js and every file it loaded, in load
-  // order: the engine, content/packs.js, then each pack's index.js and files.
+  // order: the engine, the string tables, content/packs.js, then each pack's
+  // index.js and files.
   Game.fileList = function () {
     return ["js/engine/registry.js"].concat(loadedFiles);
   };
@@ -460,6 +485,7 @@
     var load = options.load;
     var queue = [];
     var running = false;
+    var langWant = null;
     var i;
 
     if (booted) { return; }
@@ -468,14 +494,30 @@
     for (i = 0; i < ENGINE_FILES.length; i++) {
       queue.push({ path: ENGINE_DIR + ENGINE_FILES[i], kind: "engine" });
     }
+    if (options.lang !== false) {
+      queue.push({ path: LANG_INDEX, kind: "langs" });
+    }
     if (options.content !== false) {
       queue.push({ path: options.packsFile || PACKS_FILE, kind: "packs" });
     }
 
     function after(item, ok) {
       var next = [];
-      var pack, files, j, want;
-      if (item.kind === "packs") {
+      var pack, files, j, want, langCodes;
+      if (item.kind === "langs") {
+        // English, which every other language falls back to, then the one
+        // the page picks (options.lang(codes), DESIGN.md 14.24), or every
+        // listed language when nothing picks (the Node tools).
+        langCodes = Game._languageCodes ? Game._languageCodes() : [];
+        if (typeof options.lang === "function") {
+          try { want = options.lang(langCodes.slice()); } catch (error) { want = null; }
+          langWant = typeof want === "string" ? want : null;
+          langCodes = langCodes.filter(function (code) { return code === "en" || code === want; });
+        }
+        for (j = 0; j < langCodes.length; j++) {
+          next.push({ path: LANG_DIR + langCodes[j] + ".js", kind: "lang", code: langCodes[j] });
+        }
+      } else if (item.kind === "packs") {
         if (ok && !installed.length) {
           problem(item.path + " did not list any pack. It should call Game.packs([\"...\"]).");
         }
@@ -520,6 +562,8 @@
           problem("[" + installed[j] + "] the pack could not be read: " + (error && error.message ? error.message : error));
         }
       }
+      // The page's language (14.24), once its table has loaded.
+      if (typeof options.lang === "function" && Game.lang && langWant) { Game.lang(langWant); }
       if (typeof options.done === "function") { options.done(fireReady); } else { fireReady(); }
     }
 
@@ -616,11 +660,14 @@
     if (typeof root.addEventListener === "function") { root.addEventListener("error", onError); }
 
     // A page that sets window.GameBoot = { pack: function (installed) { return id; } }
-    // before this file loads gets only that pack's files (14.23).
+    // before this file loads gets only that pack's files (14.23); with
+    // lang: function (codes) { return code; } it gets English and that
+    // language's table, and starts in that language (14.24).
     var boot = root.GameBoot && typeof root.GameBoot === "object" ? root.GameBoot : null;
 
     Game._boot({
       pack: boot && typeof boot.pack === "function" ? boot.pack : null,
+      lang: boot && typeof boot.lang === "function" ? boot.lang : null,
       load: function (path, done) {
         tag = doc.createElement("script");
         tag.src = base + path;

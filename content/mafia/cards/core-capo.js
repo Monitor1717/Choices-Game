@@ -52,7 +52,7 @@ Game.pack("mafia").cards([
     speaker: "skimmer",
     slots: { skimmer: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{skimmer}'s envelopes have been light for six weeks, a little at a time, the way you'd do it. He has a sick kid. He also has a new boat, which isn't sick at all.",
+    text: "{skimmer}'s envelopes have been light for six weeks, a little at a time. He has a sick kid, and a new boat. A quiet word costs you the difference. An example [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Have a quiet word.",
       meters: { cash: "-s", respect: "-s" },
@@ -73,7 +73,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { one: { person: "wiseguy" }, two: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{one} and {two} both say the Kiln Street card game is theirs. Both have a story and witnesses, and both want you to settle it before somebody else does.",
+    text: "{one} and {two} both claim the Kiln Street card game, with stories and witnesses. Giving it to the better earner costs the other. Splitting it costs you face.",
     left: {
       label: "Give it to the better earner.",
       meters: { cash: "+m", loyalty: "-m" },
@@ -92,7 +92,7 @@ Game.pack("mafia").cards([
     when: { rank: "capo" },
     speaker: "deacon",
     background: "bg.linen",
-    text: "Your crew's envelope goes up to {deacon} every [[Friday|Friday night|Friday, early]]. This week the crew had a bad week: [[a raid, a sick bookie, rain|rain, a raid, a bookie in the hospital|a flat tire, a raid, the flu]]. {deacon|cap} has never once asked [[what kind of week anyone had|about anyone's week|how a week went]].",
+    text: "Your crew had a bad week: [[a raid, a sick bookie, rain|rain, a raid, the flu]]. The envelope goes up to {deacon} on Friday anyway, and he never asks about anyone's week. Sending it light costs trust. Making it whole costs you.",
     left: {
       label: "Send it light.",
       meters: { cash: "+s", loyalty: "-m" },
@@ -113,7 +113,7 @@ Game.pack("mafia").cards([
     speaker: "contractor",
     slots: { contractor: { person: "civilian" } },
     background: "bg.yard",
-    text: "{contractor} is pouring the foundation for the new courthouse annex and needs his concrete to show up, his trucks to stay unburned, and his inspectors to be reasonable. He has heard you can arrange all three.",
+    text: "{contractor} is pouring the courthouse annex and needs his concrete delivered, his trucks unburned, and his inspectors reasonable. Arranging it [[pays well|pays nicely|pays handsomely]], and [[brings heat|draws heat|brings the police]]. Passing [[costs face|costs you face|costs some face]].",
     left: {
       label: "Arrange all three.",
       meters: { cash: "+l", heat: "+s" },
@@ -135,7 +135,7 @@ Game.pack("mafia").cards([
     speaker: "groom",
     slots: { groom: { person: "wiseguy" } },
     background: "bg.church",
-    text: "{groom}, one of yours, is getting married. Your envelope will be opened in front of the whole crew by his mother, who reads amounts aloud. Everybody you know will hear what you think of him.",
+    text: "{groom}, one of yours, is getting married, and his mother reads every envelope aloud to the crew. A proper amount sounds cold in her voice. A fat one costs you, and says what you think of him.",
     left: {
       label: "Give only what's proper.",
       meters: { respect: "-m" },
@@ -155,7 +155,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.precinct",
-    text: "{soldier} got picked up on something stupid: a bar fight, a gun in the glove box, a cop he insulted by name. Bail is fifty thousand. He hasn't said a word. Yet.",
+    text: "{soldier} got picked up for a bar fight and a gun in the glove box. Bail is fifty thousand, out of your pocket. Leaving him a week teaches him, and teaches the crew what you'll do for them.",
     left: {
       label: "Let him sit a week.",
       meters: { cash: "+s", loyalty: "-m", heat: "-s" },
@@ -175,7 +175,7 @@ Game.pack("mafia").cards([
     speaker: "wolf",
     slots: { wolf: { person: "kid" } },
     background: "bg.street",
-    text: "{wolf}, nineteen and made of elbows, has been doing scores nobody ordered: a jewelry store, a payroll truck, a bookie on someone else's corner. He brings you the money every time, which is the clever part.",
+    text: "{wolf}, nineteen, has been doing scores nobody ordered, and brings you the money every time. Reining him in [[costs the money|costs the cash|loses the money]]. Aiming him at your rivals [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Rein him in.",
       meters: { cash: "-s", heat: "-s" },
@@ -196,7 +196,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { suspect: { person: "wiseguy" } },
     background: "bg.night",
-    text: "The feds know about a Tuesday meeting only six men knew about. Five of them are standing in your back room, looking at the sixth. {suspect} is the sixth, and he's sweating, but it's August.",
+    text: "The feds knew about a Tuesday meeting only six men knew of. Five are looking at the sixth, {suspect}, who's sweating, but it's August. Waiting for proof leaves a leak open. Acting now may kill the wrong man.",
     left: {
       label: "Wait for proof.",
       meters: { heat: "+s", loyalty: "-s" },
@@ -218,7 +218,7 @@ Game.pack("mafia").cards([
     speaker: "widow",
     slots: { widow: { person: "civilian" } },
     background: "bg.home",
-    text: "{widow} was married to one of your soldiers until last spring. The crew promised to look after {widow.him}. The crew has a short memory, and {widow.he} has two kids, a mortgage, and a very good memory.",
+    text: "{widow} was married to one of your soldiers until last spring, and the crew promised to look after {widow.him}. Paying the mortgage costs you every month. A ham and nothing more leaves {widow.him} angry, with a good memory.",
     left: {
       label: "Send a ham. Nothing more.",
       meters: { heat: "+s", loyalty: "-s" },
@@ -238,7 +238,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "capo", max: "underboss" } },
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "{dunleavy} wants your crew off the loading dock at [[pier six|pier four|the Halyard Street pier]]. Your men have been taking a little off every [[crate|pallet|shipment]] for ten years. She says ten years is a good run and [[she isn't asking|this isn't a request|she won't say it twice]].",
+    text: "{dunleavy} wants your crew off the dock at [[pier six|pier four|the Halyard Street pier]], where your men have taken a little off every [[crate|pallet|shipment]] for ten years. Leaving costs that income. Staying brings the port inspectors.",
     left: {
       label: "Pull your men off.",
       meters: { cash: "-s", respect: "-s" },
@@ -261,7 +261,7 @@ Game.pack("mafia").cards([
     speaker: "rival",
     slots: { rival: { person: "wiseguy" }, crew: { pool: "rival.crew" } },
     background: "bg.booth",
-    text: "{rival} from {crew} says one of your soldiers beat up his nephew over a parking space. He wants twenty thousand and an apology. Your soldier says the space was his.",
+    text: "{rival} says one of your soldiers beat his nephew over a parking space, and wants twenty thousand and an apology. Backing your soldier [[brings heat|draws heat|brings the police]]. Paying [[costs money and face|costs cash and face|costs money and pride]].",
     left: {
       label: "Back your soldier.",
       meters: { respect: "+m", heat: "+s" },
@@ -282,7 +282,7 @@ Game.pack("mafia").cards([
     speaker: "oldtimer",
     slots: { oldtimer: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{oldtimer} has been in your crew thirty years and would like to retire to his daughter's place in Arizona. Nobody retires. On the other hand, nobody has ever asked so politely.",
+    text: "{oldtimer} has been in your crew thirty years and asks, very politely, to retire to his daughter's in Arizona. Nobody retires. Refusing a happy man [[draws heat|brings heat|draws the heat]]. Letting him go [[costs face|costs you face|costs some face]], and loyalty.",
     left: {
       label: "Refuse. Nobody retires.",
       meters: { loyalty: "+s", heat: "+s" },
@@ -304,7 +304,7 @@ Game.pack("mafia").cards([
     speaker: "driver",
     slots: { driver: { person: "kid" } },
     background: "bg.street",
-    text: "A captain has a driver. {driver} is the nephew of a man who did you a favor in 1971, and he's available, and he talks constantly. You'd be in a car with him every day for years.",
+    text: "Every captain has a driver. {driver}, nephew of a man who did you a favor in 1971, is free, and talks constantly. Driving yourself looks small. Hiring him means years of talk.",
     left: {
       label: "Drive yourself.",
       meters: { respect: "-m", heat: "-s" },
@@ -325,7 +325,7 @@ Game.pack("mafia").cards([
     speaker: "owner",
     slots: { owner: { person: "civilian" }, shop: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
-    text: "Your crew has protected {shop} for twenty years. {owner} would like to sell to a chain and retire. The chain has its own security, lawyers, and no idea what a Friday envelope is.",
+    text: "Your crew has protected {shop} for twenty years, and {owner} wants to sell to a chain and retire. Blessing the sale costs the envelope. Taking a piece [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Bless the sale.",
       meters: { cash: "-s", loyalty: "+s" },

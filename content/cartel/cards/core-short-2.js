@@ -13,7 +13,7 @@ Game.pack("cartel").cards([
     speaker: "driver",
     slots: { driver: { person: "gunman" } },
     background: "bg.road",
-    text: "{driver} has found a shortcut through [[the hills|the old mine road|a ranch nobody uses]] that saves [[a day|six hours|a checkpoint]]. Nobody has driven it with a load.",
+    text: "{driver} found a shortcut through [[the hills|the old mine road|a dead ranch]] that saves [[a day|six hours|a checkpoint]]. Untested. The old road costs time. The new one draws heat.",
     left: {
       label: "Keep the old road.",
       meters: { product: "-s", loyalty: "+s" },
@@ -34,7 +34,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.office",
-    text: "Two of your lieutenants want the same [[truck|warehouse|boat]] on the same [[night|weekend|tide]]. Each has called you twice. Each says the other one is lying.",
+    text: "Two lieutenants want the same [[truck|warehouse|boat]] on the same [[night|weekend|tide]]. Splitting it costs product. Picking one costs the other's loyalty.",
     left: {
       label: "Split it down the middle.",
       meters: { product: "-s", loyalty: "+m" },
@@ -56,7 +56,7 @@ Game.pack("cartel").cards([
     speaker: "man",
     slots: { man: { person: "gunman" } },
     background: "bg.church",
-    text: "{man}, one of your best, is marrying [[in May|at the cathedral|on a beach]] and wants you as best man, which puts your face in every photo.",
+    text: "{man} is marrying [[in May|at the cathedral|on a beach]] and wants you as best man. Every photo draws heat. A gift instead costs some loyalty.",
     left: {
       label: "Send a gift instead.",
       meters: { loyalty: "-s", heat: "-m" },
@@ -78,7 +78,7 @@ Game.pack("cartel").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid}, who has watched a roof for you for [[a year|two years|a while]], says {kid.he} is ready to run. {kid.he|cap} isn't ready. {kid.he|cap} is [[fifteen|sixteen|small]].",
+    text: "{kid} has watched a roof [[a year|two years|a while]] and wants to run. {kid.he|cap} is [[fifteen|sixteen|small]]. No costs loyalty. Yes draws heat.",
     left: {
       label: "Keep {kid.him} on the roof.",
       meters: { loyalty: "-m", fear: "-s" },
@@ -101,7 +101,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { village: { pool: "village" } },
     background: "bg.church",
-    text: "It's the saint's day in {village}, and the town has asked you to pay for [[the fireworks|the band|the bull]]. Last year the Tailor paid. Everyone remembers.",
+    text: "{village} asks you to pay for the saint's [[fireworks|band|bull]]. The Tailor paid last year. Quietly costs product. Loudly draws heat.",
     left: {
       label: "Pay, but keep your name off it.",
       meters: { product: "-s", loyalty: "+s" },
@@ -121,7 +121,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.church",
-    text: "[[Twenty|Thirty|Eighteen]] children are making their first communion on Sunday. Half of them have no white clothes. {anselmo} mentions it [[at Mass|to your mother|in passing]].",
+    text: "[[Twenty|Thirty|Eighteen]] children make first communion Sunday, half with no white clothes. Outfits cost product. Doing nothing costs loyalty.",
     left: {
       label: "Let the town sort it out.",
       meters: { loyalty: "-s", heat: "-s" },
@@ -141,7 +141,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.church",
-    text: "Someone lights a candle in the church [[every morning|on Fridays|at dawn]] by a card with your name on it. People pray for the dying, and the Tailor's men go to Mass too.",
+    text: "Someone lights a candle [[every morning|on Fridays|at dawn]] by a card with your name. Finding who draws heat. Ignoring it costs fear.",
     left: {
       label: "Leave it alone.",
       meters: { fear: "-m", loyalty: "+s" },
@@ -164,7 +164,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "peralta",
     background: "bg.street",
-    text: "{peralta} wants a photo with you at [[the new market|the baseball final|the fish festival]]. Just a handshake. The newspaper photographer is [[his nephew|very discreet|already here]].",
+    text: "{peralta} wants a handshake photo at [[the new market|the baseball final|the fish festival]]. The front page draws heat. Ducking it costs fear.",
     left: {
       label: "Stand out of frame.",
       meters: { fear: "-m", loyalty: "-s" },
@@ -185,7 +185,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.night",
-    text: "The power has been out in [[half of Puerto Garza|the whole barrio|the hospital]] for [[three days|a week|since the storm]]. The electric company says [[next month|soon|nothing]].",
+    text: "[[Half of Puerto Garza|The whole barrio|The hospital]] has had no power [[three days|a week|since the storm]]. Generators cost product. Waiting costs loyalty.",
     left: {
       label: "Wait with everyone.",
       meters: { loyalty: "-s", fear: "-s" },
@@ -206,7 +206,7 @@ Game.pack("cartel").cards([
     speaker: "teacher",
     slots: { teacher: { person: "townie" } },
     background: "bg.street",
-    text: "{teacher}, who teaches the [[fourth|sixth|second]] grade, says {teacher.his} students all want to be you when they grow up. {teacher.he|cap} asks you to come and tell them not to.",
+    text: "{teacher}'s [[fourth|sixth|second]] graders all want to be you. Talking to them costs fear. A donation costs product and draws heat.",
     left: {
       label: "Go and talk to them.",
       meters: { fear: "-m", loyalty: "+s" },
@@ -229,7 +229,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.beach",
-    text: "The boat is an hour late and the tide is going out. The bales will have to come [[across the mud|by hand|through the mangroves]]. Lights are moving on the road above.",
+    text: "The boat is late, the tide going out, and bales must come [[across the mud|by hand|through the mangroves]]. Lights move above. Now draws heat. Waiting costs product.",
     left: {
       label: "Wait for the next tide.",
       meters: { product: "-m", heat: "-s" },
@@ -250,7 +250,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { cover: { pool: "cover" } },
     background: "bg.road",
-    text: "The load is going north under {cover}. The driver says the [[ice is melting|smell is too strong|cover is too thin]]. The checkpoint is at [[ten|noon|dusk]].",
+    text: "The load goes north under {cover}, and the [[ice is melting|smell is too strong|cover is too thin]]. Driving now draws heat. A day's wait costs product.",
     left: {
       label: "Wait a day.",
       meters: { product: "-m", loyalty: "-s" },
@@ -271,7 +271,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.office",
-    text: "The buyer's scale says [[two|three|four]] percent less than yours. He says his scale is new. Yours is new too. Both of you are [[smiling|sweating|very calm]].",
+    text: "The buyer's scale reads [[two|three|four]] percent under yours. His scale costs product. Yours or no deal costs loyalty.",
     left: {
       label: "Use his scale.",
       meters: { product: "-m", fear: "-s" },
@@ -293,7 +293,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your cousin has joined the [[army|navy|state police]]. He's home on leave, in uniform, at Sunday lunch. Whatever you say here, he can repeat in the barracks.",
+    text: "Your cousin is home from the [[army|navy|state police]], in uniform, at lunch. A job offer draws heat. Small talk [[looks soft|looks weak|reads as soft]].",
     left: {
       label: "Talk about soccer.",
       meters: { fear: "-s", loyalty: "+s" },
@@ -315,7 +315,7 @@ Game.pack("cartel").cards([
     speaker: "man",
     slots: { man: { person: "gunman" } },
     background: "bg.office",
-    text: "{man} has been inside for [[a year|eight months|three years]] for a load that was yours. {man.his|cap} wife says {man.he} would like to see your face.",
+    text: "{man} has been inside [[a year|eight months|three years]] for a load that was yours, and wants to see you. Going draws heat. Money costs product.",
     left: {
       label: "Send money instead.",
       meters: { product: "-s", loyalty: "-s" },
@@ -338,7 +338,7 @@ Game.pack("cartel").cards([
     speaker: "dealer",
     slots: { dealer: { person: "townie" } },
     background: "bg.street",
-    text: "{dealer} at the [[car lot|truck dealer|motorcycle shop]] has a [[red|black|silver]] one you like. {dealer.he|cap} says the cash price is very good. {dealer.he|cap} says it twice.",
+    text: "{dealer} has a [[red|black|silver]] one you like, cash price very good. {dealer.he|cap} says it twice. Cash draws heat. Older costs fear.",
     left: {
       label: "Buy something older.",
       meters: { fear: "-s", heat: "-m" },
@@ -359,7 +359,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.office",
-    text: "Your [[cousin|nephew|brother-in-law]] has just finished an accounting degree in the capital and wants to do your books. He's [[honest|very honest|extremely honest]].",
+    text: "Your [[cousin|nephew|brother-in-law]], fresh accountant, wants your books. He's [[honest|very honest]]. Books draw heat. A bank job costs product.",
     left: {
       label: "Find him a bank job.",
       meters: { loyalty: "-s", product: "-m" },
@@ -382,7 +382,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "tailor",
     background: "bg.street",
-    text: "{tailor} sends you a gift: [[a suit, in your size|a case of brandy|a saddle]]. No note. He has never sent you anything before.",
+    text: "{tailor} sends you [[a suit|a case of brandy|a saddle]], no note. A gift back costs fear. Returning it unopened draws heat.",
     left: {
       label: "Send a gift in return.",
       meters: { product: "-s", fear: "-m" },
@@ -403,7 +403,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.cantina",
-    text: "A crew from the border has opened [[a bar|a car wash|a nightclub]] in Puerto Garza, and they're selling out the back. Their boss sends word that it's only for tourists.",
+    text: "A border crew sells out the back of a new [[bar|car wash|nightclub]] in town. A cut costs fear. Burning it draws heat.",
     left: {
       label: "Ask for a cut.",
       meters: { product: "+s", fear: "-m" },
@@ -425,7 +425,7 @@ Game.pack("cartel").cards([
     speaker: "man",
     slots: { man: { person: "gunman" } },
     background: "bg.cantina",
-    text: "The Tailor's people have offered {man} [[double|half again|twice and a truck]]. {man.he|cap} has told you about it, which is either loyalty or a negotiation.",
+    text: "The Tailor offered {man} [[double|half again|twice and a truck]]. Matching costs product. Refusing costs loyalty.",
     left: {
       label: "Match the offer.",
       meters: { product: "-m", loyalty: "+m" },
@@ -447,7 +447,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.home",
-    text: "It's your birthday. Your men have planned [[a party|a mariachi band|a whole roast pig]]. Your mother has planned a quiet dinner. Whoever you skip will take it personally.",
+    text: "Your birthday: the men planned [[a party|a mariachi band|a roast pig]], your mother a quiet dinner. The party draws heat. Mother costs loyalty.",
     left: {
       label: "Eat with your mother.",
       meters: { loyalty: "-s", fear: "-s" },
@@ -468,7 +468,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.street",
-    text: "Your [[sister|brother|cousin]] is getting engaged and can't afford a ring. The jeweler in Puerto Garza has a [[good one|very good one|gaudy one]] in the window.",
+    text: "Your [[sister|brother|cousin]] can't afford a ring. The window ring costs product and draws heat. A family ring [[looks cheap|looks stingy|reads as cheap]].",
     left: {
       label: "Lend a family ring.",
       meters: { product: "-s", fear: "-s" },
@@ -491,7 +491,7 @@ Game.pack("cartel").cards([
     speaker: "man",
     slots: { man: { person: "gunman" } },
     background: "bg.clinic",
-    text: "{man} broke a leg [[unloading a boat|falling off a roof|in a truck that rolled]]. {man.he|cap} will be out [[three months|all season|until spring]]. {man.his|cap} family has nothing else.",
+    text: "{man} broke a leg [[unloading a boat|falling off a roof|in a rollover]], out [[three months|all season]]. Paying costs product. Replacing costs loyalty.",
     left: {
       label: "Keep paying {man.him}.",
       meters: { product: "-m", loyalty: "+m" },
@@ -512,7 +512,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { man: { person: "gunman" } },
     background: "bg.cantina",
-    text: "{man} talks too much when {man.he} drinks, and {man.he} has been drinking [[every night|since Tuesday|at the wrong bar]]. Nothing important, yet. [[Names.|Places.|Times.]]",
+    text: "{man} drinks [[every night|since Tuesday|at the wrong bar]] and talks. A warning draws heat. Off the loads costs loyalty.",
     left: {
       label: "Warn {man.him} quietly.",
       meters: { loyalty: "+s", heat: "+s" },
@@ -535,7 +535,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.street",
-    text: "A tourist with [[a camera|binoculars|a notebook]] has been walking the same three streets [[all morning|since dawn|twice]]. Pressed shorts, new shoes, a very good haircut.",
+    text: "A tourist with [[a camera|binoculars|a notebook]] walks the same three streets. Reporting draws heat. Just watching costs loyalty.",
     left: {
       label: "Keep an eye on him.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -556,7 +556,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.beach",
-    text: "A light is moving out at sea where no boat should be, [[blinking|steady|going on and off]]. The beach is quiet. The load is due in [[an hour|twenty minutes|two hours]].",
+    text: "A light moves at sea where no boat should be, load due in [[an hour|twenty minutes|two hours]]. Signaling off costs product. Waiting costs loyalty.",
     left: {
       label: "Wait and watch.",
       meters: { loyalty: "-m", product: "-s" },

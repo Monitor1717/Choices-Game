@@ -35,7 +35,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "The cardiologist has voted for you [[five|six|seven]] times and would like to keep doing it. “Stairs,” she says, “salt, and the Club's dinners. Pick two to give up.”",
+    text: "The cardiologist has voted for you [[five|six|seven]] times and would like to keep doing it. “Stairs,” she says, “salt, and the Club's dinners. Pick two to give up.” An elevator costs the city money. Skipping dinners costs Club favor.",
     left: {
       label: "Give up the stairs.",
       meters: { approval: "-s", chest: "-m" },
@@ -81,7 +81,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "This time nobody calls it a scare. The family sits you down at the kitchen table, all of them at once, which has not happened since the funerals. They have written the announcement for you. It is short.",
+    text: "This time nobody says scare. The whole family sits you down with an announcement already written, short. Either way [[costs money|costs cash|costs you money]]: the steps are for the ward, the Club for the room upstairs.",
     left: {
       label: "Read it on the courthouse steps.",
       meters: { approval: "+m", chest: "-m" },

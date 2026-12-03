@@ -14,7 +14,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { street: { pool: "street" }, sum: { pool: "sum", tags: ["big"] } },
     background: "bg.office",
-    text: "The campaign is [[broke|three weeks from broke|behind on the printer]], and the election is not. The savings and loan on {street} will lend you {sum} against your house, at a rate the manager calls [[neighborly|very reasonable|a favor]].",
+    text: "The campaign is [[broke|nearly broke|behind on the printer]]. The {street} savings and loan offers {sum} on your house, at a [[neighborly|very reasonable|friendly]] rate. Cutting mailers [[costs votes|costs you votes|costs some votes]]. The loan [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Cut the mailers.",
       meters: { chest: "+s", approval: "-m" },
@@ -35,7 +35,7 @@ Game.pack("cityhall").cards([
     weight: 12, cooldown: 200,
     speaker: "narrator",
     background: "bg.home",
-    text: "A citywide race costs [[four|five|six]] times a ward race. Your house is paid off. The bank would be glad to change that.",
+    text: "A citywide race costs [[four|five|six]] times a ward race. Your house is paid off. The bank would be glad to change that. Running on your savings costs money. The mortgage brings plenty, and a payment every month.",
     left: {
       label: "Run on what you have.",
       meters: { chest: "-m", approval: "+s" },
@@ -56,7 +56,7 @@ Game.pack("cityhall").cards([
     weight: 30, cooldown: 8,
     speaker: "narrator",
     background: "bg.office",
-    text: "The loan officer [[retires|is transferred|is replaced by a nephew]], and the bank sends a letter: the rest of the loan could be paid now, at a small discount, if you like. You would like.",
+    text: "The loan officer [[retires|is transferred|is replaced by a nephew]], and the bank writes: the rest of the loan could be paid now, at a small discount. Paying it off costs money. Keeping the loan keeps it in the papers, which costs votes.",
     left: {
       label: "Keep paying monthly.",
       meters: { approval: "-s", scandal: "-s" },
@@ -80,7 +80,7 @@ Game.pack("cityhall").cards([
     speaker: "teddy",
     slots: { job: { pool: "job" } },
     background: "bg.club",
-    text: "{teddy} has a name, [[on a napkin|on a business card|on a matchbook]], he would like added to your payroll, as {job}. The name will never come to work. The name's paycheck will go to someone who did the Club [[a great favor|a quiet favor in 1986|a favor nobody discusses]].",
+    text: "{teddy} has a name [[on a napkin|on a business card|on a matchbook]] for your payroll, as {job}. The name will never come to work. Refusing costs Club favor. Adding it pays a Club friend with city money, and waits for an auditor.",
     left: {
       label: "Say the payroll is full.",
       meters: { party: "-m", scandal: "-s" },
@@ -101,7 +101,7 @@ Game.pack("cityhall").cards([
     weight: 30, cooldown: 8,
     speaker: "ada",
     background: "bg.office",
-    text: "{ada} has noticed that one of your employees has never once used a sick day, a vacation day, or a door. She would like you to explain, or to fix it before she has to.",
+    text: "{ada} has noticed that one of your employees has never once used a sick day, a vacation day, or a door. She would like it explained or fixed before she has to. Cutting the name costs Club favor. Stalling risks scandal.",
     left: {
       label: "Take the name off.",
       meters: { party: "-m", scandal: "-s" },
@@ -126,7 +126,7 @@ Game.pack("cityhall").cards([
     weight: 12, cooldown: 200,
     speaker: "narrator",
     background: "bg.newsroom",
-    text: "A small AM station offers you an hour every Saturday morning: callers, complaints, and [[polka records|a cooking segment|the weather]] between. You would have to buy the airtime yourself.",
+    text: "A small AM station offers you an hour every Saturday morning: callers, complaints, and [[polka records|a cooking segment|the weather]] between. You would buy the airtime yourself, every week. Saying no costs the votes of everyone listening.",
     left: {
       label: "Buy the hour.",
       meters: { approval: "+m", party: "-s" },
@@ -147,7 +147,7 @@ Game.pack("cityhall").cards([
     weight: 30, cooldown: 8,
     speaker: "narrator",
     background: "bg.newsroom",
-    text: "The station manager says the airtime is going up [[again|by half|in the new year]]. Your callers have become regulars, and the regulars have become a voting bloc.",
+    text: "Your airtime goes up [[again|by half|in the new year]], and your regular callers have become a voting bloc. Ending the show [[costs votes|costs you votes|costs some votes]]. Keeping it [[costs money|costs cash|costs you money]].",
     left: {
       label: "End the show.",
       meters: { approval: "-m", chest: "+s" },
@@ -170,7 +170,7 @@ Game.pack("cityhall").cards([
     weight: 12, cooldown: 200,
     speaker: "teddy",
     background: "bg.club",
-    text: "At the Club's monthly dinner {teddy} tells a story about you, loudly, about [[your first precinct|your mother|the time you lost a ballot box]]. Everyone laughs. It is not a nice story, and some of it is true.",
+    text: "At the Club dinner {teddy} tells a loud story about [[your first precinct|your mother|a lost ballot box]]. Partly true. Answering [[costs Club favor|costs you Club favor|costs Club goodwill]]. Laughing along [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Answer him, louder.",
       meters: { approval: "+m", party: "-s" },
@@ -192,7 +192,7 @@ Game.pack("cityhall").cards([
     weight: 30, cooldown: 8,
     speaker: "teddy",
     background: "bg.diner",
-    text: "{teddy}'s [[daughter is getting married|mother has died|bowling team has won the league]]. There is an envelope for you at the Club, with an invitation in it. It is not addressed in his handwriting.",
+    text: "{teddy}'s [[daughter is marrying|mother has died|bowling team won]], and an invitation waits at the Club, not in his hand. Staying home [[costs Club favor|costs you Club favor|costs Club goodwill]]. Shaking his hand [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Stay home.",
       meters: { party: "-s", approval: "+s" },
@@ -216,7 +216,7 @@ Game.pack("cityhall").cards([
     weight: 12, cooldown: 200,
     speaker: "narrator",
     background: "bg.street",
-    text: "The same man in a gray coat has been at the bus stop outside your house for [[a week|nine days|two weeks]]. He has never taken a bus. He is writing down who visits you, and the visitors are starting to notice.",
+    text: "A man in a gray coat has sat at your bus stop [[a week|nine days|two weeks]], never boarding, logging your visitors. Ignoring him [[costs votes|costs you votes|costs some votes]]. Coffee [[costs Club favor|costs you Club favor|costs Club goodwill]], and invites scandal.",
     left: {
       label: "Ignore him.",
       meters: { scandal: "-m", approval: "-m" },
@@ -261,7 +261,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { builder: { person: "builder" } },
     background: "bg.diner",
-    text: "{builder} wants to pay you a monthly retainer as a [[community consultant|neighborhood advisor|liaison]]. Nothing illegal, he says. Just advice, about the neighborhood, whenever he asks for it.",
+    text: "{builder} offers a monthly retainer as a [[community consultant|neighborhood advisor|liaison]]. Just advice, he says. Taking it [[costs votes|costs you votes|costs some votes]] when it's found. Refusing [[costs money|costs cash|costs you money]].",
     left: {
       label: "Take the retainer.",
       meters: { chest: "+m", approval: "-s" },
@@ -282,7 +282,7 @@ Game.pack("cityhall").cards([
     weight: 30, cooldown: 8,
     speaker: "delia",
     background: "bg.newsroom",
-    text: "{delia} has read your financial disclosure form and found the retainer. She would like to know what a liaison does, exactly, in your own words.",
+    text: "{delia} has read your financial disclosure form and found the retainer. She would like to know what a liaison does, exactly, in your own words. Explaining risks scandal. Resigning costs the retainer's money.",
     left: {
       label: "Explain it, at length.",
       meters: { scandal: "+s", approval: "-s" },

@@ -14,7 +14,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "prokop",
     background: "bg.booth",
-    text: "{prokop} buys you [[breakfast|coffee and eggs|a late breakfast]] at [[the diner|the lunch counter|the coffee shop]] you two used to stake out from. Internal Affairs is asking about him now, the same people who took your pension. He needs [[a few thousand|five thousand|three thousand]] for a lawyer.",
+    text: "{prokop} buys you [[breakfast|coffee and eggs]] at [[the diner|the lunch counter]] you used to stake out from. Internal Affairs is on him, the people who took your pension. His lawyer needs [[a few thousand|five thousand]]. Lending it [[costs money|costs cash|costs you money]]. Refusing costs face.",
     left: {
       label: "Lend him the money.",
       meters: { cash: "-m", loyalty: "-s" },
@@ -41,7 +41,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "prokop",
     background: "bg.street",
-    text: "{prokop} has been asking you about the family [[lately|for weeks|over every lunch]]. Who runs [[which corner|which game|which pier]]. Who {crumbs} reports to. He says he's just curious, like an old cop. You were an old cop. You know that tone.",
+    text: "{prokop} keeps asking about the family [[lately|over every lunch]]: who runs [[which corner|which game|which pier]], who {crumbs} answers to. Just curious, like an old cop. You know that tone. Feeding him junk costs loyalty if it shows. Telling him nothing [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Feed him something useless.",
       meters: { loyalty: "-s", heat: "-s" },
@@ -67,7 +67,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "prokop",
     background: "bg.night",
-    text: "{prokop} asks to meet under the Ferry Street bridge, where you used to meet informants. He's sweating, in November. You taught him where to tape the microphone, so you know exactly where not to look.",
+    text: "{prokop} asks to meet under the Ferry Street bridge, where you met informants. He's sweating, in November. You taught him where to tape a microphone. Talking to him anyway is a risk. Walking away [[draws heat|brings heat|draws attention]] and costs loyalty.",
     left: {
       label: "Talk to him anyway.",
       meters: { loyalty: "+s", respect: "+s" },
@@ -92,7 +92,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} [[wants you|asks you|would like you]] to look at [[his phone, his car, and his bakery|his car, his bakery, and his phone|his bakery, his books, and his car]], and tell him how a cop would build a case against him. He asks it the way you'd ask [[a plumber about a leak|a mechanic about a noise|a doctor about a cough]]. He doesn't offer [[coffee|a pastry|you a chair]].",
+    text: "{crumbs} [[wants you|asks you|would like you]] to look at [[his phone, his car, and his bakery|his car, his bakery, and his phone|his bakery, his books, and his car]] and say how a cop would build a case on him. Teaching him [[costs face|costs you face|costs some face]]. Playing dumb [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Walk him through it.",
       meters: { heat: "-m", respect: "-s" },
@@ -115,7 +115,7 @@ Game.pack("mafia").cards([
     speaker: "arrest",
     slots: { arrest: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{arrest} did six years because of a warrant you wrote. Now he's made, he's at the next table, and he's telling the whole Anchor Room about the cop who kicked his door in. He has the details right.",
+    text: "{arrest} did six years on a warrant you wrote. Now he's made, at the next table, telling the Anchor Room about the cop who kicked his door in. Correcting him [[draws heat|brings heat|draws attention]]. Buying him a drink costs real face.",
     left: {
       label: "Buy him a drink.",
       meters: { respect: "-l", cash: "-s" },
@@ -137,7 +137,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "You never turned in your badge. You told IA you lost it [[in the move|in the move|at the shore]]. It's in [[a coffee can|a sock|a cigar box]] in your closet. [[The family|{crumbs}]] would like to know where it is, and so would the department.",
+    text: "You never turned in your badge. You told IA you lost it [[in the move|in the move|at the shore]]. It's in [[a coffee can|a sock|a cigar box]] in your closet. Throwing it in the river [[costs face|costs you face|costs some face]]. Keeping it [[costs loyalty|costs you loyalty|costs some loyalty]], if [[the family|{crumbs}]] finds it.",
     left: {
       label: "Throw it in the river.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -160,7 +160,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { sergeant: { person: "cop" } },
     background: "bg.bar",
-    text: "{sergeant} is retiring, and the invitation came to your old address. Everybody from the Fourth will be there. Half of them would shake your hand. The other half would like to know what you're doing now.",
+    text: "{sergeant} is retiring, and the invitation came to your old address. Everybody from the Fourth will be there, and half would like to know what you do now. Going [[draws heat|brings heat|draws the heat]]. Staying home [[costs face|costs you face|costs some face]], and the gossip.",
     left: {
       label: "Go. Pick up gossip.",
       meters: { loyalty: "+m", heat: "+m" },
@@ -183,7 +183,7 @@ Game.pack("mafia").cards([
     speaker: "boss",
     slots: { boss: { role: "superior" } },
     background: "bg.bakery",
-    text: "{boss|cap} has heard you were at a cop's retirement party. He'd like to hear everything, starting with the sick judge, and he'd like you to understand that the party was a test either way.",
+    text: "{boss|cap} heard you were at a cop's retirement party, wants everything, starting with the sick judge, and calls the party a test either way. Telling all [[draws heat|brings heat|draws attention]]. Telling nothing costs loyalty.",
     left: {
       label: "Tell him nothing.",
       meters: { loyalty: "-m", respect: "+s" },
@@ -206,7 +206,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "okoro",
     background: "bg.street",
-    text: "{okoro} stops you [[outside the bakery|at a red light|in the church parking lot]]. She was the one who sent your file to Internal Affairs, she says, and she'd like you to know she has kept [[a copy|a copy|copies]]. A dirty cop who goes dirtier is [[her favorite kind of case|the kind of case she loves|the case she was born for]].",
+    text: "{okoro} stops you [[outside the bakery|at a red light|in the church parking lot]]. She sent your file to Internal Affairs, she says, and kept [[a copy|copies]]. Needling her back [[draws heat|brings heat|draws attention]]. Saying nothing [[costs face|costs you face|costs some face]].",
     left: {
       label: "Say nothing.",
       meters: { heat: "+s", respect: "-s" },
@@ -230,7 +230,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { mark: { person: "wiseguy" } },
     background: "bg.night",
-    text: "{crumbs} has a job for you: {mark} owes, and has stopped answering his door. It's the kind of job that would end any chance you ever had of going back. {crumbs} knows that. That's the job.",
+    text: "{crumbs} has a job for you: {mark} owes, and has stopped answering his door. Doing it ends any chance of going back, and [[draws heat|brings heat|draws the heat]]. Another way [[costs loyalty|costs you loyalty|costs some loyalty]]. {crumbs} knows that. That's the job.",
     left: {
       label: "Find another way.",
       meters: { loyalty: "-m", respect: "+s" },

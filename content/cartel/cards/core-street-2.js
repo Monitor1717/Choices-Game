@@ -10,7 +10,7 @@ Game.pack("cartel").cards([
     speaker: "woman",
     slots: { woman: { person: "townie" }, village: { pool: "village" } },
     background: "bg.home",
-    text: "You deliver [[the bag|the cooler|the package]] to the blue house in {village}, as told. {woman}, who answers the door [[in an apron|holding a baby|with flour on {woman.his} hands]], has never seen you, and has a husband who [[is a police officer|works at the base|drives for the Tailor]].",
+    text: "You deliver [[the bag|the cooler|the package]] to the wrong blue house in {village}. {woman} answers [[in an apron|holding a baby|with floury hands]]; {woman.his} husband [[is a cop|works at the base|drives for the Tailor]]. Walking off [[costs product|costs you product|costs some product]]. Paying {woman.him} [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Apologize. Walk away fast.",
       meters: { product: "-s", loyalty: "-s", heat: "-m" },
@@ -30,7 +30,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { cover: { pool: "cover" } },
     background: "bg.road",
-    text: "The federal checkpoint has a dog now, [[a German shepherd|a nervous beagle|a very old Labrador]] named [[Capitán|Duquesa|Rayo]]. It's sniffing the truck ahead of you, which is full of {cover}. Your truck is also full of {cover}, and [[something else|more than that|a second floor]].",
+    text: "The federal checkpoint has a dog now, [[a German shepherd|a nervous beagle|an old Labrador]] named [[Capitán|Duquesa|Rayo]]. Your {cover} hides [[something else|more than that|a second floor]]. Faking a flat [[costs product|costs you product|costs some product]]. Driving through [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Fake a flat and wait it out.",
       meters: { product: "-m", fear: "-s", heat: "-m" },
@@ -50,7 +50,7 @@ Game.pack("cartel").cards([
     speaker: "rider",
     slots: { rider: { person: "townie" } },
     background: "bg.road",
-    text: "{rider} is standing by the coast road in the [[rain|heat|dust]] with a [[sick child|bag of groceries|cast on {rider.his} arm]], trying to get to the clinic. You have a load in the back. Nobody else is stopping. Nobody else ever stops here.",
+    text: "{rider} stands by the coast road in the [[rain|heat|dust]] with a [[sick child|bag of groceries|cast on {rider.his} arm]], headed to the clinic. You have a load. A ride [[draws heat|brings heat|draws attention]] and [[costs loyalty|costs you loyalty|costs some loyalty]]. Driving past [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Give {rider.him} a ride.",
       meters: { heat: "+s", loyalty: "-m" },
@@ -71,7 +71,7 @@ Game.pack("cartel").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.rooftop",
-    text: "{kid} speaks for all the lookouts on [[Calle Real|the Malecón|Avenida del Puerto]]. They want [[fifty|forty|thirty]] dollars more a week. The Tailor pays his lookouts more, {kid.he} says, [[and gives them radios that work|and pays on time|and feeds them]].",
+    text: "{kid} speaks for the lookouts on [[Calle Real|the Malecón|Avenida del Puerto]]: [[fifty|forty|thirty]] dollars more a week, or the Tailor, who [[gives them radios that work|pays on time|feeds them]]. Paying [[costs product|costs you product|costs some product]]. Refusing [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Pay it out of your cut.",
       meters: { product: "-s", loyalty: "+m", heat: "-s" },
@@ -111,7 +111,7 @@ Game.pack("cartel").cards([
     speaker: "seller",
     slots: { seller: { person: "gunman" } },
     background: "bg.cantina",
-    text: "{seller} sells pagers out of a trunk at the cantina, and is also selling [[a little product|grams in paper|a few small bags]] on the side, in the Company's town, without asking the Company. Everyone is buying. Everyone is watching you buy a pager.",
+    text: "{seller} sells pagers from a trunk at the cantina, and [[a little product|grams in paper|small bags]] on the side, in the Company's town. Reporting him [[costs fear|costs you fear|costs some fear]]. Robbing him [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Report him to Tavo.",
       meters: { loyalty: "+s", fear: "-m", heat: "-m" },
@@ -131,7 +131,7 @@ Game.pack("cartel").cards([
     when: { rank: { max: "runner" } },
     speaker: "narrator",
     background: "bg.cantina",
-    text: "Your [[cousin|goddaughter|neighbor's daughter]] is turning fifteen [[in June|next month|on Saturday]], and the family can't afford [[the dress|a dress and a band|the dress, or the band]]. Her mother hasn't asked you. She has [[told your mother|mentioned it at church|looked at your new truck]], which is [[the same thing|asking|the same as asking]].",
+    text: "Your [[cousin|goddaughter|neighbor's daughter]] turns fifteen [[in June|next month|on Saturday]], and the family can't afford [[a dress|a dress and a band|a dress, or a band]]. Her mother has [[told your mother|mentioned it at church]]. Either way [[costs product|costs you product|costs some product]]. Only the dress [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Pay for the dress.",
       meters: { product: "-s", fear: "-s", loyalty: "+s" },

@@ -13,7 +13,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "tramontana",
     background: "bg.booth",
-    text: "{tramontana} takes you to [[lunch|dinner|a long lunch]] across the bridge, and [[the owner|the old owner|the owner's father|the owner, in an apron,]] comes out to shake your hand. “I knew your grandfather. He'd see {crumbs} making you fetch [[coffee|cigarettes|his shirts]] and he'd be sick.” [[He refills your glass himself.|He brings the wine himself.|He sends over dessert.]]",
+    text: "{tramontana} takes you to [[lunch|dinner|a long lunch]] across the bridge, and [[the owner|the old owner|the owner's father]] says your grandfather would be sick to see {crumbs} make you fetch [[coffee|cigarettes|his shirts]]. Listening costs loyalty. Defending {crumbs} [[costs face|costs you face|costs some face]].",
     left: {
       label: "Let him keep talking.",
       meters: { respect: "+m", loyalty: "-s" },
@@ -36,7 +36,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "tramontana",
     background: "bg.home",
-    text: "A case of [[wine|Barolo|Chianti]] arrives at your mother's house with no card. Then {tramontana} calls[[| at dinner| on Sunday]]. “Your uncle is seventy-one and he's tired. People are asking [[who's next|who's after him|who's next, you know]]. I tell them there's a name that already fits the door.”",
+    text: "A case of [[wine|Barolo|Chianti]] arrives at your mother's, no card. Then {tramontana} calls[[| at dinner| on Sunday]]: your uncle is tired, and people ask [[who's next|who's after him]]. Asking who's asking costs your uncle's trust. Sending it back [[costs face|costs you face|costs some face]].",
     left: {
       label: "Send the wine back.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -63,7 +63,7 @@ Game.pack("mafia").cards([
     speaker: "tramontana",
     slots: { bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "{tramontana} meets you in the back of {bar}. No handshake this time. “[[Four|Three|Five]] captains. All of them will stand up for you. But it has to be now, and I need to hear you say it.” He has never needed to hear anything before.",
+    text: "{tramontana} meets you in the back of {bar}, no handshake. “[[Four|Three|Five]] captains will stand up for you. But it has to be now.” Saying yes betrays your uncle. Refusing [[costs face|costs you face|costs some face]] with men who wanted you.",
     left: {
       label: "Refuse. Stay loyal.",
       meters: { loyalty: "+l", respect: "-m" },
@@ -88,7 +88,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "The phone [[behind the counter|on the wall|by the register]] rings in the middle of a sit-down [[at the bakery|at the club|at the social club]]. {crumbs} answers, listens, and holds the receiver out to you across the table. “It's your mother. [[She wants to know if you ate|She wants to know if you're eating|She says you looked thin on Sunday]].”",
+    text: "The phone [[behind the counter|on the wall|by the register]] rings mid sit-down. {crumbs} holds it out: “It's your mother. [[She wants to know if you ate|She says you looked thin on Sunday]].” Taking it costs face in front of everyone. Ignoring it costs your allowance.",
     left: {
       label: "Take the call.",
       meters: { respect: "-l", loyalty: "+s" },
@@ -112,7 +112,7 @@ Game.pack("mafia").cards([
       owner: { person: "civilian" },
       shop:  { pool: "business", tags: ["protected"] }
     },
-    text: "{owner} at {shop} won't take your money. “For the family,” {owner.he} says, and adds a bag you didn't order. {owner.he|cap} is sweating. The line behind you waits to see what the Deacon's nephew does.",
+    text: "{owner} at {shop} won't take your money, “for the family,” and adds a bag you didn't order. The line watches. Taking it [[costs face|costs you face|costs some face]]. Paying anyway [[costs money|costs cash|costs you money]].",
     left: {
       label: "Take the bag.",
       meters: { cash: "+s", respect: "-m" },
@@ -132,7 +132,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "deacon",
     background: "bg.home",
-    text: "Sunday dinner at your uncle's. Between the [[soup and the roast|pasta and the roast|soup and the fish]], {deacon} asks, [[very gently|very gently|gently]], how {crumbs} is running things. Whether the envelopes seem right. Your mother passes the [[bread|salad|gravy]] and watches you.",
+    text: "Between the [[soup and the roast|pasta and the roast|soup and the fish]], {deacon} asks [[gently|very gently]] how {crumbs} runs things, whether the envelopes seem right. Telling him costs face with the crew. Covering for {crumbs} costs your uncle's trust.",
     left: {
       label: "Cover for {crumbs}.",
       meters: { respect: "+m", loyalty: "-s" },
@@ -157,8 +157,8 @@ Game.pack("mafia").cards([
     background: "bg.bakery",
     text: [
       { when: { flags: { has: ["did_inform_uncle"] } },
-        say: "{crumbs} is sending {renzo} and two others to take a truck tonight. You aren't on the list. Since you talked to your uncle, he doesn't explain it. He stops talking when you walk in and starts again when you leave." },
-      "{crumbs} is sending {renzo} and [[two|three]] others to take a [[truck|fur truck|liquor truck]] tonight. You are not on the list. [[You are never on the list.|You are never on any list.|You never are.]] “Your uncle would have my head,” {crumbs} says, “and I'm using it.”"
+        say: "{crumbs} is sending {renzo} and two others to take a truck tonight. You aren't on the list. Since you talked to your uncle, he doesn't explain it. Going anyway defies {crumbs}. Staying behind tells the crew you're the uncle's boy." },
+      "{crumbs} is sending {renzo} and [[two|three]] others to take a [[truck|fur truck|liquor truck]] tonight. You are not on the list. [[You are never on the list.|You are never on any list.|You never are.]] Going anyway defies {crumbs}. Staying makes you the uncle's boy."
     ],
     left: {
       label: "Get in the car anyway.",
@@ -180,7 +180,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "mazzeo",
     background: "bg.street",
-    text: "Your mother has bought you a [[car|new Buick|convertible]]. It's parked in front of [[the bakery|the club|the church]] with a bow on it. An actual bow. {mazzeo} is walking around it [[slowly|very slowly|twice]] with his hands behind his back, like it is in a museum.",
+    text: "Your mother bought you a [[car|new Buick|convertible]], parked outside [[the bakery|the club|the church]] with a bow on it. {mazzeo} circles it [[slowly|very slowly|twice]]. Keeping it [[costs face|costs you face|costs some face]]. Giving it back [[costs money|costs cash|costs you money]].",
     left: {
       label: "Give it back.",
       meters: { respect: "+m", cash: "-m" },
@@ -203,7 +203,7 @@ Game.pack("mafia").cards([
     maxPerRun: 2,
     speaker: "deacon",
     background: "bg.linen",
-    text: "The city is repaving [[Dock Road|Ferry Street|Gantry Street]], and somehow the contract went to a company that needs a partner. {deacon|cap} mentions it over [[coffee|espresso|breakfast]], as weather. Your name would look good on the paperwork. {crumbs} was hoping for it.",
+    text: "The city is repaving [[Dock Road|Ferry Street|Gantry Street]], and the contract went to a company that needs a partner. {deacon|cap} mentions it over [[coffee|espresso|breakfast]]. {crumbs} was hoping for it. Taking it [[costs loyalty|costs you loyalty|costs some loyalty]]. Giving it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Give it to {crumbs}.",
       meters: { cash: "+s", loyalty: "+m", respect: "-s" },
@@ -226,7 +226,7 @@ Game.pack("mafia").cards([
     speaker: "cop",
     slots: { cop: { person: "cop" } },
     background: "bg.night",
-    text: "A patrol officer, {cop}, pulls you over on Dock Road, reads your license, and goes pale. “I didn't know it was you,” {cop.he} says, handing it back with both hands. “Please tell your uncle I didn't know.”",
+    text: "{cop} pulls you over on Dock Road, reads your license, and goes pale. “Please tell your uncle I didn't know.” Taking the pass puts your name around the precinct. Making {cop.him} write the ticket [[costs money|costs cash|costs you money]].",
     left: {
       label: "Take the pass.",
       meters: { respect: "+s", heat: "+s" },
@@ -247,7 +247,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "renzo",
     background: "bg.bar",
-    text: "{renzo} has started calling you “[[Prince|the Prince|Little Prince]].” Not to your face. To your face he calls you nothing at all, which [[the crew has noticed|everyone has noticed|the whole crew has noticed]] is worse. Tonight he says it to your face, [[at the bar|at the bakery|in front of {crumbs}]].",
+    text: "{renzo} calls you “[[Prince|the Prince|Little Prince]],” behind your back. Tonight he says it to your face, [[at the bar|at the bakery|in front of {crumbs}]]. Hitting him costs loyalty. Laughing along [[costs face|costs you face|costs some face]].",
     left: {
       label: "Hit him.",
       meters: { respect: "+l", loyalty: "-s" },
@@ -273,8 +273,8 @@ Game.pack("mafia").cards([
     background: "bg.home",
     text: [
       { when: { flags: { has: ["did_return_envelope"] } },
-        say: "Since you sent her envelope back, your mother doesn't offer you money. She offers you [[errands|errands instead|chores]]. A friend from church has a son who owes the sports book {sum}, and she has accepted [[a coffee cake|a pound cake|a ricotta pie]] on your behalf." },
-      "Your mother has promised a friend from church that you will “speak to someone” about her son's debt to the sports book: {sum}. She has already accepted [[a coffee cake|a pound cake|a ricotta pie]] on your behalf."
+        say: "Since you sent her envelope back, your mother offers you [[errands|errands instead|chores]], not money. Now a church friend's son owes the sports book {sum}. Paying it costs you. Asking {decimal} to forget it puts a favor in his book." },
+      "Your mother promised a church friend you'd “speak to someone” about her son's {sum} debt to the sports book, and took [[a coffee cake|a pound cake|a ricotta pie]] for it. Paying costs you. Asking {decimal} puts a favor in his book."
     ],
     left: {
       label: "Pay it yourself, quietly.",
@@ -322,7 +322,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.church",
-    text: "At a [[christening|wake|wedding]], an old man from the [[neighborhood|parish|old block]] kisses your hand, the way you kiss your uncle's. [[The whole crew|{crumbs}]] is watching to see if the nephew thinks he's the uncle already.",
+    text: "At a [[christening|wake|wedding]], an old man from the [[neighborhood|parish|old block]] kisses your hand like you're the uncle. [[The whole crew|{crumbs}]] watches. Letting him costs the crew's loyalty. Pulling away [[costs face|costs you face|costs some face]].",
     left: {
       label: "Pull your hand away.",
       meters: { respect: "-m", loyalty: "+s" },
@@ -344,7 +344,7 @@ Game.pack("mafia").cards([
     speaker: "cousin",
     slots: { cousin: { person: "wiseguy" } },
     background: "bg.linen",
-    text: "{cousin}, a cousin from Palermo you've never met, arrives with one suitcase and very good manners. {deacon|cap} has given him the room over the plant, and the seat at his right hand at dinner.",
+    text: "{cousin}, a cousin from Palermo, arrives with very good manners. {deacon|cap} gives him the room over the plant and the seat at his right hand. Welcoming him [[costs face|costs you face|costs some face]]. Keeping your distance costs loyalty.",
     left: {
       label: "Make him welcome.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -366,7 +366,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { mark: { person: "townsman" } },
     background: "bg.street",
-    text: "{crumbs} gives you an easy collection, {mark}, who's late. You know {mark.first}. He plays cards with your mother on Thursdays and brings her lemons from his yard.",
+    text: "{crumbs} gives you an easy collection: {mark}, who's late. {mark.first} plays cards with your mother on Thursdays and brings her lemons. Paying it yourself [[costs money|costs cash|costs you money]]. Collecting costs your mother's friend.",
     left: {
       label: "Pay it yourself.",
       meters: { cash: "-m", respect: "-s" },
@@ -389,7 +389,7 @@ Game.pack("mafia").cards([
     speaker: "rosalba",
     slots: { daughter: { pool: "name.first.f" } },
     background: "bg.home",
-    text: "{rosalba} has arranged a dinner with a captain's daughter, {daughter}, who's studying to be a pharmacist and has made it clear she's only coming because her father asked.",
+    text: "{rosalba} has set up a dinner with a captain's daughter, {daughter}, studying to be a pharmacist, who's coming only because her father asked. Going [[costs money|costs cash|costs you money]]. Cancelling insults the captain.",
     left: {
       label: "Go to dinner.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -413,7 +413,7 @@ Game.pack("mafia").cards([
     speaker: "guard",
     slots: { guard: { person: "wiseguy" } },
     background: "bg.street",
-    text: "After a shooting across the bridge, {deacon} assigns you a bodyguard: {guard}, who's enormous and follows you everywhere, including into the men's room. The crew has started to applaud when you arrive.",
+    text: "After a shooting across the bridge, {deacon} gives you {guard}, an enormous bodyguard, everywhere you go. The crew applauds you in. Keeping him [[costs face|costs you face|costs some face]]. Sending him back costs your uncle's goodwill.",
     left: {
       label: "Keep the bodyguard.",
       meters: { heat: "-s", respect: "-m" },
@@ -434,7 +434,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.booth",
-    text: "{crumbs} has to tell your uncle how you're doing, every month. This month he asks you, [[tiredly|wearily|very tiredly]], over [[coffee|espresso|a beer]], what you'd like him to say. He'd like to keep his job.",
+    text: "{crumbs} reports on you to your uncle every month, and asks, [[tiredly|wearily]], over [[coffee|espresso|a beer]], what you'd like him to say. Praise [[costs face|costs you face|costs some face]] if anyone checks. The truth costs your uncle's warmth.",
     left: {
       label: "Ask him to praise you.",
       meters: { loyalty: "+m", respect: "-s" },

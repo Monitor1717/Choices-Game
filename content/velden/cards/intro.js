@@ -173,5 +173,89 @@ Game.pack("velden").cards([
       meters: { trust: "+m", assets: "-s" },
       result: "Security keeps the letter and gives you a photocopy. You read the photocopy until the creases go white."
     }
+  },
+
+  // ---- The Illegal ----
+  {
+    id: "intro_illegal_1",
+    title: "Flowers at the Station",
+    kind: "intro",
+    tags: ["service", "home"],
+    speaker: "vos",
+    background: "bg.station",
+    text: "{vos} meets your train with flowers, because a sister would, and it's the first time in ten years you've seen her face. The Service wants a year of debriefing. Sitting for it costs a year. Asking for work now costs [[their patience|a clean file|some goodwill]].",
+    left: {
+      label: "Sit for the full year.",
+      meters: { trust: "+m", reputation: "-s" },
+      result: "Twelve months, four interviewers, one tape recorder. At the end they know your old flat better than you do, and they still have questions."
+    },
+    right: {
+      label: "Ask for a section now.",
+      meters: { reputation: "+m", trust: "-s" },
+      result: "You get the section, and a deputy who reads everything you sign twice. He's polite about it. Ashgrove chose him."
+    }
+  },
+  {
+    id: "intro_illegal_2",
+    title: "A Letter for Someone Else",
+    kind: "intro",
+    tags: ["east", "home"],
+    speaker: "narrator",
+    slots: { man: { person: "east" }, east: { pool: "east" } },
+    background: "bg.office",
+    text: "A letter comes from {man}, your old neighbor on {east}, addressed to your other name. {man.he|cap} only wants to know you're well. Answering puts {man.him} at risk. Silence leaves your one friend there wondering.",
+    left: {
+      label: "Write back, carefully.",
+      meters: { assets: "+s", suspicion: "+s" },
+      set: ["illegal_old_name"],
+      result: "You write three lines in the other name's handwriting, which still comes easier than yours. {man.first} keeps the letter in a kitchen drawer."
+    },
+    right: {
+      label: "Let it go unanswered.",
+      meters: { trust: "+s", reputation: "-s" },
+      result: "The letter goes into your file. A second one comes at Christmas, shorter. Then nothing comes, which is worse."
+    }
+  },
+
+  // ---- The Correspondent ----
+  {
+    id: "intro_correspondent_1",
+    title: "Lunch on the Service",
+    kind: "intro",
+    tags: ["press", "service"],
+    speaker: "vos",
+    background: "bg.cafe",
+    text: "{vos} takes you to lunch, pays, and asks you to go on doing exactly what you do, and to tell her about it afterward. Taking her half salary gives every story you file a second reader. Refusing means she finds [[another reporter|someone hungrier|your rival]].",
+    left: {
+      label: "Take the half salary.",
+      meters: { assets: "+m", reputation: "-s" },
+      result: "The first envelope is thinner than your editor's and arrives more reliably. You start writing two versions of everything."
+    },
+    right: {
+      label: "Hold out for a full salary.",
+      meters: { reputation: "+s", trust: "-s" },
+      result: "{vos} laughs, writes a number on the bill, and pushes it across. It isn't a full salary. It's the bill."
+    }
+  },
+  {
+    id: "intro_correspondent_2",
+    title: "The Driver's Beer",
+    kind: "intro",
+    tags: ["press", "sources"],
+    speaker: "src",
+    slots: { src: { person: "east" }, secret: { pool: "secret" } },
+    background: "bg.cafe",
+    text: "Over beer, {src}, a minister's driver, tells you about {secret}, not knowing which of your employers is listening. Filing it makes page one. Telling the Service keeps it quiet, and {src.him} out of a cell.",
+    left: {
+      label: "File the story.",
+      meters: { reputation: "+m", suspicion: "+m" },
+      set: ["corr_scoop"],
+      result: "Page one, top half, with your name under it. {src.first} reads it in the canteen and recognizes a sentence {src.he} said."
+    },
+    right: {
+      label: "Pass it to the Service.",
+      meters: { trust: "+m", reputation: "-s" },
+      result: "{vos} sends a bottle. Your editor sends a telegram asking why you've filed nothing in a month."
+    }
   }
 ]);

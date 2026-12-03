@@ -13,7 +13,7 @@ Game.pack("cartel").cards([
     speaker: "tavo",
     slots: { cover: { pool: "cover" }, village: { pool: "village" } },
     background: "bg.road",
-    text: "{tavo} gives you the keys to a truck of {cover} and an address in {village}. It has to be there by six. “Not five past,” he says. “Five past is [[a different job|a different conversation|somebody else's problem, and then yours]].”",
+    text: "{tavo} hands you the keys to a truck of {cover} for {village}, by six. “Five past is [[a different job|a different conversation|somebody else's problem]].” Driving it [[draws heat|brings heat|draws attention]]. The roof costs his loyalty.",
     left: {
       label: "Decline. Stay on the roof.",
       meters: { loyalty: "-l" },
@@ -34,7 +34,7 @@ Game.pack("cartel").cards([
     speaker: "evaristo",
     slots: { village: { pool: "village" } },
     background: "bg.ranch",
-    text: "{evaristo} [[pours you coffee himself|walks you down to the corral|has you to lunch at the ranch]] and gives you the coast road from Puerto Garza to {village}: [[nine|eleven|twelve]] men, [[three|four]] trucks, and a payment that goes up to him [[every month|on the first of the month|every month, rain or not]].",
+    text: "{evaristo} [[pours you coffee himself|walks you to the corral|has you to lunch]] and offers the coast road: [[nine|eleven|twelve]] men, [[three|four]] trucks, a payment up to him monthly. Taking it [[costs product|costs you product|costs some product]]. Refusing [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Turn the road down.",
       meters: { fear: "-l" },
@@ -56,8 +56,8 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: [
       { when: { cast: { evaristo: { status: "active" } } },
-        say: "{evaristo} gives you Puerto Garza: the police, the port, and [[the mayor's office|the mayor's good side|a mayor who wants a road]]. “A plaza isn't a place,” he says. “It's a list of people who [[answer the phone|pick up on the first ring|call you back]].”" },
-      "Word comes down from the Partners: Puerto Garza is yours, the police, the port, and [[the mayor's office|the mayor's good side|a mayor who wants a road]]. With it comes a list of people who [[answer the phone|pick up on the first ring|call you back]]."
+        say: "{evaristo} gives you Puerto Garza: the police, the port, and [[the mayor's office|the mayor's good side|a mayor who wants a road]]. “A plaza is a list of people who [[answer the phone|call you back]].” Taking it draws heat. Refusing costs loyalty." },
+      "Word comes down from the Partners: Puerto Garza is yours, the police, the port, and [[the mayor's office|the mayor's good side|a mayor who wants a road]]. With it come people who [[answer the phone|call you back]]. Taking it draws heat. Refusing costs loyalty."
     ],
     left: {
       label: "Turn the plaza down.",
@@ -78,11 +78,11 @@ Game.pack("cartel").cards([
     tags: ["orders", "rivals"],
     speaker: "partners",
     background: "bg.ranch",
-    text: "The chair is empty, and the Partners meet at [[a beach hotel closed for the season|a ranch nobody owns on paper|a seafood place with the shutters down]]. [[Four|Five]] families raise a glass to you. [[Two|Two|Three]] leave theirs on the table and watch you count them.",
+    text: "The Partners meet at [[a closed beach hotel|a ranch nobody owns on paper|a shuttered seafood place]]. Most of the families raise a glass to you; [[two|three]] keep their hands in their laps. Taking the chair [[draws heat|brings heat|draws attention]] and [[costs loyalty|costs you loyalty|costs some loyalty]]. Refusing costs more.",
     left: {
       label: "Turn down the chair.",
       meters: { loyalty: "-xl" },
-      result: "A plaza boss from the south takes the chair. He keeps you on the plaza and sends a case of mezcal every Christmas, carried in by four men."
+      result: "A plaza boss from the south takes the chair and leaves you the plaza. A case of mezcal arrives every Christmas, carried in by four men."
     },
     right: {
       label: "Take the chair. Become Patrón.",
@@ -103,7 +103,7 @@ Game.pack("cartel").cards([
     slots: { boss: { person: "gunman" } },
     background: "bg.church",
     warning: "{tavo} says the man who runs the coast road has started taking his blood pressure pills with beer.",
-    text: "{boss}, who ran the coast road for [[fourteen|nineteen|twenty-two]] years, has a heart attack [[at a cockfight|in a hammock|at his daughter's wedding]]. At the wake {tavo} mentions, to nobody in particular, that the road needs a man now, and hands you a cup of coffee.",
+    text: "{boss}, who ran the coast road [[fourteen|nineteen|twenty-two]] years, dies [[at a cockfight|in a hammock|at his daughter's wedding]]. At the wake {tavo} says the road needs a man. Asking [[costs loyalty|costs you loyalty|costs some loyalty]]. Flowers cost product.",
     left: {
       label: "Send flowers. Don't ask.",
       meters: { product: "-s" },
@@ -127,7 +127,7 @@ Game.pack("cartel").cards([
     slots: { boss: { person: "gunman" } },
     background: "bg.street",
     warning: "{tavo} says the man who runs Puerto Garza has started eating lunch with his back to the wall.",
-    text: "{boss}, who ran the plaza in Puerto Garza for [[eleven|fifteen|twenty]] years, is arrested [[at his daughter's quinceañera|at the dentist|on the beach]], by soldiers from the capital. By evening the police chief is calling around, asking who to call now.",
+    text: "{boss}, plaza boss for [[eleven|fifteen|twenty]] years, is arrested [[at his daughter's quinceañera|at the dentist|on the beach]]. The police chief is asking who to call. Calling first [[draws heat|brings heat|draws attention]]. Waiting [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Wait for the chief to call.",
       meters: { fear: "-s" },
@@ -150,7 +150,7 @@ Game.pack("cartel").cards([
     speaker: "evaristo",
     background: "bg.ranch",
     warning: "{tavo} says Don Evaristo has been seeing a heart doctor in the capital.",
-    text: "{evaristo}'s doctor in the capital gives his heart [[one more year|a year, maybe two|until the rains, maybe]]. He's going to live with his [[sister|daughter|brother]] there and find out if the doctor is right. The chair will be empty by the rains. The Partners are very polite to each other.",
+    text: "{evaristo}'s heart has [[one more year|a year, maybe two|until the rains]], and he's moving to his [[sister's|daughter's|brother's]]. The chair empties by the rains. Helping him pack [[costs product|costs you product|costs some product]]. Counting votes [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Help him pack.",
       meters: { product: "-s", loyalty: "+s" },

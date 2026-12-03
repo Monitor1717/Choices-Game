@@ -14,7 +14,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { bar: { pool: "bar" }, day: { pool: "day" } },
     background: "bg.bar",
-    text: "Rent is due {day} and you're short by more than [[a week|two weeks|a good week]] of work. Benny Carafa, who lends money in the back of {bar}, says he can have it for you tonight. His rates are [[friendly|reasonable|famous]].",
+    text: "Rent is due {day} and you're short by [[a week|two weeks|a good week]] of work. Benny Carafa at {bar} can lend it tonight, at [[friendly|reasonable|famous]] rates. His loan drains you every week for months. Selling the car [[costs face|costs you face|costs some face]].",
     left: {
       label: "Sell the car.",
       meters: { cash: "+m", respect: "-s" },
@@ -36,7 +36,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["mid"] } },
     background: "bg.office",
-    text: "A [[bad month on the docks|slow month at the fish market|cold month on the piers]], and Friday's envelopes for the crew come up {sum} short. Benny Carafa sends word that he'd be [[honored|delighted|glad]] to help a man of your standing. The honor has [[an interest rate|a rate|terms]].",
+    text: "A [[bad month on the docks|slow month at the fish market|cold month on the piers]], and Friday's crew envelopes are {sum} short. Benny Carafa offers a loan that [[drains you|bleeds you|costs you]] every week for months. Shorting the crew [[costs their loyalty|loses their loyalty|costs you their loyalty]].",
     left: {
       label: "Borrow to make payroll.",
       meters: { cash: "+l", loyalty: "+s" },
@@ -58,7 +58,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "Benny Carafa finds you at {bar} and sits down without being asked. He has a [[daughter|niece|granddaughter]] getting married. He'd take it as a kindness if you paid the rest of the loan now, all of it.",
+    text: "Benny Carafa sits down at {bar} uninvited. His [[daughter|niece|granddaughter]] is getting married, and he'd like the rest of the loan now. Paying it all costs a lump. Paying the week [[costs face|costs you face|costs some face]], at the wedding too.",
     left: {
       label: "Pay the week.",
       meters: { respect: "-m", loyalty: "-s" },
@@ -82,7 +82,7 @@ Game.pack("mafia").cards([
     speaker: "prokop",
     slots: { day: { pool: "day" } },
     background: "bg.precinct",
-    text: "{prokop} says the plainclothes squad has your [[corner|block|card game]] on a list. For an envelope on the first of every month, the list [[gets lost|goes missing]]. He says it the way a man offers you [[a mint|a cigarette|a stick of gum]], on a {day}.",
+    text: "{prokop} says the plainclothes squad has your [[corner|block|card game]] on a list, and for an envelope every month it [[gets lost|goes missing]]. Paying cools heat and [[costs money|costs cash|costs you money]] for months. [[Refusing|Saying no|Turning it down]] brings the squad.",
     left: {
       label: "Put him on the month.",
       meters: { cash: "-s", heat: "-s" },
@@ -104,7 +104,7 @@ Game.pack("mafia").cards([
     speaker: "prokop",
     slots: { day: { pool: "day" } },
     background: "bg.precinct",
-    text: "{prokop} says a crew your size needs [[more than one|a second]] friend in the station house. The desk sergeant has [[a boat|a boat and a mortgage|a boat and a girlfriend]]. Boats are expensive. Arrest reports are also expensive, [[in a different way|differently|in their own way]]. He says this on a {day}.",
+    text: "{prokop} says a crew your size needs [[more than one|a second]] friend in the station house, and the desk sergeant has [[a boat|a boat and a mortgage]]. Paying him [[costs money|costs cash|costs you money]] every month. Paying nobody [[brings arrests|brings the arrests|brings raids]].",
     left: {
       label: "Pay nobody.",
       meters: { heat: "+m", respect: "+m" },
@@ -126,7 +126,7 @@ Game.pack("mafia").cards([
     speaker: "prokop",
     slots: { day: { pool: "day" } },
     background: "bg.street",
-    text: "{prokop} says the month has gotten longer. His lieutenant knows now, and the lieutenant has a wife who likes [[Florida|Miami|the Keys]]. The envelope [[needs to be|has to be]] thicker, starting [[this one|this month|{day}]].",
+    text: "{prokop} says his lieutenant knows now, and has a wife who likes [[Florida|Miami|the Keys]]. The envelope gets thicker [[this month|on {day}]]. Paying the raise [[costs money|costs cash|costs you money]]. Cutting him loose brings the squad back.",
     left: {
       label: "Cut him loose.",
       meters: { heat: "+s", respect: "+s" },
@@ -149,7 +149,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.home",
-    text: "You haven't slept a whole night in [[a month|six weeks|since the spring]]. A doctor on [[Cable Street|Halyard Street|Tannery Row]] writes a prescription for anyone with forty dollars. The pills are small and [[white|blue|yellow]] and they work. It's {day}.",
+    text: "You haven't slept a night in [[a month|six weeks|since the spring]]. A doctor on [[Cable Street|Halyard Street|Tannery Row]] sells pills for forty dollars, and they work. They cost money and goodwill every month. Lying awake makes you [[short with people|short-tempered|short with the crew]].",
     left: {
       label: "Take the pills.",
       meters: { respect: "+s", heat: "-s" },
@@ -171,7 +171,7 @@ Game.pack("mafia").cards([
     speaker: "renzo",
     slots: { day: { pool: "day" } },
     background: "bg.home",
-    text: "{renzo} finds the bottle in your [[coat|glove box|desk drawer]] on a {day}. He doesn't say anything [[clever|funny|at first]]. He says his cousin went to a farm upstate for a month and came back [[himself|a new man]], and he'll drive you.",
+    text: "{renzo} finds the bottle in your [[coat|glove box|desk drawer]]. His cousin went to a farm upstate for a month and came back [[himself|a new man]], and he'll drive you. The farm costs a month away. [[Refusing|Saying no|Turning it down]] [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Refuse the farm, keep the pills.",
       meters: { loyalty: "-m", respect: "-s" },
@@ -194,7 +194,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "There's a seat open at the Thursday game upstairs at {bar}: real players, real stakes, men who matter. You held your own [[last week|twice now|on Thursday]]. They want to know if you're in for the season.",
+    text: "There's a seat at the Thursday game upstairs at {bar}: real stakes, men who matter. Sitting in every week wins their respect and loses you a little money every week. Dealing yourself out costs the standing.",
     left: {
       label: "Deal yourself out.",
       meters: { respect: "-m", cash: "+s" },
@@ -216,7 +216,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "Your marker at the Thursday game at {bar} has gotten long enough that the house wants it settled before you sit down again. [[Everyone|Everyone at the table|The whole table]] is pretending not to listen.",
+    text: "Your marker at the Thursday game at {bar} is long enough that the house wants it settled. [[Everyone|The whole table]] is pretending not to listen. Doubling the stakes risks more. Settling and quitting [[costs face|costs you face|costs some face]].",
     left: {
       label: "Double the stakes.",
       meters: { cash: "-m", respect: "+m" },
@@ -240,7 +240,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.street",
-    text: "The laundromat on Pell Street is for sale: [[twelve|ten|fourteen]] machines, a change counter, and an owner who wants to go to his daughter's in [[Arizona|Florida|Phoenix]]. A business with a cash drawer is a [[useful|handy]] thing to own. He wants an answer by {day}.",
+    text: "The laundromat on Pell Street is for sale, [[twelve|ten|fourteen]] machines and a cash drawer, and the owner wants an answer by {day}. It [[costs a lot|costs plenty|costs a great deal]] up front, then washes a little money every month. Passing keeps the cash.",
     left: {
       label: "Let it close.",
       meters: { cash: "+m", loyalty: "-s" },
@@ -262,7 +262,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.street",
-    text: "A man in a [[camel|gray|long]] coat wants to buy the laundromat for [[twice|three times]] what you paid. He doesn't want the machines. The FBI, it turns out, has been asking the change counter questions [[every week|since spring|every {day}]].",
+    text: "A man in a [[camel|gray|long]] coat offers [[twice|three times]] what you paid for the laundromat, and the FBI has been asking the change counter questions. Selling [[costs face|costs you face|costs some face]]. Keeping it [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Sell the laundromat.",
       meters: { cash: "+m", respect: "-s" },
@@ -284,7 +284,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.street",
-    text: "A car wash on [[Route 9|the turnpike|Route 17]] has a [[broken conveyor|dead conveyor|bad conveyor]] and an owner with a [[bad back|bad heart]]. Fix the conveyor, put two of your crew on the towels, and it pays like a job. It even looks like one. He can sign on {day}.",
+    text: "A car wash on [[Route 9|the turnpike|Route 17]] has a [[broken|dead|bad]] conveyor and an owner with a [[bad back|bad heart]]. Buying in [[costs money|costs cash|costs you money]] now and pays clean every month. Passing keeps the cash and [[costs face|costs you face|costs some face]].",
     left: {
       label: "Buy into the car wash.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -306,7 +306,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.street",
-    text: "A county [[inspector|health inspector|water inspector]] says the car wash's drains run straight into [[the creek|the river|the bay]]. He could write it up, or he could find it was a misunderstanding. He mentions his [[son|nephew]] needs a car by {day}.",
+    text: "A county [[inspector|health inspector|water inspector]] says the car wash drains run into [[the creek|the river|the bay]]. It could be a misunderstanding: his [[son|nephew]] needs a car by {day}. A car [[costs money|costs you money|costs cash]] and [[draws heat|brings heat|draws the heat]]. Selling the wash cheap [[costs face|costs you face|costs some face]].",
     left: {
       label: "Find his son a car.",
       meters: { cash: "-m", heat: "+s" },
@@ -328,7 +328,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.bakery",
-    text: "Your cousin wants to open a bakery on [[Mott Avenue|Mercer Street|Cable Street]] and needs someone to [[cover|pay for]] the ovens. Your cousin also says, [[twice|three times|more than once]], that the family would never need to know whose ovens they are. The lease is signed {day}.",
+    text: "Your cousin wants to open a bakery on [[Mott Avenue|Mercer Street|Cable Street]] and needs someone to [[cover|pay for]] the ovens, and says [[twice|three times|more than once]] the family need never know. Covering them [[costs money|costs you money|costs cash]]. Saying no [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Lend nothing.",
       meters: { loyalty: "-m", cash: "+s" },
@@ -350,7 +350,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.bakery",
-    text: "Your cousin says the bakery needs new ovens [[or it closes|by spring|by {day}]]. Your cousin also says the bank will lend for the ovens if your name comes off the paperwork, so that nobody [[asks|wonders]]. Your aunt [[agrees|is in the room|is listening]].",
+    text: "Your cousin says the bakery needs new ovens [[or it closes|by spring|by {day}]], and the bank will lend if your name comes off the paperwork. Buying the ovens [[costs money|costs cash|costs you money]]. Taking your name off [[ends your cut|costs your cut|ends the envelopes]].",
     left: {
       label: "Buy the ovens.",
       meters: { cash: "-m", loyalty: "+m" },
@@ -374,7 +374,7 @@ Game.pack("mafia").cards([
     speaker: "decimal",
     slots: { day: { pool: "day" } },
     background: "bg.booth",
-    text: "{decimal} is taking more [[football|baseball|fight]] action than the phones can handle. He offers you a piece of the book: you bring the bettors from [[the docks|the fish market|the piers]], he does the math. The math is [[very good|excellent]]. He needs an answer by {day}.",
+    text: "{decimal} has more [[football|baseball|fight]] action than his phones can take, and offers you a piece of the book if you bring bettors from [[the docks|the fish market|the piers]]. It pays every month and [[draws heat|brings heat|draws attention]]. [[Refusing|Saying no|Turning it down]] [[costs his goodwill|loses his goodwill|sours him on you]].",
     left: {
       label: "Take a piece of the book.",
       meters: { loyalty: "+s", heat: "+s" },
@@ -396,7 +396,7 @@ Game.pack("mafia").cards([
     speaker: "decimal",
     slots: { day: { pool: "day" } },
     background: "bg.street",
-    text: "{decimal} needs someone to take numbers slips on the corner by the [[subway stairs|newsstand|bus stop]]. It's [[small money|nickels and dimes]] every day, from people who play their [[mother's|wedding's|dog's]] birthday and never win. You'd start {day}.",
+    text: "{decimal} needs someone taking numbers slips on the corner by the [[subway stairs|newsstand|bus stop]], [[small money|nickels and dimes]] every day. It pays a little every month and [[draws heat|brings heat|draws attention]]. [[Refusing|Saying no|Turning it down]] [[costs face|costs you face|costs some face]].",
     left: {
       label: "Take the corner.",
       meters: { respect: "+s", heat: "+s" },
@@ -418,7 +418,7 @@ Game.pack("mafia").cards([
     speaker: "decimal",
     slots: { day: { pool: "day" } },
     background: "bg.booth",
-    text: "{decimal} says the state police have [[a new squad|a whole new squad|a new unit]] just for numbers, and they have the phones in the back of the [[candy store|shoe repair|pharmacy]]. He wants to know by {day} whether to [[move the book or close it|move it or shut it down]].",
+    text: "{decimal} says the state police have [[a new squad|a whole new squad|a new unit]] for numbers, and they've found the phones in the back of the [[candy store|shoe repair|pharmacy]]. Closing [[costs the income|costs the money|loses the income]]. Moving costs more and [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Close the book.",
       meters: { cash: "-s", heat: "-s" },
@@ -441,7 +441,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.home",
-    text: "It's [[raining|snowing|after midnight]], it's late, and you need to tell {crumbs} about {day}. The pay phone is [[six|eight|five]] blocks away. The kitchen phone is right there, and it has always been [[fine|safe]].",
+    text: "It's [[raining|snowing|after midnight]], and you need to tell {crumbs} about {day}. The pay phone is [[six|eight|five]] blocks away, and the kitchen phone is right there. The walk [[costs time and goodwill|costs time and patience|costs an hour and goodwill]]. The kitchen phone [[may be tapped|could be tapped|might be tapped]].",
     left: {
       label: "Walk to the pay phone.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -463,7 +463,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.church",
-    text: "The wedding of the year is at the Harbor View on {day}: every made man from [[three|four]] families, a [[twelve-piece|ten-piece|fourteen-piece]] band, and across the street, a van from the telephone company that hasn't moved since [[noon|ten|breakfast]].",
+    text: "The wedding of the year is at the Harbor View on {day}, every made man from [[three|four]] families, and a [[phone company van|van from the phone company|plain van]] across the street. Going [[wins the crew|pleases the crew|wins your crew]] and puts a federal tail on you. A gift instead [[costs goodwill|costs you goodwill|loses goodwill]].",
     left: {
       label: "Go to the wedding.",
       meters: { loyalty: "+m", respect: "+s" },
@@ -485,7 +485,7 @@ Game.pack("mafia").cards([
     speaker: "lindqvist",
     slots: { day: { pool: "day" } },
     background: "bg.office",
-    text: "{lindqvist} says the gray Ford outside your house is a [[federal surveillance detail|federal detail|surveillance team]], and that he can make the judge ask why [[by {day}|this week|before the month ends]]. Asking why is billed at his usual rate, plus [[a motion|the motion]].",
+    text: "{lindqvist} says the gray Ford outside is a [[federal detail|surveillance team]], and he can make a judge ask why [[by {day}|this week]]. The motion costs [[his usual rate|his rate|his usual fee]]. Lying low costs [[a month of your life|a month|a month at home]] and some respect.",
     left: {
       label: "File the motion.",
       meters: { cash: "-m", respect: "+s" },
@@ -577,7 +577,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.church",
-    text: "The roof is nearly done, and Father Mulcahy says the [[steeple|bell tower|rectory]] is next. He reads your name from the pulpit again on {day}, before you have [[said yes|said anything]]. The old women are [[already nodding|nodding|smiling]].",
+    text: "The roof is nearly done, and Father Mulcahy says the steeple is next. He reads your name from the pulpit [[again|once more|on Sunday]] before you've [[said yes|said anything]]. Pledging [[costs more money|costs more|costs you more]]. Ending it [[costs face|costs you face|costs some face]] in the parish.",
     left: {
       label: "Pledge the steeple.",
       meters: { cash: "-m", respect: "+s" },
@@ -601,7 +601,7 @@ Game.pack("mafia").cards([
     speaker: "tramontana",
     slots: { day: { pool: "day" } },
     background: "bg.docks",
-    text: "{tramontana} says your trucks have been crossing his bridge for free. That ends {day}. A [[small|modest|reasonable]] toll, every month, and your trucks [[cross in peace|cross safely]]. Without it, he [[can't promise the bridge|can't promise anything|makes no promises]].",
+    text: "{tramontana} says your trucks have crossed his bridge free long enough. From {day}, a [[small|modest|reasonable]] toll every month, which [[costs money and face|costs cash and face|costs money and pride]]. Taking the long way avoids it and [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Take the long way.",
       meters: { heat: "+m", respect: "+s" },
@@ -623,7 +623,7 @@ Game.pack("mafia").cards([
     speaker: "tramontana",
     slots: { day: { pool: "day" } },
     background: "bg.docks",
-    text: "{tramontana} says the bridge has gotten [[more expensive to maintain|expensive to keep up|harder to maintain]]. The toll doubles [[next month|on {day}|after Easter]]. He smiles the whole time, the way he always does, with [[all of his teeth|every tooth]].",
+    text: "{tramontana} says the bridge is [[more expensive to maintain|expensive to keep up]], and the toll doubles [[next month|on {day}|after Easter]]. Paying [[costs money and face|costs cash and face|costs money and pride]]. Stopping risks a truck in the river.",
     left: {
       label: "Stop paying.",
       meters: { heat: "+m", respect: "+s" },
@@ -668,7 +668,7 @@ Game.pack("mafia").cards([
     speaker: "renzo",
     slots: { day: { pool: "day" } },
     background: "bg.bar",
-    text: "{renzo} says the story about you has a new ending [[now|this week|since {day}]], and the new ending is [[worse|meaner|uglier]]. He says he heard it from a guy who heard it from a guy. If you let it run much longer, he says, people will start to believe it.",
+    text: "{renzo} says the story about you has a new ending [[now|this week|since {day}]], [[worse|meaner|uglier]], from a guy who heard it from a guy. Telling it yourself [[costs face|costs you face|costs some face]]. Confronting the man [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Tell the story yourself.",
       meters: { respect: "-m", loyalty: "+s" },
@@ -693,11 +693,11 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.street",
-    text: "Benny Carafa's collector broke his [[hip|leg|wrist]] on the ice. Carafa needs someone to walk the route every {day}: [[twenty|thirty]] doors, [[twenty|thirty]] envelopes, a few doors that need a [[firmer|louder|second]] knock.",
+    text: "Benny Carafa's collector broke his [[hip|leg|wrist]] on the ice, and Carafa needs someone to walk [[twenty|thirty]] doors every {day}. The route pays every month and [[draws heat|brings heat|draws attention]]. Turning it down [[costs the money|costs the cash|loses the money]].",
     left: {
       label: "Take the route.",
       meters: { heat: "+s", loyalty: "-s" },
-      ongoing: { id: "vig_route", label: "Turn the route down.", per: { cash: 1, respect: 1 }, seasons: 10 },
+      ongoing: { id: "vig_route", label: "Carafa's route", per: { cash: 1, respect: 1 }, seasons: 10 },
       result: "Every Monday, the same doors. Most open before you knock. You learn which ones have dogs and which ones have brothers."
     },
     right: {
@@ -715,7 +715,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["small"] } },
     background: "bg.street",
-    text: "Door number [[fourteen|nine|twenty]] on the route is a [[widow|widower's house]] now. Her husband owed Carafa {sum} when his heart stopped. Carafa says a debt doesn't [[die|die with the man]]. The widow is holding a [[casserole|baby|rosary]].",
+    text: "Door [[fourteen|nine|twenty]] on the route is a widow's now. Her husband owed Carafa {sum}, and Carafa says a debt doesn't [[die|die with the man]]. Collecting costs you with the block. Giving up the route [[costs the income|costs the money|loses the income]].",
     left: {
       label: "Collect from the widow.",
       meters: { cash: "+m", loyalty: "-m" },
@@ -739,7 +739,7 @@ Game.pack("mafia").cards([
     speaker: "lindqvist",
     slots: { day: { pool: "day" } },
     background: "bg.office",
-    text: "{lindqvist} suggests a retainer: a [[sum|check]] every month whether you need him or not, and when you need him, he's already [[awake|dressed|at the station]]. He says men in your position [[sleep better|rest easier|live longer]] with one. He can start {day}.",
+    text: "{lindqvist} [[suggests|proposes|recommends]] a retainer, a check every month, so when you need him he's already [[awake|dressed|at the station]]. It [[costs money|costs cash|costs you money]] every month and keeps heat down. Paying by the hour leaves you [[exposed|unprotected|on your own]].",
     left: {
       label: "Put him on retainer.",
       meters: { cash: "-s", heat: "-s" },
@@ -761,7 +761,7 @@ Game.pack("mafia").cards([
     speaker: "lindqvist",
     slots: { day: { pool: "day" } },
     background: "bg.office",
-    text: "{lindqvist} sends a letter on [[heavy|cream|engraved]] paper on {day}. His retainer rises [[in the new year|in January]], reflecting the increased complexity of your affairs. He has underlined the word [[complexity|increased|affairs]].",
+    text: "{lindqvist} writes on [[heavy|cream|engraved]] paper: his retainer rises [[in the new year|in January]], for the complexity of your affairs. Paying the new rate [[costs money|costs cash|costs you money]]. Dropping him leaves you exposed.",
     left: {
       label: "Pay the new rate.",
       meters: { cash: "-m", heat: "-m" },
@@ -784,7 +784,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.home",
-    text: "Your [[father's|uncle's|grandfather's]] heart surgery went well. The bill from Saint Agnes went less well. The hospital offers a payment plan, every month for [[three|two|four]] years, with interest that it calls a [[fee|service charge]]. It came {day}.",
+    text: "Your [[father's|uncle's|grandfather's]] heart surgery went well. The bill from Saint Agnes did not. The payment plan costs a little every month for years. Paying it all now [[costs a fortune|costs a small fortune|costs a great deal]].",
     left: {
       label: "Take the payment plan.",
       meters: { loyalty: "+s", cash: "+s" },
@@ -806,7 +806,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.home",
-    text: "A [[good|strong|lucky]] week, and the hospital bill is sitting on the [[kitchen table|counter]], as it does every month. You could pay off the rest of it [[tonight|on {day}|this week]] and never see that envelope again.",
+    text: "A [[good|strong|lucky]] week, and the hospital bill is on the [[kitchen table|counter]], as it is every month. Paying off the rest [[tonight|on {day}|this week]] [[costs money|costs you money|costs cash]] now. Keeping the plan [[costs face|costs you face|costs some face]] every month the envelope comes.",
     left: {
       label: "Pay off the rest.",
       meters: { cash: "-s", loyalty: "+s" },

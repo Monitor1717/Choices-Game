@@ -1,10 +1,10 @@
 // The cartel pack's files, in load order. Adding a content file means adding it here and nowhere else.
 Game.pack("cartel").files([
-  "pack.js", "art.js", "sound.js", "flavor.js",
+  "pack.js", "art.js", "alt.js", "sound.js", "flavor.js",
   "pools.js",
   "cast.js",
   "origins.js",
-  "endings.js", "twists.js",
+  "endings.js", "commendations.js", "twists.js",
   "cards/intro.js",
   "cards/core-street.js",
   "cards/core-mid.js",

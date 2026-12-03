@@ -13,7 +13,7 @@ Game.pack("mafia").cards([
     slots: { owner: { person: "civilian" }, shop: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
     warning: "{renzo} says {owner.first} from {shop} has been asking around about you. Nicely, for once.",
-    text: "{owner} from {shop} comes to the bakery with the week you covered, in an envelope, plus a little more. {owner.he|cap} says it the way people say a prayer they have practiced. The crew is watching again.",
+    text: "{owner} from {shop} brings back the week you covered, plus a little more, while the crew watches. Taking it looks like you were only ever lending. Refusing [[costs the money|costs the cash|loses the money]] and earns a friend.",
     left: {
       label: "Take the money.",
       meters: { cash: "+m", respect: "-s" },
@@ -34,7 +34,7 @@ Game.pack("mafia").cards([
     slots: { owner: { person: "civilian" }, shop: { pool: "business", tags: ["protected"] } },
     background: "bg.precinct",
     warning: "{renzo} says {owner} has been going into the precinct on Tuesdays.",
-    text: "{owner} from {shop} has been seen going into the precinct on Tuesdays. Three Tuesdays now. {owner.he|cap} still pays on time, with the left hand.",
+    text: "{owner} from {shop} has gone into the precinct three Tuesdays running, and still pays on time. Paying {owner.him} a visit brings heat. Leaving it means a statement in a folder, with your name in it.",
     left: {
       label: "Pay {owner.him} a visit.",
       meters: { respect: "+s", heat: "+m" },
@@ -58,7 +58,7 @@ Game.pack("mafia").cards([
     slots: { target: { person: "kid" } },
     background: "bg.street",
     warning: "{renzo} says somebody saw {target.first} at the bus station, coming the wrong way.",
-    text: "{target} is back from wherever the bus took him, with a mustache that fools nobody. He's working at his uncle's tire shop. {crumbs} hasn't heard yet. {crumbs} hears everything eventually.",
+    text: "{target} is back from wherever the bus took him, in a mustache that fools nobody. {crumbs} hasn't heard yet. Another ticket [[costs money|costs cash|costs you money]] and loyalty upstairs. Telling {crumbs} costs {target.first} dearly.",
     left: {
       label: "Put him back on a bus.",
       meters: { loyalty: "-m", cash: "-s" },
@@ -79,7 +79,7 @@ Game.pack("mafia").cards([
     slots: { target: { person: "kid" } },
     background: "bg.night",
     warning: "{renzo} says {target.first} has a brother, and the brother is home from the service.",
-    text: "{target.first}'s older brother is home from the service, with a crew cut and nothing to do. He has been asking the bars on Kiln Street which hand it was, and who.",
+    text: "{target.first}'s older brother is home from the service and asking the bars on Kiln Street which hand it was. Paying him off [[costs money|costs cash|costs you money]] and won't stop the asking. Finding him first [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Pay off the brother.",
       meters: { cash: "-m", respect: "-s" },
@@ -103,7 +103,7 @@ Game.pack("mafia").cards([
     slots: { shop: { pool: "business", tags: ["protected"] } },
     background: "bg.precinct",
     warning: "{renzo} says a fire marshal has been taking pictures of what is left of {shop}.",
-    text: "The fire marshal who wrote “suspicious” about {shop} has kept at it. He has the insurance file, a burned gas can, and a woman upstairs who remembers you knocking. She was very grateful. She told him so.",
+    text: "The fire marshal on {shop} has the insurance file, a burned gas can, and a grateful upstairs neighbor who remembers you knocking. Paying him [[costs real money|costs serious money|costs plenty]]. Ignoring him puts you in a grand jury file.",
     left: {
       label: "Pay the marshal.",
       meters: { cash: "-m", heat: "-m" },
@@ -126,7 +126,7 @@ Game.pack("mafia").cards([
     slots: { driver: { person: "townsman" } },
     background: "bg.docks",
     warning: "{renzo} says {driver.first}'s brother-in-law has a new boat and a big mouth.",
-    text: "{driver.first}'s brother-in-law paid cash for his boat and named it after the rest stop past the bridge. He gives tours. {driver} calls you from a payphone, sounding like a man in a closet.",
+    text: "{driver.first}'s brother-in-law paid cash for a boat and named it after the rest stop past the bridge. {driver} calls you, scared. Making him sell it [[costs face|costs you face|costs some face]]. Letting him sail draws an insurance man.",
     left: {
       label: "Tell him to lose the boat.",
       meters: { heat: "-m", respect: "-s" },
@@ -149,7 +149,7 @@ Game.pack("mafia").cards([
     slots: { fence: { person: "wiseguy" } },
     background: "bg.street",
     warning: "{renzo} says {fence.first} has been telling people you're easy to deal with.",
-    text: "{fence} is back. He liked doing business with you so much that he has told people, and now he has a list of things they'd like to sell you, and a better number. Thirty-five cents.",
+    text: "{fence} is back with a list from new friends and the same low number: thirty-five cents. Selling to him again pays and makes you his favorite, which looks bad. A better fence [[costs his goodwill|loses his goodwill|sours him on you]].",
     left: {
       label: "Sell to {fence.first} again.",
       meters: { cash: "+m", respect: "-s" },
@@ -172,7 +172,7 @@ Game.pack("mafia").cards([
     slots: { a: { person: "wiseguy" } },
     background: "bg.bakery",
     warning: "{renzo} says {a.first} has been talking you up to {crumbs}.",
-    text: "{a} has been parking in your old space for a season and feeling bad about it, which for {a.him} is new. Today {a.he} finds you by the dumpsters with an envelope, and a look like a man returning a book.",
+    text: "{a} has parked in your old space all season and feels bad about it. Today {a.he} brings an envelope. Taking it pays, and that's all. Asking for a favor [[costs the money|costs the cash|loses the money]] and buys a word with {crumbs}.",
     left: {
       label: "Take the envelope.",
       meters: { cash: "+m", respect: "-s" },
@@ -195,7 +195,7 @@ Game.pack("mafia").cards([
     slots: { lucky: { person: "civilian" } },
     background: "bg.precinct",
     warning: "{renzo} says {lucky.first} is still limping, and has found a lawyer.",
-    text: "{lucky}, who left your card game through the kitchen, is still limping, and has found a lawyer who thinks a limp is worth a lot of money. The lawyer has written to the precinct, and to you.",
+    text: "{lucky}, who left your game through the kitchen, is still limping, and has a lawyer who wrote to the precinct and to you. Paying the doctor [[costs money|costs cash|costs you money]]. Ignoring the lawyer sends {lucky.first} to a detective.",
     left: {
       label: "Pay for the doctor.",
       meters: { cash: "-m", heat: "-m" },
@@ -218,7 +218,7 @@ Game.pack("mafia").cards([
     slots: { owner: { person: "townie" }, bar: { pool: "bar" } },
     background: "bg.bar",
     warning: "{renzo} says the inspector has been playing the machines at {bar} on his days off.",
-    text: "The inspector you paid to ignore the machines at {bar} has been coming in on his days off, losing, and asking {owner.first} for his money back. Today he wants his envelope doubled.",
+    text: "The inspector you paid to ignore the machines at {bar} has been losing there on his days off, and now wants his envelope doubled. Doubling it [[costs money|costs cash|costs you money]]. Pulling the machines costs the whole take.",
     left: {
       label: "Double his envelope.",
       meters: { cash: "-m", heat: "-s" },
@@ -241,7 +241,7 @@ Game.pack("mafia").cards([
     slots: { wiseguy: { person: "wiseguy" } },
     background: "bg.office",
     warning: "{renzo} says the man from the state has been counting shirts at the dry cleaner.",
-    text: "The man from the state is back about the shirts. He has counted the hangers, timed the press, and done the arithmetic. He'd like to know whose car dealership this money became, and he has asked {wiseguy.first}.",
+    text: "The man from the state has counted the hangers and timed the press, and asked {wiseguy.first} whose car dealership the money became. Better receipts cost money. Giving him {wiseguy.first} costs [[the crew's|your crew's|the men's]] trust.",
     left: {
       label: "Show him better receipts.",
       meters: { heat: "-m", cash: "-m" },
@@ -263,7 +263,7 @@ Game.pack("mafia").cards([
     speaker: "lindqvist",
     background: "bg.office",
     warning: "{renzo} says the waitress from Dock Road has been writing letters.",
-    text: "The waitress from the diner on Dock Road has written to a detective from out of state, about a customer who sat in the same booth for a week. {lindqvist} has a friend who can lose a letter, for a fee.",
+    text: "The waitress from the diner on Dock Road has written to an out-of-state detective about a customer who sat in one booth all week. {lindqvist} has a friend who can lose a letter, which [[costs money|costs you money|costs cash]]. Letting it be read [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Pay to lose the letter.",
       meters: { cash: "-m", heat: "-m" },
@@ -286,7 +286,7 @@ Game.pack("mafia").cards([
     slots: { debtor: { person: "townie" }, barter: { pool: "barter" } },
     background: "bg.street",
     warning: "{renzo} says {debtor.first} has been telling people you're fair.",
-    text: "{debtor} has told the whole street that you took {barter} and called it square. Now {debtor.his} cousin owes the book too, and would like the same arrangement. The cousin has brought a lamp.",
+    text: "{debtor} has told the street you took {barter} and called it square. Now {debtor.his} cousin owes the book too. The same deal [[costs money|costs you money|costs cash]]. Refusing [[costs face|costs you face|costs some face]] on the street.",
     left: {
       label: "Give the cousin the same deal.",
       meters: { cash: "-m", loyalty: "+s", respect: "+s" },
@@ -308,7 +308,7 @@ Game.pack("mafia").cards([
     slots: { debtor: { person: "townie" } },
     background: "bg.bakery",
     warning: "{renzo} says {debtor.first} has been to the bakery, asking for {crumbs}.",
-    text: "{debtor} has gone over your head, to {crumbs}, with a list of what {debtor.he} paid you, in pencil. Goods and money both. {crumbs} reads the list twice and then looks at you over it.",
+    text: "{debtor} went over your head to {crumbs} with a penciled list of what {debtor.he} paid you. {crumbs} reads it twice. Giving the money back costs cash. Calling {debtor.him} a liar costs {crumbs}' trust.",
     left: {
       label: "Give the money back.",
       meters: { cash: "-m", loyalty: "+m" },
@@ -331,7 +331,7 @@ Game.pack("mafia").cards([
     slots: { cop: { person: "cop" } },
     background: "bg.night",
     warning: "{renzo} says {cop.first} from the Fourth has been trying to reach you.",
-    text: "{cop}, the patrol officer whose marker you kept, calls the bakery from a payphone at one in the morning. There's a raid on Friday, {cop.he} says, and you didn't hear it from {cop.him}. Then {cop.he} hangs up.",
+    text: "{cop}, whose marker you kept, calls at one in the morning: a raid on Friday, and you didn't hear it here. Moving the game tonight costs a good Thursday. Keeping it open risks the table and your regulars.",
     left: {
       label: "Move the game tonight.",
       meters: { heat: "-l", cash: "-s" },
@@ -352,7 +352,7 @@ Game.pack("mafia").cards([
     slots: { cop: { person: "cop" } },
     background: "bg.street",
     warning: "{renzo} says {cop.first} has been parked outside the bakery in a patrol car.",
-    text: "{cop}, who paid the book because you made {cop.him}, pulls you over for a taillight that works. {cop.he|cap} searches the car for forty minutes, slowly, and takes the spare tire apart.",
+    text: "{cop}, who paid the book because you made {cop.him}, pulls you over and takes the spare tire apart. Letting {cop.him} search makes you {cop.his} hobby. Paying it back with interest [[costs money|costs cash|costs you money]].",
     left: {
       label: "Let {cop.him} find nothing.",
       meters: { heat: "+m", respect: "-s" },
@@ -375,7 +375,7 @@ Game.pack("mafia").cards([
     slots: { guard: { person: "townsman" } },
     background: "bg.night",
     warning: "{renzo} says {guard.first} counted his tenth and didn't like the number.",
-    text: "{guard}, the watchman from the cold storage, has done the arithmetic on his tenth. He has also met an insurance investigator who buys very good coffee. He'd like to discuss both with you.",
+    text: "{guard}, the cold storage watchman, has redone the math on his tenth, and met an insurance investigator who buys good coffee. Paying him the rest [[costs money|costs cash|costs you money]]. Threatening him [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Pay him the rest.",
       meters: { cash: "-m", heat: "-m" },
@@ -399,7 +399,7 @@ Game.pack("mafia").cards([
     slots: { loud: { person: "wiseguy" }, bar: { pool: "bar" } },
     background: "bg.bar",
     warning: "{renzo} says {loud.first} has been buying rounds at {bar} for men who owe him.",
-    text: "{loud}, whose story you finished for him, has been back to {bar} with three men who owe him money. He wants it known that he has friends. His new story has a different ending.",
+    text: "{loud}, whose story you finished for him, is back at {bar} with three men who owe him, and a new ending. Apologizing in public [[costs face|costs you face|costs some face]]. Bringing your own friends brings heat.",
     left: {
       label: "Apologize in public.",
       meters: { respect: "-m", loyalty: "+m" },
@@ -421,7 +421,7 @@ Game.pack("mafia").cards([
     slots: { loud: { person: "wiseguy" }, bar: { pool: "bar" } },
     background: "bg.bar",
     warning: "{renzo} says the story {loud.first} tells about you has gotten longer.",
-    text: "Since you laughed, {loud}'s story about you has grown a second act. In the new part you cry in a phone booth. People at {bar} who have never met you can do the voice.",
+    text: "{loud}'s story about you now has you crying in a phone booth, and strangers at {bar} do the voice. Laughing again [[costs face|costs you face|costs some face]]. Shutting it down brings heat and costs some goodwill.",
     left: {
       label: "Laugh again.",
       meters: { respect: "-m", loyalty: "+s" },
@@ -444,7 +444,7 @@ Game.pack("mafia").cards([
     speaker: "decimal",
     background: "bg.home",
     warning: "{renzo} says the policy lady's niece keeps everything in a notebook.",
-    text: "The niece who took over the numbers bank writes everything down, in pencil, in [[school notebooks|composition books|spiral notebooks]]. There are [[eleven|twelve|nine]] of them under her bed. {decimal} has counted them twice and hasn't slept well since.",
+    text: "The niece who took over the numbers bank writes everything in [[school notebooks|composition books|spiral notebooks]], [[eleven|twelve|nine]] under her bed. Burning them stops the evidence and upsets the crew. Keeping them pays and piles it up.",
     left: {
       label: "Burn the notebooks.",
       meters: { heat: "-m", loyalty: "-s" },
@@ -468,7 +468,7 @@ Game.pack("mafia").cards([
     slots: { owner: { person: "civilian" }, shop: { pool: "business", tags: ["protected"] } },
     background: "bg.home",
     warning: "{renzo} says {owner.first} has been talking to a detective about the tenant upstairs.",
-    text: "{owner}, your landlord, never mentioned the rent again. {owner.he|cap} has been mentioning you instead, to a detective who sits in {shop} with coffee he doesn't finish.",
+    text: "{owner}, your landlord, stopped mentioning the rent and started mentioning you, to a detective in {shop}. Paying the back rent [[costs money|costs cash|costs you money]]. Moving out [[costs face|costs you face|costs some face]] and a home.",
     left: {
       label: "Pay the back rent.",
       meters: { cash: "-m", heat: "-s" },
@@ -491,7 +491,7 @@ Game.pack("mafia").cards([
     slots: { kid: { person: "kid" } },
     background: "bg.night",
     warning: "{renzo} says {kid.first} has been taking work you didn't give him.",
-    text: "{kid}, whom you taught, took a job on his own for a man from across the bridge. He did most of it the way you showed him. He did the rest in front of a bus stop.",
+    text: "{kid}, whom you taught, did a job for a man across the bridge, and finished it in front of a bus stop. Cleaning up after him [[brings heat|draws heat|brings the police]]. Letting him take the fall costs him nine years and you respect.",
     left: {
       label: "Clean up after him.",
       meters: { heat: "+m", loyalty: "+s" },
@@ -513,7 +513,7 @@ Game.pack("mafia").cards([
     speaker: "okoro",
     background: "bg.home",
     warning: "{renzo} says somebody from the FBI has been calling drivers at home.",
-    text: "Your phone rings at home at [[seven|six-thirty|a quarter to seven]] in the morning. {okoro} asks whether the card is still in your shoe. She doesn't wait for an answer. “I only want to know where he eats,” she says[[| again| pleasantly]].",
+    text: "Your phone rings at [[seven|six-thirty|a quarter to seven]] in the morning. “I only want to know where he eats,” {okoro} says[[| again| pleasantly]]. Hanging up keeps her interested. Listening costs your crew's trust.",
     left: {
       label: "Hang up on her.",
       meters: { heat: "+s", loyalty: "+m" },
@@ -537,7 +537,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     background: "bg.bakery",
     warning: "{renzo} says the card game on Tannery Row belonged to somebody's cousin after all.",
-    text: "The card game on Tannery Row was run by nobody, it turns out, except that nobody had a cousin who plays cards with {crumbs}. {crumbs} would like to know where his end went.",
+    text: "The card game on Tannery Row was run by nobody, except nobody had a cousin who plays cards with {crumbs}, and {crumbs} wants his end. Paying it late costs a lot of money. Denying it [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Pay his end, late.",
       meters: { cash: "-l", loyalty: "+s" },
@@ -560,7 +560,7 @@ Game.pack("mafia").cards([
     slots: { rival: { pool: "rival.crew" }, shop: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
     warning: "{renzo} says {rival} has been asking where you drink.",
-    text: "You settled with {rival} who collects at {shop}. This week its windows are broken, neatly, one a night. The owner has stopped sweeping and just stands there.",
+    text: "You settled with {rival} who collects at {shop}, and now its windows break, one a night. Paying for glass [[costs money|costs cash|costs you money]] and [[looks soft|looks weak|reads as soft]]. Breaking theirs [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Pay for the windows.",
       meters: { cash: "-m", respect: "-s" },
@@ -583,7 +583,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.precinct",
     warning: "{renzo} says the man on Quarry Hill has been looking at photographs at the precinct.",
-    text: "The man from the house on Quarry Hill, the one who asked the dog what it was barking at, has spent [[two afternoons|three afternoons|a whole Saturday]] at the precinct looking at photographs. He has narrowed it down to [[four|five|three]].",
+    text: "The man from Quarry Hill has spent [[two afternoons|three afternoons|a whole Saturday]] at the precinct with photographs, and narrowed it to [[four|five|three]]. {lindqvist} [[costs money|costs cash|costs you money]]. Waiting risks being the one.",
     left: {
       label: "Pay {lindqvist} to handle it.",
       meters: { cash: "-m", heat: "-m" },
@@ -605,7 +605,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.night",
     warning: "{renzo} says a bookie from the Flats is asking about a gym bag.",
-    text: "The man whose gym bag you kept is a bookie from the Flats, and he has worked out which cars were on Kiln Street that night. He's visiting [[body shops|body shops and garages|every body shop in the Flats]], one at a time, with a photograph.",
+    text: "The bookie whose gym bag you kept is visiting [[body shops|body shops and garages|every body shop in the Flats]] with a photograph. Giving it back costs most of what was in it. Letting him look risks a mechanic who remembers.",
     left: {
       label: "Give it back, with a story.",
       meters: { cash: "-l", respect: "-s" },
@@ -625,7 +625,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     background: "bg.bakery",
     warning: "{renzo} says {crumbs} has been saying your name upstairs, the good way.",
-    text: "{crumbs} took the gym bag upstairs and came back down without it. Today he [[slides|pushes|flicks]] an envelope across [[the counter|the table|the bar]]. “Finder's fee,” he says. “From upstairs. They asked your name.”",
+    text: "{crumbs} [[slides|pushes|flicks]] an envelope across [[the counter|the table|the bar]]. “Finder's fee. From upstairs. They asked your name.” Taking it tells upstairs your price. Turning it down [[costs money|costs cash|costs you money]] and wins {crumbs}.",
     left: {
       label: "Take the fee.",
       meters: { cash: "+m", respect: "-s" },
@@ -648,7 +648,7 @@ Game.pack("mafia").cards([
     slots: { dead: { person: "townie" } },
     background: "bg.church",
     warning: "{renzo} says {dead.first}'s family has been telling the parish about the wake.",
-    text: "{dead.first}'s family has told the whole parish that you collected {dead.his} debt at {dead.his} own wake, out of the envelopes, before the rosary. The parish believes them, because it's true.",
+    text: "{dead.first}'s family has told the parish you collected {dead.his} debt at {dead.his} own wake, out of the envelopes. It's true. Sending the money back costs cash. Letting them talk costs your name.",
     left: {
       label: "Send the money back.",
       meters: { cash: "-m", respect: "+s" },
@@ -671,7 +671,7 @@ Game.pack("mafia").cards([
     slots: { priest: { person: "civilian" } },
     background: "bg.church",
     warning: "{renzo} says {priest.first} has ordered a brass plaque with your name on it.",
-    text: "{priest} has had a brass plaque made for the vestibule at Our Lady of the Tides, thanking you for the roof by name. A detective goes to the eight o'clock Mass and has read it twice.",
+    text: "{priest} has put up a brass plaque thanking you by name for the roof, and a detective at the eight o'clock Mass has read it twice. Leaving it up [[draws heat|brings heat|draws attention]]. Taking it down [[costs face|costs you face|costs some face]].",
     left: {
       label: "Ask them to take it down.",
       meters: { respect: "-s", heat: "-s" },
@@ -694,7 +694,7 @@ Game.pack("mafia").cards([
     slots: { groom: { person: "wiseguy" } },
     background: "bg.bar",
     warning: "{renzo} says {groom.first} still talks about your envelope.",
-    text: "{groom}, whose wedding envelope you overpaid, hasn't forgotten it. He has a job next month, a good one, and room for one more man he trusts. He's buying.",
+    text: "{groom}, whose wedding envelope you overpaid, has a good job next month and room for a man he trusts. Taking the work pays and [[draws heat|brings heat|draws attention]]. Saving it for a favor [[costs the money|costs the cash|loses the money]] now.",
     left: {
       label: "Take the work.",
       meters: { cash: "+m", heat: "+s" },
@@ -716,7 +716,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.night",
     warning: "{renzo} says the state car outside the club has started taking pictures.",
-    text: "The state car outside the club on Kiln Street has started [[taking pictures|writing down plates|taking pictures of plates]]. The senator's office has asked the state police for a list of everyone who comes and goes, and they've started making one.",
+    text: "The state car outside the club on Kiln Street is [[taking pictures|writing down plates|taking pictures of plates]] for a senator's list. Closing now [[costs money|costs cash|costs you money]]. Paying the right people costs more, and the car stays.",
     left: {
       label: "Close it now.",
       meters: { cash: "-m", heat: "-m" },
@@ -739,7 +739,7 @@ Game.pack("mafia").cards([
     slots: { mark: { person: "townie" } },
     background: "bg.street",
     warning: "{renzo} says {mark.first} pays early now, and tells people why.",
-    text: "{mark}, whom you collected from with the brass knuckles, now pays two days early and brings it to you personally. {mark.he|cap} has told three other people on the sheet why.",
+    text: "{mark}, whom you collected from with brass knuckles, now pays early and tells others why. Keeping quiet pays and spreads your reputation, to cops too. Giving the knuckles back [[costs face|costs you face|costs some face]].",
     left: {
       label: "Keep collecting. Say nothing.",
       meters: { cash: "+m", heat: "+s" },
@@ -762,7 +762,7 @@ Game.pack("mafia").cards([
     slots: { cop: { person: "cop" } },
     background: "bg.precinct",
     warning: "{renzo} says {cop.first} has been telling the precinct whose nephew you are.",
-    text: "{cop}, who let you go on Dock Road, has told the whole Fourth Precinct about it, as a funny story. A detective in the back didn't laugh. He has started a file with your mother's name on it.",
+    text: "{cop}, who let you go on Dock Road, tells it at the Fourth Precinct as a funny story. One detective didn't laugh, and opened a file. Paying {cop.him} [[costs money|costs cash|costs you money]]. Letting it ride [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Pay {cop.him} to keep quiet.",
       meters: { cash: "-s", heat: "-s" },
@@ -784,7 +784,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.street",
     warning: "{renzo} says somebody has been writing down the plate on your mother's car.",
-    text: "The car your mother bought you is the only new car on Mercer Street. Somebody has been writing down the plate in a notebook. {mazzeo} has also been leaning on it, every day, in a dirty coat.",
+    text: "The new car your mother bought you is the only one on Mercer Street, and somebody writes down its plate. Selling it upsets your mother. Driving it to every job tells the notebook where you've been.",
     left: {
       label: "Sell the car.",
       meters: { cash: "+m", respect: "-s" },
@@ -806,7 +806,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     background: "bg.bakery",
     warning: "{renzo} says the old man's people have been counting out a shoebox for you.",
-    text: "The other half of your ten years comes in a shoebox, carried by {crumbs}, who won't sit down. It's short. Not by much. By exactly the amount you'd notice.",
+    text: "The other half of your ten years comes in a shoebox, carried by {crumbs}, short by exactly the amount you'd notice. Saying nothing tells upstairs what you'll swallow. Counting it out loud [[costs his goodwill|loses his goodwill|sours him on you]].",
     left: {
       label: "Count it. Say nothing.",
       meters: { cash: "+m", respect: "-s" },
@@ -828,7 +828,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     background: "bg.bakery",
     warning: "{renzo} says {crumbs}'s sister-in-law is flying in again, and asked for you.",
-    text: "{crumbs}'s sister-in-law is flying in again[[| from Phoenix| from Tampa]]. She has asked for you by name, because you listen. {crumbs} has never seen anyone ask for anyone by name. He's [[very impressed and a little afraid|impressed, and a little afraid|a little afraid]].",
+    text: "{crumbs}'s sister-in-law is flying in again[[| from Phoenix| from Tampa]], and she asked for you by name. Driving her costs a day of earning and wins {crumbs}. Saying you're busy [[costs his goodwill|loses his goodwill|sours him on you]].",
     left: {
       label: "Drive her again.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -851,7 +851,7 @@ Game.pack("mafia").cards([
     slots: { other: { person: "wiseguy" } },
     background: "bg.bar",
     warning: "{renzo} says {other.first} is still telling people about the handshake.",
-    text: "{other}, who won the ruling, is still telling people that you paid and kept your hand. He has told it so often that it has become an insult to him personally, and he wants an apology.",
+    text: "{other}, who won the ruling, still tells people you kept your hand, and wants an apology. Shaking his hand now [[costs face|costs you face|costs some face]]. Refusing again [[brings heat|draws heat|brings the police]] and [[costs goodwill|costs you goodwill|loses goodwill]].",
     left: {
       label: "Shake his hand now.",
       meters: { respect: "-m", loyalty: "+m" },
@@ -873,7 +873,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.docks",
     warning: "{renzo} says a crane operator at the docks has been asking who drove the truck.",
-    text: "The crane operator who watched you load forty cases over his sandwich has decided that what he saw was worth something. He has written a number on [[a cigarette carton|a lunch bag|a betting slip]] and left it [[on your windshield|under your wiper|in your mailbox]].",
+    text: "The crane operator who saw you load forty cases wrote a number on [[a cigarette carton|a lunch bag|a betting slip]] and left it [[on your windshield|under your wiper|in your mailbox]]. Paying him costs a case. Ignoring him sends him to an insurance man.",
     left: {
       label: "Pay him a case.",
       meters: { cash: "-s", heat: "-s" },
@@ -895,7 +895,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.church",
     warning: "{renzo} says the monsignor has been asking for you after Mass.",
-    text: "The monsignor who got the boy into school would like [[a favor back|a favor back|something in return]]. His [[niece's husband|cousin's son-in-law|sister's son-in-law]] drinks and uses his hands. The monsignor can't be involved. He'd like somebody [[to be|else to be|to be involved instead]].",
+    text: "The monsignor who got the boy into school wants [[a favor back|a favor back|something in return]]. His [[niece's husband|cousin's son-in-law|sister's son-in-law]] drinks and uses his hands. Roughing him up [[draws heat|brings heat|draws the heat]]. Declining [[costs face|costs you face|costs some face]] with the church.",
     left: {
       label: "Decline, politely.",
       meters: { respect: "-m", heat: "-s" },
@@ -917,7 +917,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.bakery",
     warning: "{renzo} says somebody saw a car like yours outside the federal building.",
-    text: "A cousin of {mazzeo}'s parks cars downtown, and he says he saw you coming out of the federal building on a [[weekday|Tuesday|weekday morning]], without a lawyer. He's telling it as a [[funny story|funny story|joke]]. [[So far.|For now.|So far, anyway.]]",
+    text: "A cousin of {mazzeo}'s says he saw you leaving the federal building on a [[weekday|Tuesday|weekday morning]], without a lawyer. He tells it as a [[funny story|joke]]. Explaining it away [[looks weak|looks soft|reads as weak]]. Shutting him up [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Explain: a parking ticket.",
       meters: { respect: "-s", loyalty: "-s" },

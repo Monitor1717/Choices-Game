@@ -17,7 +17,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.cantina",
-    text: "A tall American woman sits down at your table in the cantina, [[orders in perfect Spanish|asks the waiter about his kids|steals one of your fries]], and slides over a card. {whitcomb}, of the American agency. “For when you want to talk,” she says. “Not today. People never want to today.”",
+    text: "A tall American woman [[orders in perfect Spanish|steals one of your fries]] at your table and slides over a card: {whitcomb}, of the American agency. Tearing it up [[draws heat|brings heat|draws attention]]. Keeping it [[costs loyalty|costs you loyalty|costs some loyalty]], if anyone sees.",
     left: {
       label: "Tear it up in front of her.",
       meters: { fear: "+s", heat: "+s" },
@@ -30,7 +30,7 @@ Game.pack("cartel").cards([
       meters: { heat: "+s", loyalty: "-s" },
       set: ["whit_card"],
       cast: { whitcomb: { status: "active" } },
-      result: "You put it in your wallet behind a photo of your mother. She pays for your lunch on the way out, [[which is worse|loudly|with a large tip]]."
+      result: "You fold it into your boot, under the insole. She pays for your lunch on the way out, [[which is worse|loudly|with a large tip]]."
     }
   },
   {
@@ -44,7 +44,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.street",
-    text: "{whitcomb} gets into the passenger seat of your truck at a red light [[on Calle Real|by the fish market|outside the church]] and hands you a photograph: you and {ruelas}, [[on a Tuesday|shaking hands|with an envelope between you]]. “He's selling you to us too,” she says. “On Thursdays.”",
+    text: "{whitcomb} gets into your truck at a light [[on Calle Real|by the fish market|outside the church]] with a photo of you and {ruelas}. “He sells you to us too.” Driving her to the navy [[draws heat|brings heat|draws attention]]. Asking what she wants [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Drive her to the navy base.",
       meters: { fear: "+s", heat: "+m" },
@@ -68,7 +68,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.office",
-    text: "{whitcomb} has [[your cousin|your driver|your brother-in-law]] in a room at the federal building on [[a gun charge|a currency charge|a charge that could go either way]]. She says it could go away. She says it in the tone people use for a [[favor|small favor|very small favor]].",
+    text: "{whitcomb} has [[your cousin|your driver|your brother-in-law]] at the federal building on [[a gun charge|a currency charge|a charge that could go either way]]. It could go away, for a [[favor|small favor|very small favor]]. A favor [[costs loyalty|costs you loyalty|costs some loyalty]]. A lawyer [[costs product|costs you product|costs some product]].",
     left: {
       label: "Give her something small.",
       meters: { heat: "-m", loyalty: "-m", product: "+m" },
@@ -93,7 +93,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.beach",
-    text: "{whitcomb} walks with you on the beach at [[dawn|low tide|sunset]], shoes in her hand. The offer: you work for her, quietly, for as long as it takes. At the end, a new name, a house up north, and [[a lawn|a dog|snow]]. Or she builds a case, and you go north anyway.",
+    text: "{whitcomb} walks the beach with you at [[dawn|low tide|sunset]]. Work for her, and get a new name up north and [[a lawn|a dog|snow]]. Saying no draws a case and heat. Yes [[costs loyalty|costs you loyalty|costs some loyalty]] to everyone you know.",
     left: {
       label: "Tell her no.",
       meters: { fear: "+s", heat: "+m" },
@@ -120,7 +120,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.docks",
-    text: "The navy seizes [[two tons|a whole freighter|three boats]] of yours at sea, with an American plane overhead and {whitcomb} on the dock for the cameras. She's wearing [[a windbreaker with three letters on it|sunglasses|a very satisfied expression]].",
+    text: "The navy seizes [[two tons|a whole freighter|three boats]] of yours, with {whitcomb} on the dock in [[a windbreaker with three letters|sunglasses]]. Taking the loss [[costs product|costs you product|costs some product]]. Hunting the leak [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Take the loss quietly.",
       meters: { product: "-l", fear: "-s", heat: "-m" },
@@ -143,7 +143,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.beach",
-    text: "You see {whitcomb} on the beach on [[a Sunday|her day off|a holiday]], with [[a little boy|two kids|a husband and a cooler]], in a terrible hat. She sees you see her. She doesn't look away. Neither do your two men in the truck.",
+    text: "You see {whitcomb} on the beach on [[a Sunday|a holiday]] with [[a little boy|two kids|her husband]], in a terrible hat. Your men in the truck see too. Waving at the kids [[draws heat|brings heat|draws attention]]. Driving on [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Wave at the kids.",
       meters: { fear: "+m", heat: "+s" },
@@ -167,7 +167,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.office",
-    text: "{whitcomb} wants copies of {ines}'s ledgers: [[one month|the bank pages|the navy pages]], just to start. {ines} keeps them in [[a safe|her car|a shoebox under her desk]], and she knows exactly how they sit when she leaves them.",
+    text: "{whitcomb} wants copies of {ines}'s ledgers, [[one month|the bank pages|the navy pages]] to start. {ines} keeps them in [[a safe|her car|a shoebox]], and knows how they sit. Copying [[costs loyalty|costs you loyalty|costs some loyalty]] if she notices. Stalling [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Stall Whitcomb.",
       meters: { loyalty: "+s", heat: "+m" },
@@ -191,7 +191,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.cantina",
-    text: "You could give {whitcomb} the Tailor instead of your own people: [[a warehouse|a boat schedule|a cash house]] on his side of the river. The Company would thank you. So would she, for about [[a week|a month|ten days]].",
+    text: "You could give {whitcomb} the Tailor instead of your own people: [[a warehouse|a boat schedule|a cash house]] on his side of the river. She'd be grateful for [[a week|a month|ten days]]. Giving her the Tailor [[costs loyalty|costs you loyalty|costs some loyalty]]. Giving nothing [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Give her the Tailor's boat.",
       meters: { heat: "-m", fear: "+s", loyalty: "-m" },
@@ -215,7 +215,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.office",
-    text: "There's a meeting at the ranch [[on Sunday|after the feast day|next week]]. {whitcomb} wants you to wear a wire to it: tape, a battery, a microphone sewn into [[a belt|a collar|a rosary]]. “It's lighter than a wallet,” she says. Nothing has ever been heavier.",
+    text: "{whitcomb} wants you wired at the ranch meeting [[on Sunday|after the feast day|next week]], the mic sewn into [[a belt|a collar|a rosary]]. Wearing it [[costs fear|costs you fear|costs some fear]], and could cost your life. Refusing [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Wear it.",
       meters: { heat: "-l", fear: "-m" },
@@ -239,7 +239,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.cantina",
-    text: "{tavo} hugs you hello at [[a wedding|a christening|the cantina]] and holds on a second too long, his hands flat on your back, [[the way a tailor measures you|like a man patting for a wallet|the way you'd hold someone you're about to miss]].",
+    text: "{tavo} hugs you at [[a wedding|a christening|the cantina]] and holds on too long, his hands flat on your back, [[like a tailor measuring|like a man patting for a wallet]]. Hugging back hard [[costs fear|costs you fear|costs some fear]]. Pulling away [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Hug him back. Hard.",
       meters: { loyalty: "+m", fear: "-m" },
@@ -262,7 +262,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.ranch",
-    text: "At the ranch gate, a man you've never seen asks everyone to raise their arms. [[Everyone.|Even the priest.|Even the Partners.]] He starts at the far end of the line. You're [[sixth|fourth|eighth]]. The wire is in your belt.",
+    text: "At the ranch gate a stranger frisks everyone, [[even the priest|even the Partners]]. You're [[sixth|fourth|eighth]] in line, wired. Raising your arms risks everything. Faking a heart attack [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Raise your arms.",
       meters: { fear: "+m", heat: "+m" },
@@ -285,7 +285,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.night",
-    text: "Your mother's house has been watched [[for three nights|since Sunday|by a truck with no plates]], and it isn't {whitcomb}'s people. You page her the code you agreed on for this. She calls back from a pay phone. “Say the word,” she says, “and you're out tonight.”",
+    text: "Your mother's house has been watched [[three nights|since Sunday]], not by {whitcomb}'s people. She calls: “Say the word and you're out tonight.” Leaving costs every loyalty you have. Staying [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Get out tonight.",
       meters: { loyalty: "-l", heat: "-l" },
@@ -309,7 +309,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.office",
-    text: "A courtroom up north. {evaristo}'s lawyers, {ines}'s lawyers, and [[eleven|nine|twelve]] other men's lawyers, in good suits, at a long table. {whitcomb} sits behind you, where you can't see her but can hear her breathe. They call your name.",
+    text: "A courtroom up north: {evaristo}'s lawyers, {ines}'s, and [[eleven|nine|twelve]] more, in good suits. {whitcomb} sits behind you. Testifying costs every loyalty. Forgetting brings all the heat.",
     left: {
       label: "Testify.",
       meters: { loyalty: "-xl", heat: "-l" },
@@ -333,7 +333,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.road",
-    text: "{whitcomb} pulls you over herself, on the coast road, [[in a borrowed police car|in a rental car|with the lights going]]. Three months of nothing. “I liked you,” she says. “I still do. That's not how this works.”",
+    text: "{whitcomb} pulls you over [[in a borrowed police car|in a rental car]]. Three months of nothing. “I liked you. That's not how this works.” A real name [[costs loyalty|costs you loyalty|costs some loyalty]]. Asking what's next brings all the heat.",
     left: {
       label: "Give her a real name.",
       meters: { loyalty: "-l", heat: "-m" },

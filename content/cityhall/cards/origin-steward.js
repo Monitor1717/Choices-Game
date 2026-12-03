@@ -14,7 +14,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "kubiak",
     background: "bg.club",
-    text: "{kubiak} needs money for the fall campaign, quickly, and he knows the local's pension fund is sitting in a bank doing nothing. A short loan, he says. Back by spring, with interest. He has already had the papers drawn up.",
+    text: "{kubiak|cap} needs fall campaign money fast and eyes the local's idle pension fund: a short loan, back by spring, papers drawn. Moving it [[risks scandal|invites scandal|risks a scandal]]. Refusing [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Move the money.",
       meters: { chest: "+l", scandal: "+m" },
@@ -38,7 +38,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.office",
-    text: "It is spring. The Club has not paid back the loan, and the pension fund's auditor is due in [[five weeks|a month|six weeks]]. The money is in yard signs now, and in television, and in a very nice dinner at the Club.",
+    text: "Spring, and the Club hasn't repaid the pension loan. The auditor comes in [[five weeks|a month|six weeks]]; the money is yard signs and a nice dinner now. Repaying it yourself costs a fortune. More time [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Repay it from your own chest.",
       meters: { chest: "-l", scandal: "-s" },
@@ -62,7 +62,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.precinct",
-    text: "The auditor is in the garage office with the books open, and the drivers are standing outside the window in their uniforms, watching her read. One of them is the man whose job you saved. He waves.",
+    text: "The auditor reads the books in the garage office while drivers watch through the window. The man whose job you saved waves. The truth brings scandal and [[costs votes|costs you votes|costs some votes]]. A Club loan [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Tell the drivers the truth.",
       meters: { approval: "-m", scandal: "+l" },
@@ -88,8 +88,8 @@ Game.pack("cityhall").cards([
     background: "bg.precinct",
     text: [
       { when: { flags: { has: ["steward_fought"] } },
-        say: "The city's offer is two percent and no new hires. The Club wants the local to ratify it before the election. The driver whose job you saved is standing in the back of the hall, holding a sign about the offer." },
-      "The city's offer is two percent and no new hires. The Club wants the local to ratify it before the election, and quietly. The drivers want a strike, and loudly."
+        say: "The city's offer is two percent and no new hires. The Club wants the local to ratify it before the election. The driver you saved holds a sign in back. A strike costs Club favor. Ratifying costs votes." },
+      "The city's offer is two percent and no new hires. The Club wants the local to ratify it before the election, and quietly. The drivers want a strike, loudly. A strike costs Club favor. Ratifying costs votes."
     ],
     left: {
       label: "Recommend they strike.",
@@ -114,8 +114,8 @@ Game.pack("cityhall").cards([
     background: "bg.precinct",
     text: [
       { when: { flags: { has: ["stew_repaid"] } },
-        say: "{driver}, a driver you have known for twenty years, is logging [[ninety|eighty|a hundred]] hours of overtime a week. His pension is figured on his last year. It comes out of the fund you emptied your chest to refill." },
-      "{driver}, a driver you have known for twenty years, has been logging [[ninety|eighty|a hundred]] hours of overtime a week for a year. He is sixty-three. His pension is figured on his last year. Somebody at the garage has noticed."
+        say: "{driver}, a friend of twenty years, is logging [[ninety|eighty|a hundred]] hours of overtime a week. His pension is figured on his last year. It comes from the fund you refilled. Letting it ride risks scandal. Cutting him costs votes." },
+      "{driver}, a friend of twenty years, has logged [[ninety|eighty|a hundred]] hours of overtime a week for a year. His pension is figured on his last year, and the garage noticed. Letting it ride risks scandal. Cutting him costs votes."
     ],
     left: {
       label: "Let him finish the year.",

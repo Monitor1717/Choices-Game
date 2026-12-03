@@ -19,7 +19,7 @@ Game.pack("velden").cards([
       label: "Run the student now.",
       meters: { reputation: "+m", assets: "+s", trust: "-s" },
       set: ["prof_trusted"],
-      result: "The first film is superb. So is the second. The Service sends you a bottle of something old and a note that says “more.”"
+      result: "The first film is superb. So is the second. The Service sends brandy older than you and a note that says “more.”"
     },
     right: {
       label: "Test the student first.",
@@ -62,7 +62,7 @@ Game.pack("velden").cards([
     speaker: "narrator",
     slots: { dean: { person: "officer" }, west: { pool: "west" } },
     background: "bg.office",
-    text: "{dean}, the dean, has noticed that your best students keep taking jobs on {west} that [[nobody can describe|pay too well|come with cars]]. Explaining costs you the university. Lying costs you [[a friend|the dean|your office]] when it comes out.",
+    text: "{dean}, the dean, has noticed that your best students keep taking jobs on {west} that [[nobody can describe|pay too well|come with cars]]. Explaining costs you the university. Lying costs you [[a friend|the post|your office]] when it comes out.",
     left: {
       label: "Tell the dean the truth.",
       meters: { trust: "-s", suspicion: "-m" },

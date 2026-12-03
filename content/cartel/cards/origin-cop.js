@@ -14,7 +14,7 @@ Game.pack("cartel").cards([
     speaker: "fed",
     slots: { fed: { person: "cop" } },
     background: "bg.cantina",
-    text: "{fed}, a federal commander from the capital, buys you coffee and lays out [[nine years of your bank deposits|photographs of your Fridays|a list of your envelopes]] on the table. {fed.he|cap} doesn't want you. {fed.he|cap} wants a name above you.",
+    text: "{fed}, a federal commander, lays out [[your bank deposits|photos of your Fridays|your envelopes]] and wants a name above you. Knowing nothing [[draws heat|brings heat|draws attention]]. A small name [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Say you know nothing.",
       meters: { loyalty: "+s", heat: "+m" },
@@ -39,7 +39,7 @@ Game.pack("cartel").cards([
     speaker: "target",
     slots: { target: { person: "gunman" } },
     background: "bg.street",
-    text: "The federal commander sends you a warrant to serve, by hand, on {target}, who [[collects for the Company on Calle Real|runs a cash house in La Salina|drives for {tavo}]]. Your chief will hear who served it. Everybody will hear.",
+    text: "The commander sends a warrant for {target}, who [[collects on Calle Real|runs a cash house|drives for {tavo}]]. Everyone will hear who served it. Losing it [[draws heat|brings heat|draws attention]]. Serving it [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Lose the warrant.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -62,7 +62,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.road",
-    text: "At a checkpoint on the road north, {tavo} shoots a man who wouldn't get out of his car. The man was a [[schoolteacher|bus driver|nurse's husband]] from {tavo}'s own village. You're the only uniform there. You have handcuffs.",
+    text: "At a checkpoint {tavo} shoots a [[schoolteacher|bus driver|nurse's husband]] from his own village. You're the only uniform, with handcuffs. A robbery report [[costs fear|costs you fear|costs some fear]]. Arresting Tavo costs every loyalty.",
     left: {
       label: "Write it up as a robbery.",
       meters: { loyalty: "+m", fear: "-m" },
@@ -85,7 +85,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.office",
-    text: "Your old partner, the honest one, has spent [[a year|eight months|all year]] on the day desk taking complaints about stolen bicycles. Today [[the federal police|a reporter|a man from the capital]] came in and asked to speak to whoever has been at the station longest. Your old partner stood up.",
+    text: "Your honest old partner has worked the day desk [[a year|eight months]]. Today [[the federal police|a reporter|a man from the capital]] asked for the longest-serving officer. Warning Tavo [[draws heat|brings heat|draws attention]]. Lunch [[costs product|costs you product|costs some product]].",
     left: {
       label: "Warn Tavo about your partner.",
       meters: { loyalty: "+m", heat: "+s", product: "+m" },
@@ -105,7 +105,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.street",
-    text: "Your partner, the one you cut in, has bought [[a new truck|a satellite dish|a second house]] on a patrol officer's salary, and parks it in front of the station. The chief has noticed. The chief's own envelope is smaller than both of yours.",
+    text: "Your partner bought [[a new truck|a satellite dish|a second house]] on a patrolman's pay and parks it at the station. The chief noticed. Paying the chief [[costs product|costs you product|costs some product]]. Making him sell [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Pay the chief to look away.",
       meters: { product: "-s", loyalty: "+m" },
@@ -124,7 +124,7 @@ Game.pack("cartel").cards([
     when: { origin: "cop", rank: { max: "lieutenant" } },
     speaker: "narrator",
     background: "bg.home",
-    text: "Your daughter has to write about her parent's job for school. She wants to borrow your badge to show the class, and she wants you to come and talk about [[keeping people safe|catching criminals|what a police officer does all day]].",
+    text: "Your daughter wants your badge for class and you to talk about [[keeping people safe|catching criminals|police work]]. Going [[costs fear|costs you fear|costs some fear]]. Skipping breaks her heart, for a night shift's pay.",
     left: {
       label: "Skip it. Say you have to work.",
       meters: { loyalty: "+s", product: "+s", fear: "-s" },

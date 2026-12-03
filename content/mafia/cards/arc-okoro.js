@@ -18,7 +18,7 @@ Game.pack("mafia").cards([
     speaker: "okoro",
     background: "bg.booth",
     slots: { nm: { pool: "name.town.last" } },
-    text: "A woman in a [[good gray coat|camel coat|sensible navy coat]] slides into your booth at {nm}'s and orders [[pie|rice pudding|cheesecake]]. {okoro}, FBI. She's [[funny, and patient|patient, and funny|polite, and patient]], and she knows how you take your coffee. She leaves her card by your cup.",
+    text: "A woman in a [[raincoat|camel coat|navy coat]] slides into your booth at {nm}'s and orders [[pie|rice pudding|cheesecake]]. {okoro}, FBI. She knows how you take your coffee, and leaves her card by your cup. Keeping it is a secret from the crew. Sinking it makes her patient.",
     left: {
       label: "Keep the card.",
       meters: { heat: "-s", loyalty: "-s" },
@@ -45,7 +45,7 @@ Game.pack("mafia").cards([
     speaker: "okoro",
     background: "bg.street",
     slots: { day: { pool: "day" } },
-    text: "{okoro} falls into step beside you on [[Mercer Street|Gantry Street|Ferry Street]] and hands you a photograph: you and {crumbs} outside [[the bakery|the club|the funeral home]], last {day}, from across the street. You look [[tired|old|tired, and older]] in it. “[[Just so you know|Thought you'd want it|Keep it]],” she says.",
+    text: "{okoro} falls into step beside you on [[Mercer Street|Gantry Street|Ferry Street]] and hands you a photograph: you and {crumbs} outside [[the bakery|the club|the funeral home]], last {day}. “[[Just so you know|Thought you'd want it|Keep it]],” she says. Joking along shows you aren't scared. Walking off tells her nothing.",
     left: {
       label: "Ask for a copy.",
       meters: { respect: "+s", heat: "+s" },
@@ -72,7 +72,7 @@ Game.pack("mafia").cards([
     speaker: "okoro",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.precinct",
-    text: "{okoro} has you in an interview room with the door [[open|open, on purpose|wide open|ajar]]. Your file is thick and she lets you see how thick. “Give me something on {rival},” she says. “Anything. And this gets thinner.”",
+    text: "{okoro} has you in an interview room with the door [[open|open, on purpose|wide open|ajar]], and lets you see how thick your file is. A name on {rival} makes it thinner and makes you a rat. A lawyer keeps you clean, and her on you.",
     left: {
       label: "Give her a name.",
       meters: { heat: "-l", loyalty: "-m" },
@@ -101,7 +101,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "okoro",
     background: "bg.office",
-    text: "A motel room [[by the airport|off the turnpike|by the airport, second floor]]. {okoro}, a man from the U.S. Attorney's office, and a form with a lot of white space on it[[| for your name|, and a pen]]. “You talk to me,” she says, “and I keep you out of the room with the others.”",
+    text: "A motel room [[by the airport|off the turnpike|by the airport, second floor]]: {okoro}, a man from the U.S. Attorney's office, and a form[[| for your name|, and a pen]]. Signing keeps you out of the room with the others, for good. Walking out makes it personal.",
     left: {
       label: "Walk out. Refuse the deal.",
       meters: { loyalty: "+m", heat: "+l" },
@@ -130,7 +130,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "okoro",
     background: "bg.street",
-    text: "{okoro} is parked outside your mother's house again, eating a sandwich, with the engine running. She waves. Your mother brings her a coffee, because she was raised right.",
+    text: "{okoro} is parked outside your mother's house again, eating a sandwich, with the engine running. She waves. Letting her watch puts your mother in a file. Sending a lawyer [[costs money|costs cash|costs you money]] and buys a week.",
     left: {
       label: "Wave back. Let her watch.",
       meters: { heat: "+m", respect: "+s" },
@@ -151,7 +151,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.office",
-    text: "Since you walked out on {okoro}, the government has taken an interest in your finances. Every receipt. Every car. The tax man assigned to you is very young and has never once been tired.",
+    text: "Since you walked out on {okoro}, the government has taken an interest in your finances. Every receipt. Every car. Stonewalling invites a deeper dig. A real accountant [[costs real money|costs serious money|costs plenty]].",
     left: {
       label: "Stonewall the tax man.",
       meters: { heat: "+m", loyalty: "+s" },
@@ -174,7 +174,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "okoro",
     background: "bg.night",
-    text: "{okoro} pages you a code that means [[the parking garage|the laundromat|the bus station]]. She wants {crumbs} on tape, talking about [[the envelopes|the envelopes upstairs|where the envelopes go]]. She has [[a recorder|a tape recorder|a recorder]] the size of [[a deck of cards|a cigarette pack|a paperback]].",
+    text: "{okoro} pages you a code that means [[the parking garage|the laundromat|the bus station]]. She wants {crumbs} on tape, talking about [[the envelopes|the envelopes upstairs|where the envelopes go]]. Wearing it [[costs loyalty|costs you loyalty|costs some loyalty]]. Refusing draws her heat.",
     left: {
       label: "Get the tape.",
       meters: { heat: "-m", loyalty: "-m" },
@@ -197,7 +197,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "okoro",
     background: "bg.office",
-    text: "{okoro} wants one page of the [[linen company's|linen company's|trucking company's]] books. Just [[one|one|the one]], the one with [[the trucks|the delivery trucks|the truck routes]] on it. She says it the way you'd ask someone to pass [[the salt|the sugar|the ketchup]].",
+    text: "{okoro} wants one page of the [[linen company's|linen company's|trucking company's]] books. Just [[one|one|the one]], the one with [[the trucks|the delivery trucks|the truck routes]] on it. Photographing it betrays the family. Saying you can't get near it tells her you're stalling.",
     left: {
       label: "Photograph the page.",
       meters: { heat: "-m", loyalty: "-m" },
@@ -221,7 +221,7 @@ Game.pack("mafia").cards([
     speaker: "okoro",
     slots: { rival: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{okoro} wants a name this month. You know a name she'd like: {rival}, who has been eating off your route and laughing about it. She'd take him gladly.",
+    text: "{okoro} wants a name this month. You know a name she'd like: {rival}, who eats off your route and laughs about it. Giving her {rival.him} clears your route and makes you a rat. Protecting {rival.him} keeps her waiting.",
     left: {
       label: "Keep him off her desk.",
       meters: { loyalty: "+s", heat: "+s" },
@@ -244,7 +244,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "okoro",
     background: "bg.booth",
-    text: "You owe a shylock in [[the Flats|the Heights|Quarry Hill]] more than you can pay. {okoro} mentions, over [[pie|her pie|a slice of pie]], that he has been on her list for a while, and that lists are flexible.",
+    text: "You owe a shylock in [[the Flats|the Heights|Quarry Hill]] more than you can pay. {okoro} mentions, over [[pie|her pie|a slice of pie]], that he has been on her list for a while, and lists are flexible. Paying him costs you for years. Putting him on her list makes you hers.",
     left: {
       label: "Pay him like anyone.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -268,7 +268,7 @@ Game.pack("mafia").cards([
     speaker: "okoro",
     slots: { day: { pool: "day" } },
     background: "bg.night",
-    text: "There's a sit-down on {day} at [[the linen plant|the bakery|the social club]], and {okoro} wants you to wear a wire to it. Tape, a battery, a microphone like [[a shirt button|a cufflink|a coat button|a tie pin|a collar stud]]. “You'll forget it's there,” she says. You won't.",
+    text: "There's a sit-down on {day} at [[the linen plant|the bakery|the social club]], and {okoro} wants you to wear a wire to it. Tape, a battery, a microphone like [[a shirt button|a cufflink|a coat button|a tie pin|a collar stud]]. Wearing it betrays everyone at the table. [[Refusing|Saying no|Turning it down]] brings her heat back.",
     left: {
       label: "Refuse the wire.",
       meters: { heat: "+m", loyalty: "+s" },
@@ -294,7 +294,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.bakery",
-    text: "{mazzeo} greets you at the bakery with a hug that lasts a second too long, and his hands move down your back like he is looking for [[his keys|a wallet|a wire]]. [[Everyone is watching his hands.|The whole bakery watches his hands.|Nobody looks anywhere else.]]",
+    text: "{mazzeo} greets you at the bakery with a hug that lasts a second too long, and his hands move down your back like he is looking for [[his keys|a wallet|a wire]]. Shoving him off looks guilty. Laughing it off [[looks weak|looks soft|reads as weak]].",
     left: {
       label: "Shove him off.",
       meters: { respect: "+m", loyalty: "-s" },
@@ -317,7 +317,7 @@ Game.pack("mafia").cards([
     speaker: "crumbs",
     slots: { day: { pool: "day" } },
     background: "bg.bakery",
-    text: "{crumbs} has started frisking everyone who comes into the back room. Everyone. He frisked his own [[brother|nephew|brother-in-law]] on {day}. [[Today|This morning|Tonight|This afternoon|At lunch]] he looks at you and holds up his hands, palms out.",
+    text: "{crumbs} has started frisking everyone who comes into the back room. Everyone. He frisked his own [[brother|nephew|brother-in-law]] on {day}. Now he holds up his hands to you. Lifting your arms [[costs face|costs you face|costs some face]]. Refusing tells [[the room|everyone|them all]] you have a reason.",
     left: {
       label: "Lift your arms.",
       meters: { loyalty: "+s", respect: "-m" },
@@ -339,7 +339,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} has noticed that your cases keep going away. Two arrests, no charges, both times. “You got lucky,” he says. “Twice.” He has never once believed in luck that wasn't his own.",
+    text: "{crumbs} has noticed that your cases keep going away. Two arrests, no charges, both times. “You got lucky,” he says. “Twice.” Blaming a lawyer [[costs money|costs cash|costs you money]]. Blaming {renzo} costs {renzo}.",
     left: {
       label: "Blame a good lawyer.",
       meters: { cash: "-m", loyalty: "-s" },
@@ -364,7 +364,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.church",
-    text: "A christening, and a cake. Somebody behind you pats you on the back, and their hand stops, and stays. The room goes on talking. You can hear every word of it, and so can the tape.",
+    text: "A christening, and a cake. Somebody behind you pats you on the back, and their hand stops, and stays. Walking out to call {okoro} ends your cover. Staying means hoping the hand found nothing.",
     left: {
       label: "Excuse yourself. Call {okoro}.",
       meters: { loyalty: "-xl", heat: "-m" },
@@ -389,7 +389,7 @@ Game.pack("mafia").cards([
     cooldown: 6,
     speaker: "okoro",
     background: "bg.precinct",
-    text: "{okoro} has what she needs, nearly. The rest is you, in a courtroom, in a borrowed suit, saying it out loud with the people you said it about sitting twenty feet away.",
+    text: "{okoro} has what she needs, nearly. The rest is you, in a courtroom, in a borrowed suit, saying it out loud with the people you said it about sitting twenty feet away. Testifying ends your old life. Stalling costs another season of heat.",
     left: {
       label: "Ask for more time.",
       meters: { heat: "+m", loyalty: "+s" },
@@ -412,7 +412,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "okoro",
     background: "bg.office",
-    text: "{okoro} has counted how many times you gave her nothing. She has the number written on an index card. She shows you the card, then your signature, side by side.",
+    text: "{okoro} has counted how many times you gave her nothing. She has the number written on an index card. She shows you the card, then your signature. Giving her everything ends your loyalty. Lying again ends her patience.",
     left: {
       label: "Give her everything now.",
       meters: { heat: "-m", loyalty: "-l" },

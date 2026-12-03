@@ -379,6 +379,7 @@ Game.pack("mafia").endings([
   },
   {
     id: "in_your_own_bed",
+    natural: true,
     type: "death",
     title: "In Your Own Bed",
     art: "end.in_your_own_bed",

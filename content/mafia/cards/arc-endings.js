@@ -15,7 +15,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "renzo",
     background: "bg.precinct",
-    text: "The indictment has two names on it, yours and {renzo}'s. His lawyer says the government would drop him for one sentence about you. {renzo} called you before he called his lawyer back.",
+    text: "The indictment has two names on it, yours and {renzo}'s. The government would drop him for one sentence about you, and he called you first. Telling him to take it [[costs face|costs you face|costs some face]] and loyalty. Going down together [[costs face|costs you face|costs some face]] too.",
     left: {
       label: "Tell him to take it.",
       meters: { loyalty: "-m", respect: "-m" },
@@ -42,7 +42,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "bernie",
     background: "bg.home",
-    text: "{bernie} has stopped asking where you go at night. Tonight {bernie.he} asks one last thing, very calmly, at the kitchen table: whether there's anything you want to say.",
+    text: "{bernie} has stopped asking where you go at night. Tonight, at the kitchen table, {bernie.he} asks if there's anything you want to say. The truth could cost you {bernie.him}. A lie costs you the last chance.",
     left: {
       label: "Tell the truth, all of it.",
       meters: { respect: "-m", cash: "-s" },
@@ -69,7 +69,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "The Waterfront Commission is leaning on the Local, hard. {dunleavy} says not to worry. She says she has always taken care of her own. She says it looking at the water, not at you.",
+    text: "The Waterfront Commission is leaning on the Local, hard. {dunleavy} says not to worry. She says she has always taken care of her own. Pulling off the waterfront costs a fortune. Trusting her bets on a woman who looks after her own first.",
     left: {
       label: "Get off the waterfront.",
       meters: { cash: "-l", respect: "-s" },
@@ -95,7 +95,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "prokop",
     background: "bg.street",
-    text: "{prokop} wants double this month, and next month, and every month. He doesn't say what happens if you stop paying. He's in uniform when he doesn't say it.",
+    text: "{prokop} wants double this month, and next month, and every month. He doesn't say what happens if you stop paying. Paying double bleeds you every month. Stopping means finding out.",
     left: {
       label: "Pay double.",
       meters: { cash: "-l", respect: "-s" },
@@ -121,7 +121,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "okoro",
     background: "bg.precinct",
-    text: "{okoro} took everyone above you, one at a time, with your help. You're in the chair now. She'd like to meet at the laundromat, one last time, to talk about what is left.",
+    text: "{okoro} took everyone above you, one at a time, with your help. You're in the chair now. She wants one last meeting at the laundromat. Meeting her could end it, either way. Burning her number [[costs a fortune|costs a small fortune|costs a great deal]] in lawyers.",
     left: {
       label: "Burn her number.",
       meters: { cash: "-l", loyalty: "-m" },

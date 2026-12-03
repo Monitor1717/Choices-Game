@@ -13,8 +13,8 @@ Game.pack("cityhall").cards([
     background: "bg.club",
     text: [
       { when: { last: {} },
-        say: "{teddy} hands you a clipboard and a list of four hundred doors in the Ninth Ward. The last kid who carried it was {last.name}. “Every door, twice,” he says. “The second time, they remember you.”" },
-      "{teddy} hands you a clipboard, a list of four hundred doors in the Ninth Ward, and a button with the Mayor's face on it. “Every door, twice,” he says. “The second time, they remember you.”"
+        say: "{teddy} hands you a clipboard and a list of four hundred doors in the Ninth Ward. The last kid who carried it was {last.name}. “Every door, twice.” Asking what the Club stands for costs Club favor. The button costs votes." },
+      "{teddy} hands you a clipboard, a list of four hundred doors in the Ninth Ward, and a button with the Mayor's face on it. “Every door, twice.” Asking what the Club stands for costs Club favor. The button costs votes."
     ],
     left: {
       label: "Ask what the Club stands for.",
@@ -34,7 +34,7 @@ Game.pack("cityhall").cards([
     tags: ["precinct", "favors"],
     speaker: "kowal",
     background: "bg.street",
-    text: "The first door that opens is {kowal}'s. She is eighty-one and has voted in every election since the war. She does not want a button. She wants the streetlight on her corner fixed, and she wants to know if you are the kind who comes back.",
+    text: "The first door is {kowal}'s: eighty-one, voted since the war. She wants her corner streetlight fixed, and to know if you come back. Promising the light [[costs money|costs cash|costs you money]]. Promising to ask [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Promise her the light.",
       meters: { approval: "+m", chest: "-s" },
@@ -56,7 +56,7 @@ Game.pack("cityhall").cards([
     tags: ["precinct", "club"],
     speaker: "teddy",
     background: "bg.precinct",
-    text: "{teddy} comes to the bus garage at the shift change, in a good coat, and waits by the time clock. The Club wants the local's endorsement this fall. He talks like it is already in his pocket.",
+    text: "{teddy} waits by the bus garage time clock in a good coat. The Club wants the local's endorsement and talks like it's in his pocket. Making him ask the members [[costs Club favor|costs you Club favor|costs Club goodwill]]. Promising it [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Make him ask the members.",
       meters: { approval: "+m", party: "-s" },
@@ -75,7 +75,7 @@ Game.pack("cityhall").cards([
     tags: ["home", "favors"],
     speaker: "june",
     background: "bg.home",
-    text: "{june} has heard about {teddy}, and about the driver fired Tuesday for being late three times because his wife is sick. “Which one are you working on tonight?” she asks.",
+    text: "{june} heard about {teddy}, and about the driver fired Tuesday for being late while his wife is sick. “Which one tonight?” The driver [[costs money|costs cash|costs you money]]. The Club [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Fight for the driver.",
       meters: { approval: "+m", chest: "-s" },
@@ -97,7 +97,7 @@ Game.pack("cityhall").cards([
     tags: ["money", "club"],
     speaker: "narrator",
     background: "bg.office",
-    text: "The managing partner of Prescott and Vail has lunch sent up to the forty-first floor. The firm wants a friend at City Hall. It will pay for your campaign and never ask for anything, he says, and he smiles at the last part.",
+    text: "Prescott and Vail's managing partner sends lunch up to the forty-first floor. The firm will fund your campaign and never ask for anything, he smiles. Its money [[risks scandal|invites scandal|risks a scandal]]. Your own [[costs money|costs cash|costs you money]].",
     left: {
       label: "Take the firm's money.",
       meters: { chest: "+m", scandal: "+s" },
@@ -138,7 +138,7 @@ Game.pack("cityhall").cards([
     tags: ["press", "club"],
     speaker: "teddy",
     background: "bg.club",
-    text: "{teddy} has a folder of every story you wrote about the Club. There are [[forty|fifty-three|sixty]] of them. He reads one out loud, slowly, about his brother-in-law and a snowplow contract. “Now you want to knock on doors for us,” he says.",
+    text: "{teddy} has a folder of your [[forty|fifty-three|sixty]] stories about the Club and reads one, slowly, about his brother-in-law's plow contract. Standing by them [[costs Club favor|costs you Club favor|costs Club goodwill]]. Recanting [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Say every word was true.",
       meters: { approval: "+m", party: "-m" },
@@ -157,7 +157,7 @@ Game.pack("cityhall").cards([
     tags: ["press"],
     speaker: "delia",
     background: "bg.newsroom",
-    text: "{delia} has your old desk now. She calls the first week to say congratulations, and then, in the same breath, to ask what the Club's ward bosses talk about upstairs. “Off the record,” she says. You taught her that line.",
+    text: "{delia} has your old desk and asks, off the record, what the ward bosses say upstairs. You taught her that line. Telling her [[risks scandal|invites scandal|risks a scandal]]. Shutting her out costs a friend.",
     left: {
       label: "Tell her, off the record.",
       meters: { scandal: "+m", approval: "+s", party: "-s" },
@@ -180,7 +180,7 @@ Game.pack("cityhall").cards([
     tags: ["club"],
     speaker: "kubiak",
     background: "bg.club",
-    text: "You beat the Club's man in the Fourth Ward by [[six hundred|four hundred|nine hundred]] votes. The next morning {kubiak} sends a car. Upstairs above the bakery he pours you coffee himself. “Congratulations,” he says. “Now, about your committee assignments.”",
+    text: "You beat the Club's man by [[six hundred|four hundred|nine hundred]] votes. {kubiak|cap} pours coffee upstairs: “Now, your committees.” His committee [[costs votes|costs you votes|costs some votes]]. Asking for budget [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Take the committee he offers.",
       meters: { party: "+m", approval: "-s" },
@@ -199,7 +199,7 @@ Game.pack("cityhall").cards([
     tags: ["rivals", "press"],
     speaker: "gloria",
     background: "bg.diner",
-    text: "{gloria} asks you to breakfast. She has been fighting the Club for [[eight|nine|seven]] years, alone, and now there are two of you. She wants to file a joint ethics bill, today, with both names on it. She has already written it.",
+    text: "{gloria}, [[eight|nine|seven]] years fighting the Club alone, wants a joint ethics bill filed today, already written. Your name on it [[costs Club favor|costs you Club favor|costs Club goodwill]]. Waiting [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Put your name on it.",
       meters: { approval: "+m", party: "-m" },
@@ -223,7 +223,7 @@ Game.pack("cityhall").cards([
     tags: ["rituals", "precinct"],
     speaker: "teddy",
     background: "bg.church",
-    text: "{teddy} sits in the [[third|second|fourth]] pew every Sunday before an election. After the service he shakes your hand at the door and leaves an envelope in it. It is for the roof fund, he says. The roof does leak.",
+    text: "{teddy} sits in the [[third|second|fourth]] pew before elections and leaves an envelope in your handshake, for the leaking roof. Taking it [[risks scandal|invites scandal|risks a scandal]]. Handing it back [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Take it for the roof.",
       meters: { chest: "+m", party: "+s", scandal: "+s" },
@@ -242,7 +242,7 @@ Game.pack("cityhall").cards([
     tags: ["home", "precinct"],
     speaker: "kowal",
     background: "bg.church",
-    text: "{kowal} has sat in the same pew for sixty years. She wants to know whether a man of God should be a precinct captain. Then she wants to know when the city is going to fix the streetlight on her corner.",
+    text: "{kowal}, sixty years in one pew, asks whether a man of God should be a precinct captain, then when her streetlight gets fixed. Promising [[costs money|costs cash|costs you money]]. Deflecting [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Promise the streetlight.",
       meters: { approval: "+m", chest: "-s" },

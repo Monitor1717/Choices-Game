@@ -143,7 +143,8 @@
   // options.origin may be left out, so the engine draws the origin as the
   // game does; options.chosen marks an origin the player picked (14.14).
   function career(pack, options, rng, seed) {
-    var run = Game.newRun(options.chosen ? { pack: pack.id, seed: seed, origin: options.origin, chosen: true } : { pack: pack.id, seed: seed, origin: options.origin });
+    var run = Game.newRun(options.daily ? { pack: pack.id, daily: options.daily } :
+      options.chosen ? { pack: pack.id, seed: seed, origin: options.origin, chosen: true } : { pack: pack.id, seed: seed, origin: options.origin });
     var bot = { skill: options.skill || 0, refuse: !!options.refuse };
     var out = { turns: 0, rank: null, promotedAt: {}, ending: null, endingType: null, edge: null, lifelines: 0, oldAge: false, draws: [] };
     var carried = pack.succession.carry.map(function (rule) { return rule.remember; }).filter(Boolean);
@@ -160,6 +161,7 @@
       return start.cast[id].memories.some(function (memory) { return carried.indexOf(memory) >= 0; });
     }).length;
     out.lastDraws = 0;
+    out.noAlt = [];
     // Ongoing effects and demotion (DESIGN.md 14.16).
     out.started = 0;
     out.demotions = 0;
@@ -178,6 +180,7 @@
       } else {
         view = run.next();
       }
+      if (options.altCheck) { noAlt(view, out.noAlt); }
       if (view.calendar.age >= pack.tuning.oldAge && startAge < pack.tuning.oldAge) { out.oldAge = true; }
     }
     out.turns = view.phase === "ended" ? run._state().turn : TURN_CAP;
@@ -194,7 +197,51 @@
     out.settled = view.ledger.owed.filter(function (line) { return line.settled != null; }).length;
     out.people = view.ledger.people.length;
     out.looseEnds = view.phase === "ended" ? view.ending.looseEnds.length : 0;
+    out.commendations = view.phase === "ended" ? view.ending.commendations.map(function (c) { return c.id; }) : [];
+    out.firstCommended = view.phase === "ended" ? view.ending.commendations.filter(function (c) { return c.first; }).map(function (c) { return c.id; }) : [];
+    out.daily = view.phase === "ended" ? view.ending.daily : null;
     return out;
+  }
+
+  // Art the view shows with no words for a screen reader (DESIGN.md 14.27):
+  // adds where to the list, once each.
+  function noAlt(view, list) {
+    function check(art, where) {
+      if (art && (typeof art.alt !== "string" || !art.alt.trim()) && list.indexOf(where) < 0) { list.push(where); }
+    }
+    check(view.origin.art, "origin");
+    view.meters.forEach(function (meter) { check(meter.art, "meter " + meter.id); });
+    if (view.card) {
+      check(view.card.background, "card background");
+      if (view.card.speaker) { check(view.card.speaker.portrait, "card speaker"); }
+    }
+    (view.ledger ? view.ledger.people : []).forEach(function (person) { check(person.portrait, "Ledger " + person.id); });
+    if (view.ending) {
+      check(view.ending.art, "ending");
+      view.ending.opened.forEach(function (origin) { check(origin.art, "opened " + origin.id); });
+    }
+  }
+
+  // The day after a date, "YYYY-MM-DD", n days on.
+  function dayAfter(date, n) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + n));
+    return d.toISOString().slice(0, 10);
+  }
+
+  // Days in a row ending today or yesterday, and the longest run, from a set
+  // of dates: the streak worked out apart from the engine, to check it.
+  function expectedStreak(dates, today) {
+    var list = Object.keys(dates).sort();
+    var best = 0, run = 0, current = 0, prev = null, at;
+    list.forEach(function (date) {
+      run = prev && dayAfter(prev, 1) === date ? run + 1 : 1;
+      if (run > best) { best = run; }
+      prev = date;
+    });
+    at = dates[today] ? today : dayAfter(today, -1);
+    while (dates[at]) { current += 1; at = dayAfter(at, -1); }
+    return { current: current, best: best };
   }
 
   // Which meter edge ended the career: "<meter> top", "<meter> bottom", or
@@ -406,6 +453,12 @@
   }
 
   function pct(x) { return Math.round(x * 100) + "%"; }
+  // A share against its target: one decimal where whole percents would read
+  // the same, so "2.3% (target 2% or less)" never prints as "2% (target 2%
+  // or less)".
+  function pctAgainst(x, target) {
+    return Math.round(x * 100) === Math.round(target * 100) ? (Math.round(x * 1000) / 10) + "%" : pct(x);
+  }
 
   // "a 40%, b 35%, ..." from a map of counts, largest first.
   function counts(map, whole) {
@@ -592,7 +645,10 @@
     var devices = options.devices || 20;
     var cap = options.careers || 40;
     var choose = options.choose == null ? 0.5 : options.choose;
+    var dailyShare = options.daily == null ? 0.7 : options.daily;
     var bot = { skill: options.skill || 0, refuse: false };
+    var realToday = Game.today;
+    var day, played, daily, step, run, kept, commended, newDay;
     var all = [];
     var faults = [];
     var problemsBefore = Game.problems().length;
@@ -603,14 +659,26 @@
       rng = Game.rng.create((options.seed || 1) * 6151 + d, "simulate-chains");
       storage = memoryStorage();
       Game.store._use(storage);
+      // The device's own calendar (DESIGN.md 14.25): a few careers a day.
+      // On a share of days (options.daily) the first career is the daily;
+      // now and then a later one replays it as practice; and now and then a
+      // day is skipped, which breaks the streak.
+      day = "2026-01-01";
+      newDay = true;
+      played = {};
+      Game.today = function () { return day; };
       try {
         for (i = 1; i <= cap; i++) {
           data = Game.store.data(pack.id);
-          before = { careers: data.careers, endings: data.endings.length, open: data.open.slice(), best: data.bestLegacy, lives: data.lives.length, origins: JSON.stringify(data.origins) };
+          before = { careers: data.careers, endings: data.endings.length, open: data.open.slice(), best: data.bestLegacy, lives: data.lives.length, origins: JSON.stringify(data.origins),
+            dailyPlayed: data.dailyPlayed, daily: JSON.stringify(data.daily), kept: data.daily[day] ? JSON.stringify(data.daily[day]) : null, commended: JSON.parse(JSON.stringify(data.commended)) };
           open = pack.origins.filter(function (o) { return Game.store.isOpen(pack, o); }).map(function (o) { return o.id; });
-          chosen = i > 1 && rng.next() < choose;
+          daily = i > 1 && rng.next() < (newDay ? dailyShare : dailyShare > 0 ? 0.05 : 0);
+          chosen = !daily && i > 1 && rng.next() < choose;
           origin = chosen ? open[rng.int(open.length)] : undefined;
-          c = career(pack, { origin: origin, chosen: chosen, skill: bot.skill }, rng, ((options.seed || 1) * 2017 + d) * 100003 + i);
+          c = career(pack, { origin: origin, chosen: chosen, skill: bot.skill, daily: daily ? day : null, altCheck: true }, rng, ((options.seed || 1) * 2017 + d) * 100003 + i);
+          c.dailyCareer = daily;
+          c.practice = !!(c.daily && c.daily.practice);
           c.device = d;
           c.index = i;
           c.chosen = chosen;
@@ -628,7 +696,52 @@
             if (!data.origins[c.origin] || data.origins[c.origin].careers < 1) { fault(d, i, "the origin's own record did not count the career"); }
             if (data.run) { fault(d, i, "a finished career left a run saved"); }
             if (chosen && !data.lives[0].chosen) { fault(d, i, "a chosen origin was not kept on the life"); }
+            // Daily careers and the streak (DESIGN.md 14.25).
+            if (daily) {
+              if (!c.daily || c.daily.date !== day) { fault(d, i, "a daily career ended without its date on the ending"); }
+              if (data.dailyPlayed !== before.dailyPlayed + 1) { fault(d, i, "daily careers played went from " + before.dailyPlayed + " to " + data.dailyPlayed); }
+              if (data.dailyRun) { fault(d, i, "a finished daily left a daily run saved"); }
+              if (before.kept) {
+                if (!c.practice) { fault(d, i, "a second daily on " + day + " was not marked practice"); }
+                if (JSON.stringify(data.daily[day]) !== before.kept) { fault(d, i, "a practice daily changed the kept result for " + day); }
+              } else {
+                if (c.practice) { fault(d, i, "the first daily on " + day + " was marked practice"); }
+                if (!data.daily[day]) { fault(d, i, "the first daily on " + day + " was not kept"); }
+                played[day] = true;
+              }
+            } else {
+              if (c.daily) { fault(d, i, "a career that was not a daily ended as one"); }
+              if (data.dailyPlayed !== before.dailyPlayed || JSON.stringify(data.daily) !== before.daily) { fault(d, i, "a career that was not a daily changed the daily results"); }
+            }
+            run = Game.daily(pack.id, day);
+            kept = expectedStreak(played, day);
+            if (run.streak !== kept.current || run.bestStreak !== kept.best) {
+              fault(d, i, "the streak reads " + run.streak + " (best " + run.bestStreak + ") on " + day + ", but the days played make " + kept.current + " (best " + kept.best + ")");
+            }
+            // Commendations (DESIGN.md 14.26): each one earned counts once
+            // more, the first time is kept, and the rest stay as they were.
+            commended = data.commended;
+            pack.commendations.forEach(function (rule) {
+              var was = before.commended[rule.id];
+              var now = commended[rule.id];
+              var earned = c.commendations.indexOf(rule.id) >= 0;
+              var first = c.firstCommended.indexOf(rule.id) >= 0;
+              if (earned && (!now || now.count !== (was ? was.count + 1 : 1))) { fault(d, i, "commendation " + rule.id + " was earned but its count went from " + (was ? was.count : 0) + " to " + (now ? now.count : 0)); }
+              if (earned && first !== !was) { fault(d, i, "commendation " + rule.id + " was " + (first ? "" : "not ") + "marked first, but the device had " + (was ? "" : "not ") + "earned it before"); }
+              if (earned && !was && now && now.date !== day) { fault(d, i, "commendation " + rule.id + " was first earned on " + day + " but kept the date " + now.date); }
+              if (earned && was && now && (now.date !== was.date || now.name !== was.name)) { fault(d, i, "commendation " + rule.id + " lost the date or name of its first time"); }
+              if (!earned && JSON.stringify(now) !== JSON.stringify(was)) { fault(d, i, "commendation " + rule.id + " changed without being earned"); }
+              if (earned && rule.when.daily && !daily) { fault(d, i, "commendation " + rule.id + " needs a daily but was earned on another career"); }
+              if (earned && rule.when.streak && run.streak < rule.when.streak.min) { fault(d, i, "commendation " + rule.id + " needs a streak of " + rule.when.streak.min + " but the streak is " + run.streak); }
+            });
+            c.commendedHeld = Object.keys(commended).length;
+            c.dailyHeld = pack.commendations.filter(function (rule) { return (rule.when.daily || rule.when.streak) && commended[rule.id]; }).length;
+            c.bestStreak = run.bestStreak;
           }
+          if (c.noAlt.length) { fault(d, i, "art with no words for a screen reader: " + c.noAlt.join(", ")); }
+          step = rng.next();
+          newDay = step >= 0.6;
+          day = dayAfter(day, step < 0.6 ? 0 : step < 0.96 ? 1 : 2);
           bytes = 0;
           ["game.pack." + pack.id].forEach(function (key) { var v = storage.getItem(key); bytes += v ? v.length : 0; });
           c.bytes = bytes;
@@ -639,12 +752,13 @@
         }
       } finally {
         Game.store._reset();
+        Game.today = realToday;
       }
     }
     if (Game.problems().length > problemsBefore) {
       Game.problems().slice(problemsBefore, problemsBefore + 5).forEach(function (p) { faults.push("problem while playing: " + p); });
     }
-    return chainReport(pack, all, { skill: bot.skill, devices: devices, careers: cap, choose: choose, faults: faults });
+    return chainReport(pack, all, { skill: bot.skill, devices: devices, careers: cap, choose: choose, daily: dailyShare, faults: faults });
   }
 
   // DESIGN.md 6.5 and 17: an origin that starts younger than tuning.lateStart
@@ -652,6 +766,45 @@
   // lateStart or older, in under 10 in 100.
   function oldAgeTarget(pack, age) {
     return age >= pack.tuning.lateStart ? { share: 0.1, late: true } : { share: 0.02, late: false };
+  }
+
+  // The ending a list of careers reaches most often: { id, title, share },
+  // or null.
+  function commonEnding(pack, list) {
+    var counts = {};
+    var best = null;
+    list.forEach(function (c) { if (c.ending) { counts[c.ending] = (counts[c.ending] || 0) + 1; } });
+    Object.keys(counts).sort().forEach(function (id) { if (!best || counts[id] > counts[best]) { best = id; } });
+    return best ? { id: best, title: pack.endings[best] ? pack.endings[best].title : best, share: share(counts[best], list.length) } : null;
+  }
+
+  // Chains reports from several packs side by side (DESIGN.md 14.29): per
+  // pack and origin, the median career, the top rank, old age against its
+  // target, the most common ending's share, and how often a career earns a
+  // commendation; per pack, how many commendations a device holds at the
+  // end. Markdown table lines.
+  function sideBySide(reports) {
+    var lines = [];
+    lines.push("| Pack | Origin | Careers | Median career (turns) | Top rank | Old age (target) | Most common ending | Careers earning a commendation |");
+    lines.push("|---|---|---|---|---|---|---|---|");
+    reports.forEach(function (r) {
+      var pack = Game.compile.get(r.pack);
+      var top = pack.ranks[pack.ranks.length - 1];
+      r.origins.forEach(function (row) {
+        lines.push("| " + r.pack + " | " + row.title + " | " + row.careers + " | " + row.medianTurns + " | " + pct(row.reached[top.id]) + " | " + pctAgainst(row.oldAge, row.oldAgeTarget) + " (" +
+          (row.lateStarter ? "under " : "at most ") + pct(row.oldAgeTarget) + ") | " + (row.commonEnding ? row.commonEnding.title + " " + pct(row.commonEnding.share) : "none") + " | " + pct(row.commended) + " |");
+      });
+    });
+    lines.push("");
+    lines.push("| Pack | Skill | Devices x careers | Top rank called | Endings reached | Commendations a device holds at the end (median) | Daily or streak ones | Median best streak | Record faults |");
+    lines.push("|---|---|---|---|---|---|---|---|---|");
+    reports.forEach(function (r) {
+      var pack = Game.compile.get(r.pack);
+      lines.push("| " + r.pack + " | " + pct(r.skill) + " | " + r.devices + " x " + r.careers + " | " + pack.ranks[pack.ranks.length - 1].title + " | " + r.endings.reached + " of " + r.endings.total +
+        " | " + (r.commendations ? r.commendations.held + " of " + r.commendations.total : "-") + " | " + (r.commendations ? r.commendations.dailyHeld + " of " + r.commendations.dailyTotal : "-") +
+        " | " + (r.daily ? r.daily.bestStreak + " days" : "-") + " | " + r.faults.length + " |");
+    });
+    return lines;
   }
 
   function chainReport(pack, all, info) {
@@ -688,6 +841,9 @@
         driftEndings: share(list.filter(function (c) { return c.driftEnding; }).length, list.length),
         demoted: share(list.filter(function (c) { return c.demotions > 0; }).length, list.filter(function (c) { return pack.rankIndex[c.peak || c.rank] >= 1; }).length),
         ownEndings: { reached: own.length, total: (origin.endings || []).length },
+        commonEnding: commonEnding(pack, list),
+        // Careers that earned at least one commendation (DESIGN.md 14.26).
+        commended: share(list.filter(function (c) { return c.commendations && c.commendations.length; }).length, list.length),
         misses: []
       };
       pack.ranks.forEach(function (rank, i) {
@@ -705,7 +861,7 @@
       var chair = pack.ranks[top].id;
       if (row.careers < 20) { row.misses.push("only " + row.careers + " careers, too few to judge"); return; }
       if (row.lateStarter ? row.oldAge >= row.oldAgeTarget : row.oldAge > row.oldAgeTarget) {
-        row.misses.push("old age " + pct(row.oldAge) + " (target " + (row.lateStarter ? "under " + pct(row.oldAgeTarget) + " for a late starter" : pct(row.oldAgeTarget) + " or less") + ")");
+        row.misses.push("old age " + pctAgainst(row.oldAge, row.oldAgeTarget) + " (target " + (row.lateStarter ? "under " + pct(row.oldAgeTarget) + " for a late starter" : pct(row.oldAgeTarget) + " or less") + ")");
       }
       if (info.skill >= 0.8) {
         if (row.reached[usual] < 0.5) { row.misses.push(pack.ranks[Math.min(2, top)].title + " " + pct(row.reached[usual]) + " (an experienced player usually makes it)"); }
@@ -735,6 +891,8 @@
       });
     }
     var first = all.filter(function (c) { return c.index === 1; }).map(function (c) { return c.turns; });
+    var lastOnDevice = all.filter(function (c) { return c.index === info.careers && c.commendedHeld != null; });
+    var dailies = all.filter(function (c) { return c.dailyCareer; });
     var legacies = rows.filter(function (r) { return r.careers >= 20; }).map(function (r) { return r.medianLegacy; });
     return {
       pack: pack.id, skill: info.skill, devices: info.devices, careers: info.careers, choose: info.choose,
@@ -745,6 +903,12 @@
       // The best origin to choose: the widest gap in median Legacy.
       legacySpread: legacies.length ? { low: Math.min.apply(null, legacies), high: Math.max.apply(null, legacies) } : null,
       stretches: stretches,
+      daily: { share: info.daily || 0, careers: dailies.length, practice: dailies.filter(function (c) { return c.practice; }).length,
+        bestStreak: lastOnDevice.length ? median(lastOnDevice.map(function (c) { return c.bestStreak; })) : 0 },
+      commendations: { total: pack.commendations.length,
+        held: lastOnDevice.length ? median(lastOnDevice.map(function (c) { return c.commendedHeld; })) : 0,
+        dailyTotal: pack.commendations.filter(function (rule) { return rule.when.daily || rule.when.streak; }).length,
+        dailyHeld: lastOnDevice.length ? median(lastOnDevice.map(function (c) { return c.dailyHeld; })) : 0 },
       faults: info.faults
     };
   }
@@ -759,6 +923,11 @@
       " (target for a new player: 10 to 25)");
     lines.push("  endings reached: " + r.endings.reached + " of " + r.endings.total + (r.endings.never.length ? "; never: " + r.endings.never.slice(0, 12).join(", ") + (r.endings.never.length > 12 ? " and " + (r.endings.never.length - 12) + " more" : "") : ""));
     if (r.legacySpread) { lines.push("  median Legacy by origin runs from " + r.legacySpread.low + " to " + r.legacySpread.high); }
+    if (r.daily) {
+      lines.push("  daily careers: " + r.daily.careers + " (played on " + pct(r.daily.share) + " of days, about 2.5 careers a day; " + r.daily.practice + " of them practice), median best streak on a device " + r.daily.bestStreak + " days");
+      lines.push("  commendations held at the end of a device: median " + r.commendations.held + " of " + r.commendations.total +
+        (r.commendations.dailyTotal ? " (daily or streak ones: " + r.commendations.dailyHeld + " of " + r.commendations.dailyTotal + ")" : ""));
+    }
     lines.push("");
     lines.push("By origin (careers, of them chosen and heirs; start age; median and 10th to 90th percentile turns; ranks reached; old age; drift endings; demoted of those who made rank 2; own endings reached; median Legacy):");
     r.origins.forEach(function (row) {
@@ -797,6 +966,44 @@
     return lines;
   }
 
+  // How often each commendation is earned (DESIGN.md 14.26): options.skills
+  // (fractions, default 0 and 0.8), options.careers in all at each skill,
+  // spread over the origins. Daily and streak commendations need daily
+  // careers, which the simulator does not play, so they are marked.
+  function commendations(packId, options) {
+    var pack = Game.compile.get(packId);
+    var skills = options && options.skills ? options.skills : [0, 0.8];
+    var total = options && options.careers ? options.careers : 1000;
+    var seed = options && options.seed ? options.seed : 1;
+    var per = Math.ceil(total / pack.origins.length);
+    var out = { pack: packId, careers: per * pack.origins.length, skills: skills, rows: [] };
+    var counts = skills.map(function (skill) {
+      var hits = {};
+      pack.origins.forEach(function (origin) {
+        cell(packId, { origin: origin.id, skill: skill, careers: per, seed: seed }).careers.forEach(function (c) {
+          c.commendations.forEach(function (id) { hits[id] = (hits[id] || 0) + 1; });
+        });
+      });
+      return hits;
+    });
+    pack.commendations.forEach(function (c) {
+      out.rows.push({ id: c.id, title: c.title, daily: !!(c.when.daily || c.when.streak),
+        rates: counts.map(function (hits) { return (hits[c.id] || 0) / out.careers; }), hits: counts.map(function (hits) { return hits[c.id] || 0; }) });
+    });
+    return out;
+  }
+
+  function formatCommendations(result) {
+    var lines = ["Commendations: how often each is earned, " + result.careers + " careers at each skill (" + result.skills.map(function (k) { return Math.round(k * 100) + "%"; }).join(", ") + ")"];
+    if (!result.rows.length) { return lines.concat(["  the pack has none"]); }
+    result.rows.forEach(function (row) {
+      var top = row.hits[row.hits.length - 1];
+      lines.push("  " + row.id + " (" + row.title + "): " + row.rates.map(function (r, i) { return (Math.round(r * 1000) / 10) + "% (" + row.hits[i] + ")"; }).join(", ") +
+        (row.daily ? "  [daily or streak: not played by the simulator]" : (top === 0 ? "  NEVER at the last skill" : "")));
+    });
+    return lines;
+  }
+
   Game.simulate = { cell: cell, report: report, format: format, table: table, endingTable: endingTable, unlocks: unlocks, formatUnlocks: formatUnlocks,
-    chains: chains, formatChains: formatChains, TURN_CAP: TURN_CAP };
+    chains: chains, formatChains: formatChains, sideBySide: sideBySide, commendations: commendations, formatCommendations: formatCommendations, TURN_CAP: TURN_CAP };
 })(typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : this));

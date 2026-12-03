@@ -66,6 +66,108 @@
     return !!who && who.status === "active";
   }
 
+  // ---- The daily career (DESIGN.md 14.25) ------------------------------------------
+
+  // A real calendar date written "YYYY-MM-DD".
+  function isDate(value) {
+    var m = typeof value === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(value) : null;
+    var d;
+    if (!m) { return false; }
+    d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
+  }
+
+  // The day after or before a date, by whole days.
+  function addDays(date, n) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + n));
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  // The seed: 32-bit FNV-1a of "daily", the pack id, and the date. Fixed, so
+  // every device agrees; changing it changes every daily career.
+  function dailySeed(packId, date) {
+    var text = "daily|" + packId + "|" + date;
+    var h = 0x811c9dc5;
+    var i;
+    for (i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h;
+  }
+
+  // The device's local date, "YYYY-MM-DD".
+  Game.today = function () {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  };
+
+  Game.dailySeed = function (packId, date) {
+    if (typeof packId !== "string" || !packId) { fail("Game.dailySeed needs a pack id."); }
+    if (!isDate(date)) { fail("Game.dailySeed needs a date as \"YYYY-MM-DD\", such as Game.today()."); }
+    return dailySeed(packId, date);
+  };
+
+  // Days in a row with a finished daily career in any installed pack. The
+  // run still counts through today while yesterday counted.
+  function streak(today) {
+    var days = Object.create(null);
+    var dates, best = 0, run = 0, current = 0, prev = null, at;
+    Game.packs().forEach(function (id) {
+      var kept = Game.store.data(id).daily;
+      Object.keys(kept).forEach(function (date) { days[date] = true; });
+    });
+    dates = Object.keys(days).sort();
+    dates.forEach(function (date) {
+      run = prev && addDays(prev, 1) === date ? run + 1 : 1;
+      if (run > best) { best = run; }
+      prev = date;
+    });
+    at = days[today] ? today : addDays(today, -1);
+    while (days[at]) { current += 1; at = addDays(at, -1); }
+    return { current: current, best: best };
+  }
+
+  // A kept daily result as the interface shows it: titles beside the ids.
+  function dailyEntry(pack, date, entry) {
+    var origin = entry.origin in pack.originIndex ? pack.origins[pack.originIndex[entry.origin]] : null;
+    var rank = entry.rank in pack.rankIndex ? pack.ranks[pack.rankIndex[entry.rank]] : null;
+    var ending = entry.ending in pack.endings ? pack.endings[entry.ending] : null;
+    return {
+      date: date,
+      origin: { id: entry.origin, title: origin ? origin.title : entry.origin },
+      name: entry.name,
+      ending: { id: entry.ending, title: ending ? ending.title : entry.ending, type: entry.type },
+      seasons: entry.seasons,
+      rank: { id: entry.rank, title: Game.store.rankTitle(origin, rank, entry.rank) },
+      legacy: entry.legacy
+    };
+  }
+
+  // A pack's daily results (14.25): { today, streak, bestStreak, best,
+  // played, days }. days holds the first finished daily of each date, newest
+  // first; best is the one with the highest Legacy. Never throws.
+  Game.daily = function (packId, today) {
+    var pack = null;
+    var out = { today: isDate(today) ? today : Game.today(), streak: 0, bestStreak: 0, best: null, played: 0, days: [] };
+    var kept, run;
+    try { pack = typeof packId === "string" ? K.get(packId) : null; } catch (error) { pack = null; }
+    run = streak(out.today);
+    out.streak = run.current;
+    out.bestStreak = run.best;
+    if (!pack) { return out; }
+    kept = Game.store.data(pack.id).daily;
+    out.played = Game.store.data(pack.id).dailyPlayed;
+    out.days = Object.keys(kept).sort().reverse().map(function (date) { return dailyEntry(pack, date, kept[date]); });
+    out.days.forEach(function (entry) {
+      if (!out.best || entry.legacy > out.best.legacy) { out.best = { legacy: entry.legacy, date: entry.date }; }
+    });
+    return out;
+  };
+
   // ---- Starting a run -----------------------------------------------------------
 
   // The seed draws one origin, by weight, from those open on this device
@@ -91,6 +193,15 @@
       if (open[index].id === last) { index = (index + 1) % open.length; }
     }
     return open[index];
+  }
+
+  // A daily career's origin (DESIGN.md 14.25): by weight from the origins
+  // open from the start, whatever this device has opened or played.
+  function drawDailyOrigin(pack, seed) {
+    var open = pack.origins.filter(function (origin) { return !origin.unlock; });
+    var rng = R.create(seed, "origin");
+    if (!open.length) { fail("The pack \"" + pack.id + "\" has no origin open from the start, so it has no daily career."); }
+    return open[open.length > 1 ? rng.weighted(open.map(function (origin) { return origin.weight; })) : 0];
   }
 
   // The closed origins a finished life opens, in pack order (DESIGN.md 14.13).
@@ -138,7 +249,9 @@
     return words.length > 1 ? words[words.length - 1] : null;
   }
 
-  function start(pack, origin, seed) {
+  // daily: the date of a daily career (DESIGN.md 14.25), which takes
+  // nothing from the device's history, or null.
+  function start(pack, origin, seed, daily) {
     var t = pack.tuning;
     var rng = R.create(seed, "player");
     var s = {
@@ -163,6 +276,7 @@
       lastSpeaker: null,               // cast id of the previous card's speaker
       seenBefore: Object.create(null), // card ids shown in earlier careers on this device
       fills: Object.create(null),      // card id -> hashes of the last 3 texts this device showed (DESIGN.md 20.5)
+      met: freshMet(),                 // names of the strangers shown this career, so no new one shares them
       queue: [],                       // scheduled cards: { card, due, priority, from, at, carry, order }
       queueRun: 0,                     // cards in a row that came from the queue
       queued: 0,                       // schedule entries made so far, to keep their order
@@ -176,7 +290,8 @@
       pending: null,                   // the ending waiting behind the result line
       history: [],                     // { turn, meters, rank }: the start, then one after each choice
       owed: [],                        // the Ledger (DESIGN.md 14.8): { text, turn, card, order, settled, settledTurn }
-      last: lastLife(pack),            // the life before this one on this device, or null (DESIGN.md 14.9)
+      last: daily ? null : lastLife(pack),   // the life before this one on this device, or null (DESIGN.md 14.9); none for a daily
+      daily: daily || null,            // the date of a daily career (DESIGN.md 14.25), or null
       heir: false,                     // this career is the last one's heir (DESIGN.md 14.11)
       chosen: false,                   // the player picked this origin (DESIGN.md 14.14)
       ongoing: [],                     // running effects, oldest first (DESIGN.md 14.16)
@@ -488,6 +603,44 @@
     return h.toString(36);
   }
 
+  // The strangers this career has shown (Velden, 2026-12-02): surnames,
+  // nicknames, and first-name-and-nickname pairs. A new stranger is drawn
+  // without them while the pools allow (templates.js person()), so two men
+  // with one surname or one nickname do not read as the same man.
+  var MET_LIMIT = 300;
+
+  function freshMet() {
+    return { last: [], nick: [], pair: [] };
+  }
+
+  function rememberPeople(s, dealt) {
+    var key, who;
+    function add(list, text) {
+      if (text && list.indexOf(text) < 0) {
+        list.push(text);
+        if (list.length > MET_LIMIT) { list.shift(); }
+      }
+    }
+    if (!dealt.fill) { return; }
+    for (key in dealt.fill) {
+      who = dealt.fill[key];
+      if (!who || who.kind !== "person") { continue; }
+      add(s.met.last, who.last);
+      add(s.met.nick, who.nick);
+      if (who.nick) { add(s.met.pair, who.first + "|" + who.nick); }
+    }
+  }
+
+  // A saved list of names, or an empty one (a save from before the list).
+  function savedMet(saved) {
+    var out = freshMet();
+    if (!isObject(saved)) { return out; }
+    ["last", "nick", "pair"].forEach(function (key) {
+      if (Array.isArray(saved[key])) { out[key] = saved[key].filter(function (text) { return typeof text === "string" && text; }).slice(-MET_LIMIT); }
+    });
+    return out;
+  }
+
   // Remembers the text of a card as shown: the last 3 per card, newest last.
   function rememberFill(s, dealt) {
     var hash = textHash(dealt);
@@ -521,14 +674,14 @@
       if (filled.kind === "cast") {
         who = filled.id;
       } else if (filled.kind === "person") {
-        speaker = { name: filled.name, line: null, portrait: K.art(pack, card.portrait || filled.portrait) };
+        speaker = { name: filled.name, line: null, portrait: K.art(pack, card.portrait || filled.portrait, null, filled.name) };
       } else {
         portrait = typeof filled.data.portrait === "string" ? filled.data.portrait : null;
-        speaker = { name: T.capitalize(filled.text), line: null, portrait: K.art(pack, card.portrait || portrait) };
+        speaker = { name: T.capitalize(filled.text), line: null, portrait: K.art(pack, card.portrait || portrait, null, T.capitalize(filled.text)) };
       }
     }
     if (who) {
-      speaker = { name: pack.cast[who].name, line: s.cast[who].line || null, portrait: K.art(pack, card.portrait || pack.cast[who].portrait) };
+      speaker = { name: pack.cast[who].name, line: s.cast[who].line || null, portrait: K.art(pack, card.portrait || pack.cast[who].portrait, null, pack.cast[who].name) };
     }
 
     // The background is the card's own, then the first slot entry that brings
@@ -770,7 +923,7 @@
       for (i = live.memories.length - 1; i >= 0; i--) {
         memory = pack.cast[id].memories[live.memories[i]];
         if (memory && memory.kind) {
-          out.push({ id: id, name: pack.cast[id].name, bond: live.bond, phrase: memory.phrase, kind: memory.kind, portrait: K.art(pack, pack.cast[id].portrait) });
+          out.push({ id: id, name: pack.cast[id].name, bond: live.bond, phrase: memory.phrase, kind: memory.kind, portrait: K.art(pack, pack.cast[id].portrait, null, pack.cast[id].name) });
           return;
         }
       }
@@ -778,16 +931,24 @@
     return out;
   }
 
-  // "1 year ago". Seasons below a year, years above.
+  // "1 year ago". Seasons below a year, years above. The words come from
+  // the string table (engine.ago.*, DESIGN.md 14.24); the pack's own word
+  // for a turn fills {turn} and {turns}.
   function ago(s, turns) {
     var t = s.pack.tuning;
-    var word = s.pack.words.turn || "turn";
-    var years;
-    if (turns < 1) { return "this " + word; }
-    if (turns === 1) { return "last " + word; }
-    if (turns < t.turnsPerYear) { return turns + " " + word + "s ago"; }
-    years = Math.floor(turns / t.turnsPerYear);
-    return years === 1 ? "1 year ago" : years + " years ago";
+    var turn = s.pack.words.turn || "turn";
+    var slots = { turn: turn, turns: s.pack.words.turns || turn + "s" };
+    if (turns < 1) { return Game.t("engine.ago.now", slots); }
+    if (turns === 1) { return Game.t("engine.ago.last", slots); }
+    if (turns < t.turnsPerYear) { slots.n = turns; return Game.t("engine.ago.turns", slots); }
+    slots.n = Math.floor(turns / t.turnsPerYear);
+    return Game.t("engine.ago.years", slots);
+  }
+
+  // A season's name: the table's (engine.season.<id>), else the id with a
+  // capital, for a season a pack named itself.
+  function seasonName(id) {
+    return Game.tOr("engine.season." + id, null, T.capitalize(id));
   }
 
   function draw(s, rng) {
@@ -1074,6 +1235,7 @@
     var seen = s.shown[card.id];
     s.shown[card.id] = { n: (seen ? seen.n : 0) + 1, last: s.turn };
     rememberFill(s, dealt);
+    rememberPeople(s, dealt);
     if (card.arc) { s.arcLast[card.arc] = s.turn; }
     s.lastSpeaker = dealt.speakerCast;
     s.queueRun = dealt.because ? s.queueRun + 1 : 0;
@@ -1385,6 +1547,10 @@
     var life = lifeOf(s);
     var opened = opens(pack, life);
     var outcome = Game.store.finish(pack, {
+      daily: s.daily ? {
+        date: s.daily,
+        entry: { origin: s.originId, name: s.player.name, ending: ending.id, type: ending.type || "", seasons: s.turn, rank: pack.ranks[s.rankIndex].id, legacy: s.legacy }
+      } : null,
       originId: s.originId,
       rankIndex: s.rankIndex,
       peakIndex: s.peak,
@@ -1408,13 +1574,60 @@
       cause: { card: s.pending.card, choice: s.pending.choice, ongoing: s.pending.ongoing || null, ago: s.pending.ongoing && s.pending.at != null ? ago(s, s.turn - s.pending.at) : null },
       newRecords: outcome.newRecords,
       looseEnds: looseEnds(s),
-      opened: opened.map(function (origin) { return { id: origin.id, title: origin.title, art: K.art(pack, origin.art) }; })
+      opened: opened.map(function (origin) { return { id: origin.id, title: origin.title, art: K.art(pack, origin.art) }; }),
+      // A daily career (14.25): practice when this pack already had a
+      // finished daily for the date, so this one does not count for it.
+      daily: s.daily ? { date: s.daily, practice: outcome.practice === true } : null
     };
+    s.ending.commendations = commend(s, ending);
     s.phase = "ended";
     s.current = null;
     s.result = null;
     s.pending = null;
   }
+
+  // The commendations this finished career meets (DESIGN.md 14.26), kept
+  // on the device with the date and the career's name: [{ id, title, text,
+  // first }] in pack order, first when this device had not earned it before.
+  // Read after the records, so a daily career counts toward its own streak.
+  function commend(s, ending) {
+    var pack = s.pack;
+    var streakNow = null;
+    var met = pack.commendations.filter(function (c) {
+      var w = c.when;
+      if (w.origin && w.origin.indexOf(s.originId) < 0) { return false; }
+      if (w.ending && w.ending.indexOf(ending.id) < 0) { return false; }
+      if (w.type && ending.type !== w.type) { return false; }
+      if (w.natural && !ending.natural) { return false; }
+      if (w.rank && s.peak < w.rank.min) { return false; }
+      if (w.seasons && ((w.seasons.min != null && s.turn < w.seasons.min) || (w.seasons.max != null && s.turn > w.seasons.max))) { return false; }
+      if (w.legacy && s.legacy < w.legacy.min) { return false; }
+      if (w.flags && !w.flags.every(function (name) { return s.flags[name] && s.flags[name].v; })) { return false; }
+      if (w.daily && !s.daily) { return false; }
+      if (w.streak) {
+        if (streakNow == null) { streakNow = streak(Game.today()).current; }
+        if (streakNow < w.streak.min) { return false; }
+      }
+      return true;
+    });
+    var first = Game.store.commend(pack.id, met.map(function (c) { return c.id; }), s.player.name, Game.today());
+    return met.map(function (c) { return { id: c.id, title: c.title, text: c.text, first: first.indexOf(c.id) >= 0 }; });
+  }
+
+  // Every commendation of a pack, earned or not (DESIGN.md 14.26): [{ id,
+  // title, text, hint, earned: { date, name, count } | null }], in pack
+  // order. Empty for a pack with none, or one this page did not load.
+  Game.commendations = function (packId) {
+    var pack = null;
+    var kept;
+    try { pack = typeof packId === "string" ? K.get(packId) : null; } catch (error) { pack = null; }
+    if (!pack) { return []; }
+    kept = Game.store.data(pack.id).commended;
+    return pack.commendations.map(function (c) {
+      var got = Object.prototype.hasOwnProperty.call(kept, c.id) ? kept[c.id] : null;
+      return { id: c.id, title: c.title, text: c.text, hint: c.hint, earned: got ? { date: got.date, name: got.name, count: got.count } : null };
+    });
+  };
 
   // ---- Lifelines (DESIGN.md 7.5 and 14.7) ------------------------------------------
 
@@ -1450,6 +1663,7 @@
     s.flags.lifelines_used = { v: (s.flags.lifelines_used ? s.flags.lifelines_used.v : 0) + 1, t: s.turn };
     s.shown[card.id] = { n: 1, last: s.turn };
     rememberFill(s, dealt);
+    rememberPeople(s, dealt);
     s.lastSpeaker = dealt.speakerCast;
     dealt.stops = { id: hold.ending, title: s.pack.endings[hold.ending].title };
     s.current = dealt;
@@ -1477,8 +1691,10 @@
     return out;
   }
 
-  function copyArt(art) {
-    return { key: art.key, shape: art.shape, tint: art.tint, src: art.src, sprite: art.sprite };
+  // A copy of an art object for the view. Its words (alt, 14.27) are worked
+  // out now, so they follow the language in use and the name shown with it.
+  function copyArt(art, pack, name) {
+    return { key: art.key, shape: art.shape, tint: art.tint, src: art.src, sprite: art.sprite, alt: K.alt(pack, art, name) };
   }
 
   function view(s) {
@@ -1491,10 +1707,11 @@
     var out = {
       phase: s.phase,
       seed: s.seed,
+      daily: s.daily,
       turn: s.turn,
-      calendar: { season: T.capitalize(s.season), year: year, age: s.player.age + year - 1 },
+      calendar: { season: seasonName(s.season), year: year, age: s.player.age + year - 1 },
       player: { name: s.player.name, nick: s.player.nick },
-      origin: { id: origin.id, title: origin.title, blurb: s.blurb, art: K.art(pack, origin.art) },
+      origin: { id: origin.id, title: origin.title, blurb: s.blurb, art: K.art(pack, origin.art, null, origin.title) },
       rank: { id: pack.ranks[s.rankIndex].id, title: rankTitle(s) },
       legacy: s.legacy,
       meters: pack.meters.map(function (meter) {
@@ -1508,7 +1725,7 @@
           band: meter.bands[band],
           danger: value <= t.dangerLow || value >= t.dangerHigh,
           notch: notchOf(s, meter.id),
-          art: K.art(pack, meter.art)
+          art: K.art(pack, meter.art, null, meter.name)
         };
       }),
       card: null,
@@ -1537,8 +1754,8 @@
         id: now.id,
         title: pack.cards[now.id].title,
         kind: pack.cards[now.id].kind,
-        speaker: now.speaker ? { name: now.speaker.name, line: now.speaker.line, portrait: copyArt(now.speaker.portrait) } : null,
-        background: copyArt(now.background),
+        speaker: now.speaker ? { name: now.speaker.name, line: now.speaker.line, portrait: copyArt(now.speaker.portrait, pack, now.speaker.name) } : null,
+        background: copyArt(now.background, pack),
         text: now.text,
         // The names, places, and titles filled into the text (14.17), or
         // null for a card dealt before the engine kept them.
@@ -1576,14 +1793,16 @@
         type: s.ending.type,
         text: s.ending.text,
         epitaph: s.ending.epitaph,
-        art: copyArt(s.ending.art),
+        art: copyArt(s.ending.art, pack, s.ending.title),
         originOnly: s.ending.originOnly,
         isNew: s.ending.isNew,
         cause: { card: s.ending.cause.card, choice: s.ending.cause.choice,
           ongoing: s.ending.cause.ongoing ? { id: s.ending.cause.ongoing.id, label: s.ending.cause.ongoing.label } : null, ago: s.ending.cause.ago },
         newRecords: s.ending.newRecords.slice(),
         looseEnds: s.ending.looseEnds.map(function (end) { return { text: end.text, due: end.due }; }),
-        opened: s.ending.opened.map(function (origin) { return { id: origin.id, title: origin.title, art: copyArt(origin.art) }; })
+        opened: s.ending.opened.map(function (origin) { return { id: origin.id, title: origin.title, art: copyArt(origin.art, pack, origin.title) }; }),
+        daily: s.ending.daily ? { date: s.ending.daily.date, practice: s.ending.daily.practice } : null,
+        commendations: s.ending.commendations.map(function (c) { return { id: c.id, title: c.title, text: c.text, first: c.first }; })
       };
     }
     return out;
@@ -1598,7 +1817,7 @@
       meters: s.meters, flags: s.flags, cast: s.cast, player: s.player, intro: s.intro,
       shown: s.shown, arcLast: s.arcLast, lastSpeaker: s.lastSpeaker, queue: s.queue, queueRun: s.queueRun, queued: s.queued, current: s.current,
       refusedAt: s.refusedAt, fallbacks: s.fallbacks, lifeline: s.lifeline, pending: s.pending, history: s.history, fills: s.fills, owed: s.owed, last: s.last, heir: s.heir, chosen: s.chosen,
-      ongoing: s.ongoing, ongoingOrder: s.ongoingOrder, driftTurn: s.driftTurn, demoteRun: s.demoteRun, peak: s.pack.ranks[s.peak].id, rng: rng.state()
+      ongoing: s.ongoing, ongoingOrder: s.ongoingOrder, driftTurn: s.driftTurn, demoteRun: s.demoteRun, met: s.met, daily: s.daily, peak: s.pack.ranks[s.peak].id, rng: rng.state()
     }));
   }
 
@@ -1608,7 +1827,7 @@
 
   var SAVE_VERSION = 1;
   var SAVED = ["seed", "phase", "turn", "season", "originId", "rankStart", "rankTurns", "legacy", "meters", "flags", "cast", "player",
-    "blurb", "intro", "shown", "arcLast", "lastSpeaker", "queue", "queueRun", "queued", "warnedAt", "renames", "refusedAt", "fallbacks", "lifeline", "current", "result", "pending", "history", "fills", "owed", "last", "heir", "chosen", "ongoing", "ongoingOrder", "driftTurn", "demoteRun"];
+    "blurb", "intro", "shown", "arcLast", "lastSpeaker", "queue", "queueRun", "queued", "warnedAt", "renames", "refusedAt", "fallbacks", "lifeline", "current", "result", "pending", "history", "fills", "owed", "last", "heir", "chosen", "ongoing", "ongoingOrder", "driftTurn", "demoteRun", "met", "daily"];
 
   function persist(s, rng) {
     var out = null;
@@ -1629,7 +1848,7 @@
         if (out.current.speaker) { out.current.speaker.portrait = savedArt(out.current.speaker.portrait); }
       }
     }
-    Game.store.saveRun(s.pack.id, out);
+    Game.store.saveRun(s.pack.id, out, !!s.daily);
   }
 
   function savedArt(art) {
@@ -1732,6 +1951,8 @@
       ongoingOrder: typeof saved.ongoingOrder === "number" ? saved.ongoingOrder : 0,
       driftTurn: typeof saved.driftTurn === "number" ? saved.driftTurn : (saved.phase === "result" ? saved.turn : 0),
       demoteRun: typeof saved.demoteRun === "number" ? saved.demoteRun : 0,
+      met: savedMet(saved.met),
+      daily: isDate(saved.daily) ? saved.daily : null,
       peak: 0,
       ending: null
     };
@@ -1806,10 +2027,13 @@
       s.history.push({ turn: entry.turn, meters: meters, rank: entry.rank });
     });
 
-    Game.store.data(pack.id).seen.forEach(function (cardId) { s.seenBefore[cardId] = true; });
     // The records' fills, then the run's own on top (a save before
-    // Milestone 20 kept all of them, which comes to the same).
-    copyFills(Game.store.data(pack.id).fills, s.fills, pack);
+    // Milestone 20 kept all of them, which comes to the same). A daily
+    // career has only its own (14.25).
+    if (!s.daily) {
+      Game.store.data(pack.id).seen.forEach(function (cardId) { s.seenBefore[cardId] = true; });
+      copyFills(Game.store.data(pack.id).fills, s.fills, pack);
+    }
     if (isObject(saved.fills)) { copyFills(saved.fills, s.fills, pack); }
     rng = R.create(s.seed, "run");
     rng.restore(saved.rng);
@@ -1888,15 +2112,23 @@
 
   // The saved run of a pack, checked, or null. A save that no longer fits the
   // pack is forgotten here, and the records stay.
-  function savedOf(packId) {
+  // daily: the daily career's slot (14.25) instead of the normal one.
+  function savedOf(packId, daily) {
     var pack = typeof packId === "string" ? K.get(packId) : null;
     var stored, out;
     if (!pack || pack.fatal.length) { return null; }
-    stored = Game.store.data(pack.id).run;
+    stored = daily ? Game.store.data(pack.id).dailyRun : Game.store.data(pack.id).run;
     if (!stored) { return null; }
     out = revive(pack, stored);
-    if (!out) { Game.store.saveRun(pack.id, null); }
+    // A save in the wrong slot is no save of that slot.
+    if (out && !!out.s.daily !== !!daily) { out = null; }
+    if (!out) { Game.store.saveRun(pack.id, null, !!daily); }
     return out;
+  }
+
+  // { daily: true } picks the daily slot.
+  function wantsDaily(options) {
+    return !!options && typeof options === "object" && options.daily === true;
   }
 
   // ---- Game.newRun ---------------------------------------------------------------------
@@ -1921,6 +2153,7 @@
     pack = K.get(packId);
     if (!pack) { fail("The pack \"" + packId + "\" did not load." + hint(String(packId))); }
     if (pack.fatal.length) { fail("The pack \"" + packId + "\" cannot run. " + pack.fatal.join(" ")); }
+    if (options.daily != null) { return dailyRun(pack, options.daily); }
     seed = options.seed == null ? R.randomSeed() : Number(options.seed);
     if (!isFinite(seed)) { fail("A seed must be a number."); }
 
@@ -1943,34 +2176,53 @@
     return makeRun(s, rng);
   };
 
+  // A daily career (DESIGN.md 14.25): the seed from the pack and the date,
+  // an origin open from the start, and nothing from the device's history:
+  // no last life (so no heir, Before you, or carry), no cards seen before,
+  // no fills from earlier careers. Seed, origin, chosen, and name are not
+  // taken. It goes in the pack's daily slot, so the normal one is untouched.
+  function dailyRun(pack, date) {
+    var seed, s, rng;
+    if (!isDate(date)) { fail("A daily career needs its date as \"YYYY-MM-DD\", such as Game.today()."); }
+    seed = dailySeed(pack.id, date);
+    s = start(pack, drawDailyOrigin(pack, seed), seed, date);
+    rng = R.create(seed, "run");
+    persist(s, rng);
+    return makeRun(s, rng);
+  }
+
   // What a Continue button needs to say, or null when there is nothing to
-  // continue. Usable before any run.
-  Game.savedRun = function (packId) {
-    var out, v;
+  // continue. Usable before any run. { daily: true } asks about the daily
+  // slot, and the answer gains daily: { date }.
+  Game.savedRun = function (packId, options) {
+    var out, v, daily = wantsDaily(options);
     if (!Game._loaded()) { return null; }
-    out = savedOf(packId != null ? packId : Game.loadedPacks()[0]);
+    out = savedOf(packId != null ? packId : Game.loadedPacks()[0], daily);
     if (!out) { return null; }
     v = view(out.s);
-    return { origin: { id: v.origin.id, title: v.origin.title }, rank: v.rank, turn: v.turn, calendar: v.calendar };
+    v = { origin: { id: v.origin.id, title: v.origin.title }, rank: v.rank, turn: v.turn, calendar: v.calendar };
+    if (daily) { v.daily = { date: out.s.daily }; }
+    return v;
   };
 
   // Whether the pack has a career saved, read from storage alone, so the
   // title screen's picker can say so for a pack this page did not load
   // (DESIGN.md 14.23). savedRun says more, for a loaded pack.
-  Game.hasSavedRun = function (packId) {
-    var d;
+  Game.hasSavedRun = function (packId, options) {
+    var d, run;
     if (typeof packId !== "string" || Game.packs().indexOf(packId) < 0) { return false; }
     d = Game.store.data(packId);
-    return !!(d && d.run && typeof d.run === "object");
+    run = d ? (wantsDaily(options) ? d.dailyRun : d.run) : null;
+    return !!(run && typeof run === "object");
   };
 
   // The saved career, in the phase it was saved in.
-  Game.resumeRun = function (packId) {
-    var out;
+  Game.resumeRun = function (packId, options) {
+    var out, daily = wantsDaily(options);
     if (!Game._loaded()) { fail("The game is still loading. Continue a run from inside Game.ready()."); }
     packId = packId != null ? packId : Game.loadedPacks()[0];
-    out = savedOf(packId);
-    if (!out) { fail("There is no saved career to continue for the pack \"" + packId + "\". Check Game.savedRun() first."); }
+    out = savedOf(packId, daily);
+    if (!out) { fail("There is no saved " + (daily ? "daily " : "") + "career to continue for the pack \"" + packId + "\". Check Game.savedRun(" + (daily ? "id, { daily: true }" : "") + ") first."); }
     return makeRun(out.s, out.rng);
   };
 
@@ -2060,7 +2312,7 @@
         id: id,
         title: ending.title,
         type: ending.type,
-        art: copyArt(K.art(pack, ending.art, ending.art == null && ending.type ? "end-" + ending.type : null)),
+        art: copyArt(K.art(pack, ending.art, ending.art == null && ending.type ? "end-" + ending.type : null), pack, found[id] ? ending.title : null),
         origin: origin,
         found: !!found[id]
       };

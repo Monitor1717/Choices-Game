@@ -15,8 +15,8 @@ Game.pack("cartel").cards([
     background: "bg.rooftop",
     text: [
       { when: { flags: { has: ["roof_called_it_in"] } },
-        say: "[[Tuesday again.|Another Tuesday.|It's Tuesday.]] The navy truck you were told to forget is back under your roof, and {ruelas}'s driver hands a man in a gray suit an envelope. You know the suit. It's the Tailor's cousin." },
-      "[[Tuesday again.|Another Tuesday.|It is Tuesday.]] {ruelas}'s driver parks under your roof and meets a man in a gray suit at [[the bakery|the bus station café|the tortilla shop]]. An envelope changes hands. You know the suit. It belongs to the Tailor's cousin."
+        say: "[[Tuesday again.|Another Tuesday.|It's Tuesday.]] The navy truck you were told to forget is back under your roof, and {ruelas}'s driver hands a man in a gray suit an envelope. It's the Tailor's cousin. Silence [[costs loyalty|costs you loyalty]]. Telling Tavo [[draws heat|brings heat]]." },
+      "[[Tuesday again.|Another Tuesday.|It is Tuesday.]] {ruelas}'s driver parks under your roof and meets a man in a gray suit at [[the bakery|the bus station café|the tortilla shop]]. An envelope changes hands. It's the Tailor's cousin. Silence [[costs loyalty|costs you loyalty]]. Telling Tavo [[draws heat|brings heat]]."
     ],
     left: {
       label: "Keep it to yourself.",
@@ -40,7 +40,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "ruelas",
     background: "bg.street",
-    text: "{ruelas} comes to the pharmacy under your roof himself, in uniform, and buys [[aspirin|antacids|a bottle of aspirin]]. On the way out he stops, looks straight up at you, and says to nobody, “[[Nice view.|Good view from up there.|You can see everything from there.]]”",
+    text: "{ruelas} buys [[aspirin|antacids]] at the pharmacy below, looks straight up at you, and says, “[[Nice view.|You can see everything from there.]]” Waving [[costs fear|costs you fear|costs some fear]]. Reporting it to the Patrón [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Wave at him.",
       meters: { fear: "-m", heat: "-s" },
@@ -64,7 +64,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.rooftop",
-    text: "{tavo} moves you to a new roof [[on the far side of town|out by the gas station|over the bus station]], where nothing ever happens. “Fresh air,” he says. He doesn't say whose idea it was, and he doesn't look at you while he doesn't say it.",
+    text: "{tavo} moves you to a roof [[on the far side of town|by the bus station]] where nothing happens. “Fresh air.” Asking whose idea [[costs loyalty|costs you loyalty|costs some loyalty]]. Taking it [[costs product|costs you product|costs some product]].",
     left: {
       label: "Ask him whose idea it was.",
       meters: { fear: "+s", loyalty: "-m", product: "+s" },
@@ -87,7 +87,7 @@ Game.pack("cartel").cards([
     speaker: "rival",
     slots: { rival: { person: "kid" } },
     background: "bg.rooftop",
-    text: "There's a kid on the roof across the street now, with a radio of {rival.his} own. {rival.he|cap} is the Tailor's. {rival.he|cap} [[waves at you every morning|eats lunch facing you|reads comic books facing you]], and {rival.he} is maybe sixteen. Report {rival.him}, and Tavo will deal with it his way.",
+    text: "The Tailor's kid on the opposite roof [[waves every morning|eats lunch facing you]], maybe sixteen. Reporting {rival.him} [[draws heat|brings heat|draws attention]], and Tavo has his ways. Waving back [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Report the kid to Tavo.",
       meters: { fear: "+m", heat: "+s" },
@@ -108,7 +108,7 @@ Game.pack("cartel").cards([
     speaker: "tavo",
     slots: { sum: { pool: "sum", tags: ["small"] } },
     background: "bg.rooftop",
-    text: "{tavo} says the Company will buy you real binoculars, the kind the navy uses, if you'll pay half. Half is [[a month's pay|six weeks' pay|most of a month]]. Your old ones are [[plastic|your cousin's|from a cereal box]].",
+    text: "{tavo} offers navy binoculars if you pay half: [[a month's pay|six weeks' pay]]. Yours are [[plastic|your cousin's|from a cereal box]]. Paying [[costs product|costs you product|costs some product]]. Squinting [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Pay half.",
       meters: { product: "-s", loyalty: "+m" },

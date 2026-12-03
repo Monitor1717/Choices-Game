@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     speaker: "owner",
     slots: { owner: { person: "civilian" }, business: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
-    text: "{business} has a new owner, {owner}, who bought it last month and has never heard of an envelope. {owner.he|cap} asks, sincerely, what exactly the money is for.",
+    text: "{owner}, new at {business}, has never heard of an envelope and asks what the money is for. Explaining kindly [[looks soft|looks weak|reads as soft]]. Breaking something teaches fast and [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Explain it kindly.",
       meters: { respect: "-s", cash: "-s" },
@@ -32,7 +32,7 @@ Game.pack("mafia").cards([
     speaker: "debtor",
     slots: { debtor: { person: "townsman" }, sum: { pool: "sum", tags: ["small"] } },
     background: "bg.home",
-    text: "{debtor} owes {sum} and is in bed with pneumonia, which his wife shows you from the doorway as proof. He's very pale. He might be faking. He might not.",
+    text: "{debtor} owes {sum} and is in bed with pneumonia, which his wife shows you from the doorway. He might be faking. Collecting from her [[costs face|costs you face|costs some face]]. Waiting [[costs money|costs you money|costs cash]].",
     left: {
       label: "Collect from the wife.",
       meters: { cash: "+s", respect: "-m" },
@@ -52,7 +52,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { debtor: { person: "townsman" } },
     background: "bg.street",
-    text: "{debtor} has bought a very large dog, and the dog now sits between you and the front door every collection day. {debtor.first} sits behind the screen door, smiling, with the money in his shirt pocket.",
+    text: "{debtor} has bought a very large dog that sits between you and the door on collection day, while he smiles behind the screen. A steak for the dog [[costs money|costs cash|costs you money]] and dignity. Getting rid of it [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Bring the dog a steak.",
       meters: { cash: "-s", respect: "-s" },
@@ -73,7 +73,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" }, debtor: { person: "townsman" } },
     background: "bg.street",
-    text: "{kid}, fifteen, brings you an envelope for his brother {debtor}'s debt, in coins and small bills from a paper route. His brother is hiding. The kid is trying very hard not to cry.",
+    text: "{kid}, fifteen, brings his hiding brother {debtor}'s debt in coins from a paper route, trying not to cry. Taking it costs you with anyone watching. Sending him home [[costs the money|costs the cash|loses the money]].",
     left: {
       label: "Take the kid's money.",
       meters: { cash: "+s", respect: "-s" },
@@ -94,7 +94,7 @@ Game.pack("mafia").cards([
     speaker: "bartender",
     slots: { bartender: { person: "townie" }, bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "{bartender} at {bar} pays the crew every week, and every week a made man from your crew drinks a bottle on the house and never pays the tab. The tab is now larger than the envelope.",
+    text: "{bartender} at {bar} pays every week, and a made man from your crew drinks a free bottle every week. The tab now beats the envelope. Making him pay [[costs his goodwill|loses his goodwill|sours him on you]]. Paying it yourself [[costs money|costs cash|costs you money]].",
     left: {
       label: "Make the made man pay up.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -114,7 +114,7 @@ Game.pack("mafia").cards([
     speaker: "owner",
     slots: { owner: { person: "civilian" }, business: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
-    text: "{owner} at {business} has started paying with a check, made out to cash, signed. {owner.he|cap} says the bank likes paper. You suspect someone at the bank, or somewhere, likes paper even more.",
+    text: "{owner} at {business} has started paying by check, made out to cash. {owner.he|cap} says the bank likes paper. Cashing it leaves a paper trail for a prosecutor. Refusing it costs a week's envelope.",
     left: {
       label: "Cash the check.",
       meters: { cash: "+s", heat: "+m" },
@@ -134,7 +134,7 @@ Game.pack("mafia").cards([
     speaker: "debtor",
     slots: { debtor: { person: "townsman" } },
     background: "bg.church",
-    text: "Collection day falls on the day {debtor} buries his father. He's standing on the church steps in a black suit, and he has the envelope in his inside pocket. He's waiting to see if you'll ask.",
+    text: "Collection day falls on the day {debtor} buries his father, and the envelope is in his pocket on the church steps. Collecting there costs you with the whole parish. Waiting costs a day's money.",
     left: {
       label: "Pay your respects.",
       meters: { cash: "-s", respect: "+s" },
@@ -177,7 +177,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "Your best collector, {soldier}, has been taking a little off every envelope for a year. The owners have started complaining that they paid more than you received. He's the best collector you have.",
+    text: "Your best collector, {soldier}, has skimmed every envelope for a year, and the owners are complaining. Making an example costs you your best collector. Making him pay it back keeps him, [[a little|a bit|slightly]] less eager.",
     left: {
       label: "Make an example.",
       meters: { respect: "+m", loyalty: "-m" },
@@ -198,7 +198,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.street",
-    text: "[[Six|Five|Seven|Eight]] restaurants on Ferry Street have decided together to stop paying your crew. They say {rival} will protect them for less. {rival|cap} hasn't yet been told about this arrangement.",
+    text: "[[Six|Five|Seven|Eight]] restaurants on Ferry Street have stopped paying, saying {rival} will protect them for less. {rival|cap} hasn't been told yet. Warning them off costs a favor. Closing one restaurant brings heat.",
     left: {
       label: "Warn the rivals off.",
       meters: { cash: "-s", respect: "+s" },
@@ -218,7 +218,7 @@ Game.pack("mafia").cards([
     speaker: "widow",
     slots: { widow: { pool: "name.town.f" }, sum: { pool: "sum", tags: ["mid"] } },
     background: "bg.home",
-    text: "A man who owed your crew {sum} died last month. His widow, {widow}, has found his book and your name in it. She comes to you to ask what she owes. She has the money in an envelope.",
+    text: "A man who owed your crew {sum} has died, and his widow, {widow}, found your name in his book. She brings the money. Taking it costs your name in the parish. Tearing up the page costs the debt.",
     left: {
       label: "Tear up the page.",
       meters: { cash: "-m", respect: "+s" },
@@ -240,7 +240,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.office",
-    text: "Every city contract in Port Calder pays your family two percent, collected by a man in the comptroller's office. This year he has started collecting three, and keeping one. He thinks it's a rounding error.",
+    text: "A man in the comptroller's office collects your two percent on city contracts, and now takes three and keeps one. [[Letting it go|Letting it slide|Letting it pass]] invites others to skim. Punishing him [[brings heat|draws heat|brings the police]] to a city office.",
     left: {
       label: "Let him keep skimming.",
       meters: { cash: "-m", respect: "-s" },
@@ -260,7 +260,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["big"] } },
     background: "bg.office",
-    text: "In the old boss's papers you find a list of men who owed him, {sum} at the top, debts he never collected. Some of the men on the list are now very important. Some are now at the Table.",
+    text: "In the old boss's papers is a list of men who owed him, {sum} at the top, and some now sit at the Table. Collecting pays hugely and makes them close ranks. Burning the list [[costs the money|costs the cash|loses the money]] and wins gratitude.",
     left: {
       label: "Start collecting.",
       meters: { cash: "+l", loyalty: "-m" },

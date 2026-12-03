@@ -145,6 +145,7 @@
       labels = { left: data.left.label, right: data.right.label };
 
       UI.art.background(refs.bg, data.background || null);
+      UI.art.describe(refs.bg, data.background || null);
       // Lifelines and promotions get their own frame (game.css).
       card.setAttribute("data-kind", data.kind || "");
       const speaker = data.speaker || null;
@@ -153,6 +154,7 @@
       dom.show(refs.nameplate, !!speaker);
       if (speaker) {
         UI.art.portrait(refs.portrait, speaker.portrait || null);
+        UI.art.describe(refs.portrait, speaker.portrait || null);
         dom.setText(refs.speaker, speaker.name);
         dom.setText(refs.role, speaker.line || "");
         dom.show(refs.role, !!speaker.line);

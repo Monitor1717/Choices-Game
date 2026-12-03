@@ -16,7 +16,7 @@ Game.pack("cartel").cards([
     speaker: "tailor",
     slots: { village: { pool: "village" } },
     background: "bg.road",
-    text: "{tailor|cap} has put a checkpoint of his own on the coast road outside {village}: [[two trucks and a folding table|a tent and six men|a school bus across both lanes]]. Every truck that passes pays him [[a toll|a tenth|five hundred dollars]]. Yours included.",
+    text: "{tailor|cap} has a checkpoint outside {village}: [[two trucks and a table|six men|a school bus across the lanes]]. Every truck pays [[a toll|a tenth]], yours too. Ramming it [[draws heat|brings heat|draws attention]]. Paying [[costs product|costs you product|costs some product]] and fear.",
     left: {
       label: "Ram the checkpoint.",
       meters: { fear: "+m", heat: "+s", product: "+m" },
@@ -41,7 +41,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.road",
-    text: "[[Three|Four|Five]] of your trucks burn [[on one night|in one week|at the same gas station]], up and down the coast road. The drivers got out. The {cover} didn't. The fire trucks came from Puerto Garza and [[watched|took photographs|arrived after]].",
+    text: "[[Three|Four|Five]] of your trucks burn [[in one night|in one week]], the {cover} with them. The fire trucks [[watched|arrived after]]. Burning his warehouse [[draws heat|brings heat|draws attention]]. Rerouting [[costs fear|costs you fear|costs some fear]] and product.",
     slots: { cover: { pool: "cover" } },
     left: {
       label: "Burn his warehouse.",
@@ -66,7 +66,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "anselmo",
     background: "bg.church",
-    text: "{anselmo} has been driving up and down the coast road with [[a basket of bread|holy water|the bishop's letter]], talking to both sides. He has terms: a sit-down, on [[a beach|neutral ground|the church steps]], with no guns. He has the Tailor's word. He'd like yours.",
+    text: "{anselmo} carries [[bread|holy water|the bishop's letter]] between both sides, offering a sit-down [[on a beach|on the church steps]], no guns. He has the Tailor's word. Fighting on [[draws heat|brings heat|draws attention]]. Your word [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Tell him the war goes on.",
       meters: { fear: "+m", heat: "+s" },
@@ -91,18 +91,18 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tailor",
     background: "bg.beach",
-    text: "The beach at [[dawn|low tide|sunrise]]. {tailor|cap} has come with [[two men|one man and a dog|his lawyer]], as agreed, and a [[thermos of coffee|bottle of mezcal|bag of oranges]]. He offers you a cup. Your men say there's a boat behind the point that wasn't there yesterday.",
+    text: "The beach at [[dawn|low tide]]. {tailor|cap} brings [[two men|his lawyer]] and [[coffee|mezcal|hot chocolate]], and your men see a boat behind the point. Talking [[costs fear|costs you fear|costs some fear]], and maybe more. Walking away [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
-      label: "Drink the coffee. Talk.",
+      label: "Drink with him. Talk.",
       meters: { product: "+m", fear: "-m" },
       end: "the_handshake",
-      result: "You drink. It's very good coffee."
+      result: "You drink. It's very good."
     },
     right: {
       label: "Walk away from the table.",
       meters: { fear: "+s", loyalty: "-m" },
       add: { war: 1 },
-      result: "You walk back up the beach without a word. Behind you {tailor} pours your coffee out on the sand, slowly, and the boat behind the point starts its engine."
+      result: "You walk back up the beach without a word. Behind you {tailor} pours your cup out on the sand, slowly, and the boat behind the point starts its engine."
     }
   },
   {
@@ -115,7 +115,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.church",
-    text: "{tailor|cap}'s nephew is getting married on Saturday at [[the church in Tres Palmas|a hotel in El Ancla|a ranch outside La Salina]]. Every man on his side will be there, unarmed, in a rented suit. Your men say it's the only chance you'll ever get.",
+    text: "{tailor|cap}'s nephew marries Saturday at [[the church in Tres Palmas|a hotel in El Ancla]], his whole side there unarmed. A gift [[costs fear|costs you fear|costs some fear]]. Hitting it brings every kind of heat.",
     left: {
       label: "Send a gift.",
       meters: { fear: "-m", loyalty: "+s", heat: "-s" },
@@ -138,7 +138,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "partners",
     background: "bg.ranch",
-    text: "{tailor|cap}'s last truck crossed back over the river [[this morning|on Tuesday|at dawn]]. The coast road is yours, from Puerto Garza to the bridge. The Partners send their congratulations, [[warmly|in writing|in person]], and ask to see you at the ranch on Sunday.",
+    text: "{tailor|cap}'s last truck crossed back [[this morning|at dawn]]. The coast road is yours, and the Partners want you at the ranch Sunday. Giving it to the Company [[costs fear|costs you fear|costs some fear]]. Keeping it makes you a rival.",
     left: {
       label: "Give the road to the Company.",
       meters: { fear: "-l", loyalty: "+m" },

@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.bar",
-    text: "{kid}, new to the crew, does everything you tell him and three things you didn't. Yesterday he slapped a shop owner for being slow, on your behalf. The owner was a friend of your mother.",
+    text: "{kid}, new to the crew, slapped a slow shop owner yesterday, on your behalf. The owner is a friend of your mother. Making him apologize costs him face, and you some. Backing him costs your mother's friend.",
     left: {
       label: "Make him apologize.",
       meters: { respect: "-s", loyalty: "+s" },
@@ -31,7 +31,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.bakery",
     slots: { day: { pool: "day" } },
-    text: "{day} morning, a long line at the bakery. The man behind the counter waves you to the front, [[as he does for the crew|like always|as he does for all of you]]. The grandmother you'd skip past has been waiting [[twenty minutes|half an hour|since it opened]] with [[a cane|a walker|her grandson]].",
+    text: "{day} morning, a long line at the bakery, and the counterman waves you to the front, past a grandmother who has waited [[twenty minutes|half an hour]]. Cutting costs you [[the street|the block|the neighborhood]]. Waiting costs [[the crew's|your crew's|the men's]] pride.",
     left: {
       label: "Wait your turn.",
       meters: { respect: "-s", heat: "-s" },
@@ -51,7 +51,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.street",
-    text: "The crew's softball game against {rival} has been friendly for [[nine|ten|eleven|twelve]] years. Today the score is tied in the ninth, and their catcher just spiked your shortstop. Everyone is looking at the bench.",
+    text: "The softball game against {rival} has been friendly for years. Today it's tied in the ninth, and their catcher just spiked your shortstop. Clearing the bench [[brings heat|draws heat|brings the police]]. Playing on [[costs face|costs you face|costs some face]].",
     left: {
       label: "Clear the bench. Fight.",
       meters: { respect: "+m", heat: "+s" },
@@ -70,7 +70,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" } },
     speaker: "narrator",
     background: "bg.church",
-    text: "Your [[cousin|second cousin|youngest cousin]] is getting married to a policeman's daughter. You're invited. The policeman will be there, in his [[good suit|dress blues|good suit and medals]], and he knows exactly who you are. Your [[aunt|mother|cousin's mother]] has seated you [[next to him|across from him|at his table]].",
+    text: "Your cousin is marrying a policeman's daughter, and your [[aunt|mother]] has seated you next to the policeman, who knows exactly who you are. Being charming costs your pride. A big gift instead [[costs money|costs cash|costs you money]].",
     left: {
       label: "Go and be charming.",
       meters: { heat: "-s", respect: "-s" },
@@ -90,7 +90,7 @@ Game.pack("mafia").cards([
     speaker: "friend",
     slots: { friend: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{friend} needs to borrow money again, fifty this time, until Friday. He still owes you from the last Friday, and the Friday before that. He's a good earner, and a good friend, and a bad bet.",
+    text: "{friend} wants fifty more until Friday. He still owes you from the last two Fridays. Lending it again is money you may not see. Collecting first makes a good friend a sore one.",
     left: {
       label: "Lend it.",
       meters: { cash: "-s", loyalty: "+s" },
@@ -109,7 +109,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" } },
     speaker: "narrator",
     background: "bg.home",
-    text: "Your mother is in [[the hospital|Saint Brendan's|County General]] for her [[heart|heart again|heart, finally]], and the [[doctors|nurses|doctors]] want family there tonight. Tonight is also [[a job|a truck|a collection]], and your capo has made it [[clear|clear|very clear]] that tonight isn't a night for family.",
+    text: "Your mother is in [[the hospital|Saint Brendan's|County General]] for her [[heart|heart again|heart, finally]], and the [[doctors|nurses|doctors]] want family there tonight. Tonight is also [[a job|a truck|a collection]]. The job [[costs face|costs you face|costs some face]] at home. The hospital [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Do the job.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -129,7 +129,7 @@ Game.pack("mafia").cards([
     speaker: "attendant",
     slots: { attendant: { person: "townsman" } },
     background: "bg.street",
-    text: "{attendant} runs the night shift at a parking garage downtown, where rich people leave expensive cars for hours. He has the keys to all of them. He'd like a partner.",
+    text: "{attendant} works nights at a downtown garage and has the keys to every rich man's car. He'd like a partner. Stealing just the radios is small money and some heat. Passing [[costs the money|costs the cash|loses the money]].",
     left: {
       label: "Turn him down.",
       meters: { cash: "-s", respect: "-s" },
@@ -149,7 +149,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { dead: { person: "wiseguy" } },
     background: "bg.church",
-    text: "{dead} died, and everybody on the crew is sending a wreath. Your capo is sending a wreath the size of a car. Yours will stand next to it. Wreaths, in this life, are read like letters.",
+    text: "{dead} died, and your capo is sending a wreath the size of a car. Yours will stand beside it, read like a letter. A modest one reads as small. A big one costs a week's money, and reads as a challenge.",
     left: {
       label: "A modest wreath.",
       meters: { cash: "-s", respect: "-s" },
@@ -169,7 +169,7 @@ Game.pack("mafia").cards([
     speaker: "friend",
     slots: { friend: { person: "wiseguy" } },
     background: "bg.precinct",
-    text: "Detectives want to know where {friend} was on Tuesday night. He was with you, playing cards, he says. He wasn't with you. He has asked you to remember it his way.",
+    text: "Detectives want to know where {friend} was on Tuesday night. He says he was playing cards with you. He wasn't. Lying for him ties you to whatever happened. Forgetting Tuesday costs you a friend.",
     left: {
       label: "Remember it his way.",
       meters: { loyalty: "+m", heat: "+m" },
@@ -188,7 +188,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" }, turn: { min: 8 } },
     speaker: "narrator",
     background: "bg.booth",
-    text: "You earn more for your capo than [[any two men|any three men|anybody else]] on the crew, and you get the same cut as [[everyone|everyone|the rest]]. You could ask for [[more|more|a bigger cut]]. Men have asked for more before. [[Some|A few|One or two]] of them still work here.",
+    text: "You earn more for your capo than [[any two men|any three men|anybody else]] on the crew, for the same cut. Men have asked for more before, and [[some|a few|one or two]] still work here. Asking [[costs loyalty|costs you loyalty|costs some loyalty]]. Keeping quiet [[costs money|costs you money|costs cash]].",
     left: {
       label: "Ask for more.",
       meters: { cash: "+m", loyalty: "-m" },
@@ -208,7 +208,7 @@ Game.pack("mafia").cards([
     speaker: "dentist",
     slots: { dentist: { person: "civilian" } },
     background: "bg.office",
-    text: "{dentist}, the dentist on Mercer Street, won't take your money for your crown. {dentist.he|cap} says it's an honor. {dentist.he|cap} also mentions that {dentist.his} son has been having trouble with some boys from across the bridge.",
+    text: "{dentist}, the dentist on Mercer Street, won't take your money for your crown, and mentions {dentist.his} son's trouble with some boys from across the bridge. Paying insults {dentist.him}. Helping means heat.",
     left: {
       label: "Pay the bill.",
       meters: { cash: "-m", respect: "+s" },
@@ -227,7 +227,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" }, season: "winter" },
     speaker: "narrator",
     background: "bg.street",
-    text: "[[Two feet|Thirty inches|Twenty inches]] of snow. The whole city is shut, and the envelopes are due today anyway. Your capo calls[[ at seven| at dawn|]] to say that the snow isn't an excuse, which nobody had suggested until he said it.",
+    text: "Two feet of snow, the city shut, and the envelopes due anyway. Your capo calls to say the snow isn't an excuse. Walking the route costs a frozen day. Waiting for the plows [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Walk the route.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -247,7 +247,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{soldier} offers you a gun, small and clean, wrapped in a handkerchief. Every man on the crew carries one, he says. Every man on the crew has also done time for carrying one.",
+    text: "{soldier} offers you a gun, small and clean, in a handkerchief. Every man on the crew carries one, and has done time for it. Carrying it is a felony in your pocket. Refusing looks like you aren't serious.",
     left: {
       label: "Refuse the gun.",
       meters: { respect: "-s", heat: "-s" },
@@ -266,7 +266,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" }, season: "summer" },
     speaker: "narrator",
     background: "bg.street",
-    text: "Your old block is having a [[party|block party|feast day]], and the organizers want the crew to keep it safe and pay for the [[fireworks|fireworks|fireworks and the band]]. The block expects it. Everyone on it knows exactly what you do for a living.",
+    text: "Your old block is having a [[party|block party|feast day]] and wants the crew to keep it safe and pay for the fireworks. Running a game there costs the block's respect. Paying [[costs money|costs cash|costs you money]].",
     left: {
       label: "Run a game at the party.",
       meters: { cash: "+s", respect: "-s" },

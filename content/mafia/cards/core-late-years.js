@@ -12,7 +12,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.bar",
-    text: "The [[club|social club|club on Kiln Street]] has been upstairs for [[thirty|forty|thirty-five]] years and you never minded. Now the stairs take you a while, and the [[young guys|new men|kids from your crew]] wait at the top, very patiently, counting.",
+    text: "The [[club|social club|club on Kiln Street]] has been upstairs for [[thirty|forty|thirty-five]] years. Now the stairs take you a while, and the [[young guys|new men|kids from your crew]] wait at the top, counting. Moving it [[costs a fortune|costs a small fortune|costs a great deal]]. Climbing every day [[costs face|costs you face|costs some face]].",
     left: {
       label: "Move the club downstairs.",
       meters: { cash: "-l", loyalty: "+s" },
@@ -34,7 +34,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { kid: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{kid} is thirty, earns twice what you did at thirty, and has started finishing your sentences at the table. Everybody says he's ready. Nobody says for what.",
+    text: "{kid} is thirty, earns twice what you did, and finishes your sentences at the table. Bringing him up hands him your calls and your standing. Putting him in his place costs you half the table.",
     left: {
       label: "Bring him up.",
       meters: { loyalty: "+m", respect: "-l" },
@@ -56,7 +56,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.office",
-    text: "Your [[cardiologist|heart doctor|doctor]] wants you to slow down: no [[cigars|cigarettes|grappa]], no veal, no driving across town at [[two|three|one]] in the morning to settle things. He says it like a man who has never [[settled anything|settled anything|had to settle anything]].",
+    text: "Your [[cardiologist|heart doctor|doctor]] says slow down: no [[cigars|cigarettes|grappa]], no veal, no drives at [[two|three|one]] in the morning to settle things. Slowing down [[costs money and face|costs cash and face|costs money and pride]]. Ignoring him risks the hospital and [[the crew's|your crew's|the men's]] faith.",
     left: {
       label: "Slow down.",
       meters: { cash: "-m", respect: "-m" },
@@ -77,7 +77,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.street",
-    text: "There's a funeral every Saturday now: men you came up with, [[one at a time|one by one|one a week]]. At [[each wake|every wake|each funeral home]] the widows look at you [[the way you look at a calendar|like you are next on a list|the way you look at a weather report]].",
+    text: "There's a funeral every Saturday now, men you came up with, [[one at a time|one by one|one a week]]. Going to every one, with an envelope for [[every widow|each widow|every family]], adds up. Stopping costs you their respect, and your own mourners.",
     left: {
       label: "Go to every one.",
       meters: { cash: "-l", respect: "+s" },
@@ -98,7 +98,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.linen",
-    text: "At the [[Sunday table|club|Sunday dinner]] you call a man by his [[father's|uncle's|brother's]] name. He laughs. Everybody laughs. The next Sunday, [[two|three]] of them are writing down [[everything you say|what you say|every name you use]].",
+    text: "At the [[Sunday table|club|Sunday dinner]] you call a man by his [[father's|uncle's|brother's]] name, and now [[two|three]] of them write down [[everything you say|what you say|every name you use]]. Making an example [[costs loyalty|costs you loyalty|loses you loyalty]]. Laughing it off [[costs respect|costs you respect|loses respect]].",
     left: {
       label: "Make an example.",
       meters: { respect: "+m", loyalty: "-l", heat: "+s" },
@@ -119,7 +119,7 @@ Game.pack("mafia").cards([
     cooldown: 18,
     speaker: "narrator",
     background: "bg.office",
-    text: "A [[prosecutor|young prosecutor|county prosecutor]] has reopened a case from when you were [[twenty-five|twenty-three|twenty-seven]]. Murder has no statute of limitations. Neither, it turns out, does a prosecutor whose [[father|uncle|grandfather]] worked the case.",
+    text: "A [[prosecutor|young prosecutor|county prosecutor]] has reopened a murder from when you were [[twenty-five|twenty-three|twenty-seven]], and murder has no statute of limitations. The best lawyer costs more than the house. Riding it out puts you back on the front page.",
     left: {
       label: "Hire the best lawyer.",
       meters: { cash: "-l", heat: "-m" },
@@ -140,7 +140,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.street",
-    text: "The young ones [[sell powder|sell pills|sell powder by the gram]], [[talk on car phones|carry beepers|drive foreign cars]], and wear their money on their [[wrists|necks|fingers]]. They think the old rules are for old men, and they say so where old men can hear.",
+    text: "The young ones [[sell powder|sell pills|sell powder by the gram]], [[carry beepers|talk on car phones|drive foreign cars]], and say the old rules are for old men. Letting them earn [[pays well|pays nicely|pays handsomely]] and invites an indictment. Enforcing the rules [[costs their loyalty|loses their loyalty|costs you their loyalty]].",
     left: {
       label: "Let them earn.",
       meters: { cash: "+m", heat: "+m", respect: "-s" },
@@ -161,7 +161,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.home",
-    text: "Three weeks in Saint Brendan's with a new [[hip|hip|knee]]. The crew visits in [[shifts|pairs|shifts, like a wake]] and brings [[cannoli|sfogliatelle|a tray of ziti]], and asks how you're feeling in a voice that sounds like an estimate.",
+    text: "Three weeks in Saint Brendan's with a new [[hip|hip|knee]], and the crew visits in [[shifts|pairs|shifts, like a wake]] with [[cannoli|sfogliatelle|a tray of ziti]]. Letting them run things shows you aren't needed. Running it from the bed [[costs money|costs cash|costs you money]] and leaks.",
     left: {
       label: "Let the crew run it.",
       meters: { respect: "-l", cash: "+s" },
@@ -183,7 +183,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.home",
     slots: { lawyer: { person: "townsman" } },
-    text: "[[Your lawyer, {lawyer},|{lawyer}, your lawyer,|Your lawyer]] says somebody your age needs a will. He has never written one for money that doesn't exist on paper. Your [[children|kids|family]] would like to know how much doesn't exist.",
+    text: "[[Your lawyer, {lawyer},|{lawyer}, your lawyer,|Your lawyer]] says somebody your age needs a will, for money that doesn't exist on paper. Your [[children|kids|family]] would like to know how much. Paper [[costs money|costs you money|costs cash]] in taxes. Your head [[costs loyalty|costs you loyalty|costs some loyalty]] and face.",
     left: {
       label: "Keep it in your head.",
       meters: { loyalty: "-m", respect: "-m" },
@@ -205,7 +205,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { old: { person: "wiseguy" } },
     background: "bg.yard",
-    text: "{old}, who came up with you, has a last score: a jewelry wholesaler, a Saturday, two old men and no guns. He says it would be like old times. That's what worries you.",
+    text: "{old}, who came up with you, has a last score: a jewelry wholesaler, a Saturday, two old men and no guns. Like old times, he says. It [[draws heat|brings heat|draws the heat]] at your age. Turning him down [[costs face|costs you face|costs some face]] and loyalty.",
     left: {
       label: "Turn the score down.",
       meters: { respect: "-m", loyalty: "-m" },
@@ -227,7 +227,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { one: { person: "wiseguy" }, two: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "Your crew has started asking, carefully, who takes over when you're gone. {one} and {two} each think the answer is obvious. They have different answers.",
+    text: "Your crew asks who takes over when you're gone. {one} and {two} each think it's obvious. Naming one could cost you the other and his men. Naming nobody leaves both circling.",
     left: {
       label: "Name nobody.",
       meters: { loyalty: "-m", respect: "-m" },
@@ -251,7 +251,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { one: { person: "wiseguy" } },
     background: "bg.home",
-    text: "{one} and another of your men come to the house on a Sunday, with pastry, to talk about your health. In thirty years nobody in your crew has ever brought pastry.",
+    text: "{one} and another of your men bring pastry to the house on a Sunday, to talk about your health. Nobody has brought pastry in thirty years. Throwing them out [[costs loyalty|costs you loyalty|loses you loyalty]]. Stepping back costs standing.",
     left: {
       label: "Throw them out.",
       meters: { respect: "+m", loyalty: "-xl" },
@@ -294,7 +294,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "Your soldiers still kiss your cheek. Then they drive across town to eat at {capo}'s table, where the talk is about the next twenty years.",
+    text: "Your soldiers kiss your cheek, then drive across town to eat at {capo}'s table and talk about the next twenty years. Letting them go [[costs their loyalty|loses their loyalty|costs you their loyalty]]. Calling them back [[costs money|costs cash|costs you money]] and pride.",
     left: {
       label: "Let them go.",
       meters: { loyalty: "-xl", cash: "+s" },
@@ -315,7 +315,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.street",
-    text: "You slip on the ice outside the club and lie there a minute, in front of everyone, before two of the young guys help you up. They're very gentle about it.",
+    text: "You slip on the ice outside the club and lie there [[in front of everyone|in front of the room|in public]] until two young guys help you up, [[very|awfully|quite]] gently. Thanking them makes it the story told about you. Brushing it off fools nobody.",
     left: {
       label: "Thank them.",
       meters: { respect: "-xl", loyalty: "+s" },

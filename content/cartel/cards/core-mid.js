@@ -10,7 +10,7 @@ Game.pack("cartel").cards([
     speaker: "chief",
     slots: { chief: { person: "cop" } },
     background: "bg.office",
-    text: "{chief}, the town police chief, wants a raise. {chief.he|cap} has [[a daughter getting married|a new grandchild|a mother in the hospital]], and {chief.he} points out that {chief.he} hasn't arrested anyone important in [[four|three|five]] years, which is hard work.",
+    text: "{chief}, the police chief, wants a raise for [[a daughter's wedding|a new grandchild|a mother in the hospital]]. {chief.he|cap} hasn't arrested anyone important in [[four|three|five]] years. A raise [[costs product|costs you product|costs some product]]. Refusing [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Refuse the raise.",
       meters: { fear: "+s", loyalty: "-s", product: "+m" },
@@ -29,7 +29,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant", max: "plaza_boss" } },
     speaker: "peralta",
     background: "bg.road",
-    text: "[[The rains|A hurricane|The river]] took out the bridge on the [[road north|coast road|highway north]]. [[Every truck you have is|Every one of your trucks is|Your whole fleet is]] stuck on this side of the river. {peralta} says the state will fix it in [[eight months|a year|two rainy seasons]], unless someone [[donates|helps|takes an interest]].",
+    text: "[[The rains|A hurricane|The river]] took out the bridge on the [[road north|coast road|highway north]], and your trucks are stuck. {peralta} says the state will fix it in [[eight months|a year|two rainy seasons]]. Boats [[cost product|cost you product|cost some product]] and [[draw heat|bring heat|draw the heat]]. Paying for the bridge [[costs product|costs you product|costs some product]].",
     left: {
       label: "Use the fishing boats.",
       meters: { product: "-s", heat: "+s" },
@@ -49,7 +49,7 @@ Game.pack("cartel").cards([
     speaker: "runner",
     slots: { runner: { person: "gunman" } },
     background: "bg.night",
-    text: "The federal police knew about the last two loads before you did. You have narrowed it down to {runner}, who has a new truck and [[a new girlfriend in the capital|a sudden interest in English lessons|a brother who just got out of prison early]].",
+    text: "The federal police knew your last two loads early. You suspect {runner}, with a new truck and [[a girlfriend in the capital|English lessons|a brother out early]]. Killing him [[draws heat|brings heat|draws attention]]. A false load [[costs product|costs you product|costs some product]].",
     left: {
       label: "Have him killed.",
       meters: { fear: "+l", heat: "+m", product: "+m" },
@@ -70,7 +70,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant" } },
     speaker: "ruelas",
     background: "bg.base",
-    text: "{ruelas} is for sale on Tuesdays, and the price has gone up [[again|by half|a little]]. He explains that the navy has [[a new admiral|new radar|a new boat]], and that it makes him [[nervous|anxious|sweat]], and nerves are [[expensive|not cheap|very expensive]]. He offers you [[coffee|a cigar|a cold beer]] while he explains.",
+    text: "{ruelas}'s Tuesday price went up [[again|by half|a little]]: the navy has [[a new admiral|new radar|a new boat]], and nerves are [[expensive|not cheap]]. He offers [[coffee|a cigar|a cold beer]]. Paying [[costs product|costs you product|costs some product]]. Threats draw heat.",
     left: {
       label: "Pay the new price.",
       meters: { product: "-m", heat: "-m" },
@@ -90,7 +90,7 @@ Game.pack("cartel").cards([
     speaker: "ines",
     slots: { sum: { pool: "sum", tags: ["mid"] } },
     background: "bg.office",
-    text: "{ines} has found a hole in your books: {sum}, gone [[over six months|a little at a time|in round numbers]]. [[She doesn't think it was you.|She's fairly sure it wasn't you.|She knows it wasn't you.]] She has written down who she thinks it was, and she's holding the paper [[face down|under her coffee cup|under her hand]].",
+    text: "{ines} found a hole in the books: {sum}, gone [[over six months|a little at a time|in round numbers]]. She's written a name, [[face down|under her coffee cup|under her hand]]. Reading it [[costs loyalty|costs you loyalty|costs some loyalty]]. Covering it [[costs product|costs you product|costs some product]].",
     left: {
       label: "Read the name.",
       meters: { fear: "+s", loyalty: "-s", product: "+m" },
@@ -111,7 +111,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant", max: "plaza_boss" } },
     speaker: "rosa",
     background: "bg.radio",
-    text: "[[Every Friday|Every Friday night|On Fridays]] {rosa} reads the names of the dead on the radio. This Friday [[two|three]] of the names were your men, and she said, on air, [[who they worked for|who they drove for|who paid them]]. [[She didn't say your name.|She left your name out.|Your name she didn't say.]] She [[paused|took a breath|let a silence go by]] where it would have gone.",
+    text: "[[Every Friday|Every Friday night|On Fridays]] {rosa} reads the names of the dead on the radio. This Friday [[two|three]] were your men, and she said [[who they worked for|who they drove for|who paid them]]. A man to watch her [[draws heat|brings heat|draws the heat]]. Flowers [[cost fear|cost you fear|cost some fear]].",
     left: {
       label: "Send a man to watch her.",
       meters: { fear: "+m", heat: "+s" },
@@ -132,7 +132,7 @@ Game.pack("cartel").cards([
     speaker: "elder",
     slots: { elder: { person: "fisher" }, village: { pool: "village" } },
     background: "bg.beach",
-    text: "The fishermen of {village} have voted, [[in the church|on the beach|at the school]], that no more loads land on their beach. {elder}, who's seventy, came to tell you himself. He brought his grandson so you could see the boy's face.",
+    text: "The fishermen of {village} have voted, [[in the church|on the beach|at the school]], that no more loads land on their beach. {elder}, seventy, came to tell you. Landing anyway [[draws heat|brings heat|draws the heat]]. Moving [[costs product|costs you product|costs some product]] and fear.",
     left: {
       label: "Land there anyway.",
       meters: { product: "+m", fear: "+m", heat: "+m" },
@@ -153,7 +153,7 @@ Game.pack("cartel").cards([
     speaker: "widow",
     slots: { widow: { person: "townie" }, dead: { person: "gunman" } },
     background: "bg.church",
-    text: "{dead}, one of your men, was shot at a checkpoint last week. His widow, {widow.first}, has brought you the bill from the funeral home, [[folded in four|in a plastic sleeve|clipped to a photo of him]], and is standing in your doorway until you take it.",
+    text: "{dead}, one of your men, was shot at a checkpoint. {widow.first} brings the funeral bill [[folded in four|in a plastic sleeve|clipped to his photo]]. Both choices cost product. Only the bill [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Pay it, and a pension.",
       meters: { product: "-s", loyalty: "+m" },
@@ -173,7 +173,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant" } },
     speaker: "tailor",
     background: "bg.cantina",
-    text: "{tailor} [[sends word|lets it be known|sends a message]], through a [[cousin|priest|dentist]] you both use, that the coast road is [[wide enough for two companies|big enough for two|room enough for two families]]. He proposes a split: [[his trucks on odd days, yours on even|his trucks by day, yours by night|his north of the river, yours south]]. He sends a very good [[bottle|bottle of mezcal|bottle of whisky]] with the offer.",
+    text: "{tailor} proposes, through a [[cousin|priest|dentist]] [[you both use|you share|both sides use]], a split: [[his trucks on odd days, yours on even|his by day, yours by night|his north of the river]]. He sends a very good bottle. Refusing [[costs product|costs you product|costs some product]]. Considering [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Refuse the split.",
       meters: { loyalty: "+m", product: "-s", heat: "-s" },
@@ -192,7 +192,7 @@ Game.pack("cartel").cards([
     when: { rank: "plaza_boss" },
     speaker: "peralta",
     background: "bg.street",
-    text: "{peralta} is [[cutting the ribbon on|opening|blessing]] the new [[school|clinic wing|basketball court]] you paid for. He wants you [[at the ceremony|there|at the opening]], in the [[second|third]] row, where the photographer can see you and [[the newspaper|the editor|the paper]] can choose not to.",
+    text: "{peralta} is [[cutting the ribbon on|opening|blessing]] the [[school|clinic wing|basketball court]] you paid for, and wants you in the [[second|third]] row of the photo. The photo [[draws heat|brings heat|draws attention]]. Skipping [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Stand in the photo.",
       meters: { fear: "+m", heat: "+m", product: "+s" },
@@ -212,7 +212,7 @@ Game.pack("cartel").cards([
     speaker: "rival",
     slots: { rival: { person: "gunman" } },
     background: "bg.cantina",
-    text: "{rival}, one of your lieutenants, has started paying for rounds at the cantina, [[holding court at your table|sitting in your chair when you're late|calling the police chief by his first name]]. He hasn't done anything wrong. He has just started to look like a man waiting.",
+    text: "{rival}, a lieutenant, buys rounds and [[holds court at your table|sits in your chair when you're late|calls the chief by his first name]], like a man waiting. Humiliating him [[costs loyalty|costs you loyalty|costs some loyalty]]. Bad routes cost more.",
     left: {
       label: "Humiliate him at the cantina.",
       meters: { fear: "+s", loyalty: "-s" },

@@ -13,7 +13,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{soldier}'s envelope is two hundred light. A slow month at the bar, he says. That bar has never had a slow month.",
+    text: "{soldier}'s envelope is two hundred light. Letting it slide invites more. Sending him back [[costs goodwill|costs you goodwill|loses goodwill]].",
     left: {
       label: "Let it slide, once.",
       meters: { cash: "-s", respect: "-s" },
@@ -35,7 +35,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { one: { person: "wiseguy" }, two: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{one.first} and {two.first} haven't spoken in a month, over a fence. Their wives are sisters. You're asked to settle it.",
+    text: "{one.first} and {two.first}, whose wives are sisters, have fought over a fence for a month. Splitting it [[looks soft|looks weak|reads as soft]]. Tearing it down angers both.",
     left: {
       label: "Split the fence.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -57,7 +57,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid.first}, who runs slips for your crew, got stopped with the slips in his sock. They let him go. They kept the sock.",
+    text: "{kid.first} got stopped with your slips in his sock. They let him go and kept the sock. Changing routes costs a week. Keeping them [[risks a raid|invites a raid|risks the police]].",
     left: {
       label: "Change the routes.",
       meters: { cash: "-s", heat: "-s" },
@@ -79,7 +79,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { man: { person: "townsman" } },
     background: "bg.office",
-    text: "{man} from the building department wants his son-in-law hired at the trucking company. The son-in-law can't drive. That isn't the point.",
+    text: "{man} at the building department wants his son-in-law, who can't drive, hired as a trucker. Hiring [[costs a salary|costs a paycheck|costs a wage]]. Refusing brings inspectors.",
     left: {
       label: "Hire the son-in-law.",
       meters: { cash: "-s", heat: "-s" },
@@ -101,7 +101,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "You walk in and {rival}, a captain from another family, is at your table. The owner is studying the ceiling.",
+    text: "{rival}, a captain from another family, is at your table. Taking another one [[costs face|costs you face|costs some face]]. Standing over him [[makes a scene|causes a scene|draws a crowd]].",
     left: {
       label: "Take another table.",
       meters: { respect: "-s", heat: "-s" },
@@ -123,7 +123,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { swag: { pool: "swag" } },
     background: "bg.yard",
-    text: "A driver who owes the crew will leave his truck unlocked at a diner at dawn. It has {swag} in it.",
+    text: "A driver who owes you will leave a truck of {swag} unlocked at dawn. Taking it all draws police. Taking half leaves money.",
     left: {
       label: "Take half the load.",
       meters: { cash: "+s", loyalty: "-s" },
@@ -145,7 +145,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.church",
-    text: "{soldier.first} is in Saint Brendan's with his gallbladder. His wife runs his book from the bedside, better than he does.",
+    text: "{soldier.first} is in the hospital, and his wife runs his book better than he does. Letting her keep it [[costs face|costs you face|costs some face]]. Sending a man shrinks the book.",
     left: {
       label: "Let her run it.",
       meters: { cash: "+s", respect: "-s" },
@@ -166,7 +166,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.street",
-    text: "The [[dealer on Dock Road|Cadillac dealer|Lincoln man on Dock Road]] would like you to have this year's model, [[for nothing, as a friend|as a gift|for a dollar]]. It's long and [[black|silver|dark blue]] and impossible to miss.",
+    text: "The [[dealer on Dock Road|Cadillac dealer|Lincoln man on Dock Road]] wants you in this year's model, [[for nothing, as a friend|as a gift|for a dollar]], [[black|silver|dark blue]]. It [[draws heat|brings heat|draws the heat]]. The old one [[costs face|costs you face|costs some face]].",
     left: {
       label: "Keep the old one.",
       meters: { respect: "-s", heat: "-s" },
@@ -188,7 +188,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { business: { pool: "business" } },
     background: "bg.street",
-    text: "{business|cap} has stopped paying. The owner says the other family protects it now. The other family hasn't said so.",
+    text: "{business|cap} stopped paying, and says the other family protects it now. Asking them looks weak. Leaning on the owner [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Ask the other family.",
       meters: { respect: "-s", loyalty: "+s" },
@@ -210,7 +210,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { old: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{old.first}, in the family since before you were born, turns seventy Saturday. He wants a party, mostly to see who comes.",
+    text: "{old.first} turns seventy Saturday and wants a party, mostly to see who comes. Throwing it [[costs money|costs cash|costs you money]]. A gift alone tells him where he stands.",
     left: {
       label: "Send a gift.",
       meters: { cash: "-s", loyalty: "-s" },
@@ -231,7 +231,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.office",
-    text: "Your lawyer's bill for the quarter came in a [[padded envelope|box|padded envelope, by courier]]. It's longer than the indictment it's about, and there's no indictment.",
+    text: "Your lawyer's bill came in a [[padded envelope|box|padded envelope, by courier]], and there's no indictment yet. Paying [[costs money|costs cash|costs you money]]. Haggling makes him slow in court.",
     left: {
       label: "Pay the bill.",
       meters: { cash: "-s", heat: "-s" },
@@ -252,7 +252,7 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your [[daughter's|son's|granddaughter's]] school wants a family photo for the [[yearbook|newsletter]], minus the last name. Print the name, and every parent knows whose kid it is.",
+    text: "Your [[daughter's|son's|granddaughter's]] school wants a family photo for the [[yearbook|newsletter]]. Printing the last name [[draws heat|brings heat|draws the heat]]. Leaving it out [[costs face|costs you face|costs some face]].",
     left: {
       label: "Leave out the name.",
       meters: { respect: "-s", heat: "-s" },

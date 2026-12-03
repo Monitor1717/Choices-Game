@@ -13,8 +13,8 @@ Game.pack("cartel").cards([
     background: "bg.rooftop",
     text: [
       { when: { last: {} },
-        say: "{tavo} gives you a radio and the roof over the pharmacy on Calle Real. The last kid up here was {last.name}. “Every car you don't know, you call in. Every car you do know, you forget.”" },
-      "{tavo} gives you a radio, a folding chair, and the roof over the pharmacy on Calle Real. “Every car you don't know, you call in. Every car you do know, you forget.” Then he asks if you own a hat."
+        say: "{tavo} gives you a radio and the pharmacy roof on Calle Real. The last kid up here was {last.name}. “Every car you don't know, you call in. Every car you do know, you forget.” Asking the pay costs loyalty. Silence costs product." },
+      "{tavo} gives you a radio, a folding chair, and the roof over the pharmacy on Calle Real. “Every car you don't know, you call in. Every car you do know, you forget.” Asking the pay costs loyalty. Silence costs product."
     ],
     left: {
       label: "Ask what it pays.",
@@ -34,7 +34,7 @@ Game.pack("cartel").cards([
     tags: ["watch", "law"],
     speaker: "narrator",
     background: "bg.night",
-    text: "At three in the morning a navy truck parks under your roof. Navy trucks are on the payroll; you forget them. But the man who climbs out of the back with a gym bag is the Tailor's cousin, and he isn't.",
+    text: "At three a.m. a navy truck parks below. Navy is paid; you forget them. But the Tailor's cousin climbs out with a gym bag. Forgetting it [[costs loyalty|costs you loyalty|costs some loyalty]]. Radioing it in [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Forget the truck.",
       meters: { heat: "-s", loyalty: "-m" },
@@ -58,7 +58,7 @@ Game.pack("cartel").cards([
     tags: ["money", "home"],
     speaker: "marisol",
     background: "bg.docks",
-    text: "{marisol} keeps the Santa Rita's books in a school notebook. Tonight she shows you the last page: the bank wants [[eleven|twelve|nine]] thousand by the end of the season, and the shrimp will bring in four. “So,” she says, and waits.",
+    text: "{marisol} shows you the Santa Rita's notebook: the bank wants [[eleven|twelve|nine]] thousand by season's end, and shrimp brings four. Fishing harder [[costs product|costs you product|costs some product]]. Going to Tavo [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Promise to fish harder.",
       meters: { product: "-m", loyalty: "-s" },
@@ -78,7 +78,7 @@ Game.pack("cartel").cards([
     tags: ["loads"],
     speaker: "tavo",
     background: "bg.night",
-    text: "{tavo} wants the Santa Rita for one night: out past the reef, meet a freighter, bring back [[forty|fifty|thirty]] bundles wrapped in plastic. He pays a season's shrimp for it. He wants your nephew, seventeen, to come and learn the knots.",
+    text: "{tavo} wants the Santa Rita one night to meet a freighter for [[forty|fifty|thirty]] bundles, and wants your nephew, seventeen, along. Going alone [[costs loyalty|costs you loyalty|costs some loyalty]]. The nephew [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Go alone.",
       meters: { loyalty: "-m", product: "+m" },
@@ -101,7 +101,7 @@ Game.pack("cartel").cards([
     tags: ["town", "money"],
     speaker: "ines",
     background: "bg.clinic",
-    text: "{ines} comes into the pharmacy where you work, buys [[cough drops|a thermometer|reading glasses]], and leaves a business card with no name on it, only a phone number. “For when you're tired of selling aspirin,” she says.",
+    text: "{ines} buys [[cough drops|a thermometer|reading glasses]] at your pharmacy and leaves a nameless card. “For when you're tired of aspirin.” Throwing it away [[costs product|costs you product|costs some product]]. Calling [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Throw the card away.",
       meters: { product: "-m", fear: "-s" },
@@ -120,7 +120,7 @@ Game.pack("cartel").cards([
     tags: ["loads", "orders"],
     speaker: "ines",
     background: "bg.office",
-    text: "In a back room behind a tire shop, {ines} shows you twenty bricks and a scale. The Company is paying for [[ninety|ninety-two|eighty-eight]] percent and thinks it's getting sixty. She wants to know who's right, and she wants the answer before {tavo} gets back.",
+    text: "Behind a tire shop {ines} shows you twenty bricks. The Company pays for [[ninety|ninety-two|eighty-eight]] percent. Testing properly [[draws heat|brings heat|draws attention]] and time. A quick guess [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Test it slowly, properly.",
       meters: { loyalty: "+s", product: "-s", heat: "+s" },
@@ -143,7 +143,7 @@ Game.pack("cartel").cards([
     tags: ["law", "money"],
     speaker: "tavo",
     background: "bg.street",
-    text: "Nine years of envelopes, every other Friday, from {tavo}, in the same coffee shop. Today the envelope is [[twice as thick|three times as thick|very thick]]. “The Company has a promotion for you,” he says. “You don't have to change your uniform.”",
+    text: "Nine years of envelopes from {tavo}. Today's is [[twice as thick|three times as thick|very thick]]: a promotion. Taking it [[draws heat|brings heat|draws attention]]. Asking the price [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Ask what it costs.",
       meters: { loyalty: "-s", fear: "+s" },
@@ -163,7 +163,7 @@ Game.pack("cartel").cards([
     speaker: "partner",
     slots: { partner: { person: "cop" } },
     background: "bg.road",
-    text: "Your new job: drive the patrol car ahead of the Company's trucks on the road north, lights off, and radio back if anything is waiting. Your partner, {partner}, is honest, and has noticed you volunteered for every night shift.",
+    text: "You drive ahead of the Company's trucks, lights off. Your partner {partner} is honest and noticed your night shifts. A new partner [[draws heat|brings heat|draws attention]]. Cutting {partner.him} in [[costs product|costs you product|costs some product]].",
     left: {
       label: "Ask for a new partner.",
       meters: { loyalty: "+s", heat: "+m" },
@@ -186,7 +186,7 @@ Game.pack("cartel").cards([
     tags: ["loads"],
     speaker: "tavo",
     background: "bg.ranch",
-    text: "{tavo} drives you out to a sorghum field with a windsock on a broom handle. “Eight hundred meters,” he says. You pace it. It's six hundred and forty, with a fence at the end and [[a cow|two goats|a tractor]] in the middle.",
+    text: "{tavo}'s strip is six hundred forty meters, not eight hundred, with a fence and [[a cow|two goats|a tractor]] on it. Calling it short [[costs loyalty|costs you loyalty|costs some loyalty]]. Flying it [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Call the strip too short.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -205,7 +205,7 @@ Game.pack("cartel").cards([
     tags: ["law", "loads"],
     speaker: "ruelas",
     background: "bg.base",
-    text: "{ruelas} has a new radar on the base, a gift from the Americans, and he'd like you to know that he has it. He'd also like you to know that it's switched off [[on Tuesdays|on certain nights|when he's at dinner]]. Dinner is expensive.",
+    text: "{ruelas}'s new radar switches off [[on Tuesdays|on certain nights|when he's at dinner]]. Dinner is expensive. Flying low [[draws heat|brings heat|draws attention]]. His dinners cost product.",
     left: {
       label: "Fly low instead.",
       meters: { product: "+s", heat: "+m", fear: "-s" },
@@ -230,7 +230,7 @@ Game.pack("cartel").cards([
     when: { cast: { evaristo: { status: "away" } } },
     speaker: "evaristo",
     background: "bg.clinic",
-    text: "{evaristo} is in a clinic in the capital with tubes in both arms. He holds your hand and tells you which of the Partners he trusts, which is none, and which he respects, which is [[two|one|three]]. Then he asks if you have eaten.",
+    text: "{evaristo} lies in a capital clinic, tubes in both arms, naming the Partners he respects: [[two|one|three]]. A week with him [[costs fear|costs you fear|costs some fear]] at the ranch. Leaving [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Stay with him a week.",
       meters: { loyalty: "+m", fear: "-m" },

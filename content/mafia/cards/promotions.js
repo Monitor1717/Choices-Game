@@ -16,10 +16,10 @@ Game.pack("mafia").cards([
     background: "bg.bakery",
     text: [
       { when: { cast: { renzo: { status: "active", remembers: "took_his_button" } } },
-        say: "The books are open, and the name {crumbs} put forward is yours. First, a piece of work: {mark}, who has been stealing from the Deacon. {renzo} offers to drive. He says it very nicely." },
+        say: "The books are open, and {crumbs} put your name forward. First, a piece of work: {mark}, who robs the Deacon. {renzo} offers to drive. Doing it gets you made, and [[draws heat|brings heat|draws attention]]. Saying no costs {crumbs}' faith." },
       { when: { cast: { renzo: { status: "active", remembers: "stepped_aside" } } },
-        say: "The books are open, and this time {crumbs} has your name. First, a piece of work: {mark}, who has been stealing from the Deacon. {renzo}, made a year already, says it gets easier. He's lying." },
-      "{crumbs} walks you along the seawall and says the books are open. Your name is on the list. First there is a piece of work: {mark}, who has been stealing from the Deacon and does not know that anybody knows."
+        say: "The books are open, and {crumbs} has your name. First, a piece of work: {mark}, who robs the Deacon. {renzo} says it gets easier. He's lying. Doing it gets you made, and heat. Saying no costs {crumbs}' faith." },
+      "{crumbs} walks you along the seawall. The books are open, and your name is on the list. First, a piece of work: {mark}, who robs the Deacon. Doing it gets you made, and draws heat. Saying no costs his faith."
     ],
     left: {
       label: "Decline. Not ready yet.",
@@ -76,8 +76,8 @@ Game.pack("mafia").cards([
     background: "bg.church",
     text: [
       { when: { flags: { has: ["fed_contact"] } },
-        say: "After the [[eleven o'clock|seven o'clock|Christmas]] Mass, {deacon|cap} asks you, [[on the church steps|in the sacristy|over coffee]], to be his right hand. Somewhere in a federal building, {okoro} will have to move your photograph up [[her wall|her wall|the wall]]. You wonder if she'll [[smile|smile|need a bigger wall|be pleased]]." },
-      "After the [[eleven o'clock|seven o'clock|Christmas]] Mass, {deacon|cap} asks you, [[on the church steps|in the sacristy|over coffee]], to be his right hand. Somewhere in a federal building, your photograph would move up a wall, to the row [[just under his|right under his|under his]]."
+        say: "After the [[eleven o'clock|seven o'clock|Christmas]] Mass, {deacon|cap} asks you, [[on the church steps|in the sacristy|over coffee]], to be his right hand. Accepting moves your photograph up {okoro}'s wall. Declining tells him you don't want what he built." },
+      "After the [[eleven o'clock|seven o'clock|Christmas]] Mass, {deacon|cap} asks you, [[on the church steps|in the sacristy|over coffee]], to be his right hand. Accepting moves your photograph up a federal wall. Declining tells him you don't want what he built."
     ],
     left: {
       label: "Decline. Stay where you are.",
@@ -98,7 +98,7 @@ Game.pack("mafia").cards([
     tags: ["orders", "rivals"],
     speaker: "table",
     background: "bg.booth",
-    text: "The chair is empty, and the Table meets in the back of [[a restaurant that closed for the night|a restaurant closed for a private party|a social club with the shades down]]. [[Four|Five]] captains say your name. [[Two|Two|Three]] don't, and they don't look away when you notice.",
+    text: "The chair is empty, and the Table meets in [[a restaurant closed for the night|a social club with the shades down]]. [[Four|Five]] captains say your name. [[Two|Three]] don't. Taking the chair makes you boss, a target, and their enemy. Turning it down costs everyone's faith.",
     left: {
       label: "Turn down the chair.",
       meters: { loyalty: "-xl" },
@@ -123,7 +123,7 @@ Game.pack("mafia").cards([
     slots: { capo: { person: "wiseguy" } },
     background: "bg.church",
     warning: "{renzo} says the old capo on Gantry Street has been looking gray at the track.",
-    text: "{capo}, who ran the crew on Gantry Street for nineteen years, has a stroke at the track with a winning ticket in his hand. At the wake {crumbs} says the seat is open, and looks at you while he says it.",
+    text: "{capo}, who ran the Gantry Street crew nineteen years, has a stroke at the track. At the wake {crumbs} says the seat is open, looking at you. Asking now looks forward. Only sending flowers may let it pass.",
     left: {
       label: "Send flowers. Don't ask.",
       meters: { cash: "-s" },
@@ -146,7 +146,7 @@ Game.pack("mafia").cards([
     speaker: "deacon",
     background: "bg.linen",
     warning: "{renzo} says the Deacon has been seeing a heart doctor, and asking about Florida.",
-    text: "{deacon|cap}'s doctor has told him his heart has [[one more winter|one more year|a winter, maybe two]] in it, maybe. He's going to his [[sister's|brother's|cousin's]] in Florida to find out. The chair will be empty by Easter. The Table is already counting.",
+    text: "{deacon|cap}'s heart has [[one more winter|one more year|a winter, maybe two]] in it, and he's going to Florida. The chair will be empty by Easter. Counting votes now [[looks cold|looks heartless|reads as cold]]. Helping him pack costs you a head start.",
     left: {
       label: "Help him pack.",
       meters: { cash: "-s", loyalty: "+s" },
@@ -173,7 +173,7 @@ Game.pack("mafia").cards([
     slots: { mark: { person: "wiseguy" } },
     background: "bg.bar",
     warning: "{renzo} says a man with {mark.first}'s nose has been asking who did {mark.first}.",
-    text: "A man at the end of the bar has {mark.first}'s nose and {mark.first}'s way of holding a glass. It's the brother. He has been asking for years who did {mark.first}, and tonight he's asking you.",
+    text: "A man at the end of the bar has {mark.first}'s nose. It's the brother. He has asked for years who did {mark.first}, and tonight he asks you. Talking to him [[draws heat|brings heat|draws attention]]. Leaving by the back tells him plenty.",
     left: {
       label: "Leave by the back.",
       meters: { respect: "-m" },
@@ -198,7 +198,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "wiseguy" } },
     background: "bg.street",
-    text: "{kid}, made last spring and younger than your shoes, tosses you his keys outside the Anchor Room and tells you to bring the car around. Everybody on the sidewalk waits to see what you do.",
+    text: "{kid}, made last spring, tosses you his keys outside the Anchor Room: bring the car around. The sidewalk waits. Fetching it [[costs face|costs you face|costs some face]]. Dropping the keys in the sewer costs you with his captain.",
     left: {
       label: "Drop the keys in the sewer.",
       meters: { respect: "+s", loyalty: "-l" },
@@ -220,7 +220,7 @@ Game.pack("mafia").cards([
     speaker: "boss",
     slots: { boss: { role: "superior" } },
     background: "bg.bakery",
-    text: "{boss|cap} has you carrying the envelopes again, from the same seven stops, with men who weren't born when you started. He calls it trust. Everybody else calls it what it is.",
+    text: "{boss|cap} has you carrying the envelopes again, seven stops, with men who weren't born when you started. He calls it trust. Carrying them [[costs face|costs you face|costs some face]]. [[Refusing|Saying no|Turning it down]] [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Refuse. Send a kid.",
       meters: { respect: "+s", loyalty: "-l" },
@@ -242,7 +242,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "wiseguy" } },
     background: "bg.bakery",
-    text: "{kid} was made six years after you and is your captain now, because he said yes when you said no. At his first meeting he asks you to get the coffee. He asks nicely, which is worse.",
+    text: "{kid} was made six years after you and is your captain now, because he said yes when you said no. He asks you, nicely, to get the coffee. Getting it [[costs face|costs you face|costs some face]]. [[Refusing|Saying no|Turning it down]] [[costs his goodwill|loses his goodwill|sours him on you]].",
     left: {
       label: "Refuse to get coffee.",
       meters: { respect: "+s", loyalty: "-l" },
@@ -264,7 +264,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{kid}, made last year, bumps you at the bar and doesn't say sorry. Then he does it again, to see what you'll do. Everybody in the Anchor Room has heard you turned the button down. Twice.",
+    text: "{kid}, made last year, bumps you at the bar twice, to see what you'll do. Everybody knows you turned the button down. Laughing it off [[costs face|costs you face|costs some face]]. Putting him on the floor costs you with the family.",
     left: {
       label: "Put him on the floor.",
       meters: { respect: "+s", heat: "+s", loyalty: "-l" },
@@ -287,7 +287,7 @@ Game.pack("mafia").cards([
     speaker: "boss",
     slots: { boss: { role: "superior" } },
     background: "bg.booth",
-    text: "Over lunch {boss} asks, very kindly, whether you've ever thought about Florida. The weather. The fishing. Somebody who doesn't want to move up, he says, sometimes wants to move out.",
+    text: "Over lunch {boss} asks, [[very|awfully|quite]] kindly, if you've thought about Florida. Somebody who won't move up, he says, sometimes moves out. Saying you'll think about it [[costs face|costs you face|costs some face]]. [[Refusing|Saying no|Turning it down]] [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Say you'll think about it.",
       meters: { respect: "-l", loyalty: "+s" },
@@ -308,7 +308,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "narrator",
     background: "bg.church",
-    text: "At the christening the place cards put you at the table by the kitchen door, with the drivers, a cousin from out of town, and a man nobody has ever seen sober. The made men eat by the window.",
+    text: "At the christening your place card puts you by the kitchen door with the drivers. The made men eat by the window. Sitting where they put you [[costs face|costs you face|costs some face]]. Moving your own card costs their goodwill.",
     left: {
       label: "Sit where they put you.",
       meters: { respect: "-l", loyalty: "+s" },
@@ -330,7 +330,7 @@ Game.pack("mafia").cards([
     speaker: "boss",
     slots: { boss: { role: "superior" } },
     background: "bg.street",
-    text: "{boss|cap} needs somebody to drive his mother to bingo at Saint Brendan's every Thursday. Somebody reliable. Somebody, he says, who isn't going anywhere.",
+    text: "{boss|cap} needs somebody reliable to drive his mother to bingo every Thursday. Somebody, he says, who isn't going anywhere. Driving her [[costs face|costs you face|costs some face]]. [[Refusing|Saying no|Turning it down]] [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Refuse. Send a kid.",
       meters: { loyalty: "-l", respect: "+s" },
@@ -351,7 +351,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "narrator",
     background: "bg.night",
-    text: "The word in the Anchor Room is that you lost your nerve. That's why you keep saying no. Nobody says it to your face, which is how you know it's everywhere.",
+    text: "The word in the Anchor Room is that you lost your nerve, and that's why you keep saying no. Letting them talk [[costs face|costs you face|costs some face]]. Proving them wrong means hurting someone, and heat.",
     left: {
       label: "Let them talk.",
       meters: { respect: "-l", heat: "-s" },

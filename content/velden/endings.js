@@ -119,6 +119,7 @@ Game.pack("velden").endings([
   // ---- The natural end ----
   {
     id: "retired_to_the_coast",
+    natural: true,
     type: "death",
     title: "Retired to the Coast",
     art: "end.retired_to_the_coast",
@@ -216,5 +217,175 @@ Game.pack("velden").endings([
       "You thought you'd been clever enough to keep a door open to both sides. So did both sides. One evening a man you trained sits down at the next table in Frieda's café, orders what you're drinking, and waits for you to finish it."
     ],
     epitaph: "Kept a foot on each side of the wall."
+  },
+
+  // ---- The Illegal ----
+  {
+    id: "no_such_person",
+    type: "betrayal",
+    title: "No Such Person",
+    art: "end.no_such_person",
+    text: [
+      "Every course in the Service teaches your ten years in the East, and the Directorate has started asking who the course is about. The Service solves it the only way it knows. You get a new name, a new town, and a job in a shop, again. This time nobody writes."
+    ],
+    epitaph: "Lived under two names. Died under a third."
+  },
+  {
+    id: "gone_back_under",
+    type: "death",
+    title: "Gone Back Under",
+    art: "end.gone_back_under",
+    text: [
+      "You cross one last time, as the other name, to see the street you lived on. The neighbors are pleased to see you. So is the man from the housing office who always asked about your papers. The Service hears in a month, from a list of names in an Eastern paper."
+    ],
+    epitaph: "Went home. The wrong one."
+  },
+
+  // ---- The Correspondent ----
+  {
+    id: "expelled",
+    type: "arrest",
+    title: "Expelled",
+    art: "end.expelled",
+    text: [
+      "The Directorate holds you for three days in a hotel with no handles on the windows, then puts you on the morning train west with your typewriter in a box. Your press card is cancelled, your visa is cancelled, and the Service, which can't use a famous face, cancels you too."
+    ],
+    epitaph: "Filed from both sides. Read on neither."
+  },
+  {
+    id: "the_byline",
+    type: "betrayal",
+    title: "The Byline",
+    art: "end.the_byline",
+    text: [
+      "You print it: the whole story, with the Service's own name on page one. It sells out by noon. By evening your editor has a call from the ministry, your sources have stopped calling, and two men from the Weber Quay are waiting on your stairs to take back your keys."
+    ],
+    epitaph: "Got the story. Lost the city."
+  },
+
+  // ---- The mole hunt ----
+  {
+    id: "the_man_who_was_right",
+    type: "betrayal",
+    title: "The Man Who Was Right",
+    art: "end.the_man_who_was_right",
+    text: [
+      "You were right about Rupert Ashgrove, and the Service can never forgive it. Every file he touched has to be read again, and every one of them has your name on the cover sheet. They give you a medal in a locked room and a desk in a building with no windows. Nobody who was fooled ever asks you to lunch."
+    ],
+    epitaph: "Right, and on file for it."
+  },
+  {
+    id: "the_open_door",
+    type: "arrest",
+    title: "The Open Door",
+    art: "end.the_open_door",
+    text: [
+      "Ashgrove is across by morning, and by the weekend he is giving a press conference in the East about the decadence of the West. Counterintelligence finds out about the nine o'clock telephone call in a month. Your own side arrests you at your desk, politely, and the trial is held in a room with the curtains drawn."
+    ],
+    epitaph: "Held the door for the wrong man."
+  },
+  {
+    id: "your_own_side",
+    type: "arrest",
+    title: "Your Own Side",
+    art: "end.your_own_side",
+    text: [
+      "Security walks you out past the registry, where everyone stops typing. Ashgrove's case is very good, and yours is only true. Eleven years later, when he crosses to the East and the files are opened again, a young officer finds your name and writes a memo asking for your release. It is filed."
+    ],
+    epitaph: "Arrested by the people it was protecting."
+  },
+  {
+    id: "the_wrong_man",
+    type: "betrayal",
+    title: "The Wrong Man",
+    art: "end.the_wrong_man",
+    text: [
+      "You retire with a pension and a watcher, and the watcher is better company than the pension. Six years later Ashgrove crosses to the East one Friday, and the Service never says sorry, because saying sorry would mean writing it down. Your old colleagues cross the street when they see you. Some of them look ashamed."
+    ],
+    epitaph: "Retired as the mole. Wasn't."
+  },
+
+  // ---- The crossing ----
+  {
+    id: "the_crossing",
+    type: "death",
+    title: "The Crossing",
+    art: "end.the_crossing",
+    text: [
+      "Miriam reaches the western end of the tunnel at a quarter past two, soaked and shaking, and the officer waiting there wraps her in your coat. You were ten meters behind her when the lamps came on. Her debrief takes four months. She asks about you in every session, until somebody tells her."
+    ],
+    epitaph: "Went across for someone else."
+  },
+  {
+    id: "the_night_you_did_not_come",
+    type: "betrayal",
+    title: "The Night You Did Not Come",
+    art: "end.the_night_you_did_not_come",
+    text: [
+      "The courier is taken at the river and Miriam is taken at her flat, and in the East nobody ever tells anybody anything. Her brother tells them everything you wrote to her. The Service reads the transcript, decides a case officer whose letters are being read aloud in the East is no longer a case officer, and finds you a desk at home."
+    ],
+    epitaph: "Sent someone in their place."
+  },
+  {
+    id: "the_brother",
+    type: "arrest",
+    title: "The Brother",
+    art: "end.the_brother",
+    text: [
+      "Jonas was the Directorate's for years, and the crossing was theirs from the start: the route, the night, even the fog seemed to come on time. They take you on the riverbank with Miriam's hand still in yours. You never find out whether she knew. You decide, in a cell, that she didn't."
+    ],
+    epitaph: "Trusted the family."
+  },
+  {
+    id: "safe_across",
+    type: "betrayal",
+    title: "Safe Across",
+    art: "end.safe_across",
+    text: [
+      "Miriam comes over, and her pages make your name. They also show that the Directorate has known your face, your flat, and your café for years. A known face can't be sent back to Velden. The Service brings you home to teach recruits, and every term you tell them about a night on the river, leaving one part out."
+    ],
+    epitaph: "Got one across. Never went back."
+  },
+
+  // ---- The duel ----
+  {
+    id: "the_colonel",
+    type: "betrayal",
+    title: "The Colonel",
+    art: "end.the_colonel",
+    text: [
+      "Reinholt comes over and talks for a year. The Service builds a department on what he says, and puts a Chief's nephew in charge of it. You are thanked in a speech and moved to a house in the country with Reinholt as your neighbor, so that the two of you can keep an eye on each other. You play chess on Thursdays."
+    ],
+    epitaph: "Won the duel. Lost the credit."
+  },
+  {
+    id: "the_bridge_at_dawn",
+    type: "betrayal",
+    title: "The Bridge at Dawn",
+    art: "end.the_bridge_at_dawn",
+    text: [
+      "The trade is the cleanest of the decade, and the Service decides that an officer who can arrange things that cleanly with the other side knows the other side too well. Your file is moved to a quieter drawer. Every Christmas a card arrives with a heron on it, and you keep them all in a shoebox."
+    ],
+    epitaph: "Made the trade. Became the price."
+  },
+  {
+    id: "the_last_card",
+    type: "death",
+    title: "The Last Card",
+    art: "end.the_last_card",
+    text: [
+      "The car behind you belongs to Reinholt's people, and it takes you east before anyone on your side has noticed you're missing. The Service learns where you went from a Christmas card in February: a heron, and inside, in green ink, the word Sorry. Nobody ever finds out what for."
+    ],
+    epitaph: "Lost the last round."
+  },
+  {
+    id: "endgame",
+    type: "betrayal",
+    title: "Endgame",
+    art: "end.endgame",
+    text: [
+      "Reinholt is recalled, then retired, then not mentioned. The Directorate sends a new colonel, younger, who has studied you since he was a cadet and knows every one of your habits. The Service can't run an officer the other side has memorized. You come home to a desk and read about Velden in the newspaper."
+    ],
+    epitaph: "Beat him. Became the lesson."
   }
 ]);

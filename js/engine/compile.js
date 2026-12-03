@@ -69,7 +69,7 @@
   var KINDS = keys("intro core pressure scheduled promotion lifeline demotion");
   var LATER_KINDS = {};   // kind -> milestone, for kinds a later engine adds
 
-  var MANIFEST_KEYS = keys("title words meters endingPriority ranks roles tuning denylist art defaultBackground warner generator nicknames ledger succession");
+  var MANIFEST_KEYS = keys("title words meters endingPriority ranks roles tuning denylist art defaultBackground warner generator nicknames ledger succession languages");
   var SUCCESSION_KEYS = keys("carry");
   var CARRY_KEYS = keys("when bond remember");
   var LAST_FIELDS = keys("name first rank ending");
@@ -126,7 +126,10 @@
   var SCHEDULE_KEYS = keys("card in chance carry note stack");
   var SLOT_KEYS = keys("pool tags person cast role castWhere unlike");
   var SAY_KEYS = keys("when say");
-  var ENDING_KEYS = keys("id type title art text epitaph");
+  var ENDING_KEYS = keys("id type title art text epitaph natural");
+  // Commendations (DESIGN.md 14.26): read once, when a career ends.
+  var COMMENDATION_KEYS = keys("id title text hint when");
+  var COMMEND_WHEN_KEYS = keys("origin rank ending type seasons legacy flags daily streak natural");
   var ENDING_TYPES = ["death", "arrest", "betrayal"];   // DESIGN.md 7.1; a pack may rename them for display (14.21)
   var TWIST_KEYS = keys("id fits when weight text left right");
   var TWIST_FORBIDDEN = keys("set clear add cast schedule end promote result");
@@ -143,6 +146,7 @@
       id: id,
       title: typeof manifest.title === "string" ? manifest.title : "",
       words: { turn: "turn", run: "run" },
+      languages: ["en"],
       tuning: null,
       art: Object.create(null),
       defaultBackground: null,
@@ -164,8 +168,10 @@
       generator: { voice: [], flags: [] },  // read only by the card generator (21.3)
       nicknames: null,                  // { at: rank index, styles: [[counter, names]], plain: [names] } (14.7)
       ledger: null,                     // { owed, settled, people, grudge, favor, looseEnds } words, or null (14.8)
+      commendations: [],                // [{ id, title, text, hint, when }] in pack order (14.26)
       sounds: null,                     // frozen { key: recipe } table for the UI, or null (14.12)
       flavor: null,                     // frozen { system, examples, denylist, maxWait }, or null (14.17)
+      alt: Object.create(null),         // art key -> one short sentence describing it (14.27)
       succession: { carry: [] },        // [{ bond: range, add, remember }]: what the last life leaves (14.9)
       deck: { intro: [], core: [], pressure: [], scheduled: [], promotion: [], lifeline: [], demotion: [] },
       origins: [],
@@ -289,6 +295,18 @@
             pack.words.endingTypes[type] = { one: names.one, many: names.many };
           }
         });
+      }
+    }
+
+    // languages (DESIGN.md 14.24): the languages the pack's own text is
+    // written in. English when left out. The validator warns about a code
+    // with no string table.
+    if (manifest.languages != null) {
+      if (Array.isArray(manifest.languages) && manifest.languages.length &&
+          manifest.languages.every(function (code) { return typeof code === "string" && /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(code); })) {
+        pack.languages = manifest.languages.filter(function (code, i, all) { return all.indexOf(code) === i; });
+      } else {
+        say("manifest", "languages must be a list of language codes, such as [\"en\"]");
       }
     }
 
@@ -436,6 +454,16 @@
           src: typeof entry.src === "string" && entry.src ? entry.src : null,
           sprite: artSprite(entry, "art " + key, shape)
         };
+      });
+    }
+    // Descriptions of the art (DESIGN.md 14.27): one short sentence per key.
+    if (rawPack.alt) {
+      Object.keys(rawPack.alt).forEach(function (key) {
+        var text = rawPack.alt[key];
+        var where = "alt " + key + (rawPack.from["alt:" + key] ? " (" + rawPack.from["alt:" + key] + ")" : "");
+        if (typeof text !== "string" || !text.trim()) { say(where, "must be one short sentence describing the art"); return; }
+        if (!(key in pack.art)) { say(where, "describes \"" + key + "\", which is not in the manifest's art table"); return; }
+        pack.alt[key] = text.trim();
       });
     }
     // The background for a card that names none: the manifest's
@@ -810,8 +838,10 @@
         art: artKey(def.art, where, "art"),
         text: textVariants(def.text, where + " text", null),
         epitaph: typeof def.epitaph === "string" ? T.parse(def.epitaph) : null,
+        natural: def.natural === true,   // the pack's natural end, for commendations (DESIGN.md 14.26)
         originOnly: false
       };
+      if (def.natural != null && typeof def.natural !== "boolean") { say(where, "natural must be true or false"); }
       if (!pack.endings[def.id].text.length) { say(where, "needs text"); }
       if (def.epitaph != null && typeof def.epitaph !== "string") { say(where, "epitaph must be text"); }
       if (typeof def.epitaph === "string") { lintText(def.epitaph, where + " epitaph", null); }
@@ -2084,6 +2114,63 @@
       fatal("Every origin has an unlock, so a new player has none to start with. Leave at least one without");
     }
 
+    // ---- Commendations (DESIGN.md 14.26) ------------------------------------------------
+    // { id, title, text, hint, when }, in pack order. when holds only the
+    // keys below, every one read from the finished career; all must hold.
+
+    pack.commendations = [];
+    rawPack.commendations.forEach(function (def) {
+      var where = "commendation " + def.id + from("commendations", def.id);
+      var when = def.when == null ? {} : def.when;
+      var out = { id: def.id, title: "", text: "", hint: "", when: {} };
+      var ok = true;
+      unknown(def, COMMENDATION_KEYS, where);
+      ["title", "text"].forEach(function (key) {
+        if (typeof def[key] === "string" && def[key].trim()) { out[key] = def[key]; } else { say(where, "needs " + key); ok = false; }
+      });
+      if (def.hint != null) {
+        if (typeof def.hint === "string") { out.hint = def.hint; } else { say(where, "hint must be text"); }
+      }
+      if (!isPlain(when)) { say(where, "when must be an object, such as { rank: { min: \"" + (pack.ranks.length ? pack.ranks[pack.ranks.length - 1].id : "top") + "\" } }"); return; }
+      Object.keys(when).forEach(function (key) {
+        var value = when[key];
+        var w = where + " when." + key;
+        if (!(key in COMMEND_WHEN_KEYS)) { say(where, "when has an unknown key \"" + key + "\" (14.26: " + Object.keys(COMMEND_WHEN_KEYS).join(", ") + ")"); ok = false; return; }
+        if (key === "origin" || key === "ending") {
+          var list = typeof value === "string" ? [value] : value;
+          var index = key === "origin" ? pack.originIndex : pack.endings;
+          if (!Array.isArray(list) || !list.length || !list.every(function (v) { return typeof v === "string" && v in index; })) {
+            say(w, "must name " + (key === "origin" ? "an origin" : "an ending") + " of the pack, or a list of them"); ok = false; return;
+          }
+          out.when[key] = list.slice();
+        } else if (key === "type") {
+          if (ENDING_TYPES.indexOf(value) < 0) { say(w, "must be one of " + ENDING_TYPES.join(", ")); ok = false; return; }
+          out.when.type = value;
+        } else if (key === "rank") {
+          if (!isPlain(value) || Object.keys(value).join() !== "min" || !(value.min in pack.rankIndex)) { say(w, "must be { min: <rank id> }"); ok = false; return; }
+          out.when.rank = { min: pack.rankIndex[value.min] };
+        } else if (key === "seasons" || key === "legacy" || key === "streak") {
+          var allowed = key === "seasons" ? ["min", "max"] : ["min"];
+          if (!isPlain(value) || !Object.keys(value).length || !Object.keys(value).every(function (k) { return allowed.indexOf(k) >= 0 && typeof value[k] === "number" && isFinite(value[k]) && value[k] >= 0; })) {
+            say(w, "must be { " + allowed.join(" or ") + ": <number> }"); ok = false; return;
+          }
+          out.when[key] = { min: value.min == null ? null : value.min, max: value.max == null ? null : value.max };
+        } else if (key === "flags") {
+          var flags = typeof value === "string" ? [value] : value;
+          if (!Array.isArray(flags) || !flags.length || !flags.every(function (f) { return typeof f === "string" && f; })) { say(w, "must be a flag name or a list of them"); ok = false; return; }
+          out.when.flags = flags.slice();
+        } else if (value !== true) {
+          say(w, "must be true"); ok = false; return;
+        } else {
+          out.when[key] = true;
+        }
+      });
+      if (out.when.natural && !pack.endingIds.some(function (endingId) { return pack.endings[endingId].natural; })) {
+        say(where, "when.natural needs an ending marked natural: true, and the pack has none");
+      }
+      if (ok) { pack.commendations.push(out); }
+    });
+
     // ---- Checks across the pack ---------------------------------------------------
 
     pack.endingIds.forEach(function (ending) {
@@ -2133,13 +2220,40 @@
   // Art always arrives resolved: a key, a shape, a tint, a src that is null
   // until real art exists, and a sprite ({ w, h, palette, rows }, frozen and
   // shared) or null. An unknown key has the shape "unknown".
-  function art(pack, key, fallbackShape) {
+  //
+  // alt is the art in words for screen readers (DESIGN.md 14.27), in the
+  // language in use: the pack's sentence for the key, or else a line by the
+  // art's family with the name given (a speaker, an origin, an ending, a
+  // meter) filled in.
+  function art(pack, key, fallbackShape, name) {
     var entry = key != null ? pack.art[key] : null;
-    if (entry) { return { key: key, shape: entry.shape, tint: entry.tint, src: entry.src, sprite: entry.sprite }; }
-    return { key: key == null ? null : key, shape: fallbackShape || "unknown", tint: null, src: null, sprite: null };
+    var out = entry ? { key: key, shape: entry.shape, tint: entry.tint, src: entry.src, sprite: entry.sprite }
+      : { key: key == null ? null : key, shape: fallbackShape || "unknown", tint: null, src: null, sprite: null };
+    out.alt = alt(pack, out, name);
+    return out;
   }
 
-  Game.compile = { get: get, art: art, TUNING: TUNING };
+  var ALT_FAMILIES = { figure: "figure", end: "end", icon: "icon", scene: "scene" };
+
+  // The words for an art object ({ key, shape }) or an art key.
+  function alt(pack, artOrKey, name) {
+    var key = artOrKey && typeof artOrKey === "object" ? artOrKey.key : artOrKey;
+    var shape = artOrKey && typeof artOrKey === "object" ? artOrKey.shape : (key != null && pack.art[key] ? pack.art[key].shape : null);
+    var family = typeof shape === "string" ? ALT_FAMILIES[shape.split("-")[0]] || "other" : "other";
+    var named = typeof name === "string" && name.trim() !== "";
+    if (typeof key === "string" && pack.alt[key]) { return pack.alt[key]; }
+    if (family === "scene") { return Game.t("engine.alt.scene"); }
+    return named ? Game.t("engine.alt." + family, { name: name.trim() }) : Game.t("engine.alt." + family + "Unnamed");
+  }
+
+  Game.compile = { get: get, art: art, alt: alt, TUNING: TUNING };
+
+  // Game.artAlt(packId, key, name): the art in words, as the view gives it,
+  // for art drawn outside a run.
+  Game.artAlt = function (packId, key, name) {
+    var pack = get(packId);
+    return pack ? alt(pack, key, name) : "";
+  };
 
   function copyLedger(ledger) {
     var out = {};
@@ -2154,7 +2268,7 @@
     var key;
     // A pack this page did not load (14.23): what content/packs.js says.
     if (!pack && Game._isUnloaded && Game._isUnloaded(id)) { return Game._unloadedInfo(id); }
-    if (!pack) { return { id: id, title: "", words: { turn: "turn", run: "run" }, ledger: null, sounds: null, flavor: null, art: { title: null }, loaded: false }; }
+    if (!pack) { return { id: id, title: "", words: { turn: "turn", run: "run" }, languages: ["en"], ledger: null, sounds: null, flavor: null, art: { title: null }, loaded: false }; }
     for (key in pack.words) { words[key] = pack.words[key]; }
     if (pack.words.endingTypes) {
       words.endingTypes = {};
@@ -2163,7 +2277,8 @@
     // sounds is the compiled table itself: frozen all the way down, so shared.
     // flavor is frozen too (14.17). art.title is the pack's "scene.title" art
     // object for the title screen, or null when the pack draws none (14.20).
-    return { id: pack.id, title: pack.title, words: words, ledger: copyLedger(pack.ledger), sounds: pack.sounds, flavor: pack.flavor,
+    // languages are the ones the pack's own text is written in (14.24).
+    return { id: pack.id, title: pack.title, words: words, languages: pack.languages.slice(), ledger: copyLedger(pack.ledger), sounds: pack.sounds, flavor: pack.flavor,
       art: { title: pack.art["scene.title"] ? art(pack, "scene.title") : null }, loaded: true };
   };
 

@@ -15,7 +15,7 @@ Game.pack("mafia").cards([
     speaker: "dunleavy",
     slots: { swag: { pool: "swag" } },
     background: "bg.docks",
-    text: "A load of yours came through pier six [[last night|on Tuesday|in the fog]]: {swag}. {dunleavy} would like [[ten percent|a tenth|ten percent, off the top]] of it, for the union's widows and orphans fund. She's a widow. She has no orphans.",
+    text: "A load of yours came through pier six [[last night|on Tuesday|in the fog]]: {swag}. {dunleavy} wants [[ten percent|a tenth|ten percent, off the top]] for the union's widows. Paying [[costs money|costs you money|costs cash]] and face. Refusing [[draws heat|brings heat|draws the heat]] on the pier.",
     left: {
       label: "Refuse to pay.",
       meters: { cash: "+s", heat: "+s" },
@@ -42,7 +42,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "A customs inspector who was about to open your container at [[pier nine|pier four|pier eleven]] has been transferred to [[Duluth|Buffalo|Toledo]]. {dunleavy} mentions this over [[tea|tea and soda bread|tea and biscuits]], as news. She doesn't mention that you owe her now. She [[doesn't have to|never has to|has never had to|doesn't need to]].",
+    text: "The customs inspector about to open your container at [[pier nine|pier four|pier eleven]] has been transferred to [[Duluth|Buffalo|Toledo]]. {dunleavy} mentions it over tea, [[as news|in passing|as gossip]]. You owe her now. Thanking her [[admits the debt|admits you owe her|owns the debt]]. Refusing to owe her invites a test.",
     left: {
       label: "Thank her properly.",
       meters: { cash: "-s", loyalty: "-s" },
@@ -69,7 +69,7 @@ Game.pack("mafia").cards([
     speaker: "dunleavy",
     background: "bg.docks",
     warning: "{renzo} says Mrs. Dunleavy has been asking where you'll be on Saturday.",
-    text: "{dunleavy} calls it in [[on the worst possible night|at the worst possible time|on the one night you asked for]]: your [[godson's|niece's|goddaughter's]] christening. A rival local is organizing [[her pier|pier six|her piers]]. She'd like them discouraged, tonight, by people who aren't [[union|union|in the union]].",
+    text: "{dunleavy} calls it in [[on the worst night|at the worst time|on your one night off]]: your [[godson's|niece's|goddaughter's]] christening. A rival local is organizing her piers, and she wants them discouraged tonight. Doing it costs your family the night. [[Refusing|Saying no|Turning it down]] costs her favor.",
     left: {
       label: "Miss the christening.",
       meters: { loyalty: "-m", heat: "+m" },
@@ -98,8 +98,8 @@ Game.pack("mafia").cards([
     background: "bg.docks",
     text: [
       { when: { cast: { dunleavy: { bond: { max: -1 } } } },
-        say: "{dunleavy} wants your crews off every pier in Port Calder by [[the first of the month|the first|Labor Day]]. She says it at the union hall, in front of [[four hundred|three hundred|five hundred]] longshoremen, who applaud." },
-      "{dunleavy} [[proposes|offers|lays out]] an alliance: her piers, your trucks, one envelope, split down the middle every Friday, forever. She has brought a contract. It is written on a [[napkin|bar napkin|paper placemat]], in [[green|green|red]] ink."
+        say: "{dunleavy} wants your crews off every pier by [[the first of the month|the first|Labor Day]], unless you sign her terms on a napkin: half of everything. [[Refusing|Saying no|Turning it down]] means war on the water. [[Four hundred|Three hundred|Five hundred]] longshoremen applaud." },
+      "{dunleavy} [[proposes|offers|lays out]] an alliance: her piers, your trucks, one envelope, split down the middle every Friday, forever. She has brought a contract. It is written on a [[napkin|bar napkin|cocktail napkin]], in [[green|green|red]] ink."
     ],
     left: {
       label: "Sign the napkin.",
@@ -126,7 +126,7 @@ Game.pack("mafia").cards([
     cooldown: 4,
     speaker: "narrator",
     background: "bg.docks",
-    text: "The dock war goes on. Last night somebody tipped two of your trucks into the harbor at pier six. The union says it was the tide. The tide in Port Calder has a union card.",
+    text: "The dock war goes on. Last night somebody tipped two of your trucks into the harbor at pier six. The union says it was the tide. A truce [[costs money and face|costs cash and face|costs money and pride]]. Hitting back costs heat, and more trucks.",
     left: {
       label: "Ask for a truce.",
       meters: { respect: "-m", cash: "-m" },
@@ -148,7 +148,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "{dunleavy} invites you to walk the end of pier six with her, at night, to talk about peace. The longshoremen have gone home early. The water is very high, and very still.",
+    text: "{dunleavy} invites you to walk the end of pier six with her, at night, to talk about peace. The longshoremen have gone home early. Walking alone with her could be peace or the harbor. Sending someone else is an insult she'll remember.",
     left: {
       label: "Walk with her.",
       meters: { loyalty: "+s", heat: "-s" },

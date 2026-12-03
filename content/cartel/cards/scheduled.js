@@ -13,7 +13,7 @@ Game.pack("cartel").cards([
     slots: { captain: { person: "fisher" }, boat: { pool: "boat" } },
     background: "bg.beach",
     warning: "{tavo} says nobody has heard from the {boat} since the storm.",
-    text: "The {boat} comes back [[four days late|on a tow rope|half a boat]], without the load and without one of the crew. {captain.first}'s wife is waiting on the beach. She doesn't shout. She asks you which of the boys it was, because the navy won't tell her.",
+    text: "The {boat} returns [[four days late|on a tow rope|half a boat]], no load, one crewman gone. {captain.first}'s wife asks which boy it was. The funeral [[costs product|costs you product|costs some product]]. Blaming the weather [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Pay for the funeral.",
       meters: { product: "-m", fear: "-s" },
@@ -36,7 +36,7 @@ Game.pack("cartel").cards([
     speaker: "owner",
     slots: { owner: { person: "townie" }, shop: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
-    text: "{owner} from {shop} pays back the month you gave {owner.him}, in an envelope with a holy card in it. {owner.he|cap} also tells you that two of the Tailor's men came by [[last week|on Saturday|yesterday]], asking who collects.",
+    text: "{owner} at {shop} repays your month with a holy card and says the Tailor's men asked [[last week|on Saturday]] who collects. Keeping it quiet [[costs loyalty|costs you loyalty|costs some loyalty]]. Telling Tavo [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Thank {owner.him}. Keep it quiet.",
       meters: { loyalty: "-s", product: "+s" },

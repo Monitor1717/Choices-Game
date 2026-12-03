@@ -12,7 +12,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.bar",
-    text: "At the Anchor Room your left arm goes numb halfway through a story you've told four hundred times. Everybody waits for the end of the story. You'd like to know the end of it too.",
+    text: "At the Anchor Room your left arm goes numb halfway through a story you've told four hundred times. Everybody waits for the end. Finishing it risks your heart. The hospital [[costs money|costs cash|costs you money]], and everyone sees.",
     left: {
       label: "Finish the story.",
       meters: { respect: "+s", loyalty: "-s" },
@@ -35,7 +35,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "You fall on the back stairs carrying the garbage out, which isn't how anybody pictured it. You lie there for a while, looking at the sky, doing arithmetic about who would find you.",
+    text: "You fall on the back stairs carrying the garbage out, and lie there a while doing arithmetic about who would find you. A nurse [[costs money|costs you money|costs cash]], and face. Walking it off risks heat when it shows.",
     left: {
       label: "Walk it off.",
       meters: { respect: "+s", heat: "+s" },
@@ -58,7 +58,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.booth",
-    text: "At a sit-down you forget the name of a man you've known for forty years, in front of him. He tells you, kindly. The whole table hears the kindness and starts doing the same arithmetic you are.",
+    text: "At a sit-down you forget the name of a man you've known forty years, in front of him. The whole table starts doing arithmetic. Walking out costs their loyalty. Joking about it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Walk out.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -81,7 +81,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.office",
-    text: "A specialist downtown says a word with a lot of Latin in it and draws a little diagram. There's a clinic in Switzerland, very discreet, very expensive. There's also the bakery, and the people in it.",
+    text: "A specialist downtown says a word with a lot of Latin in it. There's a clinic in Switzerland, very discreet, very expensive. Hiding it risks getting worse. Switzerland costs a fortune and three weeks away from the crew.",
     left: {
       label: "Hide it. Tell nobody.",
       meters: { respect: "+s", heat: "+s" },

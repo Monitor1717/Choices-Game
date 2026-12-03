@@ -59,7 +59,11 @@
       lives: [],            // the last 12 careers, newest first (DESIGN.md 14.9)
       open: [],             // ids of origins opened on this device (DESIGN.md 14.13)
       settings: {},
-      run: null             // the career in progress, from engine.js, or null
+      daily: {},            // date -> the first finished daily career of that date (DESIGN.md 14.25)
+      dailyPlayed: 0,       // finished daily careers, practice ones included
+      commended: {},        // commendation id -> { date, name, count }: the first time, and how often (DESIGN.md 14.26)
+      run: null,            // the career in progress, from engine.js, or null
+      dailyRun: null        // the daily career in progress, kept apart (14.25)
     };
   }
 
@@ -112,6 +116,13 @@
     return out;
   }
 
+  // One kept daily result: { origin, name, ending, type, seasons, rank,
+  // legacy }, or null when it cannot be read.
+  function dailyOne(value) {
+    if (!isPlain(value) || typeof value.origin !== "string" || typeof value.ending !== "string" || typeof value.rank !== "string") { return null; }
+    return { origin: value.origin, name: text(value.name), ending: value.ending, type: text(value.type), seasons: count(value.seasons), rank: value.rank, legacy: count(value.legacy) };
+  }
+
   function read(packId) {
     var store = storage();
     var saved = null;
@@ -158,7 +169,21 @@
     data.open = Array.isArray(saved.open) ? idList(saved.open) :
       Object.keys(data.origins).filter(function (id) { return data.origins[id].careers > 0; });
     data.settings = isPlain(saved.settings) ? saved.settings : {};
+    if (isPlain(saved.daily)) {
+      Object.keys(saved.daily).sort().forEach(function (date) {
+        var entry = dailyOne(saved.daily[date]);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date) && entry) { data.daily[date] = entry; }
+      });
+    }
+    data.dailyPlayed = Math.max(count(saved.dailyPlayed), Object.keys(data.daily).length);
+    if (isPlain(saved.commended)) {
+      Object.keys(saved.commended).forEach(function (id) {
+        var got = saved.commended[id];
+        if (id && isPlain(got) && typeof got.date === "string") { data.commended[id] = { date: got.date, name: text(got.name), count: Math.max(1, count(got.count)) }; }
+      });
+    }
     data.run = isPlain(saved.run) ? saved.run : null;
+    data.dailyRun = isPlain(saved.dailyRun) ? saved.dailyRun : null;
     return data;
   }
 
@@ -180,14 +205,17 @@
   }
 
   // Called once when a run ends. summary: { originId, rankIndex, legacy,
-  // peakIndex, seasons, endingId, shown, fills, life, opened }. Returns what was new
-  // about this career.
+  // peakIndex, seasons, endingId, shown, fills, life, opened, daily }, where
+  // daily is { date, entry } for a daily career. Returns what was new about
+  // this career, and for a daily whether it was practice (the date already
+  // had one).
   function finish(pack, summary) {
     var d = data(pack.id);
     var news = [];
     var isNew = d.endings.indexOf(summary.endingId) < 0;
     var best = d.highestRank != null && d.highestRank in pack.rankIndex ? pack.rankIndex[d.highestRank] : -1;
     var peak = typeof summary.peakIndex === "number" ? summary.peakIndex : summary.rankIndex;   // a demoted life still reached it (14.16)
+    var practice = false;
     var per;
 
     if (isNew) { d.endings.push(summary.endingId); }
@@ -222,10 +250,17 @@
     (summary.opened || []).forEach(function (id) {
       if (d.open.indexOf(id) < 0) { d.open.push(id); }
     });
-    d.run = null;
+    if (summary.daily) {
+      practice = has(d.daily, summary.daily.date);
+      if (!practice && dailyOne(summary.daily.entry)) { d.daily[summary.daily.date] = dailyOne(summary.daily.entry); }
+      d.dailyPlayed += 1;
+      d.dailyRun = null;
+    } else {
+      d.run = null;
+    }
     keepStorage();
     save(pack.id);
-    return { isNew: isNew, newRecords: news };
+    return { isNew: isNew, newRecords: news, practice: practice };
   }
 
   // After a finished career, asks the browser once per page load to keep
@@ -257,12 +292,13 @@
     return out;
   }
 
-  // The records, endings, lives, and settings of a pack as a JSON string for
-  // a file. The run in progress is left out.
+  // The records, endings, lives, daily results, and settings of a pack as a
+  // JSON string for a file. The runs in progress are left out.
   function exportData(packId) {
     var d = data(packId);
     var copy = JSON.parse(JSON.stringify(d));
     delete copy.run;
+    delete copy.dailyRun;
     return JSON.stringify({ kind: EXPORT_KIND, version: VERSION, pack: packId, date: new Date().toISOString(), data: copy });
   }
 
@@ -270,8 +306,8 @@
   // pack, version, date, careers, endingsFound, bestLegacy, highestRank }.
   // reason is null, or "unreadable" (not a saved file of this game),
   // "other_pack" (made by another pack), or "newer_version" (made by a newer
-  // game). message says the same in plain words, for logs; the interface
-  // shows its own words, from the pack.
+  // game). message says the same in plain words (engine.import.*, 14.24),
+  // for logs; the interface shows its own words.
   function readData(packId, text) {
     var out = { ok: false, reason: null, message: "", pack: null, version: null, date: null, careers: 0, endingsFound: 0, bestLegacy: 0, highestRank: null };
     var file = null;
@@ -279,7 +315,7 @@
     try { file = typeof text === "string" ? JSON.parse(text) : null; } catch (error) { file = null; }
     if (!isPlain(file) || file.kind !== EXPORT_KIND || typeof file.version !== "number" || typeof file.pack !== "string" || !isPlain(file.data)) {
       out.reason = "unreadable";
-      out.message = "This is not a saved progress file of this game.";
+      out.message = Game.t("engine.import.unreadable");
       return out;
     }
     out.pack = file.pack;
@@ -287,18 +323,18 @@
     out.date = typeof file.date === "string" ? file.date : null;
     if (file.pack !== packId) {
       out.reason = "other_pack";
-      out.message = "This file holds progress for \"" + file.pack + "\", not \"" + packId + "\".";
+      out.message = Game.t("engine.import.otherPack", { file: file.pack, pack: packId });
       return out;
     }
     if (file.version > VERSION) {
       out.reason = "newer_version";
-      out.message = "This file was saved by a newer version of the game.";
+      out.message = Game.t("engine.import.newer");
       return out;
     }
     cleaned = clean(versioned(file.data, file.version));
     if (!cleaned) {
       out.reason = "unreadable";
-      out.message = "This file was saved by a version of the game this one cannot read.";
+      out.message = Game.t("engine.import.tooOld");
       return out;
     }
     try { pack = K.get(packId); } catch (error) { pack = null; }
@@ -315,11 +351,13 @@
   // Returns { ok, reason, message, saved }; nothing changes unless ok.
   function importData(packId, text) {
     var check = readData(packId, text);
-    var run, cleaned;
+    var run, daily, cleaned;
     if (!check.ok) { return { ok: false, reason: check.reason, message: check.message, saved: false }; }
     run = data(packId).run;
+    daily = data(packId).dailyRun;
     cleaned = clean(versioned(JSON.parse(text).data, check.version));
     cleaned.run = run;
+    cleaned.dailyRun = daily;
     memory[packId] = cleaned;
     return { ok: true, reason: null, message: "", saved: save(packId) };
   }
@@ -333,9 +371,26 @@
     } catch (error) { /* nothing to forget */ }
   }
 
+  // Commendations a finished career earned (DESIGN.md 14.26): the first
+  // time is kept with the date and the career's name, and each counts.
+  // Returns the ids earned for the first time on this device.
+  function commend(packId, ids, name, date) {
+    var d = data(packId);
+    var first = [];
+    if (!ids.length) { return first; }
+    ids.forEach(function (id) {
+      if (has(d.commended, id)) { d.commended[id].count += 1; return; }
+      d.commended[id] = { date: date, name: text(name), count: 1 };
+      first.push(id);
+    });
+    save(packId);
+    return first;
+  }
+
   // Keeps the career in progress, or forgets it with null. Saved at once.
-  function saveRun(packId, run) {
-    data(packId).run = run;
+  // daily: the daily career's slot (DESIGN.md 14.25).
+  function saveRun(packId, run, daily) {
+    if (daily) { data(packId).dailyRun = run; } else { data(packId).run = run; }
     return save(packId);
   }
 
@@ -350,7 +405,7 @@
       name: entry.name,
       first: entry.first,
       nick: entry.nick,
-      origin: { id: entry.origin, title: origin ? origin.title : entry.origin, art: pack ? K.art(pack, origin ? origin.art : null) : null },
+      origin: { id: entry.origin, title: origin ? origin.title : entry.origin, art: pack ? K.art(pack, origin ? origin.art : null, null, origin ? origin.title : entry.origin) : null },
       rank: { id: entry.rank, title: rankTitle(origin, rank, entry.rank) },
       peak: { id: entry.peak, title: rankTitle(origin, peak, entry.peak) },
       ending: { id: entry.ending, title: ending ? ending.title : entry.ending },
@@ -384,6 +439,7 @@
     save: save,
     saveRun: saveRun,
     finish: finish,
+    commend: commend,
     forget: forget,
     exportData: exportData,
     readData: readData,
@@ -452,13 +508,13 @@
         careers: per ? per.careers : 0,
         bestLegacy: per ? per.bestLegacy : 0,
         open: open,
-        art: K.art(pack, origin.art),
+        art: K.art(pack, origin.art, null, origin.title),
         // The blurb as written, for a list of origins; null when it quotes
         // tokens such as {player}, which only a career can fill (14.14).
         blurb: origin.blurb.every(function (part) { return typeof part === "string"; }) ? origin.blurb.join("") : null
       };
       if (open) { out.open.push(origin.id); }
-      else { out.closed.push({ id: origin.id, title: origin.title, hint: origin.unlock.hint, art: K.art(pack, origin.art) }); }
+      else { out.closed.push({ id: origin.id, title: origin.title, hint: origin.unlock.hint, art: K.art(pack, origin.art, null, origin.title) }); }
     });
     return out;
   };

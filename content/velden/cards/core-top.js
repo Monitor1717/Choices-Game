@@ -74,7 +74,7 @@ Game.pack("velden").cards([
     left: {
       label: "Authorize the sweep.",
       add: { style_hardball: 1 },
-      meters: { trust: "+m", assets: "-m", reputation: "-s" },
+      meters: { trust: "+m", assets: "-s", reputation: "-s" },
       result: "The sweep finds two officers selling small secrets and no mole at all. Forty good officers resign, insulted. Ashgrove calls it a success."
     },
     right: {

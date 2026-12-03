@@ -9,7 +9,7 @@ Game.pack("mafia").cards([
     speaker: "groom",
     slots: { groom: { person: "wiseguy" } },
     background: "bg.church",
-    text: "{groom} is getting married Saturday. Three hundred guests, and every envelope is opened Sunday morning at the kitchen table, out loud. People here have been judged forever by the thickness of an envelope.",
+    text: "{groom} is getting married Saturday, and every envelope is opened Sunday at the kitchen table, out loud. A proper envelope is read out and forgotten, which costs you face. A fat one costs money you don't have.",
     left: {
       label: "Give what's proper.",
       meters: { cash: "-s", respect: "-m" },
@@ -30,7 +30,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { dead: { person: "wiseguy" } },
     background: "bg.church",
-    text: "They're burying {dead} from Our Lady of the Tides. Across the street, a van with [[a ladder nobody has ever climbed|tinted windows|a florist's name misspelled on the side]] is photographing every face on the steps. Everyone who matters will be on those steps.",
+    text: "They're burying {dead} from Our Lady of the Tides. A van with [[a ladder nobody has ever climbed|tinted windows|a florist's name misspelled on the side]] shoots every face on the steps. Standing there puts you on film. Staying away is noticed.",
     left: {
       label: "Stand on the steps.",
       meters: { loyalty: "+m", respect: "+s", heat: "+m" },
@@ -49,7 +49,7 @@ Game.pack("mafia").cards([
     speaker: "priest",
     slots: { priest: { person: "civilian" } },
     background: "bg.church",
-    text: "The roof at Our Lady of the Tides won't survive the winter, and the parish is out of bake sales. {priest}, who chairs the committee, doesn't ask where your money comes from. {priest.he|cap} asks if it would like to do some good.",
+    text: "The roof at Our Lady of the Tides won't survive the winter, and {priest}, who chairs the committee, doesn't ask where your money comes from. The whole roof costs a fortune. A twenty in the plate [[costs face|costs you face|costs some face]].",
     left: {
       label: "Put a twenty in the plate.",
       meters: { cash: "-s", respect: "-m" },
@@ -70,7 +70,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["big"] } },
     background: "bg.street",
-    text: "The number came up [[4-4-4|7-7-7|1-1-1]], and half the neighborhood had it, because half the neighborhood dreamed about the same dead [[priest|butcher|mailman]]. The bank is short {sum}. People are lining up [[outside the candy store|at the candy store door|around the candy store]] with their slips.",
+    text: "The number came up [[4-4-4|7-7-7|1-1-1]], and half the neighborhood had it, after dreaming of the same dead [[priest|butcher|mailman]]. The bank is short {sum}. Paying every slip empties it. Paying half costs your name on every stoop.",
     left: {
       label: "Pay half. Blame a misprint.",
       meters: { cash: "-m", respect: "-l" },
@@ -95,7 +95,7 @@ Game.pack("mafia").cards([
       shop:  { pool: "business", tags: ["protected"] },
       sum:   { pool: "sum", tags: ["big"] }
     },
-    text: "{owner} is selling a third of {shop}, on paper, to anyone with {sum} and no questions. A legitimate third of something can explain a car. It can explain most things.",
+    text: "{owner} sells a third of {shop}, on paper, for {sum}. A legal third explains a car, and costs a lot. Lending instead earns points, and leaves your cash unexplained.",
     left: {
       label: "Lend {owner.him} the money instead.",
       meters: { cash: "+m", heat: "+s" },
@@ -116,8 +116,8 @@ Game.pack("mafia").cards([
     background: "bg.office",
     text: [
       { when: { any: [ { flags: { has: ["did_light_envelope"] } }, { count: { style_greedy: { min: 3 } } } ] },
-        say: "[[Friday|Friday again|Friday, and the count]]. {boss|cap} counts your envelopes [[twice|twice over|two times]] these days, and does it while you watch. This one is about two thirds of last week's, and last week's was called [[disappointing|disappointing|thin]]." },
-      "Friday. {boss|cap} expects the envelope by [[noon|two|the end of lunch]], and it has been a [[slow|strange|wet|short]] week. What you have is about two thirds of what you had last Friday, and last Friday was called [[disappointing|disappointing|a disappointment|thin]]."
+        say: "[[Friday|Friday again|Friday, and the count]]. {boss|cap} counts your envelopes [[twice|twice over|two times]] now, while you watch. This one is two thirds of last week's, which was called [[disappointing|disappointing|thin]]. Topping it up costs you. Shaving it gets weighed." },
+      "Friday. {boss|cap} expects the envelope by [[noon|two|the end of lunch]] after a [[slow|strange|wet|short]] week, and it's two thirds of last Friday's, which was called [[disappointing|disappointing|a disappointment|thin]]. Topping it up costs you. Shaving it gets weighed."
     ],
     left: {
       label: "Make it whole from your pocket.",
@@ -168,7 +168,7 @@ Game.pack("mafia").cards([
     tags: ["money"],
     speaker: "narrator",
     background: "bg.office",
-    text: "[[This week's|This month's|Friday's|The weekend's]] cash smells like where it came from: smoke, sweat, and [[fried onions|cheap aftershave|the inside of a sock]]. For [[twelve|ten|fifteen]] points it can go through the [[car wash|laundromats|parking lots]] and come back smelling like nothing at all.",
+    text: "[[This week's|This month's|Friday's|The weekend's]] cash smells of smoke, sweat and [[fried onions|cheap aftershave|the inside of a sock]]. Washing it through the [[car wash|laundromats|parking lots]] costs [[twelve|ten|fifteen]] points. Spending it dirty gets noticed.",
     left: {
       label: "Spend it dirty.",
       meters: { respect: "+s", heat: "+s" },

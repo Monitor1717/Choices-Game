@@ -9,7 +9,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { village: { pool: "village" } },
     background: "bg.beach",
-    text: "A hurricane tears [[the roofs off half of|the boats and roofs from|the church tower and half of]] {village}. The government sends [[a minister and a photographer|a truck of blankets, next month|a letter]]. The town is waiting to see whether the Company sends anything, [[and so is the radio|and so is {rosa}|and so is the church]].",
+    text: "A hurricane tears [[the roofs off half of|the boats and roofs from|the church tower and half of]] {village}. The government sends [[a minister|blankets, next month|a letter]]. Everyone watches the Company, [[and so does {rosa}|and so does the church]]. Both cost product. Your name [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Send it with your name on it.",
       meters: { product: "-m", fear: "+m", heat: "+m" },
@@ -28,7 +28,7 @@ Game.pack("cartel").cards([
     tags: ["rituals", "town"],
     speaker: "narrator",
     background: "bg.cantina",
-    text: "At [[a cousin's wedding|a christening|a quinceañera]], [[the band asks|the bandleader asks|the trumpet player asks]] if you have a request. Then the singer asks, [[louder|into the microphone|for everyone]], whether you'd like the song about [[the Company|the coast road|the last Patrón]]. [[The whole room stops dancing|The dancing stops|Everyone stops dancing]] to hear what you say.",
+    text: "At [[a cousin's wedding|a christening|a quinceañera]], the singer asks [[into the microphone|for everyone]] if you want the song about [[the Company|the coast road|the last Patrón]]. [[The dancing stops.|Everyone stops dancing.]] That song [[costs loyalty|costs you loyalty|costs some loyalty]] upstairs. A love song [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Ask for the song they named.",
       meters: { fear: "+m", loyalty: "-m" },
@@ -47,7 +47,7 @@ Game.pack("cartel").cards([
     speaker: "dentist",
     slots: { dentist: { person: "townie" } },
     background: "bg.clinic",
-    text: "{dentist}, the only dentist in Puerto Garza, has [[a broken molar of yours|your mouth|a drill]] in front of {dentist.him} and a very full appointment book. {dentist.he|cap} mentions, while working, that the federal police asked about you last week.",
+    text: "{dentist}, the only dentist in town, has [[a broken molar of yours|a drill in your mouth]] and mentions the federal police asked about you last week. Asking what {dentist.he} said [[costs loyalty|costs you loyalty|costs some loyalty]]. Tipping well [[costs product|costs you product|costs some product]].",
     left: {
       label: "Ask what {dentist.he} told them.",
       meters: { fear: "+m", loyalty: "-s", product: "+m" },
@@ -68,7 +68,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "marisol",
     background: "bg.street",
-    text: "{marisol} runs the stationery shop [[on Calle Real|by the church|across from the bank]] and has watched you [[buy|come in for]] [[one pen|a single envelope|one sheet of paper]] a day for [[a month|three weeks|six weeks]]. [[Today|This morning|At last]] she says, “Most men who write this much are in love. Who's the lucky woman?”",
+    text: "{marisol} runs the stationery shop [[on Calle Real|by the church|across from the bank]] and has sold you [[one pen|one envelope|one sheet of paper]] a day for [[a month|six weeks]]. “Who's the lucky woman?” Dinner [[costs product|costs you product|costs some product]]. Leaving costs her.",
     left: {
       label: "Ask her to dinner.",
       meters: { product: "-s", loyalty: "-s", heat: "-s" },
@@ -92,7 +92,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "marisol",
     background: "bg.home",
-    text: "{marisol} has done [[the arithmetic|the math|some arithmetic]] on your [[shoes|truck|watch]] and your [[hours|nights out|days off]]. “Transport of what?” she asks, [[at breakfast|over breakfast|one morning]], buttering bread so she doesn't have to [[look at you|see your face|watch you]] while she asks.",
+    text: "{marisol} has done [[the arithmetic|the math]] on your [[shoes|truck|watch]] and your [[hours|nights out]]. “Transport of what?” she asks [[at breakfast|one morning]], not looking at you. The truth [[costs loyalty|costs you loyalty|costs some loyalty]]. A lie [[costs product|costs you product|costs some product]].",
     left: {
       label: "Tell her the truth.",
       meters: { loyalty: "-m", heat: "+s", product: "+m" },
@@ -113,7 +113,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "runner" } },
     speaker: "rosa",
     background: "bg.radio",
-    text: "{rosa} asks you, through a cousin, for [[an interview|an hour|a conversation]]. No names, no faces, [[voice changed by a machine|your voice disguised|a machine on your voice]]. “People should hear from [[someone inside|one of you|somebody who knows]],” she says. “[[Once.|Just once.|One time.]] Before they hear [[about you|your name|it from me]].”",
+    text: "{rosa} asks, through a cousin, for [[an interview|an hour|a conversation]], with [[your voice disguised|a machine on your voice]]. “[[Once.|Just once.]] Before they hear [[about you|it from me]].” Talking [[draws heat|brings heat|draws attention]]. No [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Do the interview.",
       meters: { heat: "+m", loyalty: "-m", fear: "+s" },

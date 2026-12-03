@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.bar",
-    text: "{last.first}'s old crew brings you a problem they could have solved in an afternoon: a bar owner two weeks late. They stand back to watch how you solve it. They solved it differently for {last.first}.",
+    text: "{last.first}'s old crew brings you a problem they could solve in an afternoon: a bar owner two weeks late. They watch how you solve it. A window [[draws heat|brings heat|draws the heat]]. Talking [[costs face|costs you face|costs some face]] with men who remember {last.first}.",
     left: {
       label: "Break a window.",
       meters: { respect: "+m", heat: "+s" },
@@ -32,7 +32,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "deacon",
     background: "bg.linen",
-    text: "{deacon|cap} watches you count the week's envelope at the linen company. You count it twice. “{last.first} counted it once,” he says, “and was never wrong.” He isn't smiling.",
+    text: "{deacon|cap} watches you count the week's envelope twice. “{last.first} counted it once,” he says, “and was never wrong.” Snapping back [[costs his warmth|cools him on you|costs his fondness]]. A third count [[costs face|costs you face|costs some face]].",
     left: {
       label: "Snap back at him.",
       meters: { respect: "+m", loyalty: "-s" },
@@ -54,7 +54,7 @@ Game.pack("mafia").cards([
     speaker: "rival",
     slots: { rival: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{rival} waited eleven years for {last.name} to be gone, and was very patient about it. Now there's you. He buys you lunch to find out whether he has to start waiting again.",
+    text: "{rival} waited eleven years for {last.name} to be gone. Now there's you, and he buys you lunch to find out how long he waits. Being friendly [[looks soft|looks weak|reads as soft]]. Warning him off [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Let him pay. Be friendly.",
       meters: { cash: "+s", respect: "-m" },
@@ -76,7 +76,7 @@ Game.pack("mafia").cards([
     speaker: "owner",
     slots: { owner: { person: "civilian" } },
     background: "bg.booth",
-    text: "{owner}, who runs the restaurant on Ferry Street, brings out a tab {last.name} ran up over nine years and never paid, because nobody asks. {owner.he|cap} isn't asking now. {owner.he|cap} is just showing you.",
+    text: "{owner} at the restaurant on Ferry Street shows you {last.name}'s tab, nine years unpaid. {owner.he|cap} isn't asking. Paying [[costs real money|costs serious money|costs plenty]]. [[Refusing|Saying no|Turning it down]] [[costs goodwill|costs you goodwill|loses goodwill]] on Ferry Street.",
     left: {
       label: "Refuse the old tab.",
       meters: { cash: "+s", loyalty: "-s" },
@@ -119,7 +119,7 @@ Game.pack("mafia").cards([
     speaker: "asker",
     slots: { asker: { person: "townsman" } },
     background: "bg.street",
-    text: "{asker} says {last.name} promised his son a job on the trucks, the spring before. The spring before is gone, and so is {last.first}. The son is outside in the car, waiting to hear.",
+    text: "{asker} says {last.name} promised his son a job on the trucks. The son waits outside in the car. Honoring it [[costs a salary|costs a paycheck|costs a wage]]. [[Refusing|Saying no|Turning it down]] costs you with the street.",
     left: {
       label: "Refuse the promise.",
       meters: { cash: "+s", loyalty: "-m" },
@@ -140,7 +140,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.booth",
-    text: "The captains who stood behind {last.name} meet you in the back room, all at once, which is a message. {last.first} raised their envelopes every new year. They'd like to see whether the heir does too.",
+    text: "The captains who stood behind {last.name} meet you all at once. {last.first} raised their envelopes every new year. Raising them [[costs money|costs cash|costs you money]]. Making them wait [[costs their loyalty|loses their loyalty|costs you their loyalty]].",
     left: {
       label: "Make them wait. Raise nothing.",
       meters: { respect: "+m", loyalty: "-m" },
@@ -161,7 +161,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.church",
-    text: "A year since {last.name} was buried. The family expects the heir at the grave at eight, in the good coat. The crew expects you at the club at nine. You can't be seen to choose.",
+    text: "A year since {last.name} was buried. The family expects you at the grave at eight. The crew expects you at the club at nine. The grave [[costs face|costs you face|costs some face]] [[with the crew|with your crew|with the men]]. The club costs the family's trust.",
     left: {
       label: "Go to the club.",
       meters: { respect: "+m", loyalty: "-s" },
@@ -182,7 +182,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.precinct",
-    text: "Visiting day. {last.name} sits behind the glass at Kiln County and gives you orders through a telephone that's certainly tapped. Who to trust, who to watch, who to hurt. A guard is pretending not to listen.",
+    text: "{last.name} gives you orders through the visiting-room phone: who to trust, who to hurt. The phone is tapped. Following them keeps the crew and [[draws heat|brings heat|draws attention]]. Hanging up [[costs their loyalty|loses their loyalty|costs you their loyalty]].",
     left: {
       label: "Hang up. Ignore the orders.",
       meters: { respect: "+m", loyalty: "-m" },
@@ -204,7 +204,7 @@ Game.pack("mafia").cards([
     speaker: "cop",
     slots: { cop: { person: "townsman" } },
     background: "bg.street",
-    text: "{cop} is the detective who put {last.name} away, and he'd like you to know he hasn't retired. He stands on the corner outside the bakery every morning, drinking coffee, looking at you.",
+    text: "{cop}, the detective who put {last.name} away, stands outside the bakery every morning with coffee, watching you. Staring back [[draws heat|brings heat|draws attention]]. Bringing him a coffee [[costs face|costs you face|costs some face]].",
     left: {
       label: "Stare back.",
       meters: { respect: "+s", heat: "+m" },
@@ -225,7 +225,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.office",
-    text: "The bank on Gantry Street extends you credit without a single question, because of {last.name}. The manager says it twice: what a loss, what a loss. He'd like to keep the account in the family.",
+    text: "The bank on Gantry Street gives you credit without a question, because of {last.name}. Taking it pays and opens a file with federal examiners. Banking elsewhere [[costs the money|costs the cash|loses the money]].",
     left: {
       label: "Bank somewhere else.",
       meters: { cash: "-s", heat: "-s" },
@@ -246,7 +246,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.home",
-    text: "In a shoebox in {last.name}'s closet, a notebook: who owes what, going back fifteen years, in pencil. Some of the names are dead. Some of them are captains now. All of them are yours to collect.",
+    text: "In {last.name}'s closet, a notebook of who owes what, fifteen years back. Some names are captains now. Collecting pays and makes them close ranks. Burning it [[costs the money|costs the cash|loses the money]] and wins goodwill.",
     left: {
       label: "Burn the notebook.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -267,7 +267,7 @@ Game.pack("mafia").cards([
     speaker: "deacon",
     background: "bg.linen",
     warning: "{renzo} says a man from across the bridge has been asking the Deacon about an old promise.",
-    text: "{deacon|cap} tells you, very quietly, that {last.name} gave the family's word to a man across the bridge: twenty thousand, by Christmas. {last.first} is gone. The family's word is still out. It's yours now.",
+    text: "{deacon|cap} says {last.name} gave the family's word to a man across the bridge: twenty thousand, by Christmas. The word is yours now. Paying [[costs a fortune|costs a small fortune|costs a great deal]]. [[Refusing|Saying no|Turning it down]] costs the family's name.",
     left: {
       label: "Pay the debt.",
       meters: { cash: "-l", loyalty: "+m" },
@@ -288,7 +288,7 @@ Game.pack("mafia").cards([
     speaker: "tramontana",
     background: "bg.bar",
     warning: "{renzo} says Handshakes has been telling people the bridge goes both ways now.",
-    text: "{tramontana} kept his crew across the bridge all the years {last.name} held this side, and shook hands every Christmas. Now he sends his boys to drink in your bars. He wants to see what the nephew does about it.",
+    text: "{tramontana} sends his boys to drink in your bars now that {last.name} is gone, to see what the nephew does. Sending them home [[brings heat|draws heat|brings the police]]. Buying a round [[looks soft|looks weak|reads as soft]].",
     left: {
       label: "Send them home.",
       meters: { respect: "+m", heat: "+m" },
@@ -309,7 +309,7 @@ Game.pack("mafia").cards([
     speaker: "dunleavy",
     background: "bg.docks",
     warning: "{renzo} says Mrs. Dunleavy has been asking who holds the trucks now.",
-    text: "{dunleavy} brings a note to the yard. The Local lent {last.name} the money that bought the trucks, years before Vic ever drove one. The trucks are yours now. So, she says gently, is the note.",
+    text: "{dunleavy} brings a note to the yard: the Local lent {last.name} the money for the trucks, and the note is yours now. Paying [[costs a fortune|costs a small fortune|costs a great deal]]. [[Refusing|Saying no|Turning it down]] costs the drivers' loyalty.",
     left: {
       label: "Pay the Local.",
       meters: { cash: "-l", respect: "+m" },
@@ -331,7 +331,7 @@ Game.pack("mafia").cards([
     slots: { rival: { person: "wiseguy" } },
     background: "bg.street",
     warning: "{renzo} says somebody has been buying trucks, and painting them a color you know.",
-    text: "{rival} ran trucks against {last.name} for years and lost every route. Now he has six new trucks in the old company colors. He thinks the widow won't notice. Everybody else has.",
+    text: "{rival}, who lost every route to {last.name}, has six new trucks in the old company colors. Buying them [[costs money|costs cash|costs you money]]. Burning them [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Buy his trucks.",
       meters: { cash: "-m", respect: "+m" },

@@ -13,7 +13,7 @@ Game.pack("cityhall").cards([
     speaker: "teddy",
     slots: { school: { pool: "street" } },
     background: "bg.precinct",
-    text: "The captain of the precinct at the school on {school} has the flu on election day. {teddy} calls you at six in the morning. “It comes in by [[two hundred|a hundred and eighty|two hundred and ten]] or it doesn't come in,” he says. “Can you count?”",
+    text: "The captain at the {school} precinct has the flu on election day. {teddy} calls at six: “It comes in by [[two hundred|a hundred eighty|two hundred ten]] or not. Can you count?” Running it [[costs money|costs cash|costs you money]]. Declining costs the Club.",
     left: {
       label: "Stay a volunteer.",
       meters: { party: "-l" },
@@ -34,7 +34,7 @@ Game.pack("cityhall").cards([
     speaker: "kubiak",
     slots: { ward: { pool: "ward" } },
     background: "bg.club",
-    text: "Upstairs above the bakery, {kubiak} slides a sample ballot across the table. Your name is on it, for alderman of {ward}. “The Club slates you,” he says. “The voters [[agree with us|confirm it|usually come around]].”",
+    text: "Above the bakery, {kubiak|cap} slides a sample ballot over: you, for alderman of {ward}. “The voters [[agree with us|confirm it|usually come around]].” Taking it [[costs money|costs cash|costs you money]]. Refusing [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Turn the seat down.",
       meters: { approval: "-l" },
@@ -54,7 +54,7 @@ Game.pack("cityhall").cards([
     tags: ["club", "orders"],
     speaker: "dorrance",
     background: "bg.chamber",
-    text: "{dorrance} wants you to run the council for him. “Every ordinance comes through your desk,” he says. “Every budget line. [[Every friend I have|Every enemy I have|Every alderman in the city]] will want something from you by Friday.”",
+    text: "{dorrance} wants you running the council. “[[Every friend I have|Every enemy I have|Every alderman]] will want something by Friday.” Taking the gavel [[costs votes|costs you votes|costs some votes]]. Refusing costs the Club.",
     left: {
       label: "Turn the gavel down.",
       meters: { party: "-l" },
@@ -74,7 +74,7 @@ Game.pack("cityhall").cards([
     tags: ["club", "orders"],
     speaker: "kubiak",
     background: "bg.club",
-    text: "{kubiak} has the bakery send up coffee and a box of [[paczki|crullers|jelly doughnuts]]. The Club will slate you for mayor. “You will win,” he says. “Then you will remember, every morning, who decided that you would.”",
+    text: "{kubiak} has the bakery send up coffee and a box of [[paczki|crullers|jelly doughnuts]]. The Club will slate you for mayor, and you will owe it every morning after. Turning the chair down costs all your Club favor. Taking it costs money, and a debt.",
     left: {
       label: "Turn down the chair.",
       meters: { party: "-xl" },
@@ -99,7 +99,7 @@ Game.pack("cityhall").cards([
     slots: { pol: { person: "pol" }, ward: { pool: "ward" } },
     background: "bg.club",
     warning: "{teddy} says the alderman of {ward} has been seeing a cardiologist.",
-    text: "{pol}, alderman of {ward} for twenty-six years, announces at a [[pancake breakfast|ribbon cutting|wake]] that this term will be the last. By lunch, {teddy} has a list of who wants the seat. Your name is on it, near the bottom.",
+    text: "{pol}, {ward}'s alderman twenty-six years, retires at a [[pancake breakfast|ribbon cutting|wake]]. {teddy}'s list of hopefuls has you near the bottom. Asking Teddy [[costs money|costs cash|costs you money]]. Working the ward [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Ask Teddy to move you up.",
       meters: { party: "+s", chest: "-m" },
@@ -123,7 +123,7 @@ Game.pack("cityhall").cards([
     slots: { pol: { person: "pol" } },
     background: "bg.chamber",
     warning: "{teddy} says the council president has hired a criminal lawyer.",
-    text: "The council president, {pol}, is indicted on a Tuesday for [[a no-bid towing contract|a cousin on four payrolls|a condo he did not pay for]]. The gavel sits on the desk all week. Everyone walks around it.",
+    text: "Council president {pol} is indicted for [[a no-bid towing contract|a cousin on four payrolls|an unpaid condo]]. The gavel sits all week. Counting votes [[risks scandal|invites scandal|risks a scandal]]. Sitting with {pol.him} [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Count your votes quietly.",
       meters: { party: "+s", scandal: "+s" },
@@ -146,7 +146,7 @@ Game.pack("cityhall").cards([
     speaker: "dorrance",
     background: "bg.hall",
     warning: "{teddy} says the Mayor has stopped coming in on Mondays.",
-    text: "{dorrance} calls you into his office and closes the door. Twenty years is enough, he says. He wants to see his grandchildren in [[daylight|the summer|something other than photographs]]. The Club will decide who comes next, and it has started deciding.",
+    text: "{dorrance} closes the door: twenty years is enough; he wants his grandchildren in [[daylight|summer|person]]. The Club has started choosing. The speech [[costs money|costs cash|costs you money]]. The Chairman [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Help him write the speech.",
       meters: { approval: "+s", chest: "-s" },

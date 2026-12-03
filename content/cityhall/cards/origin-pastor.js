@@ -14,7 +14,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "teddy",
     background: "bg.church",
-    text: "The parish school needs a new [[building|roof and boiler|gymnasium]] or it closes in June. {teddy} says the Club can find the money, all of it, from a city fund for community centers. The school would have to be a community center on paper.",
+    text: "The parish school needs a new [[building|roof and boiler|gymnasium]] or closes in June. {teddy} can find the money in a city fund for community centers, if the school is one on paper. That risks scandal. Raising it from the parish costs money and years.",
     left: {
       label: "Raise it from the parish.",
       meters: { chest: "-s", approval: "+s", scandal: "-s" },
@@ -37,7 +37,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "june",
     background: "bg.home",
-    text: "{june} keeps the parish books. Tonight she brings them home. The community center fund has paid [[six|seven|five]] people who work at the school, and four who do not seem to work anywhere. One of them is {teddy}'s brother.",
+    text: "{june} brings home the parish books: the community fund pays [[six|seven|five]] school workers and four who work nowhere, one {teddy}'s brother. Closing them [[risks scandal|invites scandal|risks a scandal]]. Asking Teddy [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Close the books.",
       meters: { scandal: "+s", party: "+m" },
@@ -61,7 +61,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.church",
-    text: "It is the Sunday before the election. {teddy} is in the third pew. You have two sermons in your pocket: one about [[the Good Samaritan|the loaves and fishes|the prodigal son]], and one about the Club, the bakery, and the four names on the school's payroll.",
+    text: "The Sunday before the election, {teddy} in the third pew. Two sermons in your pocket: [[the Good Samaritan|the loaves and fishes|the prodigal son]], or the four payroll names. The names cost the Club. The parable [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Preach the second one.",
       meters: { party: "-l", approval: "+m" },
@@ -107,7 +107,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { pol: { person: "pol" } },
     background: "bg.church",
-    text: "{pol}, who spent [[forty|thirty-five|fifty]] years at the Club, has died. {pol.his|cap} family wants the funeral at St. Casimir's, with you preaching. The whole Club will be in the pews. The family wants you to say {pol.he} was a good man.",
+    text: "{pol}, [[forty|thirty-five|fifty]] years at the Club, has died, and the family wants you to call {pol.him} good from the pulpit. Saying good [[costs votes|costs you votes|costs some votes]]. Saying loved [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Say {pol.he} was a good man.",
       meters: { party: "+m", approval: "-s" },
@@ -128,7 +128,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.church",
-    text: "The food pantry in the church basement feeds [[four hundred|three hundred|five hundred]] families a week. Now that you are an alderman, the Club wants the pantry's lines handed out with a slate card in every bag. Just in October, they say.",
+    text: "The basement pantry feeds [[four hundred|three hundred|five hundred]] families. The Club wants a slate card in every bag, just in October. Clean bags cost Club favor. Cards risk scandal.",
     left: {
       label: "Keep the bags clean.",
       meters: { approval: "+m", party: "-m", scandal: "-s" },

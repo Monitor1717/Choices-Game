@@ -15,8 +15,8 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: [
       { when: { flags: { has: ["chemist_tested_slow"] } },
-        say: "{tavo} wants this month's product stretched with [[a horse dewormer|a veterinary powder|a cheap animal sedative]] from a farm supply in the capital. You know exactly what it does to a person. You told {ines} so the night you tested your first bricks." },
-      "{tavo} wants this month's product stretched with [[a horse dewormer|a veterinary powder|a cheap animal sedative]] from a farm supply in the capital. You know exactly what it does to a person. {tavo} knows that you know, which is why he is asking you."
+        say: "{tavo} wants this month's product stretched with [[a horse dewormer|a veterinary powder|a cheap animal sedative]]. You know what it does to a person. Refusing costs loyalty. Cutting draws heat, and maybe bodies." },
+      "{tavo} wants this month's product stretched with [[a horse dewormer|a veterinary powder|a cheap animal sedative]]. You know what it does to a person, and he knows you know. Refusing costs loyalty. Cutting draws heat, and maybe bodies."
     ],
     left: {
       label: "Refuse to cut it.",
@@ -44,8 +44,8 @@ Game.pack("cartel").cards([
     background: "bg.clinic",
     text: [
       { when: { flags: { has: ["chemist_refused_cut"] } },
-        say: "Your dentist, cleaning your teeth, mentions that the Tailor heard you refused to cut a batch. The Tailor admires a careful person, he says, and pays one double. He leaves a phone number in the little cup with the rinse." },
-      "Your dentist, cleaning your teeth, mentions that the Tailor has heard about your notebook of ratios. The Tailor admires a careful person, he says, and pays one double. He leaves a phone number in the little cup with the rinse."
+        say: "Your dentist mentions that the Tailor heard you refused to cut a batch. The Tailor pays a careful person double. He leaves a number in the rinse cup. Keeping it costs loyalty. Telling {ines} costs fear." },
+      "Your dentist mentions that the Tailor has heard about your notebook of ratios. The Tailor pays a careful person double. He leaves a number in the rinse cup. Keeping it costs loyalty. Telling {ines} costs fear."
     ],
     left: {
       label: "Keep the number.",
@@ -69,7 +69,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tailor",
     background: "bg.beach",
-    text: "You call the number. {tailor|cap} answers himself. Double what the Company pays, a house [[on the point|over the bay|above the beach]] with a view of the water, and nobody ever asks you to cut anything again. “Think it over,” he says. “Not for long.”",
+    text: "{tailor|cap} answers himself: double pay, a house [[on the point|over the bay|above the beach]], and no more cutting. Burning the number [[costs product|costs you product|costs some product]]. Going to him costs every loyalty here.",
     left: {
       label: "Burn the number.",
       meters: { loyalty: "+s", product: "-m" },
@@ -92,7 +92,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "rosa",
     background: "bg.radio",
-    text: "On Friday {rosa} reads three names on the radio: [[two boys and a girl|three boys|a father and two boys]] from Puerto Garza, dead the same weekend, of the same thing. She doesn't say what batch. She doesn't have to. You have the notebook.",
+    text: "{rosa} reads three names on the radio: [[two boys and a girl|three boys|a father and two boys]], dead the same weekend. You have the notebook. Changing the ratio [[costs product|costs you product|costs some product]]. Ignoring it [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Change the ratio. Quietly.",
       meters: { product: "-m", loyalty: "-s", heat: "-s" },
@@ -112,7 +112,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.office",
-    text: "{tavo} has started showing you off. He brings men to the back room to watch you guess the purity of a brick by its color, [[like a trick at a party|like a dog that counts|like a fortune teller]]. One of tonight's men is from the federal police, off duty.",
+    text: "{tavo} shows you off guessing purity by color, [[like a party trick|like a dog that counts|like a fortune teller]]. Tonight an off-duty federal is watching. Getting them right [[draws heat|brings heat|draws attention]]. Missing one [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Get them all right.",
       meters: { fear: "+m", heat: "+m" },
@@ -132,7 +132,7 @@ Game.pack("cartel").cards([
     speaker: "boss",
     slots: { boss: { person: "townie" } },
     background: "bg.clinic",
-    text: "{boss}, who owned the pharmacy where you used to work, needs [[insulin|heart pills|antibiotics]] for {boss.his} husband that the pharmacy can't get anymore. {boss.he|cap} knows you can get anything now. {boss.he|cap} hates that {boss.he} knows it.",
+    text: "{boss}, your old pharmacy boss, needs [[insulin|heart pills|antibiotics]] for {boss.his} husband, and hates that you can get them. Free [[costs product|costs you product|costs some product]]. Charging [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Get the medicine, free.",
       meters: { product: "-m", fear: "-s" },
@@ -159,7 +159,7 @@ Game.pack("cartel").cards([
     cooldown: 6,
     speaker: "narrator",
     background: "bg.street",
-    text: "The [[widow|schoolteacher|mechanic]] next door to the lab has started closing her windows in the afternoon. Yesterday a patrol car slowed down outside, then sped up again.",
+    text: "The [[widow|schoolteacher|mechanic]] next to the lab shuts her windows now, and a patrol car slowed outside. Paying the street [[costs loyalty|costs you loyalty|costs some loyalty]]. Moving inland [[costs product|costs you product|costs some product]].",
     left: {
       label: "Pay the street to forget.",
       meters: { heat: "-m", loyalty: "-m" },

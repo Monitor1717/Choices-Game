@@ -15,7 +15,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "decimal",
     background: "bg.office",
-    text: "{decimal} [[has|is pitching|wants to open]] a sports book on an island [[in the Caribbean|off Honduras|nobody has heard of]] with no extradition treaty and [[a very fast phone line|a very fast fax machine|two very fast phone lines]]. He has [[a spreadsheet|a binder|a printout]]. It prints money, he [[says|swears|promises]], which he admits is its own problem.",
+    text: "{decimal} [[has|is pitching|wants to open]] a sports book on an island [[in the Caribbean|off Honduras|nobody has heard of]] with no extradition treaty and [[a very fast phone line|a very fast fax machine|two very fast phone lines]]. It prints money, he [[says|swears|promises]], and money that fast draws the FBI. Keeping the book local keeps it [[small|modest|safe]].",
     left: {
       label: "Open the offshore book.",
       meters: { cash: "+l", heat: "+m" },
@@ -43,7 +43,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "decimal",
     background: "bg.office",
-    text: "{decimal} [[has run the numbers on himself|has done the math on himself|has audited himself]]. He brings in [[a fifth|nearly a fifth|a good fifth]] of what your crew earns and keeps a fiftieth of it. He'd like four points. He has [[a chart|a pie chart|a chart in three colors]]. The chart is [[very persuasive|color-coded|laminated]].",
+    text: "{decimal} [[has run the numbers on himself|has done the math on himself|audited himself]]. He brings in [[a fifth|nearly a fifth|a good fifth]] of what your crew earns and keeps a fiftieth. He'd like four points. Paying him tells the crew a bookkeeper outranks them. Refusing risks the man who does your numbers.",
     left: {
       label: "Give him the points.",
       meters: { cash: "-m", loyalty: "-s" },
@@ -70,7 +70,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "decimal",
     background: "bg.docks",
-    text: "{dunleavy} has offered {decimal} the union's pension fund to manage, a real office with [[a window|a window and a plant|his name on the door]], and a business card with no lies on it. He's telling you because he'd like you to [[match it|beat it|match it, at least]].",
+    text: "{dunleavy} has offered {decimal} the union's pension fund to manage, a real office with [[a window|a window and a plant|his name on the door]], and a business card with no lies on it. Matching it [[costs money|costs cash|costs you money]]. Letting him go costs you the man who runs your book.",
     left: {
       label: "Match the union's offer.",
       meters: { cash: "-m", loyalty: "-s" },
@@ -95,7 +95,7 @@ Game.pack("mafia").cards([
     cooldown: 8,
     speaker: "narrator",
     background: "bg.office",
-    text: "Since {decimal} left, the book is run by somebody's nephew who adds on his fingers. It's off again this week, and not in your favor. It hasn't been off in your favor once.",
+    text: "Since {decimal} left, the book is run by somebody's nephew who adds on his fingers. It's off again this week, and not in your favor. Firing him costs you his uncle. Keeping him costs you money every week.",
     left: {
       label: "Fire the nephew.",
       meters: { cash: "-s", loyalty: "-s" },
@@ -148,7 +148,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.precinct",
     warning: "{renzo} says Decimal has been seen with a man in a very ordinary suit.",
-    text: "{decimal} hasn't been to the office in a week. His phone rings in an empty room. Somebody saw him downtown with a man in a very ordinary suit, carrying a very ordinary box of spreadsheets.",
+    text: "{decimal} hasn't been to the office in a week. Somebody saw him downtown with a man in a very ordinary suit. Trusting him bets everything on him. Burning the books [[costs a fortune|costs a small fortune|costs a great deal]].",
     left: {
       label: "Trust him. Do nothing.",
       meters: { loyalty: "+s", heat: "+s" },

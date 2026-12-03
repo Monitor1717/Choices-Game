@@ -64,10 +64,16 @@
 .title-block {
   display: grid;
   gap: 12px;
+  container-type: inline-size;
 }
 
+/* One line where it can be (DESIGN.md 14.28): a long title such as "The
+   Lantern Court" shrinks to the width instead of wrapping, which pushed New
+   off a phone. --title-ch is its length, set by screens.js; a monospace
+   letter is about 0.6em wide, plus the letter spacing. */
 .game-title {
   font: 700 clamp(34px, 11vw, 52px)/0.95 var(--font-ui);
+  font-size: max(22px, min(clamp(34px, 11vw, 52px), calc(100cqi / (var(--title-ch, 10) * 0.64))));
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-shadow: 4px 4px 0 var(--shadow);
@@ -233,9 +239,31 @@
   white-space: nowrap;
 }
 
-/* A short screen with many games: the tagline gives way too. */
-@media (max-height: 660px) {
+/* Five games or more on a short screen (DESIGN.md 14.28): two to a row, the
+   records under the name, so New stays in reach with two careers going. */
+@media (max-height: 600px) {
+  .pack-list.is-compact.is-many { grid-template-columns: 1fr 1fr; }
+  .pack-list.is-compact.is-many .pack-choice {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 5px 10px;
+  }
+  .pack-list.is-compact.is-many .pack-summary { margin-left: 0; text-align: left; font-size: 10px; }
+  .pack-list.is-compact.is-many .pack-choice .pack-pitch { display: none; }
+}
+
+/* A phone-sized screen with many games: the tagline gives way too, since the
+   game in play shows its pitch in the list, and the room goes to the scene. */
+@media (max-height: 800px) {
   .screen-title:has(.pack-list.is-compact) .game-tagline { display: none; }
+}
+
+/* With the picker shown, the scene keeps at least a slim strip (DESIGN.md
+   14.28), so the game in play still has a face; only a short screen lets it go. */
+@media (min-height: 700px) {
+  .screen-title:has(.pack-picker:not([hidden])) .title-scene { min-height: 56px; }
 }
 
 .btn-continue-run {
@@ -250,6 +278,9 @@
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* DESIGN.md 14.25: the daily career, quieter than New. */
+.btn-daily .btn-detail { color: var(--ink-dim); }
 
 .title-confirm {
   color: var(--ink-dim);
@@ -329,6 +360,17 @@
   text-align: center;
 }
 
+/* DESIGN.md 14.25: "today's daily, the same for everyone". */
+.origin-daily {
+  max-width: 26em;
+  padding: 6px 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--panel);
+  color: var(--ink);
+  font: italic calc(14px * var(--text-scale))/1.4 var(--font-story);
+  text-align: center;
+}
+
 .origin-who {
   color: var(--accent);
   font-size: 12px;
@@ -374,7 +416,8 @@
 .field:focus-visible,
 .field:focus {
   border-color: var(--accent);
-  outline: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .btn-small {
@@ -539,6 +582,140 @@
 
 .summary dd {
   overflow-wrap: anywhere;
+}
+
+/* ---- the daily career (daily.js, DESIGN.md 14.25) ------------------------ */
+
+.daily-share {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--accent);
+  background: var(--panel);
+}
+
+.share-text {
+  font: calc(15px * var(--text-scale))/1.45 var(--font-story);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.share-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.share-status {
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+
+.copy-buffer {
+  position: fixed;
+  top: 0;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.daily-days {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daily-day {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: 10px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--line-strong);
+  background: var(--panel);
+  font-size: 13px;
+}
+
+.daily-day.is-missed {
+  border-left-color: var(--line);
+  background: none;
+  color: var(--ink-faint);
+}
+
+.daily-date {
+  color: var(--ink-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+  align-self: center;
+}
+
+.daily-result { overflow-wrap: anywhere; }
+
+/* ---- commendations (commend.js, DESIGN.md 14.26) ------------------------- */
+
+.commendations {
+  display: grid;
+  gap: 6px;
+}
+
+.commendation-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commendation {
+  display: grid;
+  gap: 3px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--line-strong);
+  background: var(--panel);
+}
+
+.commendation.is-new { border-left-color: var(--accent); }
+
+.commendation.is-locked {
+  border-left-color: var(--line);
+  background: none;
+}
+
+.commendation-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.commendation-title {
+  font: 700 calc(15px * var(--text-scale))/1.3 var(--font-story);
+  overflow-wrap: anywhere;
+}
+
+.commendation.is-locked .commendation-title {
+  color: var(--ink-faint);
+  font: 11px/1.3 var(--font-ui, inherit);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.commendation-text {
+  color: var(--ink-dim);
+  font: calc(14px * var(--text-scale))/1.4 var(--font-story);
+  overflow-wrap: anywhere;
+}
+
+.commendation.is-locked .commendation-text { font-style: italic; }
+
+.commendation-again,
+.commendation-when {
+  color: var(--ink-faint);
+  font-size: 11px;
+  letter-spacing: 0.06em;
 }
 
 /* ---- loose ends on the ending (ledger.js) -------------------------------- */

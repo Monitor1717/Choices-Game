@@ -14,7 +14,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "renzo",
     background: "bg.bakery",
-    text: "You and {renzo} took a [[jewelry|fur|cigarette]] truck off [[Tannery Row|the expressway|Dock Road]] together, and it went [[perfectly|beautifully|like a dream]]. {crumbs} wants to know, [[at the bakery|over cards|in front of everyone]], whose idea it was. {renzo} looks at you. It was, honestly, [[about half and half|half and half|fifty-fifty]].",
+    text: "You and {renzo} took a [[jewelry|fur|cigarette]] truck off [[Tannery Row|the expressway|Dock Road]] together, and it went [[perfectly|beautifully|smoothly]]. {crumbs} wants to know, [[at the bakery|over cards|in front of everyone]], whose idea it was. It was half and half. Taking the credit costs you {renzo}. Giving it costs you [[the room|face|standing]].",
     left: {
       label: "Take the credit.",
       meters: { respect: "+m", loyalty: "-s" },
@@ -43,7 +43,7 @@ Game.pack("mafia").cards([
     background: "bg.bakery",
     text: [
       { when: { cast: { renzo: { remembers: "took_credit" } } },
-        say: "{crumbs} can put one name forward [[this year|this spring|this Christmas]]. It's you or {renzo}. {renzo} hasn't mentioned {renzo.grudge} [[all year|once all year|in months]], which is how you know he's still thinking about it." },
+        say: "{crumbs} can put one name forward [[this year|this spring|this Christmas]]. It's you or {renzo}. {renzo} hasn't mentioned {renzo.grudge} [[all year|once all year|in months]]. Taking the button costs a friend. Stepping aside costs you years." },
       "{crumbs} can put one name forward [[this year|this spring|this Christmas]], to be made. It is you or {renzo}, and he wants you two to settle it[[| between you| like men]], because he does not want to be the one who chooses."
     ],
     left: {
@@ -72,7 +72,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "renzo",
     background: "bg.night",
-    text: "{renzo} is moving pills out of a pharmacy on [[Ferry Street|Mercer Street|Kiln Street]], which the Deacon has forbidden in so many words. The money is [[ridiculous|stupid|very good]]. He wants a partner he trusts, and he has picked you.",
+    text: "{renzo} is moving pills out of a pharmacy on [[Ferry Street|Mercer Street|Kiln Street]], which the Deacon has forbidden in so many words. The money is [[ridiculous|stupid|very good]]. Joining risks the Deacon. Saying no means {renzo} knows you know.",
     left: {
       label: "Get in on the pills.",
       meters: { cash: "+l", heat: "+m" },
@@ -99,7 +99,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "deacon",
     background: "bg.linen",
-    text: "The back office at the linen plant. {deacon|cap} asks about your mother, then about [[the weather|the weather|the Yankees|his tomatoes]], then whether you've heard anything about pills on Ferry Street. He asks it [[very gently|very gently|softly, like a priest]].",
+    text: "The back office at the linen plant. {deacon|cap} asks about your mother, then about [[the weather|the weather|the Yankees|his tomatoes]], then whether you've heard anything about pills on Ferry Street. Giving up {renzo} costs {renzo}. Lying costs you if the Deacon already knows.",
     left: {
       label: "Give him up.",
       meters: { loyalty: "+l", respect: "-m" },
@@ -126,7 +126,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "renzo",
     background: "bg.night",
-    text: "The pharmacist on Ferry Street has been picked up for something unrelated and is very frightened. {renzo} thinks it's fine. {renzo} always thinks it's fine. That's his best quality and his worst.",
+    text: "The pharmacist on Ferry Street was picked up for something unrelated and is [[very|awfully|quite]] frightened. {renzo} always thinks it's fine. Getting out [[costs money|costs cash|costs you money]] and his respect. Staying in [[brings heat|draws heat|brings the police]] if the pharmacist talks.",
     left: {
       label: "Get out now.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -155,8 +155,8 @@ Game.pack("mafia").cards([
     background: "bg.bar",
     text: [
       { when: { cast: { renzo: { remembers: "stepped_aside" } } },
-        say: "{renzo} has never forgotten {renzo.favor}. Tonight, over the third drink, he tells you who in the crew has been talking about you, and what they said." },
-      "{renzo} is the one person left who tells you the truth. Tonight, over the third drink, he tells you who in the crew has been talking about you, and what they said."
+        say: "{renzo} has never forgotten {renzo.favor}. Tonight, over the third drink, he tells you who in the crew has been talking about you, and what they said. Acting on it [[brings heat|draws heat|brings the police]]. [[Letting it go|Letting it slide|Letting it pass]] lets the talk go on." },
+      "{renzo} is the one person left who tells you the truth. Tonight, over the third drink, he tells you who in the crew has been talking about you, and what they said. Acting on it brings heat. Letting it go lets the talk go on."
     ],
     left: {
       label: "Do something about it.",
@@ -180,8 +180,8 @@ Game.pack("mafia").cards([
     background: "bg.booth",
     text: [
       { when: { cast: { renzo: { remembers: "took_his_button" } } },
-        say: "{renzo} calls to say let's have dinner, the two of us, like before {renzo.grudge}. He has picked the restaurant. {renzo} never picks the restaurant." },
-      "{renzo} calls to say let's have dinner, the two of us, like the old days. He has picked the restaurant, a place out past the airport. {renzo} never picks the restaurant."
+        say: "{renzo} calls to say let's have dinner, the two of us, like before {renzo.grudge}. He has picked the restaurant. {renzo} never picks. Going could be friendship or a setup. [[Refusing|Saying no|Turning it down]] could be the insult that ends it." },
+      "{renzo} calls to say let's have dinner, the two of us, like the old days. He has picked the restaurant, a place out past the airport. {renzo} never picks. Going could be friendship or a setup. Refusing could be the insult that ends it."
     ],
     left: {
       label: "Make an excuse.",

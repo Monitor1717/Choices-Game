@@ -13,87 +13,27 @@
  *                           data-t-placeholder (placeholder)
  *
  * The tables are lang/<code>.js, which call Game.strings. The engine owns
- * Game.strings, Game.languages, Game.lang, and Game.t. Until an engine with
- * them is on the page, the small stand-in below does the same job with the
- * same calls, so the shell never depends on which lands first.
+ * Game.strings, Game.languages, Game.lang, and Game.t (js/engine/lang.js),
+ * and its loader reads the tables before Game.ready.
  */
 (function () {
   "use strict";
 
   const UI = (window.UI = window.UI || {});
-  const Game = (window.Game = window.Game || {});
+  function game() { return window.Game || {}; }
 
-  const standing = typeof Game.t !== "function" || typeof Game.strings !== "function";
-  if (standing) standIn();
-
-  function standIn() {
-    const tables = {};
-    let names = {};
-    let current = null;
-
-    Game.strings = function (code, table) {
-      if (typeof code !== "string" || !table || typeof table !== "object") return;
-      const into = tables[code] || (tables[code] = { name: code, plural: "one-other", strings: {} });
-      if (typeof table.name === "string") into.name = table.name;
-      if (typeof table.plural === "string") into.plural = table.plural;
-      Object.assign(into.strings, table.strings || {});
-    };
-
-    Game.languages = function (map) {
-      if (map && typeof map === "object") names = Object.assign({}, map);
-      const codes = Object.keys(names).length ? Object.keys(names) : Object.keys(tables);
-      return codes.map(function (code) { return { code: code, name: names[code] || (tables[code] && tables[code].name) || code }; });
-    };
-
-    function chosen() {
-      if (current && tables[current]) return current;
-      const have = Object.keys(tables);
-      const want = window.GameBoot && typeof window.GameBoot.lang === "function" ? window.GameBoot.lang(have) : "en";
-      current = tables[want] ? want : "en";
-      return current;
-    }
-
-    Game.lang = function (code) {
-      if (typeof code === "string" && tables[code]) current = code;
-      return chosen();
-    };
-
-    function category(code, n) {
-      try { return new Intl.PluralRules(code).select(Number(n)); } catch (e) { return Number(n) === 1 ? "one" : "other"; }
-    }
-
-    Game.t = function (key, slots) {
-      const code = chosen();
-      const here = tables[code] && tables[code].strings;
-      const en = tables.en && tables.en.strings;
-      let entry = here && Object.prototype.hasOwnProperty.call(here, key) ? here[key]
-        : en && Object.prototype.hasOwnProperty.call(en, key) ? en[key] : key;
-      if (entry && typeof entry === "object") {
-        const n = slots && slots.n;
-        entry = category(code, n) === "one" && typeof entry.one === "string" ? entry.one : entry.other;
-      }
-      return fill(String(entry === undefined || entry === null ? key : entry), slots);
-    };
-  }
-
-  function fill(text, slots) {
-    if (!slots || typeof slots !== "object") return text;
-    return text.replace(/\{(\w+)\}/g, function (whole, name) {
-      const v = slots[name];
-      return v === undefined || v === null ? whole : String(v);
-    });
-  }
-
+  // Before the engine is ready there is no table yet: the page keeps its
+  // English markup, and a key asked for that early comes back as the key.
   function t(key, slots) {
-    return Game.t(key, slots);
+    return typeof game().t === "function" ? game().t(key, slots) : key;
   }
 
   function code() {
-    return typeof Game.lang === "function" ? Game.lang() || "en" : "en";
+    return typeof game().lang === "function" ? game().lang() || "en" : "en";
   }
 
   function list() {
-    const out = typeof Game.languages === "function" ? Game.languages() : [];
+    const out = typeof game().languages === "function" ? game().languages() : [];
     return (Array.isArray(out) ? out : []).filter(function (l) { return l && typeof l.code === "string"; });
   }
 
@@ -123,5 +63,5 @@
     if (root === document) document.documentElement.lang = code();
   }
 
-  UI.lang = { t: t, code: code, list: list, nameOf: nameOf, speaks: speaks, apply: apply, standIn: standing };
+  UI.lang = { t: t, code: code, list: list, nameOf: nameOf, speaks: speaks, apply: apply };
 })();

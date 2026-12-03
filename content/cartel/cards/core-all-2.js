@@ -13,12 +13,12 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: [
       { when: { count: { style_violent: { min: 3 } } },
-        say: "Children [[in Puerto Garza|on the coast|in your street]] have a game now, [[on the beach|in the schoolyard|in the plaza]], where one of them plays you. The one who plays you [[gets a stick|always wins|never talks]]. Their mothers [[call them in|stop the game|cross themselves]] when you walk past." },
+        say: "Children [[in Puerto Garza|on the coast|in your street]] have a game now, [[on the beach|in the schoolyard|in the plaza]], where one of them plays you. The one who plays you [[gets a stick|always wins|never talks]]. Their mothers [[call them in|cross themselves]] when you pass. Letting them talk [[draws heat|brings heat|draws attention]]. Changing [[costs fear|costs you fear|costs some fear]]." },
       { when: { count: { style_greedy: { min: 3 } } },
-        say: "[[In Puerto Garza|On the coast|In the market]] they say you could [[sell sand to the sea|charge the tide rent|count a sneeze]]. The shopkeepers [[hide the good stock|round down when you come in|close a little early]] when you're on the street." },
+        say: "[[In Puerto Garza|On the coast|In the market]] they say you could [[sell sand to the sea|charge the tide rent|count a sneeze]]. Shopkeepers [[hide the good stock|close early]] when you pass. Letting them talk [[draws heat|brings heat|draws attention]]. Changing [[costs fear|costs you fear|costs some fear]]." },
       { when: { count: { style_generous: { min: 3 } } },
-        say: "[[In Puerto Garza|On the coast|In the market]] they say you [[paid for half the funerals this year|never let a family go hungry|bought the town its ambulance]]. Old women [[kiss your hand|bless you|light candles]] in the street. The Company has heard it." },
-      "[[In Puerto Garza|On the coast|In the market]] they say you are the quiet one, the one [[nobody sees coming|who never raises a voice|who remembers everything]]. People lower their voices when you come in, [[not from fear|out of something like respect|to be safe]]."
+        say: "[[In Puerto Garza|On the coast|In the market]] they say you [[paid for half the funerals this year|never let a family go hungry|bought the town its ambulance]]. Old women [[kiss your hand|bless you]]. The Company has heard. Letting them talk [[draws heat|brings heat|draws attention]]. Changing [[costs fear|costs you fear|costs some fear]]." },
+      "[[In Puerto Garza|On the coast|In the market]] they say you are the quiet one, the one [[nobody sees coming|who never raises a voice|who remembers everything]]. People lower their voices [[when you come in|around you]]. Letting them talk [[draws heat|brings heat|draws attention]]. Changing [[costs fear|costs you fear|costs some fear]]."
     ],
     left: {
       label: "Change how you work.",
@@ -39,7 +39,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["mid"] } },
     background: "bg.home",
-    text: "Somebody has taken your [[cousin|brother-in-law|godson]] off the street in [[La Salina|Boca Seca|Puerto Garza]], [[in daylight|outside the bakery|on the way to work]]. The call says {sum}, by Sunday. Nobody says who's calling. Everyone in your family is looking at you.",
+    text: "Someone took your [[cousin|brother-in-law|godson]] in [[La Salina|Boca Seca|Puerto Garza]], [[in daylight|outside the bakery]]. The call says {sum}, by Sunday. Your family watches you. Paying [[costs product|costs you product|costs some product]]. Hunting them [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Hunt the kidnappers down.",
       meters: { fear: "+m", heat: "+m", product: "-s" },
@@ -59,7 +59,7 @@ Game.pack("cartel").cards([
     speaker: "seller",
     slots: { seller: { person: "townie" } },
     background: "bg.street",
-    text: "{seller} sells you a lottery ticket every [[week|Friday|Sunday]] outside the church. This week the ticket wins: [[forty|sixty|twenty]] thousand pesos. It's the only clean money you've ever had, and {seller.first} is telling the whole plaza.",
+    text: "{seller}'s lottery ticket wins you [[forty|sixty|twenty]] thousand pesos, your only clean money, and {seller.first} tells the plaza. Laundering through it [[draws heat|brings heat|draws attention]]. Giving it to the church [[costs product|costs you product|costs some product]].",
     left: {
       label: "Use it to launder money.",
       meters: { product: "+m", heat: "+m" },
@@ -81,7 +81,7 @@ Game.pack("cartel").cards([
     speaker: "teacher",
     slots: { teacher: { person: "townie" } },
     background: "bg.street",
-    text: "{teacher}, who taught you to read, stops you outside [[the market|the pharmacy|the church]]. {teacher.he|cap} is [[old now|using a cane|almost blind]]. {teacher.he|cap} says {teacher.he} always knew you were clever, and asks you, [[gently|loudly|in front of everyone]], what you did with it.",
+    text: "{teacher}, who taught you to read, now [[old|using a cane|almost blind]], stops you outside [[the market|the church]] and asks [[gently|in front of everyone]] what you did with your brains. The lie [[costs fear|costs you fear|costs some fear]]. Walking away [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Tell {teacher.him} you drive trucks.",
       meters: { fear: "-s", loyalty: "+m", product: "+s" },
@@ -100,7 +100,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { boat: { pool: "boat" } },
     background: "bg.docks",
-    text: "Storm season. The harbor master has closed the port for [[a week|ten days|two weeks]], and the {boat} is sitting at the dock with [[a full hold|a load under the ice|everything you own on it]]. The navy is also sitting at the dock, [[bored|playing cards|watching]].",
+    text: "The port is closed [[a week|ten days|two weeks]], the {boat} at the dock with [[a full hold|a load under the ice]], and the navy sits there too, [[bored|playing cards|watching]]. Trucking it [[draws heat|brings heat|draws attention]]. Waiting [[costs product|costs you product|costs some product]].",
     left: {
       label: "Move it by truck.",
       meters: { product: "+m", heat: "+s", fear: "+s" },
@@ -120,7 +120,7 @@ Game.pack("cartel").cards([
     speaker: "lawyer",
     slots: { lawyer: { person: "townie" } },
     background: "bg.office",
-    text: "{lawyer}, the best criminal lawyer [[on the coast|in the state|south of the capital]], offers to put you on retainer: [[two|three|five]] thousand a month, and {lawyer.he} answers the phone at any hour. {lawyer.he|cap} says most people call {lawyer.him} too late.",
+    text: "{lawyer}, the best lawyer [[on the coast|in the state]], offers a retainer: [[two|three|five]] thousand a month, any hour. Most people call {lawyer.him} too late. The retainer [[costs product|costs you product|costs some product]]. Declining [[draws heat|brings heat|draws attention]] later.",
     left: {
       label: "Turn the retainer down.",
       meters: { product: "+m", heat: "+s" },

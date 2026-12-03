@@ -18,7 +18,7 @@ Game.pack("velden").cards([
     },
     right: {
       label: "Wait a week and check again.",
-      meters: { suspicion: "-m", assets: "-m" },
+      meters: { suspicion: "-m", assets: "-s" },
       result: "A week later the drop is empty and the mark is washed off. Somebody cleared it. You'd like very much to know who."
     }
   },
@@ -30,7 +30,7 @@ Game.pack("velden").cards([
     speaker: "narrator",
     slots: { west: { pool: "west" } },
     background: "bg.street",
-    text: "The same [[gray coat|brown hat|green scarf]] has been behind you since {west}, for [[three tram changes|two bakeries|an hour]]. Losing him takes all afternoon and makes you late for a source. Ignoring him means the source meets the gray coat too.",
+    text: "The same [[gray coat|brown hat|green scarf]] has been behind you since {west}, for [[three tram changes|two bakeries|an hour]]. Losing him takes all afternoon and makes you late for a source. Ignoring him means the source meets him too.",
     left: {
       label: "Spend the afternoon losing him.",
       add: { style_quiet: 1 },
@@ -40,7 +40,7 @@ Game.pack("velden").cards([
     right: {
       label: "Keep the meeting anyway.",
       meters: { suspicion: "+m", assets: "+s" },
-      result: "The meeting goes well. The gray coat sits two tables away and orders exactly what you ordered, which seems like a message."
+      result: "The meeting goes well. Your shadow sits two tables away and orders exactly what you ordered, which seems like a message."
     }
   },
   {
@@ -75,7 +75,7 @@ Game.pack("velden").cards([
     text: "{lady}, who rents the Service a safe flat on {west}, has noticed the visitors and [[doubled|tripled|raised]] the rent. Paying costs the station's money. Refusing means moving every meeting, and {lady.first} keeps [[a diary|notes|a list]].",
     left: {
       label: "Pay the new rent.",
-      meters: { assets: "-m", trust: "+s", suspicion: "-s" },
+      meters: { assets: "-s", trust: "+s", suspicion: "-s" },
       result: "{lady.first} counts it on the doorstep and asks after your health, warmly. The rent goes up again at Easter, warmly."
     },
     right: {
@@ -115,14 +115,14 @@ Game.pack("velden").cards([
     background: "bg.quay",
     text: "On night duty, a flash cable arrives for {vos} at [[three|four|two]] in the morning, about {east}, for her eyes only. Waking her costs you her temper. Opening it yourself breaks a rule that [[somebody always checks|Security audits|Vos wrote]].",
     left: {
-      label: "Wake Vos.",
-      meters: { trust: "+m", reputation: "-m" },
-      result: "{vos} picks up before the first ring ends, wide awake. She reads it, says “thank you,” and hangs up. It was about a source of hers. She doesn't say which."
-    },
-    right: {
       label: "Read it and act on it.",
       meters: { reputation: "+l", trust: "-m" },
       result: "You move a source out of a flat an hour before the police arrive. {vos} is grateful at breakfast and writes something in a notebook at lunch."
+    },
+    right: {
+      label: "Wake Vos.",
+      meters: { trust: "+m", reputation: "-m" },
+      result: "{vos} picks up before the first ring ends, wide awake. She reads it, says “thank you,” and hangs up. It was about a source of hers. She doesn't say which."
     }
   },
   {
@@ -153,15 +153,15 @@ Game.pack("velden").cards([
     speaker: "narrator",
     slots: { west: { pool: "west" } },
     background: "bg.night",
-    text: "At [[eleven|ten|midnight]] a [[woman's|child's|man's]] voice on the shortwave reads groups of five numbers. Tonight's are for you, and the pad is in the safe house on {west}. Going at night gets noticed. Waiting makes the message a day old.",
+    text: "At [[eleven|ten|half past ten]] a [[woman's|child's|man's]] voice on the shortwave reads groups of five numbers. Tonight's are for you, and the pad is in the safe house on {west}. Going at night gets noticed. Waiting makes the message a day old.",
     left: {
-      label: "Go in at midnight.",
+      label: "Go to the safe house tonight.",
       meters: { reputation: "+m", suspicion: "+s", trust: "-m" },
       result: "The message says your source has been moved to a different ministry. It was urgent. The night porter logs you in at 00:14."
     },
     right: {
       label: "Decode it in the morning.",
-      meters: { assets: "-m", trust: "+s" },
+      meters: { assets: "-s", trust: "+s" },
       result: "By morning the source has missed your meeting, and the message telling you to move it is twelve hours stale."
     }
   },
@@ -193,17 +193,17 @@ Game.pack("velden").cards([
     speaker: "narrator",
     slots: { src: { person: "source" }, west: { pool: "west" } },
     background: "bg.flat",
-    text: "You let yourself into the safe flat on {west} and {src} is already there, uninvited, going through the [[desk|drawers|wastebasket]]. Asking why costs you {src.his} trust. Not asking costs you the [[desk|flat|meeting]].",
+    text: "You let yourself into the safe flat on {west} and {src} is already there, uninvited, going through the [[desk|drawers|wastebasket]]. Asking why costs you {src.his} trust. Not asking means [[moving out|a new flat|starting over]].",
     left: {
       label: "Ask what the visit was for.",
       meters: { suspicion: "-m", assets: "-s" },
       result: "{src.first} says {src.he} wanted to see if you kept notes on {src.him}. You do. {src.he|cap} doesn't come to the next meeting."
     },
     right: {
-      label: "Say nothing. Move the desk.",
+      label: "Say nothing. Move the flat.",
       add: { style_hardball: 1 },
       meters: { assets: "+s", suspicion: "+m" },
-      result: "You run the meeting as if nothing happened. That night you move the desk, and find a small microphone taped under the drawer."
+      result: "You run the meeting as if nothing happened. That night you clear the flat, and find a small microphone taped under the desk."
     }
   },
   {
@@ -258,11 +258,11 @@ Game.pack("velden").cards([
     left: {
       label: "Carry it. Open it first.",
       meters: { assets: "+m", trust: "-s", suspicion: "+s" },
-      result: "Coffee, stockings, and a letter to the sister that says, in a simple code, that you can be trusted. You reseal it neatly."
+      result: "The parcel holds stockings and a letter that says, in a simple code, that you can be trusted. You reseal it neatly."
     },
     right: {
       label: "Say it's against the rules.",
-      meters: { assets: "-m", trust: "+s", suspicion: "-s" },
+      meters: { assets: "-s", trust: "+s", suspicion: "-s" },
       result: "{src.first} nods and takes the parcel back. Next meeting, {src.he} brings less, and looks at you like a customs officer."
     }
   },
@@ -338,7 +338,7 @@ Game.pack("velden").cards([
     speaker: "frieda",
     slots: { cover: { pool: "cover" } },
     background: "bg.cafe",
-    text: "{frieda} slides your tab across. You've met sources at her corner table for [[a year|two years|eighteen months]]. Paying it costs a [[month|season|quarter]]'s allowance. Leaving it, she decides who sits by you. She knows you're no {cover}.",
+    text: "{frieda} slides your tab across. You've met sources at her corner table for [[a year|two years|eighteen months]]. Paying it costs [[a month|a season|half a season]]'s allowance. Leaving it, she decides who sits by you. She knows you're no {cover}.",
     left: {
       label: "Settle the tab in full.",
       meters: { assets: "-m", trust: "+s" },
@@ -346,7 +346,7 @@ Game.pack("velden").cards([
       result: "{frieda} counts it, folds it, and moves your table a meter further from the window, which is a better present than it sounds."
     },
     right: {
-      label: "Pay her next month.",
+      label: "Pay her later.",
       meters: { assets: "+m", suspicion: "+m" },
       cast: { frieda: { bond: -1, remember: "the_tab" } },
       result: "{frieda} shrugs. The next week a man from the East sits at the table beside yours, and she brings him his coffee first."
@@ -389,8 +389,8 @@ Game.pack("velden").cards([
     right: {
       label: "Walk on by.",
       add: { style_quiet: 1 },
-      meters: { suspicion: "-m", assets: "-m" },
-      result: "You walk past twice and go home. The curtain stays drawn for a week. Then the window has a different curtain."
+      meters: { suspicion: "-m", assets: "-s" },
+      result: "You walk past twice and go home. The window stays covered for a week. Then it's dressed differently, by someone else."
     }
   },
   {
@@ -403,14 +403,14 @@ Game.pack("velden").cards([
     background: "bg.flat",
     text: "An envelope under your door on {west}: [[holiday|garden|school]] photographs of your family, taken by a stranger, last [[summer|spring|year]]. Reporting it means the Service moves your family. Keeping quiet means waiting for the stranger.",
     left: {
-      label: "Report it. Move them.",
-      meters: { trust: "+m", assets: "-s", suspicion: "-s" },
-      result: "Your family is moved to a town they've never heard of, with new names that don't suit them. Your mother writes every week to ask why."
-    },
-    right: {
       label: "Wait for the stranger.",
       meters: { suspicion: "+m", reputation: "+m" },
       result: "The stranger never writes. That's somehow worse. You check the post every morning for a year, and so does someone else."
+    },
+    right: {
+      label: "Report it. Move them.",
+      meters: { trust: "+m", assets: "-s", suspicion: "-s" },
+      result: "Your family is moved to a town they've never heard of, with new names that don't suit them. Your mother writes every week to ask why."
     }
   }
 ]);

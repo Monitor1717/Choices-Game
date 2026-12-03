@@ -13,7 +13,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.ranch",
-    text: "{tavo} wants [[ten|twelve|fifteen]] percent more on every flight. The plane can lift it, he says, he asked a man. You ask which man. He says a man who knows planes. The man [[sells tractors|is his cousin|has never seen your plane]].",
+    text: "{tavo} wants [[ten|twelve|fifteen]] percent more per flight. A man who [[sells tractors|is his cousin|never saw your plane]] says it lifts. Extra weight [[draws heat|brings heat|draws attention]], and risks the plane. The old weight [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Take the extra weight.",
       meters: { product: "+m", loyalty: "+s", heat: "+s" },
@@ -37,7 +37,7 @@ Game.pack("cartel").cards([
     speaker: "mechanic",
     slots: { mechanic: { person: "townie" } },
     background: "bg.ranch",
-    text: "{mechanic}, who keeps your plane flying, says the landing gear is [[cracked|bending|tired]] from the extra weight. A new one comes from up north in [[six weeks|two months|a while]]. {tavo} has a flight on Friday that can't wait.",
+    text: "{mechanic} says the gear is [[cracked|bending|tired]], a new one [[six weeks|two months|a while]] away. {tavo}'s Friday flight can't wait. Welding it risks the plane. Grounding it [[costs loyalty|costs you loyalty|costs some loyalty]] and product.",
     left: {
       label: "Weld it and fly.",
       meters: { product: "+m", heat: "+s" },
@@ -60,7 +60,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.night",
-    text: "It's the hottest night of the year, which makes the air thin, which makes the plane heavy. The strip is the short one. The load is the big one. {tavo}'s buyer is waiting on the other end with [[his engine running|a stopwatch|a very short temper]].",
+    text: "The hottest night, thin air, the short strip, the big load. {tavo}'s buyer waits with [[his engine running|a stopwatch|a short temper]]. Leaving a fifth [[costs product|costs you product|costs some product]] and loyalty. Taking it all risks the trees.",
     left: {
       label: "Leave a fifth of it behind.",
       meters: { product: "-l", loyalty: "-m", heat: "-s" },
@@ -83,7 +83,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.night",
-    text: "Flying at palm height, you come over a beach at [[two in the morning|midnight|dawn]] and there's a family camping on it, [[around a fire|with a radio|in a tent]]. They look up. You're close enough to see the children's faces.",
+    text: "At palm height over a beach at [[two in the morning|midnight|dawn]], a family camps [[around a fire|with a radio|in a tent]]. Climbing puts you on radar and [[draws heat|brings heat|draws attention]]. Staying low draws witnesses.",
     left: {
       label: "Climb over them, into radar.",
       meters: { heat: "+m", fear: "-s" },
@@ -103,7 +103,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "ruelas",
     background: "bg.cantina",
-    text: "{ruelas}'s dinners have gotten bigger. Last Tuesday it was [[lobster for twelve|a christening party|his whole officers' mess]]. The radar was switched off for exactly the length of the meal, and the meal was [[two hours|very fast|three courses]].",
+    text: "{ruelas}'s dinners grew: last Tuesday [[lobster for twelve|a christening party|his whole mess]], radar off for [[two hours|three courses]]. Refusing [[draws heat|brings heat|draws attention]]. Paying [[costs product|costs you product|costs some product]].",
     left: {
       label: "Refuse to pay for dinner.",
       meters: { fear: "+m", heat: "+s", product: "+s" },
@@ -124,7 +124,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "{dunleavy} meets your plane herself at a strip [[in a potato field|by a lake|behind a racetrack]] up north, in a raincoat. She looks at the load, then at you. “You're early,” she says. “Nobody's early. Who are you running from?”",
+    text: "{dunleavy} meets your plane at a strip [[in a potato field|by a lake|behind a racetrack]]. “You're early. Who are you running from?” Always early [[costs product|costs you product|costs some product]]. Blaming the wind [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Say you're always early.",
       meters: { fear: "+m", product: "-s", heat: "-s" },

@@ -46,8 +46,16 @@
         <span class="btn-line" id="btn-resume-label" data-t="ui.title.continue">Continue</span>
         <span class="btn-detail" id="btn-resume-detail"></span>
       </button>
+      <button class="btn btn-continue-run" id="btn-resume-daily" type="button" hidden>
+        <span class="btn-line" id="btn-resume-daily-label"></span>
+        <span class="btn-detail" id="btn-resume-daily-detail"></span>
+      </button>
       <button class="btn btn-primary" id="btn-start" type="button">New career</button>
       <p class="title-confirm" id="title-confirm" role="status" hidden></p>
+      <button class="btn btn-continue-run btn-daily" id="btn-daily" type="button" hidden>
+        <span class="btn-line" id="btn-daily-label"></span>
+        <span class="btn-detail" id="btn-daily-detail"></span>
+      </button>
       <button class="btn" id="btn-records" type="button" hidden data-t="ui.records.title">Records</button>
       <p class="title-records" id="title-records" hidden></p>
       <button class="btn btn-quiet" id="btn-move" type="button" aria-haspopup="dialog" hidden data-t="ui.move.title">Move progress</button>
@@ -65,12 +73,13 @@
   <section class="screen screen-origin" id="screen-origin" hidden aria-labelledby="origin-title">
     <div class="origin-scroll">
       <p class="origin-before" id="origin-before" hidden></p>
+      <p class="origin-daily" id="origin-daily" hidden></p>
       <p class="kicker" id="origin-kicker" data-t="ui.origin.kicker">This time you are</p>
       <div class="origin-art" id="origin-art"></div>
       <h1 class="origin-title" id="origin-title" tabindex="-1"></h1>
       <p class="origin-who" id="origin-who"></p>
       <p class="origin-blurb" id="origin-blurb"></p>
-      <div class="origin-name">
+      <div class="origin-name" id="origin-name">
         <label class="kicker" for="origin-name-input" data-t="ui.origin.name">Your name</label>
         <div class="origin-name-row">
           <input class="field" id="origin-name-input" type="text" maxlength="30" autocomplete="off" spellcheck="false" enterkeyhint="done">
@@ -85,7 +94,8 @@
   </section>
 
   <section class="screen screen-career" id="screen-career" hidden aria-label="The game" data-t-label="ui.career.label">
-    <div class="meters" id="career-meters"></div>
+    <h1 class="sr-only" id="career-head" data-t="ui.career.label">The game</h1>
+    <div class="meters" id="career-meters" role="group" aria-label="Meters" data-t-label="ui.meter.group"></div>
 
     <div class="card-zone">
       <article class="card" id="card" tabindex="-1" aria-label="Card" data-t-label="ui.card.label">
@@ -164,13 +174,25 @@
           <h1 class="ending-title" id="ending-title" tabindex="-1"></h1>
         </div>
       </header>
-      <ul class="tags" id="ending-tags" hidden></ul>
+      <ul class="tags" id="ending-tags" hidden aria-label="About this ending" data-t-label="ui.ending.tagsList"></ul>
       <p class="ending-text" id="ending-text"></p>
       <p class="ending-epitaph" id="ending-epitaph"></p>
+      <section class="daily-share" id="ending-share" hidden aria-labelledby="ending-share-head">
+        <h2 class="kicker" id="ending-share-head" data-t="ui.daily.shareHead">Share today's daily</h2>
+        <p class="share-text" id="ending-share-text"></p>
+        <div class="share-row">
+          <button class="btn btn-small" id="btn-share-copy" type="button" data-t="ui.daily.copy">Copy</button>
+          <span class="share-status" id="ending-share-status" role="status"></span>
+        </div>
+      </section>
+      <section class="commendations" id="ending-commendations" hidden aria-labelledby="ending-commendations-head">
+        <h2 class="kicker" id="ending-commendations-head"></h2>
+        <ul class="commendation-list" id="ending-commendation-list" aria-labelledby="ending-commendations-head"></ul>
+      </section>
       <ul class="ending-opened" id="ending-opened" hidden aria-label="Lives opened" data-t-label="ui.ending.opened"></ul>
       <section class="loose-ends" id="ending-loose" hidden aria-labelledby="ending-loose-head">
         <h2 class="kicker" id="ending-loose-head" data-t="ui.ledger.looseEnds">Loose ends</h2>
-        <ul class="ledger-list"></ul>
+        <ul class="ledger-list" aria-labelledby="ending-loose-head"></ul>
       </section>
       <dl class="summary" id="ending-summary"></dl>
       <div class="meters meters-final" id="ending-meters"></div>
@@ -184,7 +206,7 @@
         <ul class="chart-legend" aria-hidden="true"></ul>
         <p class="sr-only chart-text"></p>
       </section>
-      <ul class="ending-records" id="ending-records"></ul>
+      <ul class="ending-records" id="ending-records" aria-label="Records" data-t-label="ui.records.title"></ul>
       <p class="ending-seed" id="ending-seed"></p>
     </div>
     <button class="btn btn-primary" id="btn-again" type="button">New career</button>
@@ -194,14 +216,19 @@
     <div class="records-scroll" id="records-scroll">
       <h1 class="records-title" id="records-title" tabindex="-1" data-t="ui.records.title">Records</h1>
       <dl class="summary" id="records-summary"></dl>
+      <h2 class="kicker records-lives-head" id="records-daily-head" hidden data-t="ui.daily.head">Daily</h2>
+      <dl class="summary" id="records-daily-summary" hidden></dl>
+      <ul class="daily-days" id="records-daily-days" hidden aria-labelledby="records-daily-head"></ul>
       <h2 class="kicker records-lives-head" id="records-wall-head" hidden>Last careers</h2>
-      <ul class="wall" id="records-wall" hidden></ul>
+      <ul class="wall" id="records-wall" hidden aria-labelledby="records-wall-head"></ul>
       <h2 class="kicker records-lives-head" id="records-lives-head">Lives</h2>
-      <ul class="lives" id="records-lives"></ul>
+      <ul class="lives" id="records-lives" aria-labelledby="records-lives-head"></ul>
       <h2 class="kicker records-lives-head" id="records-endings-head" hidden data-t="ui.records.endingsHead">Endings</h2>
-      <ul class="gallery" id="records-endings" hidden></ul>
+      <ul class="gallery" id="records-endings" hidden aria-labelledby="records-endings-head"></ul>
       <h2 class="kicker records-lives-head" id="records-tofind-head" hidden data-t="ui.records.toFindHead">Still to find</h2>
-      <ul class="to-find" id="records-tofind" hidden></ul>
+      <ul class="to-find" id="records-tofind" hidden aria-labelledby="records-tofind-head"></ul>
+      <h2 class="kicker records-lives-head" id="records-commend-head" hidden></h2>
+      <ul class="commendation-list" id="records-commend" hidden aria-labelledby="records-commend-head"></ul>
     </div>
     <button class="btn btn-primary" id="btn-records-back" type="button" data-t="ui.records.back">Back</button>
   </section>
@@ -223,6 +250,14 @@
         <button class="btn" type="button" data-scale="0.9" aria-pressed="false" aria-label="Smaller text" data-t-label="ui.menu.smaller" style="font-size: 13px">A</button>
         <button class="btn" type="button" data-scale="1" aria-pressed="true" aria-label="Normal text" data-t-label="ui.menu.normal">A</button>
         <button class="btn" type="button" data-scale="1.15" aria-pressed="false" aria-label="Larger text" data-t-label="ui.menu.larger" style="font-size: 19px">A</button>
+      </div>
+    </div>
+    <div class="menu-size" role="group" aria-labelledby="menu-display-label">
+      <p class="menu-size-label" id="menu-display-label" data-t="ui.menu.display">Display</p>
+      <div class="menu-switches">
+        <button class="btn menu-switch" type="button" role="switch" id="menu-contrast" aria-checked="false">
+          <span class="switch-text" data-t="ui.menu.highContrast">High contrast</span><span class="switch-state" aria-hidden="true">Off</span>
+        </button>
       </div>
     </div>
     <div class="menu-size" role="group" aria-labelledby="menu-lang-label" id="menu-lang" hidden>
@@ -303,10 +338,10 @@
       <button class="btn btn-small" id="ledger-close" type="button" title="Close (L or Esc)" data-t="ui.close" data-t-title="ui.ledger.closeTitle">Close</button>
     </div>
     <div class="ledger-body" id="ledger-body" tabindex="-1">
-      <section class="ledger-running" hidden><h3 class="kicker"></h3><p class="ledger-none"></p><ul class="ledger-list"></ul></section>
-      <section class="ledger-owed"><h3 class="kicker"></h3><p class="ledger-none"></p><ul class="ledger-list"></ul></section>
-      <section class="ledger-settled"><h3 class="kicker"></h3><p class="ledger-none"></p><ul class="ledger-list"></ul></section>
-      <section class="ledger-people"><h3 class="kicker"></h3><p class="ledger-none"></p><ul class="ledger-list ledger-people-list"></ul></section>
+      <section class="ledger-running" hidden aria-labelledby="ledger-running-head"><h3 class="kicker" id="ledger-running-head"></h3><p class="ledger-none"></p><ul class="ledger-list" aria-labelledby="ledger-running-head"></ul></section>
+      <section class="ledger-owed" aria-labelledby="ledger-owed-head"><h3 class="kicker" id="ledger-owed-head"></h3><p class="ledger-none"></p><ul class="ledger-list" aria-labelledby="ledger-owed-head"></ul></section>
+      <section class="ledger-settled" aria-labelledby="ledger-settled-head"><h3 class="kicker" id="ledger-settled-head"></h3><p class="ledger-none"></p><ul class="ledger-list" aria-labelledby="ledger-settled-head"></ul></section>
+      <section class="ledger-people" aria-labelledby="ledger-people-head"><h3 class="kicker" id="ledger-people-head"></h3><p class="ledger-none"></p><ul class="ledger-list ledger-people-list" aria-labelledby="ledger-people-head"></ul></section>
     </div>
   </dialog>
 
@@ -359,9 +394,6 @@
 <script src="js/ui/shell.js"></script>
 <script src="js/engine/registry.js"></script>
 <script src="js/ui/lang.js"></script>
-<script src="lang/index.js"></script>
-<script src="lang/en.js"></script>
-<script src="lang/es.js"></script>
 <script src="js/ui/dom.js"></script>
 <script src="js/ui/install.js"></script>
 <script src="js/ui/art.js"></script>
@@ -373,6 +405,8 @@
 <script src="js/ui/flavor.js"></script>
 <script src="js/ui/card.js"></script>
 <script src="js/ui/screens.js"></script>
+<script src="js/ui/daily.js"></script>
+<script src="js/ui/commend.js"></script>
 <script src="js/ui/main.js"></script>
 <script>
   // If the interface scripts did not load, say so instead of showing "Loading" forever.

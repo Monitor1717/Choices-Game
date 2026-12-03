@@ -15,7 +15,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid} works your old corner now: fourteen, sharp, in shoes a size too big. Nobody is looking out for him. Nobody looked out for you either.",
+    text: "{kid} works your old corner now: fourteen, sharp, in shoes a size too big. Nobody looks out for him. Taking him on [[costs money|costs cash|costs you money]]. Leaving him be [[costs face|costs you face|costs some face]].",
     left: {
       label: "Leave him be.",
       meters: { respect: "-s", cash: "+s" },
@@ -37,7 +37,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.precinct",
-    text: "The kid you took off the corner is grown now, and arrested, with a trunk full of something heavy. He has your number. The prosecutor has given him hers.",
+    text: "The kid you took off the corner is grown, and arrested with a heavy trunk. He has your number. The prosecutor gave him hers. The best lawyer costs a fortune. Cutting him loose [[draws heat|brings heat|draws attention]] if he talks.",
     left: {
       label: "Get him the best lawyer.",
       meters: { cash: "-l", loyalty: "-s" },
@@ -63,7 +63,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.booth",
-    text: "Your uncle comes back from Florida for one dinner, to name you his heir in front of the whole family. It's everything you waited for. The van across the street has waited too.",
+    text: "Your uncle comes back from Florida for one dinner, to name you his heir in front of the family. The van across the street has waited too. Standing for the toast [[draws heat|brings heat|draws attention]]. Asking him not to costs loyalty.",
     left: {
       label: "Ask him not to say it.",
       meters: { respect: "-m", loyalty: "-s" },
@@ -88,7 +88,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "renzo",
     background: "bg.street",
-    text: "{renzo} has run your old corner for the ten years you were away for it. He says it's his now. He says it pleasantly, with two men behind him who aren't pleasant.",
+    text: "{renzo} ran your old corner the ten years you were away for it. He says it's his now, pleasantly, with two unpleasant men behind him. Taking it back [[draws heat|brings heat|draws attention]]. Letting him keep it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Let him keep it.",
       meters: { respect: "-m", cash: "-s" },
@@ -113,7 +113,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.office",
-    text: "Tax season. There's an empty storefront on [[Ferry Street|Mercer Street|Pell Street]] with [[a desk by the window|a desk and a lamp|a desk and a radiator]]. You could do honest returns, for honest people, and go home at five. The family thinks you're [[going soft|going straight|getting ideas]].",
+    text: "Tax season. There's an empty storefront on [[Ferry Street|Mercer Street|Pell Street]] with [[a desk by the window|a desk and a lamp|a desk and a radiator]], for honest returns. The family thinks you're [[going soft|going straight|getting ideas]]. The rent [[costs money|costs you money|costs cash]]. Staying in back [[costs face|costs you face|costs some face]].",
     left: {
       label: "Open the storefront.",
       meters: { cash: "-m", respect: "+s" },
@@ -136,7 +136,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "narrator",
     background: "bg.office",
-    text: "A letter from the IRS. Of the eleven hundred returns your storefront filed, they have picked one for audit. It's your own.",
+    text: "A letter from the IRS. Of the eleven hundred returns your storefront filed, they picked one for audit: your own. Defending it line by line [[draws heat|brings heat|draws attention]]. Closing the storefront costs a fortune.",
     left: {
       label: "Close the storefront.",
       meters: { cash: "-l", respect: "-s" },
@@ -161,7 +161,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.docks",
-    text: "After the job, the order is to lose the gun in [[the harbor|the river|the bay]]. It's a good gun. It has [[never once jammed|never once missed|been with you nine years]]. You have it in your [[coat pocket|waistband|raincoat]] on [[the pier|the ferry slip|pier six]].",
+    text: "The order is to lose the gun in [[the harbor|the river|the bay]]. It's a good gun. It has [[never once jammed|never once missed|been with you nine years]]. It's in your [[coat pocket|waistband|raincoat]] on [[the pier|the ferry slip|pier six]]. Keeping it [[costs loyalty|costs you loyalty|costs some loyalty]]. A new one [[costs money|costs you money|costs cash]].",
     left: {
       label: "Throw it in the water.",
       meters: { cash: "-s", loyalty: "+s" },
@@ -184,7 +184,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "narrator",
     background: "bg.home",
-    text: "Police are going door to door in your building with a warrant for a neighbor's stolen televisions. They're two floors down. The shoebox is in your closet.",
+    text: "Police are going door to door in your building with a warrant for a neighbor's stolen TVs. They're two floors down, and the shoebox is in your closet. Tossing it [[costs money|costs cash|costs you money]]. Sitting tight [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Toss the box out the window.",
       meters: { cash: "-m", respect: "-s" },
@@ -210,7 +210,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "narrator",
     background: "bg.street",
-    text: "{deacon|cap} naps in the back seat [[on the way home|on the bridge|in traffic]]. [[The ballgame is|The doubleheader is|A ballgame is]] on the radio, and [[his two men|two of his captains|his two men up front]] want to talk business over it. They'd like your opinion, [[as the one who hears everything|since you hear everything|as the one who hears it all|as the ears of the car]].",
+    text: "{deacon|cap} naps in back [[on the way home|on the bridge|in traffic]]. [[The ballgame is|A ballgame is]] on, and [[his two men|two of his captains]] want your opinion, [[as the one who hears everything|as the ears of the car]]. Speaking up costs loyalty. Staying out [[costs face|costs you face|costs some face]].",
     left: {
       label: "Say what you think.",
       meters: { respect: "+s", loyalty: "-s" },
@@ -232,7 +232,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.yard",
-    text: "A mechanic you trust finds a wire [[behind the dashboard|behind the dashboard|under the back seat]] of the Deacon's car. It has been there for [[three|two|four]] years. You've done a great deal of talking in that time.",
+    text: "A mechanic finds a wire [[behind the dashboard|under the back seat]] of the Deacon's car. It's been there [[three|two|four]] years, and you've talked a lot in that time. Telling the Deacon costs his trust. Pulling it quietly [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Tell the Deacon.",
       meters: { respect: "-m", loyalty: "-m" },
@@ -257,7 +257,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.home",
     slots: { acct: { person: "townsman" } },
-    text: "Vic kept the real ledger in [[the freezer, wrapped in butcher paper|the freezer, under the veal|a freezer bag behind the peas]], in his own handwriting. {acct}, the accountant, says it needs to be in somebody's handwriting now.",
+    text: "Vic kept the real ledger in [[the freezer, under the veal|a bag behind the peas]], in his hand. {acct} says it needs somebody's hand now. Copying it yourself puts your name on it. Giving it to {acct} costs loyalty.",
     left: {
       label: "Give it to the accountant.",
       meters: { cash: "-s", loyalty: "-s" },
@@ -279,7 +279,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "[[IRS agents|Two IRS agents|Three IRS agents]] come to the house with a warrant for [[twenty|nineteen|twenty-two]] years of joint returns, and for anything in your handwriting. The ledger is in the freezer again.",
+    text: "[[IRS agents|Two IRS agents|Three IRS agents]] come with a warrant for [[twenty|nineteen]] years of joint returns and anything in your hand. The ledger is in the freezer. Burning it costs a fortune. Letting them in [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Burn the ledger first.",
       meters: { cash: "-l", loyalty: "-m" },
@@ -305,7 +305,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { con: { person: "townsman" } },
     background: "bg.precinct",
-    text: "{con}, a man you put away for nine years, gets out on Monday. He wrote you a letter every year from upstate. You never opened one.",
+    text: "{con}, a man you put away for nine years, gets out Monday. He wrote you every year from upstate. You never opened one. A week off costs loyalty. Business as usual [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Take a week off.",
       meters: { loyalty: "-m", cash: "-s" },
@@ -328,7 +328,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "narrator",
     background: "bg.street",
-    text: "A job for the family on Gantry Street, Saturday night. You realize, too late, that it's the street where the man you put away has moved back in with his mother.",
+    text: "A family job on Gantry Street, Saturday night, and too late you realize it's the street where the man you put away moved back in with his mother. Going anyway [[costs face|costs you face|costs some face]]. Sending someone costs loyalty.",
     left: {
       label: "Send someone else.",
       meters: { loyalty: "-m", respect: "-s" },
@@ -353,7 +353,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "{dunleavy} asks you to stay after the meeting. She knows about the envelopes, the crane, and every Thursday. She isn't angry. She'd like you to choose: the Local, or them.",
+    text: "{dunleavy} asks you to stay after the meeting. She knows about the envelopes, the crane, every Thursday. She isn't angry. Choose: the Local, or them. The Local costs loyalty. The family [[costs face|costs you face|costs some face]] on the waterfront.",
     left: {
       label: "Choose the Local.",
       meters: { loyalty: "-m", respect: "+s" },

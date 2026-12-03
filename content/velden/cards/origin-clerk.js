@@ -54,7 +54,7 @@ Game.pack("velden").cards([
     title: "The Buyer",
     tags: ["registry", "east", "money"],
     when: { origin: "clerk", flags: { has: ["clerk_carbons"] }, since: { clerk_carbons: { min: 4 } } },
-    weight: 40,
+    weight: 80,
     maxPerRun: 1,
     speaker: "buyer",
     slots: { buyer: { person: "east" }, sum: { pool: "sum", tags: ["big"] } },
@@ -79,7 +79,7 @@ Game.pack("velden").cards([
     title: "The Raid",
     tags: ["registry", "mole"],
     when: { origin: "clerk", flags: { has: ["clerk_sold"] }, since: { clerk_sold: { min: 3 } } },
-    weight: 60,
+    weight: 90,
     maxPerRun: 1,
     speaker: "vos",
     slots: { east: { pool: "east" } },
@@ -135,7 +135,7 @@ Game.pack("velden").cards([
     text: "The typist you paid out of pocket is waiting at {spot}. The operation went well. Now a spouse has found the money and wants some too. Paying makes it a family business. Refusing lets the spouse decide what comes next.",
     left: {
       label: "Pay the spouse too.",
-      meters: { assets: "-m", suspicion: "-s" },
+      meters: { assets: "-s", suspicion: "-s" },
       result: "The spouse takes the money and shakes your hand too hard: a better source than the typist, it turns out, and much worse company."
     },
     right: {

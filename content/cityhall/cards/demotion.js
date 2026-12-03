@@ -12,7 +12,7 @@ Game.pack("cityhall").cards([
     tags: ["precinct", "club"],
     speaker: "teddy",
     background: "bg.club",
-    text: "{teddy} says your precinct came in light, and the one before it came in lighter. He has a young captain ready, a [[nephew|godson|son-in-law]] of somebody's. He wants your precinct book back, and he has brought you a clipboard.",
+    text: "{teddy} says your precinct came in light twice. A [[nephew|godson|son-in-law]] of somebody's wants your book. Handing it back costs your rank. Keeping it [[costs votes|costs you votes|costs some votes]] and Club favor.",
     left: {
       label: "Hand back the book.",
       rank: "down",
@@ -32,7 +32,7 @@ Game.pack("cityhall").cards([
     tags: ["club", "orders"],
     speaker: "kubiak",
     background: "bg.club",
-    text: "{kubiak|cap} says the Club is slating someone else for your ward this time: [[younger, quieter, better liked|a dentist with a nice smile|a war hero with no opinions]]. He would be glad to have you back as a precinct captain. He says the precinct needs someone experienced.",
+    text: "{kubiak|cap} says the Club is slating someone else for your ward this time: [[younger, quieter, better liked|a dentist with a nice smile|a war hero with no opinions]]. He would be glad to have you back as a precinct captain. Running without the slate costs money and Club favor.",
     left: {
       label: "Take the precinct.",
       rank: "down",
@@ -52,7 +52,7 @@ Game.pack("cityhall").cards([
     tags: ["club", "rivals"],
     speaker: "kubiak",
     background: "bg.chamber",
-    text: "The council took [[three|four|two]] votes this month without you, and won [[all of them|every one]]. {kubiak|cap} says the gavel should go to someone the council follows. You can keep your ward. You can keep your committee. He wants the gavel.",
+    text: "The council won [[three|four|two]] votes without you. {kubiak|cap} wants the gavel for someone it follows. Giving it up costs your rank. Fighting [[costs votes|costs you votes|costs some votes]] and [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Give up the gavel.",
       rank: "down",
@@ -72,7 +72,7 @@ Game.pack("cityhall").cards([
     tags: ["club", "rivals"],
     speaker: "kubiak",
     background: "bg.club",
-    text: "{kubiak|cap} says the Club has polled the city, and the city has stopped liking you. He has a candidate for the primary. If you step aside, the council presidency is yours again, and the Club will say you chose it.",
+    text: "{kubiak|cap} says the city has stopped liking you, and the Club has a candidate for the primary. Step aside and the council presidency is yours again, and the Club says you chose it. Running against its candidate costs money and Club favor.",
     left: {
       label: "Step aside.",
       rank: "down",
@@ -97,7 +97,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { street: { pool: "street" } },
     background: "bg.precinct",
-    text: "You lose your ward by [[nine|seven|twelve]] votes, and the recount finds a box of ballots behind the [[boiler|water heater|furnace]] of a school on {street}. Your opponent's lawyer says the box is fake. {teddy} says the box is whatever the Club says it is.",
+    text: "You lose your ward by [[nine|seven|twelve]] votes, and the recount finds a box of ballots behind the [[boiler|water heater|furnace]] of a school on {street}. {teddy} says the box is whatever the Club says it is. Counting it risks scandal. Conceding costs the ward.",
     left: {
       label: "Count the found box.",
       meters: { scandal: "+m", party: "+s" },
@@ -119,7 +119,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "june",
     background: "bg.home",
-    text: "{june} has a diagnosis with a long name and a specialist at the university hospital who wants her [[twice a week|every Tuesday|three mornings a week]] for a year. She says she can take the bus. The bus takes two hours.",
+    text: "{june}'s specialist wants her [[twice a week|every Tuesday|three mornings a week]] for a year, two hours by bus. A staffer [[costs votes|costs you votes|costs some votes]]. Stepping down costs your rank and money.",
     left: {
       label: "Send a staffer with her.",
       meters: { party: "+s", approval: "-s", chest: "+m" },
@@ -145,7 +145,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { pol: { person: "pol" }, street: { pool: "street" } },
     background: "bg.hall",
-    text: "{pol} has your old office, and kept your nameplate in a drawer. {pol.he|cap} asks how you used to get the [[potholes|streetlights|garbage pickups]] on {street} fixed. {pol.he|cap} asks the way you ask an aunt for a recipe.",
+    text: "{pol} has your old office and asks how you got {street}'s [[potholes|streetlights|garbage]] fixed, like asking an aunt for a recipe. Silence [[costs Club favor|costs you Club favor|costs Club goodwill]]. Teaching [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Let {pol.him} figure it out.",
       meters: { approval: "+s", party: "-m" },
@@ -165,7 +165,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "teddy",
     background: "bg.diner",
-    text: "{teddy} buys you [[breakfast|lunch|a beer]], which he has never done. He says it was nothing personal, that the Club has a long memory and a short temper, and that both pass. He wants to know if you are still with the Club.",
+    text: "{teddy} buys you [[breakfast|lunch|a beer]]: nothing personal, the Club forgets. Are you still with it? Yes [[costs votes|costs you votes|costs some votes]]. Thinking it over [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Say you are still with them.",
       meters: { party: "+m", approval: "-s" },
@@ -188,7 +188,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { voter: { person: "voter" }, street: { pool: "street" } },
     background: "bg.diner",
-    text: "With no office, you start eating breakfast at the diner on {street}. {voter} sits down across from you on the third morning with a list of complaints. {voter.he|cap} says you used to be too busy to hear them.",
+    text: "No office now, so you breakfast at the {street} diner. {voter} sits down with a list you were once too busy for. Writing it down [[costs money|costs cash|costs you money]]. Just eating [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Write every one down.",
       meters: { approval: "+m", chest: "-s" },
@@ -208,7 +208,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "club",
     background: "bg.club",
-    text: "The Club is talking about you again, [[upstairs|at the spring dinner|over cards]]. They say you came back faster than anyone expected. Some of them are pleased. Some of them are counting, and would like to know whose votes you came back with.",
+    text: "The Club is talking about you again, [[upstairs|at the spring dinner|over cards]]. You came back faster than anyone expected, and they would like to know whose votes you came back with. Thanking the voters costs Club favor. Thanking the Club costs votes.",
     left: {
       label: "Thank the voters.",
       meters: { approval: "+m", party: "-m" },

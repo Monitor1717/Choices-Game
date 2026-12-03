@@ -15,7 +15,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { pol: { person: "pol" } },
     background: "bg.street",
-    text: "{pol} is [[thirty-one|twenty-nine|thirty-four]], has a [[public-access show|bicycle|law degree]], and is running against you on one idea: that you have been there too long. The idea is polling very well.",
+    text: "{pol}, [[thirty-one|twenty-nine|thirty-four]], with a [[cable show|bicycle|law degree]], runs on one idea: you've been there too long. Running on the future [[costs money|costs cash|costs you money]]. Your record [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Run on the future.",
       meters: { chest: "-l", approval: "+m" },
@@ -37,7 +37,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { voter: { person: "voter" } },
     background: "bg.precinct",
-    text: "At a ward meeting you call {voter} by [[the wrong name|a dead man's name|your mother's name]], twice. Somebody films it. By evening it has been played [[thousands of|ten thousand|a great many]] times.",
+    text: "At a ward meeting you call {voter} by [[the wrong name|a dead man's name|your mother's name]], twice, on film, played [[thousands of|ten thousand|many]] times. Joking [[costs votes|costs you votes|costs some votes]]. A doctor [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Laugh it off on the radio.",
       meters: { approval: "-l", scandal: "+m" },
@@ -58,7 +58,7 @@ Game.pack("cityhall").cards([
     cooldown: 12,
     speaker: "kubiak",
     background: "bg.club",
-    text: "{kubiak|cap} asks, over coffee, who you see coming after you. He has a name in mind. It is not anyone you would have picked, and it is not a question.",
+    text: "{kubiak|cap} asks, over coffee, who you see coming after you. He has a name in mind, not one you would have picked, and it is not a question. Accepting it costs the ward's votes. Naming your own costs Club favor.",
     left: {
       label: "Accept his name.",
       meters: { party: "+m", approval: "-l" },
@@ -80,7 +80,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { voterman: { person: "voterman" } },
     background: "bg.diner",
-    text: "{voterman}, who did you a very large favor [[thirty|forty|twenty-five]] years ago, is old now and would like to be repaid before he dies. He has the details written down.",
+    text: "{voterman}, who did you a very large favor [[thirty|forty|twenty-five]] years ago, is old now and wants repaying before he dies. He has the details written down. A favor in kind risks scandal now. Cash costs a lot of money.",
     left: {
       label: "Pay him in a favor.",
       meters: { scandal: "+m", chest: "+s", party: "-m" },
@@ -102,7 +102,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { street: { pool: "street" } },
     background: "bg.street",
-    text: "You slip on the ice on {street}, outside [[City Hall|the Club|your own front door]], and break [[a wrist|a hip|an ankle]]. The doctors want six weeks. The council meets on Tuesday.",
+    text: "You slip on ice outside [[City Hall|the Club|your own door]] and break [[a wrist|a hip|an ankle]]. Six weeks, says the doctor; the council meets Tuesday. Resting [[costs Club favor|costs you Club favor|costs Club goodwill]]. Going [[costs money|costs cash|costs you money]] and pain.",
     left: {
       label: "Take the six weeks.",
       meters: { party: "-l", chest: "+s" },
@@ -124,7 +124,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { pol: { person: "pol" } },
     background: "bg.church",
-    text: "{pol}, who came up through the Club with you, is dead. It is the [[third|fourth|fifth]] funeral this year. The young ward bosses come for the free lunch, and count who is left.",
+    text: "{pol}, who rose with you, is dead, the [[third|fourth|fifth]] funeral this year. Young bosses count who's left. Working the lunch [[costs votes|costs you votes|costs some votes]]. The eulogy [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Work the lunch.",
       meters: { party: "+m", approval: "-l" },
@@ -167,7 +167,7 @@ Game.pack("cityhall").cards([
     speaker: "delia",
     slots: { street: { pool: "street" } },
     background: "bg.newsroom",
-    text: "{delia} is writing a long piece about your career, [[for the Sunday magazine|for a book|for the Ledger's anniversary]]. She has talked to [[ninety|sixty|a hundred and four]] people, including most of {street}. She would like to talk to you.",
+    text: "{delia} is writing a long piece about your career, [[for the Sunday magazine|for a book|for the Ledger's anniversary]], from [[ninety|sixty|a hundred and four]] interviews. Talking to her risks scandal and Club favor. Declining lets everyone else tell it, and costs votes.",
     left: {
       label: "Give her everything.",
       meters: { scandal: "+m", approval: "+m", party: "-m" },
@@ -209,7 +209,7 @@ Game.pack("cityhall").cards([
     cooldown: 12,
     speaker: "ada",
     background: "bg.office",
-    text: "{ada} says that if you retire this year, your pension is figured on your best [[three|five|four]] years. If you stay, the new rules [[cut it|freeze it|make it complicated]]. She thought you should know before Friday.",
+    text: "{ada} says that if you retire this year, your pension is figured on your best [[three|five|four]] years. Stay, and the new rules [[cut it|freeze it|make it complicated]]. An exception for yourself risks scandal and votes. Staying costs money.",
     left: {
       label: "Ask for an exception.",
       meters: { chest: "+m", scandal: "+m", approval: "-m" },
@@ -232,7 +232,7 @@ Game.pack("cityhall").cards([
     cooldown: 12,
     speaker: "narrator",
     background: "bg.club",
-    text: "The Club still meets upstairs over the bakery, [[twenty-two|nineteen|twenty-six]] steps up. You take them slower every month. The young members wait at the top, very politely, and start the meeting without you.",
+    text: "The Club meets [[twenty-two|nineteen|twenty-six]] steps above the bakery, and the young ones start without you. Climbing [[costs votes|costs you votes|costs some votes]], at your pace. Meeting downstairs [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Keep climbing.",
       meters: { approval: "-l", party: "+s" },
@@ -253,7 +253,7 @@ Game.pack("cityhall").cards([
     cooldown: 12,
     speaker: "delia",
     background: "bg.street",
-    text: "At a ribbon cutting you thank the [[wrong precinct captain|late Mayor before Dorrance|wrong parish]], by name, warmly, at length. {delia} writes it down. Her editor asks if it is a pattern.",
+    text: "At a ribbon cutting you thank the [[wrong captain|late Mayor before Dorrance|wrong parish]], warmly, at length. {delia} wrote it down. Asking her to drop it [[risks scandal|invites scandal|risks a scandal]]. Radio jokes cost votes.",
     left: {
       label: "Ask her to let it go.",
       meters: { scandal: "+m", approval: "-m" },
@@ -274,7 +274,7 @@ Game.pack("cityhall").cards([
     cooldown: 12,
     speaker: "narrator",
     background: "bg.hall",
-    text: "The council wants your portrait for the second floor corridor, next to the aldermen who are already dead. A painter will need [[six|eight|five]] sittings and a check. Everyone calls it an honor, in the voice people use at retirement parties.",
+    text: "The council wants your portrait beside dead aldermen: [[six|eight|five]] sittings and a check, called an honor in a retirement voice. Sitting [[costs money|costs cash|costs you money]]. Refusing [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Sit for the painter.",
       meters: { chest: "-l", party: "+s" },
@@ -295,7 +295,7 @@ Game.pack("cityhall").cards([
     cooldown: 12,
     speaker: "june",
     background: "bg.home",
-    text: "The doctor says your heart is [[tired|enlarged|keeping its own hours]], and that you should give up three things: salt, stairs, and politics. {june} writes all three on the refrigerator. She underlines politics.",
+    text: "Your heart is [[tired|enlarged|keeping its own hours]]. Give up salt, stairs, politics, says the doctor; {june} underlines politics. Half days cost Club favor. Full days cost votes.",
     left: {
       label: "Cut back to half days.",
       meters: { party: "-l", chest: "-s" },
@@ -318,7 +318,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { pol: { person: "pol" } },
     background: "bg.church",
-    text: "{pol} is buried on a Thursday. {pol.he|cap} was the last one left from your first precinct, the last who remembered you before the Club did. The ward wants you to say a few words, and so does {pol.his} family.",
+    text: "{pol}, the last from your first precinct, is buried Thursday, and the family wants your words. True stories cost Club favor. Safe ones cost votes.",
     left: {
       label: "Tell the true stories.",
       meters: { approval: "+s", party: "-l" },
@@ -340,7 +340,7 @@ Game.pack("cityhall").cards([
     speaker: "teddy",
     slots: { aide: { person: "staffer" } },
     background: "bg.office",
-    text: "{teddy} says the Club is asking, as a courtesy, about your plans for the ward. {aide} has run your office for [[nine|eleven|seven]] years and knows every name in the ward book. {aide.he|cap} has also started taking the Club's calls.",
+    text: "{teddy} asks your plans for the ward. {aide} has run your office [[nine|eleven|seven]] years and takes the Club's calls now. Naming {aide.him} [[costs votes|costs you votes|costs some votes]]. Naming nobody [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Name {aide} as heir.",
       meters: { party: "+s", approval: "-l" },
@@ -360,7 +360,7 @@ Game.pack("cityhall").cards([
     weight: 24, cooldown: 6,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your lawyer suggests a quiet year: no [[envelopes|lunches|favors]], no new friends, nothing on paper. The Club will not like a quiet year. Neither will your ward.",
+    text: "Your lawyer wants a quiet year: no [[envelopes|lunches|favors]], nothing on paper. Quiet for the Club [[costs Club favor|costs you Club favor|costs Club goodwill]]. Quiet for the ward [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Go quiet for the Club.",
       meters: { scandal: "-m", party: "-m" },
@@ -381,7 +381,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { staffer: { person: "staffer" } },
     background: "bg.office",
-    text: "{staffer}, a bookkeeper who used to work for the [[tax office|state auditor|comptroller]], could go through your campaign accounts and find the problems before someone else does. {staffer.he|cap} charges by the problem.",
+    text: "{staffer}, a bookkeeper who used to work for the [[tax office|state auditor|comptroller]], could find the problems in your campaign accounts before someone else does. {staffer.he|cap} charges by the problem. Doing it yourself saves money, and misses things.",
     left: {
       label: "Clean them up yourself.",
       meters: { scandal: "-s", approval: "-s", chest: "+s" },
@@ -401,7 +401,7 @@ Game.pack("cityhall").cards([
     weight: 22, cooldown: 6,
     speaker: "narrator",
     background: "bg.church",
-    text: "The [[children's hospital|food bank|parish school]] needs a chairman for its annual drive. It would mean a lot of photographs of you doing good, which is something the papers have stopped printing.",
+    text: "The [[children's hospital|food bank|parish school]] needs a chairman for its drive: photographs of you doing good, which the papers have stopped printing. Chairing means asking the Club's donors, which costs Club favor. A check costs money.",
     left: {
       label: "Chair the drive.",
       meters: { scandal: "-m", party: "-m" },
@@ -421,7 +421,7 @@ Game.pack("cityhall").cards([
     weight: 16, cooldown: 6,
     speaker: "narrator",
     background: "bg.office",
-    text: "Two people on your staff are the reason for most of the stories about you. One of them is [[Teddy's nephew|a Club man|your oldest friend]]. Letting them go would be a headline of its own.",
+    text: "Two people on your staff are the reason for most of the stories about you. One is [[Teddy's nephew|a Club man|your oldest friend]]. Letting them go ends the stories, and costs Club favor. Moving them down the hall risks scandal when reporters find the door.",
     left: {
       label: "Move them to another office.",
       meters: { scandal: "-s", party: "+s", approval: "-s" },
@@ -441,7 +441,7 @@ Game.pack("cityhall").cards([
     weight: 16, cooldown: 6,
     speaker: "narrator",
     background: "bg.hall",
-    text: "Your press aide thinks you should apologize, on camera, for [[the lunches|the envelopes|the parking garage]]. Not for anything specific, just in general. People like an apology, she says. The Club does not.",
+    text: "Your press aide wants a general apology on camera for [[the lunches|the envelopes|the garage]]. The Club hates apologies. Apologizing to the ward [[costs money|costs cash|costs you money]]. A general one [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Apologize to the ward only.",
       meters: { scandal: "-s", chest: "-s" },
@@ -461,7 +461,7 @@ Game.pack("cityhall").cards([
     weight: 16, cooldown: 6,
     speaker: "lindqvist",
     background: "bg.office",
-    text: "{lindqvist} has read the papers. He suggests a [[retainer|meeting|plan]] for what he calls the coming season. He is already billing for the suggestion.",
+    text: "{lindqvist} read the papers and proposes a [[retainer|meeting|plan]] for the coming season, billing already. Waiting [[costs money|costs cash|costs you money]]. Signing costs more money.",
     left: {
       label: "Thank him, and wait.",
       meters: { scandal: "-s", chest: "-s" },

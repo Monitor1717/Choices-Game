@@ -8,7 +8,7 @@ Game.pack("cityhall").cards([
     when: { cast: { june: { status: "active" } } },
     speaker: "june",
     background: "bg.home",
-    text: "{june} has kept dinner warm [[three nights|four nights|every night]] this week. Tonight there is a note on the plate. It says the dinner is in the dog, and that June would like to talk to you sometime before the election.",
+    text: "{june} has kept dinner warm [[three nights|four nights|every night]] this week. Tonight the note on the plate says the dinner is in the dog. One more promise costs you at home. Skipping the Club's dinner costs Club favor.",
     left: {
       label: "Promise after the election.",
       meters: { party: "+s", approval: "-s", chest: "+s" },
@@ -31,7 +31,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "kowal",
     background: "bg.street",
-    text: "{kowal} is waiting on her porch, under the streetlight you promised her, which is still dark. She does not say anything. She points at it, the way you would point at a dog that has done something on the rug.",
+    text: "{kowal} waits on her porch, under the streetlight you promised her, still dark. She points at it the way you point at a dog that did something on the rug. Stalling costs the senior center's votes. A crew tonight costs money and a favor.",
     left: {
       label: "Say the city is working on it.",
       meters: { party: "+s", approval: "-m" },
@@ -53,7 +53,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { pol: { person: "press" } },
     background: "bg.newsroom",
-    text: "{pol}, who edits [[the Polish weekly|the neighborhood weekly|the church bulletin]], will endorse you if you buy a full page of ads. Thirty thousand people read it, {pol.he} says. Some of them read it twice.",
+    text: "{pol}, editor of [[the Polish weekly|the neighborhood weekly|the church bulletin]], will endorse you for a full page of ads. Thirty thousand readers. Buying [[costs money|costs cash|costs you money]]. Asking on merit [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Buy the page.",
       meters: { chest: "-s", approval: "+m" },
@@ -73,7 +73,7 @@ Game.pack("cityhall").cards([
     speaker: "voter",
     slots: { voter: { person: "voter" }, sum: { pool: "sum", tags: ["small"] } },
     background: "bg.diner",
-    text: "{voter} sat next to you in [[the fourth grade|homeroom|Sunday school]]. Now {voter.he} needs {sum} for the rent, and would rather borrow it from an old friend than from the man on Brewer's Row.",
+    text: "{voter} sat next to you in [[the fourth grade|homeroom|Sunday school]], and needs {sum} for the rent, rather than go to the man on Brewer's Row. Lending it costs {sum}. A program costs an old friend, and the block hears.",
     left: {
       label: "Lend it.",
       meters: { chest: "-m", approval: "+m" },
@@ -94,7 +94,7 @@ Game.pack("cityhall").cards([
     speaker: "gloria",
     slots: { spot: { pool: "spot" } },
     background: "bg.chamber",
-    text: "{gloria} has challenged you to a debate at {spot}, on [[ghost payrolls|no-bid contracts|the Club's hiring list]]. She has [[charts|slides|a pointer]]. She has the Ledger's editorial page. She has, as far as anyone can tell, never once been wrong in public.",
+    text: "{gloria} challenges you to debate at {spot} on [[ghost payrolls|no-bid contracts|the Club's hiring list]], with [[charts|slides|a pointer]] and the Ledger's editors. A substitute [[costs votes|costs you votes|costs some votes]]. Debating [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Send a substitute.",
       meters: { approval: "-m", party: "+s", scandal: "-s" },
@@ -113,7 +113,7 @@ Game.pack("cityhall").cards([
     when: { flags: { has: ["lawyer_hired"] } },
     speaker: "narrator",
     background: "bg.office",
-    text: "A bill arrives from Howard Lindqvist for [[forty|sixty-two|thirty-eight]] hours of advice, including six hours of “reflection” and a lunch you do not remember. He has never lost a client. He has never cut a bill.",
+    text: "Lindqvist bills [[forty|sixty-two|thirty-eight]] hours, including six of “reflection” and a lunch you don't recall. He never cuts a bill. Paying [[costs money|costs cash|costs you money]]. Sending it to the Club [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Pay it.",
       meters: { chest: "-m", scandal: "-s" },
@@ -136,7 +136,7 @@ Game.pack("cityhall").cards([
     speaker: "builder",
     slots: { builder: { person: "builder" }, contract: { pool: "contract" } },
     background: "bg.diner",
-    text: "Word has gone around that you [[can be reasoned with|are practical|understand how things work]]. {builder}, who has never met you, buys your breakfast and mentions {contract}, and a fundraiser [[he is holding|at his brother's restaurant|on his boat]] in your honor.",
+    text: "Word is you [[can be reasoned with|are practical|understand how things work]]. {builder} buys breakfast, mentions {contract}, and offers a fundraiser [[he's holding|at his brother's|on his boat]]. Going [[risks scandal|invites scandal|risks a scandal]]. Paying your own [[costs money|costs cash|costs you money]].",
     left: {
       label: "Go to the fundraiser.",
       meters: { chest: "+l", scandal: "+m" },
@@ -157,7 +157,7 @@ Game.pack("cityhall").cards([
     speaker: "pol",
     slots: { pol: { person: "pol" } },
     background: "bg.club",
-    text: "{pol} has heard what you did to [[the last captain who crossed you|the print shop|a man who skipped a turkey]]. {pol.he|cap} has come to tell you, with great care, that {pol.his} precinct will be with you [[on everything|this spring|from now on]].",
+    text: "{pol} heard what you did to [[the last captain who crossed you|the print shop|a man who skipped a turkey]] and pledges {pol.his} precinct [[on everything|this spring|from now on]]. Reminding {pol.him} [[costs votes|costs you votes|costs some votes]]. Easing off [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Remind {pol.him} why.",
       meters: { party: "+m", approval: "-m", chest: "+s" },
@@ -178,7 +178,7 @@ Game.pack("cityhall").cards([
     speaker: "voter",
     slots: { voter: { person: "voter" }, spot: { pool: "spot" } },
     background: "bg.street",
-    text: "There is a line at your door every Saturday now. {voter}, at the front of it, needs help with [[a funeral|a roof|a lawyer for {voter.his} son]]. Everybody in the ward says you are the one who helps. Everybody in the ward has a problem.",
+    text: "A Saturday line at your door now. {voter}, first, needs [[a funeral|a roof|a lawyer for {voter.his} son]] paid. A benefit [[risks scandal|invites scandal|risks a scandal]]. Closing the door [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Hold a benefit for them.",
       meters: { chest: "+m", scandal: "+s" },

@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     speaker: "tipster",
     slots: { tipster: { person: "townsman" }, swag: { pool: "swag" } },
     background: "bg.bar",
-    text: "{tipster}, who works the airport loading dock, says {swag} goes out Thursday with one driver and no escort. He wants ten percent. He also owes money to people who aren't you.",
+    text: "{tipster} says {swag} goes out Thursday with one driver, for ten percent. He owes money to people who aren't you. Taking the truck risks a setup. Checking him first costs time.",
     left: {
       label: "Take the truck.",
       meters: { cash: "+m", heat: "+m" },
@@ -31,7 +31,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { business: { pool: "business" } },
     background: "bg.street",
-    text: "The crew wants to go through the wall of {business} into the jewelry store next door, Saturday night. You know the jewelry store pays the family. Nobody else on the crew seems to know that.",
+    text: "The crew wants to go through the wall of {business} into the jeweler's next door. The jeweler pays the family. Going through costs you upstairs. Calling it off costs the score.",
     left: {
       label: "Call it off.",
       meters: { loyalty: "+s", cash: "-s" },
@@ -50,7 +50,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" }, season: "summer" },
     speaker: "narrator",
     background: "bg.yard",
-    text: "In summer the rich ladies of Port Calder put their furs in cold storage at a warehouse on Quarry Road. The night watchman is [[seventy-one|seventy-three|sixty-nine]] and sleeps at [[midnight|eleven|half past twelve]]. Somebody has done the math for you.",
+    text: "Summer furs sit in cold storage on Quarry Road, and the night watchman is [[seventy-one|seventy-three|sixty-nine]] and sleeps at [[midnight|eleven|half past twelve]]. A few coats go unnoticed for months. The whole vault makes the papers.",
     left: {
       label: "Take a few.",
       meters: { cash: "+s", heat: "+s" },
@@ -70,7 +70,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.yard",
-    text: "The truck you hijacked last night was supposed to be [[televisions|stereos|microwaves|VCRs]]. It's full of them, and also a man tied up in the back, who says he works for {rival} and would like to go home.",
+    text: "The truck you hijacked last night was supposed to be [[televisions|stereos|microwaves|VCRs]]. It is, and also a man tied up in back who works for {rival} and would like to go home. Keeping him [[draws heat|brings heat|draws the heat]]. Driving him home [[costs face|costs you face|costs some face]].",
     left: {
       label: "Keep him a while.",
       meters: { cash: "+m", heat: "+m" },
@@ -89,7 +89,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" } },
     speaker: "narrator",
     background: "bg.church",
-    text: "The parish is raffling a brand new [[Buick|Cadillac|convertible]] for the roof fund, parked [[on the church steps|by the church steps|in front of the church|on the church lawn]] under [[a banner|a big bow|a banner and balloons]]. [[A soldier on the crew|A kid on the crew|One of the crew]] has already found a buyer for it, and only needs a driver.",
+    text: "The parish is raffling a [[Buick|Cadillac|convertible]] for the roof fund, parked [[on the church steps|by the church steps|in front of the church]]. [[A soldier on the crew|One of the crew]] has a buyer. Stealing it costs you with [[every grandmother|the grandmothers|the parish]]. Talking him out of it [[costs him|costs him money|costs his sale]].",
     left: {
       label: "Buy a raffle ticket.",
       meters: { cash: "-s", loyalty: "-s" },
@@ -109,7 +109,7 @@ Game.pack("mafia").cards([
     speaker: "cracker",
     slots: { cracker: { person: "townsman" } },
     background: "bg.yard",
-    text: "{cracker} is the best safecracker in the city, and he's sober for the first time in a year. He wants in on a job, any job. His hands are steady. His wife has asked you, personally, to say no.",
+    text: "{cracker}, the city's best safecracker, is sober and wants in on a job. His wife asked you to say no. Bringing him in pays and may end his sobriety. Turning him down costs a score.",
     left: {
       label: "Turn him down.",
       meters: { cash: "-s", respect: "-s" },
@@ -129,7 +129,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { swag: { pool: "swag" } },
     background: "bg.yard",
-    text: "A friend in airport freight has left a door unlocked at Terminal C, and behind it is {swag}, waiting for a plane that won't miss them until Monday. The door will be locked again at five.",
+    text: "A friend left a Terminal C door unlocked until five, with {swag} behind it. Taking it all makes airport history and real heat. Taking one pallet is safe and disappoints him.",
     left: {
       label: "Take the plane's worth.",
       meters: { cash: "+l", heat: "+l" },
@@ -151,7 +151,7 @@ Game.pack("mafia").cards([
     speaker: "planner",
     slots: { planner: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{planner} has spent a year planning an armored car job: the route, the guards, the timing to the minute. He wants your blessing and your best men. He has never done anything this size before.",
+    text: "{planner} has spent a year planning an armored car job and wants your blessing and best men, though he's never done anything this size. Backing him risks witnesses. A smaller job [[costs face|costs you face|costs some face]].",
     left: {
       label: "Give him the men.",
       meters: { cash: "+l", heat: "+m" },
@@ -171,7 +171,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { swag: { pool: "swag" } },
     background: "bg.office",
-    text: "Your crew took {swag} last week. Upstairs expects its share, and upstairs has no idea how big the score was. Your soldiers know. They're watching what you send up.",
+    text: "Your crew took {swag}, and upstairs doesn't know how big it was. Your soldiers do. Sending up less teaches them to skim you. Sending the full share [[costs real money|costs serious money|costs plenty]].",
     left: {
       label: "Send a smaller number.",
       meters: { cash: "+m", loyalty: "-m" },
@@ -192,7 +192,7 @@ Game.pack("mafia").cards([
     speaker: "owner",
     slots: { owner: { person: "civilian" } },
     background: "bg.yard",
-    text: "{owner}, who owns a failing warehouse on Quarry Road, would like it to burn down on a night when nobody is inside, for the insurance. {owner.he|cap} will split the check. {owner.he|cap} has already increased the policy.",
+    text: "{owner} would like a failing warehouse on Quarry Road to burn on a night nobody is inside, and will split the insurance. The policy is already raised. The match [[draws heat|brings heat|draws the heat]]. Turning {owner.him} down [[costs money|costs you money|costs cash]] and face.",
     left: {
       label: "Turn it down.",
       meters: { cash: "-s", respect: "-s" },
@@ -212,7 +212,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["big"] } },
     background: "bg.office",
-    text: "A [[messenger|bank messenger|courier]] from a brokerage on [[Halyard Street|Mercer Street|Pell Street]] has been robbed of bearer bonds worth a fortune, by your crew, by accident. The bonds are worth {sum} to the right buyer and twenty years to the wrong one.",
+    text: "A [[messenger|bank messenger|courier]] from a brokerage on [[Halyard Street|Mercer Street|Pell Street]] was robbed of bearer bonds by your crew, by accident. A buyer pays {sum}, and [[draws heat|brings heat|draws the heat]]. Burning them costs the money.",
     left: {
       label: "Burn them.",
       meters: { cash: "-s", heat: "-m" },
@@ -231,7 +231,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "capo", max: "underboss" } },
     speaker: "narrator",
     background: "bg.yard",
-    text: "Cigarettes are cheap [[down south|in Carolina|in Virginia]] and taxed hard up here. A [[tractor trailer|moving van|box truck]] full of them could make the run every week, and a man at the tax office will sell you the stamps. He wants a [[weekly salary|salary, weekly|weekly envelope]].",
+    text: "Cigarettes are cheap [[down south|in Carolina|in Virginia]] and taxed hard up here. A [[tractor trailer|moving van|box truck]] could run every week, with stamps from a man at the tax office. Every week [[draws heat|brings heat|draws the heat]]. One test run [[costs face|costs you face|costs some face]].",
     left: {
       label: "Run it every week.",
       meters: { cash: "+l", heat: "+m" },
@@ -252,7 +252,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.office",
-    text: "Your best crew has brought you the biggest score anyone in the family has ever proposed: an airline's cash room, millions, on one night. If it works, it's legend. If it goes wrong, it's everyone.",
+    text: "Your best crew brings the biggest score the family has ever seen: an airline's cash room, millions, one night. If it works, it's legend, and [[draws heat|brings heat|draws the heat]] for years. A veto [[costs face|costs you face|costs some face]] with your best crew.",
     left: {
       label: "Approve the job.",
       meters: { cash: "+xl", heat: "+l" },
@@ -272,7 +272,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{capo}'s crew pulled a big score and sent you a share that doesn't add up. Everyone at the table knows it doesn't add up. Everyone is waiting to see whether you can count.",
+    text: "{capo}'s crew sent you a share that doesn't add up, and the table knows it. Counting it out loud [[costs his goodwill|loses his goodwill|sours him on you]]. [[Letting it go|Letting it slide|Letting it pass]] tells every captain they can skim.",
     left: {
       label: "Count it out loud.",
       meters: { respect: "+m", loyalty: "-s" },

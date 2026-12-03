@@ -19,7 +19,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "halvorsen",
     background: "bg.office",
-    text: "A woman in a gray coat waits in your outer office with a subpoena for your [[precinct books|campaign files|petty cash records]]. {halvorsen}, from the federal building. “It's nothing yet,” she says. “I just like to start early.”",
+    text: "A woman in a gray coat waits with a subpoena for your [[precinct books|campaign files|petty cash records]]: {halvorsen}, federal. “It's nothing yet.” Losing the files [[risks scandal|invites scandal|risks a scandal]] and votes. Handing them over [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Say the files were lost.",
       meters: { scandal: "+m", party: "+m", approval: "-m" },
@@ -47,8 +47,8 @@ Game.pack("cityhall").cards([
     background: "bg.street",
     text: [
       { when: { flags: { has: ["hal_cold"] } },
-        say: "{halvorsen} takes the other end of your bench [[outside the courthouse|at the bus stop|in Kerrigan Park]]. She found the files you lost, she says, in a dumpster behind the bakery. She also found a photograph: you, leaving the bakery, with an envelope." },
-      "{halvorsen} takes the other end of your bench [[outside the courthouse|at the bus stop|in Kerrigan Park]] and shows you a photograph: you, coming out of the bakery, with an envelope. “I have forty of these,” she says. “Of other people. You're the forty-first.”"
+        say: "{halvorsen} takes the other end of your bench [[outside the courthouse|at the bus stop|in Kerrigan Park]]. She found your lost files behind the bakery, and a photo: you, leaving it, with an envelope. Asking what she wants costs Club favor. A cover story risks scandal." },
+      "{halvorsen} takes the other end of your bench [[outside the courthouse|at the bus stop|in Kerrigan Park]] and shows you a photograph: you, coming out of the bakery, with an envelope. “You're the forty-first.” Asking what she wants costs Club favor. A cover story risks scandal."
     ],
     left: {
       label: "Ask what she wants.",
@@ -74,7 +74,7 @@ Game.pack("cityhall").cards([
     speaker: "halvorsen",
     slots: { staffer: { person: "staffer" } },
     background: "bg.court",
-    text: "{halvorsen} has {staffer}, your [[driver|scheduler|nephew's friend]], in a room at the federal building over a [[ghost payroll check|car the city paid for|second city salary]]. The charge could go away, she says, in exchange for [[something|anything|a small favor]].",
+    text: "{halvorsen} has {staffer}, your [[driver|scheduler|nephew's friend]], at the federal building over a [[ghost payroll check|car the city paid for|second city salary]]. Giving her a name costs Club favor. A lawyer costs money, and leaves the case open.",
     left: {
       label: "Give her something small.",
       meters: { scandal: "-m", party: "-m", chest: "+s" },
@@ -98,7 +98,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "halvorsen",
     background: "bg.night",
-    text: "{halvorsen} walks with you along the river [[after a council meeting|at midnight|in the rain]]. The offer: you help her, quietly, for as long as it takes. At the end, a plea to [[one count|a misdemeanor|nothing much]]. Or she builds a case without you.",
+    text: "{halvorsen} walks the river with you [[after a council meeting|at midnight|in the rain]]. Help her, and plead to [[one count|a misdemeanor|nothing much]]. Or she builds a case alone. No [[risks scandal|invites scandal|risks a scandal]]. Yes [[costs Club favor|costs you Club favor|costs Club goodwill]], forever.",
     left: {
       label: "Tell her no.",
       meters: { party: "+m", scandal: "+s" },
@@ -125,7 +125,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "halvorsen",
     background: "bg.court",
-    text: "You are called before the grand jury. Twenty-three citizens in folding chairs. {halvorsen} asks, very politely, whether you have ever carried money from the bakery to [[a contractor|a judge|an alderman]].",
+    text: "Twenty-three citizens in folding chairs. {halvorsen} asks whether you've carried money from the bakery to [[a contractor|a judge|an alderman]]. Denying it under oath [[risks scandal|invites scandal|risks a scandal]]. The Fifth [[costs votes|costs you votes|costs some votes]].",
     left: {
       label: "Say you never have.",
       meters: { scandal: "+m", party: "+m" },
@@ -148,7 +148,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.club",
-    text: "Federal agents carry boxes out of the Fifth Street Club at [[six in the morning|noon|the start of the lunch rush]], past the bakery counter, with cameras across the street. {kubiak|cap} stands in the doorway in his coat and watches every box.",
+    text: "Agents carry boxes out of the Fifth Street Club at [[six in the morning|noon|the lunch rush]], cameras across the street. {kubiak|cap} watches every box. Standing with him [[risks scandal|invites scandal|risks a scandal]]. Staying home [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Stand next to the Chairman.",
       meters: { party: "+m", scandal: "+s" },
@@ -170,7 +170,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "halvorsen",
     background: "bg.court",
-    text: "The grand jury calls you back. {halvorsen} has the bakery photograph now, enlarged, on an easel. She asks the same question as last time. The judge reminds you that you are still under oath.",
+    text: "The grand jury calls you back. {halvorsen} has the bakery photo enlarged on an easel and asks again. You're still under oath. Refusing brings a big scandal. Correcting your testimony costs the Club.",
     left: {
       label: "Refuse to answer.",
       meters: { party: "+m", scandal: "+l" },
@@ -193,7 +193,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "delia",
     background: "bg.newsroom",
-    text: "{delia} calls to say {halvorsen} has been transferred to Washington, with a promotion. Her case is going to a man who has never been to Port Calder. {delia} wants to know if you have a comment.",
+    text: "{delia} says {halvorsen} was promoted to Washington, her case handed to a stranger. Any comment? No comment [[costs votes|costs you votes|costs some votes]]. Wishing her well [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Say no comment.",
       meters: { party: "+m", approval: "-m" },
@@ -219,7 +219,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "halvorsen",
     background: "bg.office",
-    text: "{halvorsen} wants copies of the city payroll for the [[Ninth Ward|street department|water department]], the real one, from {ada}'s office. {ada} keeps it in [[a locked drawer|her briefcase|a safe behind the calendar]] and notices everything.",
+    text: "{halvorsen} wants the real [[Ninth Ward|street department|water department]] payroll from {ada}, who keeps it in [[a locked drawer|her briefcase|a safe]] and notices everything. Copying [[costs Club favor|costs you Club favor|costs Club goodwill]] if caught. Stalling [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Copy the pages.",
       meters: { scandal: "-m", party: "-m" },
@@ -244,12 +244,12 @@ Game.pack("cityhall").cards([
     speaker: "halvorsen",
     slots: { pol: { person: "pol" } },
     background: "bg.diner",
-    text: "{pol} runs a ward you have never liked, and you know all about {pol.his} [[snow-removal contract|cousin on the payroll|second set of books]]. Hand {halvorsen} {pol.him}, and your friends are safe for [[a week|a month|about ten days]].",
+    text: "You know {pol}'s [[snow contract|cousin on the payroll|second set of books]]. Giving {pol.him} to {halvorsen} buys [[a week|a month|ten days]] and [[costs Club favor|costs you Club favor|costs Club goodwill]]. Giving nothing [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Give her nothing this month.",
       meters: { party: "+m", scandal: "+s" },
       add: { hal_stalls: 1 },
-      result: "The phone in the empty office rings every afternoon at four for a week. Then it stops ringing, which is worse."
+      result: "The phone in the empty office rings every afternoon at four. Then it stops ringing, which is worse."
     },
     right: {
       label: "Give her the other ward.",
@@ -268,7 +268,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "halvorsen",
     background: "bg.club",
-    text: "The Club's spring dinner is [[Saturday|next week|after the primary]]. {halvorsen} wants you to wear a wire to it: tape and a battery, the microphone in [[a tie clip|a lapel pin|your reading glasses]]. She says people stop feeling it after the soup. People who say that have never worn one.",
+    text: "{halvorsen} wants you wired at the Club's spring dinner [[Saturday|next week|after the primary]], mic in [[a tie clip|a lapel pin|your glasses]]. Wearing it [[costs votes|costs you votes|costs some votes]], and maybe more. Refusing [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Wear it.",
       meters: { scandal: "-l", approval: "-m" },
@@ -292,7 +292,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "teddy",
     background: "bg.club",
-    text: "{teddy} greets you at [[a wake|a wedding|the spring dinner]] with both arms, which he has never done, and runs his hands down your back like a man smoothing a tablecloth. He is checking for a wire. Pull away, and he will know why.",
+    text: "{teddy} hugs you at [[a wake|a wedding|the spring dinner]], hands smoothing down your back, checking for a wire. Pulling away [[costs Club favor|costs you Club favor|costs Club goodwill]]. Patting him back [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Pat him down right back.",
       meters: { party: "+m", scandal: "+s" },
@@ -315,7 +315,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "halvorsen",
     background: "bg.night",
-    text: "A car with no plates has been parked outside your house [[for three nights|since Sunday|every night this week]], and it is not {halvorsen}'s. You call the number in the empty office. She answers herself. “Tonight, if you want,” she says. “Tomorrow I can't promise.”",
+    text: "A car with no plates has sat outside your house [[three nights|since Sunday|all week]], not {halvorsen}'s. She answers: “Tonight, if you want.” Leaving costs the Club forever. Staying [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "End it tonight.",
       meters: { party: "-l", scandal: "-l" },
@@ -339,7 +339,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "halvorsen",
     background: "bg.court",
-    text: "Federal court, ninth floor. {kubiak|cap}'s lawyers, {teddy}'s lawyers, and [[eleven|nine|fourteen]] more sit along one table with their legal pads squared to the edge. {halvorsen} is in the first row. The clerk reads your name like any other.",
+    text: "Federal court, ninth floor. {kubiak|cap}'s lawyers, {teddy}'s, and [[eleven|nine|fourteen]] more, pads squared. {halvorsen} sits in front. Testifying costs the Club, all of it. Forgetting brings all the scandal.",
     left: {
       label: "Testify.",
       meters: { party: "-xl", scandal: "-l" },
@@ -363,7 +363,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "halvorsen",
     background: "bg.diner",
-    text: "{halvorsen} sits down across from you at the diner [[at seven in the morning|during the lunch rush|on a Sunday]] and orders nothing. Three months, and nothing she can use. She says she is sorry, and sounds it, and opens a calendar on the table.",
+    text: "{halvorsen} sits across from you at the diner [[at seven|at lunch|on a Sunday]]. Three months and nothing usable. She opens a calendar. A real name [[costs Club favor|costs you Club favor|costs Club goodwill]]. Asking what's next brings all the scandal.",
     left: {
       label: "Give her a real name.",
       meters: { party: "-l", scandal: "-m" },

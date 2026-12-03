@@ -8,23 +8,23 @@ Game.pack("velden").cards([
     title: "The Next Letter",
     tags: ["east", "home"],
     when: { origin: "defector", flags: { has: ["defector_letters"] }, turn: { min: 5 } },
-    weight: 30,
+    weight: 60,
     maxPerRun: 1,
     speaker: "narrator",
     slots: { east: { pool: "east" } },
     background: "bg.flat",
     text: "Your sister's next letter from {east} mentions, among the [[weather|prices|cousins]], that a polite man has been [[visiting|asking after you|bringing flowers]]. Stopping the letters protects her. Continuing keeps the only line you have to home.",
     left: {
+      label: "Keep writing.",
+      meters: { trust: "-s", assets: "+m" },
+      set: ["def_offer"],
+      result: "The next letter has a second page in a different hand. It says Reinholt would be glad to see you. It says he's not angry."
+    },
+    right: {
       label: "Stop writing.",
       meters: { reputation: "-m", trust: "+s" },
       clear: ["defector_letters"],
       result: "You stop. Her letters keep coming for a year, shorter each time, and then a last one that is only an address, in case."
-    },
-    right: {
-      label: "Keep writing.",
-      meters: { trust: "-m", assets: "+s" },
-      set: ["def_offer"],
-      result: "The next letter has a second page in a different hand. It says Reinholt would be glad to see you. It says he's not angry."
     }
   },
   {
@@ -32,7 +32,7 @@ Game.pack("velden").cards([
     title: "Not Angry",
     tags: ["duel", "east"],
     when: { origin: "defector", flags: { has: ["def_offer"] }, since: { def_offer: { min: 3 } } },
-    weight: 50,
+    weight: 90,
     maxPerRun: 1,
     speaker: "reinholt",
     slots: { spot: { pool: "spot" } },
@@ -40,7 +40,7 @@ Game.pack("velden").cards([
     text: "{reinholt} sends word: a meeting at {spot}, alone, to discuss your [[coming home|future|sister]]. Going might win you a source in his office, or might be the last meeting you have. Reporting it hands Ashgrove [[proof|a reason|a gift]].",
     left: {
       label: "Go to the meeting alone.",
-      meters: { assets: "+s", suspicion: "+m" },
+      meters: { assets: "+m", suspicion: "+s" },
       end: "both_sides",
       result: "{reinholt} is not there. A younger man is, a man you trained, who stands when you arrive. You recognize the way he stands."
     },

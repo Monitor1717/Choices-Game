@@ -9,7 +9,7 @@ Game.pack("mafia").cards([
     weight: 14,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} says the weather in Florida is [[very good|lovely|perfect]] this time of year, for you specifically. He has [[a cousin|a brother-in-law|an old friend]] with a motel near the dog track. He says it the way a doctor mentions [[a second opinion|a specialist|that you should sit down]].",
+    text: "{crumbs} says Florida is [[very good|lovely|perfect]] this time of year, for you, at [[a cousin's|a brother-in-law's|an old friend's]] motel near the dog track. Going costs three months of money, and your stool. Staying keeps the detectives asking.",
     left: {
       label: "Stay and work.",
       meters: { cash: "+m", heat: "+s", loyalty: "-s" },
@@ -29,7 +29,7 @@ Game.pack("mafia").cards([
     speaker: "prokop",
     slots: { patsy: { person: "kid" } },
     background: "bg.booth",
-    text: "{prokop} needs an arrest for the [[truck on Dock Road|fire on Halyard Street|thing at the bowling alley]] before the month is out. Any name will do. He'd rather not use yours. {patsy} was nowhere near it.",
+    text: "{prokop} needs an arrest for the [[truck on Dock Road|fire on Halyard Street|thing at the bowling alley]] this month. Giving him {patsy}, who was nowhere near it, sends an innocent man up. Giving him nothing puts your name on his napkin.",
     left: {
       label: "Give him nothing.",
       meters: { heat: "+s", respect: "+s" },
@@ -52,7 +52,7 @@ Game.pack("mafia").cards([
     weight: 24,
     speaker: "narrator",
     background: "bg.street",
-    text: "The kid who did [[eighteen months|two years|fourteen months]] for something he didn't do is out. He has been to [[the bakery|the club|the bakery and the club]] [[twice|three times|twice this week]] asking who gave his name to {prokop}, and he doesn't seem to want an apology.",
+    text: "The kid who did [[eighteen months|two years|fourteen months]] for something he didn't do is out, and asking who gave his name to {prokop}. Paying him for his time costs plenty. Blaming {prokop} aims him at a cop.",
     left: {
       label: "Tell him it was {prokop}.",
       meters: { heat: "+m", respect: "-s" },
@@ -75,7 +75,7 @@ Game.pack("mafia").cards([
     speaker: "witness",
     slots: { witness: { person: "townie" } },
     background: "bg.booth",
-    text: "Detectives are asking where you were Thursday night. {witness}, who works the night counter at the diner on Dock Road, remembers you in booth four until dawn, if you want {witness.him} to. Memory like that has a price.",
+    text: "Detectives want to know where you were Thursday night. {witness} at the Dock Road diner will put you in booth four till dawn, for a price. Paying costs money and leaves a witness. Refusing leaves you home alone, on paper.",
     left: {
       label: "Refuse the alibi.",
       meters: { heat: "+s", respect: "+s" },

@@ -14,7 +14,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "rosa",
     background: "bg.radio",
-    text: "On Friday {rosa} reads [[your cousin's|your old lookout's|your driver's]] name on the radio, between a fisherman and a nurse. Afterwards she finds you outside the station. “You knew him,” she says. “Tell me one true thing about him, for next week.”",
+    text: "{rosa} reads [[your cousin's|your old lookout's|your driver's]] name on Friday and finds you after. “Tell me one true thing about him.” The truth [[draws heat|brings heat|draws attention]]. Telling her to stop [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Tell her something true.",
       meters: { fear: "-m", heat: "+m" },
@@ -42,8 +42,8 @@ Game.pack("cartel").cards([
     background: "bg.cantina",
     text: [
       { when: { flags: { has: ["arc_rosa_warned"] } },
-        say: "Upstairs is tired of Fridays, and they heard you already warned her once. {tavo} says someone will [[visit|have a word with|go and see]] {rosa} [[this week|before Friday|after the show]], and it should be you, since she didn't listen to you." },
-      "Upstairs is tired of Fridays. {tavo} says someone will [[visit|have a word with|go and see]] {rosa} [[this week|before Friday|after the show]], and since you know her, it should be you. He does not say what kind of word. He does not have to."
+        say: "Upstairs is tired of Fridays, and they heard you already warned her once. {tavo} says someone will [[visit|have a word with|go and see]] {rosa} [[this week|before Friday|after the show]], and it should be you. Warning her costs every loyalty. Going [[draws heat|brings heat]]." },
+      "Upstairs is tired of Fridays. {tavo} says someone will [[visit|have a word with|go and see]] {rosa} [[this week|before Friday|after the show]], and since you know her, it should be you. Warning her costs every loyalty. Going [[draws heat|brings heat]]."
     ],
     left: {
       label: "Warn Rosa to hide.",
@@ -70,7 +70,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "rosa",
     background: "bg.radio",
-    text: "{rosa} asks you, [[over a plate of shrimp|at the bus station|in the church]], if you know who burned the [[school bus|clinic van|bakery]] in La Salina. You do. It was the Tailor's men, and you could prove it, [[with one phone call|with a license plate|with a name]].",
+    text: "{rosa} asks you, [[over a plate of shrimp|at the bus station|in the church]], who burned the [[school bus|clinic van|bakery]] in La Salina. It was the Tailor's men, and you could prove it [[with one phone call|with a license plate|with a name]]. Telling [[costs loyalty|costs you loyalty|costs some loyalty]]. Silence [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Give her the license plate.",
       meters: { fear: "+m", loyalty: "-m" },
@@ -96,7 +96,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "rosa",
     background: "bg.radio",
-    text: "{rosa} wants more: [[the police chief's envelope|the mayor's road money|the navy's Tuesdays]]. She says the coast deserves to hear it once, from someone who knows. She says you're the only one who has ever told her the truth.",
+    text: "{rosa} wants [[the chief's envelope|the mayor's road money|the navy's Tuesdays]]. You're the only one who told her the truth. Telling her [[costs loyalty|costs you loyalty|costs some loyalty]]. Stopping [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Stop. Tell her nothing more.",
       meters: { loyalty: "+m", fear: "-s" },
@@ -120,7 +120,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.ranch",
-    text: "Upstairs has made a list of everyone who knew about Tuesdays. There are [[six|five|seven]] names on it. Yours is [[the fourth|the third|near the bottom]]. {tavo} has to go through it one name at a time, and he has asked you to help him.",
+    text: "Upstairs has [[six|five|seven]] names for the Tuesdays leak; yours is [[fourth|near the bottom]]. {tavo} wants your help. Joining the hunt [[costs fear|costs you fear|costs some fear]] for someone. Running north costs every loyalty.",
     left: {
       label: "Join the hunt. Cover yourself.",
       meters: { loyalty: "+m", fear: "+s", heat: "-s" },
@@ -145,7 +145,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.night",
-    text: "{rosa} is back on the air, and there's a car outside the station [[every Friday|after every show|with its engine running]]. You know the men in it. You trained one of them. They're waiting for the show to end, and so are you.",
+    text: "{rosa} is back, and a car waits outside the station [[every Friday|engine running]]. You trained one of the men in it. Guarding the door [[costs loyalty|costs you loyalty|costs some loyalty]]. Staying home [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Stay home and listen.",
       meters: { fear: "-l", loyalty: "+m" },
@@ -170,7 +170,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.radio",
-    text: "Friday. At the hour when {rosa} reads the names, the station plays [[nothing|static|one long tone]]. The whole coast sits by its radios and listens to it. Then, one by one, [[fishermen|old women|children]] start calling in and reading the names themselves.",
+    text: "Friday, the hour {rosa} read names, the station plays [[nothing|static|one long tone]]. Then [[fishermen|old women|children]] call in and read them. Leaving it [[costs fear|costs you fear|costs some fear]]. Cutting the power brings heat.",
     left: {
       label: "Leave the station alone.",
       meters: { fear: "-l", heat: "+s" },

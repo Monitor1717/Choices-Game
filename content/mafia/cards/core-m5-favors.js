@@ -11,7 +11,7 @@ Game.pack("mafia").cards([
     speaker: "asker",
     slots: { asker: { person: "townie" }, business: { pool: "business", tags: ["protected"] } },
     background: "bg.street",
-    text: "{asker}, who lives across the hall, has a nephew who needs a job, any job. {asker.he|cap} knows {business} pays your crew, and wonders if a word from you might find the boy a broom to push.",
+    text: "{asker}, across the hall, has a nephew who needs a job, and knows {business} pays your crew. A word from you [[costs loyalty|costs you loyalty|costs some loyalty]] if the boy is lazy. Staying out [[costs face|costs you face|costs some face]] with the neighbors.",
     left: {
       label: "Stay out of it.",
       meters: { respect: "-s", heat: "-s" },
@@ -31,7 +31,7 @@ Game.pack("mafia").cards([
     speaker: "asker",
     slots: { asker: { person: "civilian" } },
     background: "bg.street",
-    text: "{asker}, who runs the newsstand, got a speeding ticket that could cost {asker.his} license and the delivery route. {asker.he|cap} heard you know people. {asker.he|cap} has the ticket in {asker.his} hand, folded very small.",
+    text: "{asker}, who runs the newsstand, got a speeding ticket that could cost {asker.his} license and the route. {asker.he|cap} heard you know people. A call [[costs money|costs you money|costs cash]] and a favor. Knowing nobody [[costs face|costs you face|costs some face]].",
     left: {
       label: "Make a call.",
       meters: { cash: "-s", loyalty: "-s" },
@@ -51,7 +51,7 @@ Game.pack("mafia").cards([
     speaker: "asker",
     slots: { asker: { person: "wiseguy" } },
     background: "bg.church",
-    text: "{asker}'s daughter is getting married Saturday and the band has cancelled. He knows your cousin plays the accordion. He knows, he says, that you'd never let a man's daughter dance to a radio.",
+    text: "{asker}'s daughter marries Saturday and the band has cancelled. Your cousin plays the accordion. Sending him costs his fee. Saying he's busy means the bride dances to a radio, and the club hears why.",
     left: {
       label: "Call your cousin.",
       meters: { cash: "-s", loyalty: "+s" },
@@ -71,7 +71,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { mother: { person: "civilian" } },
     background: "bg.church",
-    text: "{mother}, who used to feed you when you were small, is in Saint Brendan's in a hallway, on a cot, because the wards are full. A nurse on the third floor owes the crew money.",
+    text: "{mother}, who fed you when you were small, is on a cot in a hallway at Saint Brendan's. A nurse upstairs owes the crew money. Using the debt spends the crew's leverage on you. Flowers alone leave {mother.him} in the hallway.",
     left: {
       label: "Ask the nurse.",
       meters: { cash: "-s", loyalty: "-s" },
@@ -91,7 +91,7 @@ Game.pack("mafia").cards([
     speaker: "tenant",
     slots: { tenant: { person: "townie" }, landlord: { person: "civilian" } },
     background: "bg.street",
-    text: "{tenant} is being evicted by {landlord}, who wants to sell the building. {tenant.he|cap} has lived there thirty years. {tenant.he|cap} has heard the crew can be very persuasive with landlords.",
+    text: "{landlord} is evicting {tenant}, who has lived there thirty years, to sell the building. Paying a month's rent costs you and only buys time. Persuading {landlord.first} works, and leaves a police report.",
     left: {
       label: "Pay a month's rent.",
       meters: { cash: "-m", respect: "+s" },
@@ -113,7 +113,7 @@ Game.pack("mafia").cards([
     speaker: "asker",
     slots: { asker: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{asker} covered for you once, years ago, with a lie to a capo that could have cost him his ears. He has never mentioned it. Tonight he mentions it, and then he asks for something.",
+    text: "{asker} covered for you once, years ago, with a lie to a capo that could have cost him his ears. Tonight he asks for something. Yes before he asks may draw heat. Asking first [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Ask what it is first.",
       meters: { loyalty: "-m", respect: "+s" },
@@ -133,7 +133,7 @@ Game.pack("mafia").cards([
     speaker: "nun",
     slots: { nun: { pool: "name.first.f" } },
     background: "bg.church",
-    text: "Sister {nun} at Saint Brendan's School says the furnace is dead and the parish can't pay for a new one before the cold comes. She doesn't ask the crew for money. She just tells you, and looks at you.",
+    text: "Sister {nun} says the furnace at Saint Brendan's School is dead, and the parish can't pay before the cold. She just looks at you. Buying one costs the crew real money. Finding one on someone's truck is free, and stolen.",
     left: {
       label: "Pass the hat.",
       meters: { cash: "-m", respect: "+s" },
@@ -176,7 +176,7 @@ Game.pack("mafia").cards([
     speaker: "councilman",
     slots: { councilman: { person: "townsman" } },
     background: "bg.office",
-    text: "Councilman {councilman} is running for reelection and is behind. He wants your crew to bring out the vote in three wards, and he'd like it done before the polls close, and he'd like not to know how.",
+    text: "Councilman {councilman} is behind, and wants three wards brought out before the polls close, without knowing how. Doing it creatively is cheap and makes the papers. Doing it legally costs cars, gas and a day's work.",
     left: {
       label: "Get out the vote, creatively.",
       meters: { cash: "-s", heat: "+s" },
@@ -195,7 +195,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "capo", max: "underboss" } },
     speaker: "narrator",
     background: "bg.church",
-    text: "The monsignor would like [[the crew's help|your help|the crew's help, quietly]] with a delicate parish matter: a church deacon who has been taking from the collection plate for [[years|six years|a decade]]. The monsignor doesn't want [[the police|a scandal|the bishop to hear]]. He wants the money back.",
+    text: "The monsignor would like [[the crew's help|your help|the crew's help, quietly]] with a deacon who has been taking from the plate for [[years|six years|a decade]]. He doesn't want [[the police|a scandal|the bishop to hear]]. With interest [[costs face|costs you face|costs some face]]. Gently [[costs money|costs you money|costs cash]].",
     left: {
       label: "Get it back, with interest.",
       meters: { cash: "+m", respect: "-s" },
@@ -216,7 +216,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { guest: { person: "wiseguy" } },
     background: "bg.home",
-    text: "A family in another city asks you to hide {guest} for a month while things cool down there. He's polite, eats everything, and has brought nothing but a gun and a photograph of his mother.",
+    text: "A family in another city asks you to hide {guest} for a month. He's polite and brought a gun and a photo of his mother. Hiding him brings their trouble to your door. Refusing insults a family.",
     left: {
       label: "Refuse. Send him away.",
       meters: { respect: "-m", heat: "-s" },
@@ -236,7 +236,7 @@ Game.pack("mafia").cards([
     speaker: "builder",
     slots: { builder: { person: "townsman" } },
     background: "bg.yard",
-    text: "{builder} needs a building permit that the city has been sitting on for a year, and every week costs him money. He has heard your family is very good at finding paperwork that has been lost.",
+    text: "{builder} needs a permit the city has sat on for a year, and every week costs him money. He has heard your family is good at finding lost paperwork. Finding it pays, and [[draws heat|brings heat|draws the heat]]. Staying out [[costs money|costs you money|costs cash]] and face.",
     left: {
       label: "Find it, for a fee.",
       meters: { cash: "+m", heat: "+s" },
@@ -257,7 +257,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.church",
-    text: "The cardinal is coming to Port Calder for the cathedral's anniversary, and the diocese has asked, delicately, whether your family could guarantee that nothing happens to anyone that week. Anyone at all.",
+    text: "The cardinal is coming to Port Calder for the cathedral's anniversary, and the diocese asks whether your family could guarantee that nothing happens to anyone that week. A quiet week [[costs loyalty|costs you loyalty|costs some loyalty]]. Refusing [[costs face|costs you face|costs some face]].",
     left: {
       label: "Guarantee it.",
       meters: { loyalty: "-s", respect: "+m" },
@@ -276,7 +276,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.office",
-    text: "A state senator has a problem with a photographer who has photographs. The senator would like the photographs, and the negatives, and the photographer to move very far away. He'll owe you a vote whenever you want it.",
+    text: "A state senator has a problem with a photographer who has photographs. He'd like the negatives, and the photographer gone, and he'll owe you a vote. Buying them [[costs money|costs you money|costs cash]]. Keeping them for yourself [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Buy the negatives.",
       meters: { cash: "-m", respect: "+s" },
@@ -296,7 +296,7 @@ Game.pack("mafia").cards([
     speaker: "asker",
     slots: { asker: { person: "townsman" } },
     background: "bg.booth",
-    text: "{asker} gave you your first real money, years ago, when you were nobody and nobody would. He has never asked for anything. Now his grandson is in trouble with your own crew, and he's asking.",
+    text: "{asker} gave you your first real money, when you were nobody. He has never asked for anything. Now his grandson is in trouble with your own crew. Forgiving the boy [[costs loyalty|costs you loyalty|costs some loyalty]]. Business as usual [[costs face|costs you face|costs some face]].",
     left: {
       label: "Forgive the grandson.",
       meters: { loyalty: "-m", respect: "+s" },

@@ -12,7 +12,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { a: { person: "wiseguy" }, b: { person: "wiseguy" } },
     background: "bg.linen",
-    text: "The books are open for one name from your crew. {a} earns the most. {b} has been with you longest and took a year inside for you. They both know there's one name.",
+    text: "One name can go up. {a} earns the most. {b} has been with you longest, and did a year inside for you. Picking {a.first} costs {b.first}. Picking {b.first} costs earnings.",
     left: {
       label: "Put up {a.first}.",
       meters: { cash: "+m", loyalty: "-m" },
@@ -32,7 +32,7 @@ Game.pack("mafia").cards([
     speaker: "wife",
     slots: { soldier: { person: "wiseguy" }, wife: { pool: "name.first.f" } },
     background: "bg.home",
-    text: "{wife}, {soldier}'s wife, calls you at home. He hasn't been home in four nights, and she has found a matchbook from a motel on Quarry Road. She wants you to do something. She means as his captain.",
+    text: "{wife}, {soldier}'s wife, calls you at home: four nights gone, and a matchbook from a motel on Quarry Road. She means as his captain. Sending him home costs his loyalty. Staying out [[costs face|costs you face|costs some face]].",
     left: {
       label: "Send him home.",
       meters: { loyalty: "-s", respect: "+s" },
@@ -52,7 +52,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { business: { pool: "business" } },
     background: "bg.office",
-    text: "Your crew has more cash than it can spend without anyone noticing. {business|cap} could run it through the register, a little at a time. The owner's accountant has started asking why the till is so lucky.",
+    text: "Your crew has more cash than it can spend quietly, and {business} runs it through the register. Now the owner's accountant asks why the till is so lucky. Buying him [[draws heat|brings heat|draws the heat]]. Slowing down [[costs money|costs you money|costs cash]].",
     left: {
       label: "Slow down.",
       meters: { cash: "-m", heat: "-m" },
@@ -72,7 +72,7 @@ Game.pack("mafia").cards([
     speaker: "rival",
     slots: { rival: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{rival}, a captain from another family, buys you lunch and is very friendly. He compliments your crew, your earnings, your suit. He asks nothing at all. That's what worries you.",
+    text: "{rival}, a captain from another family, buys you lunch and asks nothing at all. Reporting it upstairs looks nervous. Keeping quiet and eating again looks like something else.",
     left: {
       label: "Report it upstairs.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -91,7 +91,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "capo", max: "underboss" } },
     speaker: "narrator",
     background: "bg.yard",
-    text: "A new [[office tower|hospital wing|courthouse annex]] downtown needs concrete, and every concrete company in Port Calder pays a family. Yours bid [[high|high|very high]], as agreed. Another family's company just bid [[low|very low|a dollar under]], which wasn't agreed.",
+    text: "A new [[office tower|hospital wing|courthouse annex]] downtown needs concrete, and every concrete company in Port Calder pays a family. Yours bid [[high|high|very high]], as agreed. Another family just bid under you. The Table is slow. Delaying their trucks is quick, and loud.",
     left: {
       label: "Take it to the Table.",
       meters: { cash: "-s", respect: "-s" },
@@ -111,7 +111,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{kid}, the youngest on your crew, has an idea: a car service, legitimate, that also carries certain packages. It's a good idea. He wants to run it. He's twenty-two and has never run anything.",
+    text: "{kid}, twenty-two, wants to run a car service that carries certain packages. It's a good idea. Letting him run it risks a kid's mistakes. Taking the idea [[costs his loyalty|loses his loyalty|costs you his loyalty]].",
     left: {
       label: "Let him run it small.",
       meters: { cash: "+s", respect: "-s" },
@@ -131,7 +131,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.street",
     slots: { grocer: { person: "townsman" } },
-    text: "The [[Sunday Ledger|Evening Call|morning paper]] has run your photograph with a story about organized crime in Port Calder. It's [[a bad photograph|an old photograph|a photograph from a wedding]]. Your neighbors have seen it. {grocer}, the grocer, has started giving you extra.",
+    text: "The [[Sunday Ledger|Evening Call|morning paper]] has run your photograph with a story about organized crime in Port Calder. It's [[a bad photograph|an old photograph|a photograph from a wedding]]. Your neighbors have seen it. Hiding [[costs face|costs you face|costs some face]]. Leaning on the editor makes a second story.",
     left: {
       label: "Keep your head down.",
       meters: { respect: "-s", heat: "-s" },
@@ -150,7 +150,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "capo", max: "underboss" }, season: "summer" },
     speaker: "narrator",
     background: "bg.church",
-    text: "The [[summer feast|feast of Saint Rocco|August feast]] is yours to run this year: [[the stands, the rides, the parade, the saint|the stands, the rides, the saint|the zeppole, the rides, the saint]]. Every stand owner pays your crew for the spot. The church gets what's pinned on the saint's statue.",
+    text: "The [[summer feast|feast of Saint Rocco|August feast]] is yours to run this year: [[the stands, the rides, the parade, the saint|the stands, the rides, the saint|the zeppole, the rides, the saint]]. Every stand owner pays your crew for the spot. Higher fees cost goodwill. More for the church [[costs money|costs cash|costs you money]].",
     left: {
       label: "Raise the stand fees.",
       meters: { cash: "+m", respect: "-s" },
@@ -172,7 +172,7 @@ Game.pack("mafia").cards([
     speaker: "old",
     slots: { old: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{old} is sixty-[[one|three|four]], with a bad [[hip|knee|back]], and wants to go live at his sister's in Florida. There's no pension in this life. He'd like you to remember that he never once came up short.",
+    text: "{old} is sixty-[[one|three|four]], with a bad [[hip|knee|back]], and wants to go live at his sister's in Florida. There's no pension in this life. An envelope [[costs money|costs cash|costs you money]]. Taking his route without one costs [[the crew's|your crew's|the men's]] faith.",
     left: {
       label: "Send him off with an envelope.",
       meters: { cash: "-m", loyalty: "+m" },
@@ -192,7 +192,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "A lawyer mentions, over drinks, that the government seems to know a lot about your crew's Tuesday meetings. Only four men go to the Tuesday meetings. {soldier} is one of them, and he has a new car.",
+    text: "The government seems to know about your crew's Tuesday meetings. Four men go. {soldier} is one, and he has a new car. Asking accuses a friend. Cancelling the meetings costs business.",
     left: {
       label: "Ask about the car.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -211,7 +211,7 @@ Game.pack("mafia").cards([
     when: { rank: { min: "capo", max: "underboss" } },
     speaker: "narrator",
     background: "bg.home",
-    text: "You haven't taken a day off in [[five|six|seven]] years. Your family wants two weeks at [[the shore|the lake|a cottage on the shore]]. Your crew will run itself, everyone says. Nobody in your crew is sure of that, especially you.",
+    text: "You haven't taken a day off in [[five|six|seven]] years. Your family wants two weeks at [[the shore|the lake|a cottage on the shore]]. Your crew will run itself, everyone says. Two weeks away loosens your grip. A weekend costs your family.",
     left: {
       label: "Take the two weeks.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -232,7 +232,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.office",
-    text: "Your captains have commissioned an oil portrait of you for the social club, as a gift. The painter wants six sittings. The FBI would also, presumably, like a copy.",
+    text: "Your captains have commissioned an oil portrait of you for the social club. The painter wants six sittings, and the FBI would presumably like a copy. Sitting [[draws heat|brings heat|draws the heat]]. Declining [[costs face|costs you face|costs some face]].",
     left: {
       label: "Thank them, and decline.",
       meters: { respect: "-s", heat: "-s" },
@@ -271,7 +271,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.office",
-    text: "A union pension fund lends money to whoever your family recommends. A casino out west would like a loan. The fund's trustees would like to be recommended a casino, and then thanked.",
+    text: "A union pension fund lends to whoever your family recommends, and a casino out west would like a loan. The casino's thanks are a fortune, and draw heat. A hospital instead [[costs money|costs you money|costs cash]], the thanks you didn't take.",
     left: {
       label: "Recommend a hospital instead.",
       meters: { cash: "-m", respect: "+s" },
@@ -290,7 +290,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.church",
-    text: "Your grandniece is being christened, and three captains have asked to be her godfather. The one you choose will have a claim on your family, in every sense of the word.",
+    text: "Your grandniece is being christened, and three captains want to be her godfather. Choosing the strongest gives him a claim on your family, and the other two a grievance. A cousin instead insults all three equally.",
     left: {
       label: "Choose a cousin instead.",
       meters: { loyalty: "-s", respect: "+s" },
@@ -309,7 +309,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.office",
-    text: "A young district attorney is running for mayor on one promise: you. He says your name at every rally. He's ahead in the polls. His opponent has quietly asked your family for help.",
+    text: "A young district attorney is running for mayor on one promise: you. He says your name at every rally. He's ahead in the polls. His opponent wants your help. Helping means money and heat. Staying out may mean him in office.",
     left: {
       label: "Stay out of the election.",
       meters: { respect: "-s", heat: "-s" },
@@ -328,7 +328,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.home",
-    text: "The widow of the boss before the boss before you still lives in the big house on Halyard Street, on an allowance the family has paid for twenty years. The allowance is large. The captains have started asking why.",
+    text: "An old boss's widow still lives in the big house on Halyard Street on a large family allowance, twenty years on. Cutting it shames his memory. Paying it [[costs money|costs cash|costs you money]] the captains notice.",
     left: {
       label: "Cut it in half.",
       meters: { cash: "+s", loyalty: "-m" },
@@ -347,7 +347,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss" },
     speaker: "narrator",
     background: "bg.office",
-    text: "A movie studio wants to film on your streets, in your restaurants, about families like yours. They need permits, extras, and nobody stealing the trucks. A producer offers a percentage and a small role.",
+    text: "A studio wants to film a picture about families like yours on your streets. A producer offers a small role or a percentage. A role puts your face on screen. A percentage puts your name in their books.",
     left: {
       label: "Take the role.",
       meters: { respect: "-m", cash: "-s" },
@@ -366,7 +366,7 @@ Game.pack("mafia").cards([
     when: { rank: "boss", age: { min: 50 } },
     speaker: "narrator",
     background: "bg.office",
-    text: "A cardiologist wants you in the hospital for a week for tests. A week in the hospital is a week of everyone in the family knowing exactly where you are, and how weak you look in a gown.",
+    text: "A cardiologist wants you in the hospital for a week of tests. Going lets every captain see you weak in a gown. Bringing the machines home costs a fortune, and the tests still say what they say.",
     left: {
       label: "Have the tests at home.",
       meters: { cash: "-m", respect: "+s" },

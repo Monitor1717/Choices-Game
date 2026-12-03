@@ -22,6 +22,11 @@
   function sizeWord(size) { return t("ui.meter.size." + (STEPS[size] ? size : "s")); }
   function signed(n) { return (n > 0 ? "+" : "") + n; }
 
+  // The pack's word for a turn ("season"), for the drift lines; main.js sets it.
+  let turn = null;
+  function setTurnWord(word) { turn = typeof word === "string" && word ? word : null; }
+  function turnWordNow() { return turn || t("ui.word.turn"); }
+
   function clamp(value) {
     const n = Number(value);
     if (!isFinite(n)) return 0;
@@ -72,7 +77,7 @@
     const row = dom.el("div", {
       class: "meter", role: "meter", "aria-valuemin": 0, "aria-valuemax": 100, "data-meter": meter.id
     }, [icon, name, bar, band, move]);
-    return { id: meter.id, row: row, icon: icon, name: name, fill: fill, ghost: ghost, notch: notch, band: band, move: marks, drift: drift, art: null, value: 0, label: meter.name || meter.id, driftBy: 0, text: "" };
+    return { id: meter.id, row: row, icon: icon, name: name, fill: fill, ghost: ghost, notch: notch, band: band, move: marks, drift: drift, art: null, value: 0, label: meter.name || meter.id, driftBy: 0, text: "", bandText: "", danger: false, notchAt: null, trend: null };
   }
 
   /** Build a meter panel inside `box`. */
@@ -112,9 +117,10 @@
         row.label = meter.name || meter.id;
         row.row.setAttribute("aria-valuenow", String(value));
         const notch = meter.notch === null || meter.notch === undefined ? null : clamp(meter.notch);
-        row.text = meter.band + (meter.danger ? ", danger" : "") + ", " + value + " of 100" +
-          (notch !== null ? ", promotion at " + notch : "");
-        row.row.setAttribute("aria-valuetext", row.text + driftWords(row.driftBy));
+        row.bandText = meter.band || "";
+        row.danger = !!meter.danger;
+        row.notchAt = notch;
+        speak(row);
         row.notch.hidden = notch === null;
         row.row.classList.toggle("notch-met", notch !== null && value >= notch);
         if (notch !== null) row.notch.style.left = notch + "%";
@@ -147,9 +153,9 @@
         dom.setText(row.drift, n ? (n > 0 ? "+" : "") + n : "");
         dom.show(row.drift, !!n);
         row.row.classList.toggle("has-drift", !!n);
-        if (n) row.drift.title = t("ui.meter.perSeason", { meter: row.label, by: signed(n) });
+        if (n) row.drift.title = t("ui.meter.perSeason", { meter: row.label, by: signed(n), turn: turnWordNow() });
         else row.drift.removeAttribute("title");
-        row.row.setAttribute("aria-valuetext", row.text + driftWords(n));
+        speak(row);
       });
     }
 
@@ -186,6 +192,13 @@
      */
     function changes(list) {
       clearMarks();
+      // Which way each meter just went, for the words a screen reader hears.
+      const went = {};
+      (list || []).forEach(function (change) {
+        const d = Number(change && change.delta);
+        if (change && d) went[change.meter] = d > 0 ? "rising" : "falling";
+      });
+      rows.forEach(function (row) { row.trend = went[row.id] || null; speak(row); });
       (list || []).forEach(function (change) {
         const row = byId[change.meter];
         const delta = Number(change.delta);
@@ -204,8 +217,23 @@
     return { render: render, preview: preview, changes: changes, clearMarks: clearMarks, drift: drift };
   }
 
+  /**
+   * The meter in words (DESIGN.md 14.27): "Watched, danger, rising, 62 of
+   * 100, promotion at 70, drifting -2 a season". The name is the label.
+   */
+  function speak(row) {
+    row.text = [
+      row.bandText,
+      row.danger ? t("ui.meter.dangerWord") : "",
+      row.trend ? t("ui.meter." + row.trend) : "",
+      t("ui.meter.of", { value: row.value }),
+      row.notchAt !== null && row.notchAt !== undefined ? t("ui.meter.promotionAt", { n: row.notchAt }) : ""
+    ].filter(Boolean).join(", ");
+    row.row.setAttribute("aria-valuetext", row.text + driftWords(row.driftBy));
+  }
+
   function driftWords(n) {
-    return n ? t("ui.meter.drifting", { by: signed(n) }) : "";
+    return n ? t("ui.meter.drifting", { by: signed(n), turn: turnWordNow() }) : "";
   }
 
   /** "Heat up, medium. Cash down, small." for screen readers. */
@@ -226,5 +254,5 @@
     }).join(" ");
   }
 
-  UI.meters = { create: create, describeMoves: describeMoves, describeChanges: describeChanges };
+  UI.meters = { create: create, setTurnWord: setTurnWord, describeMoves: describeMoves, describeChanges: describeChanges };
 })();

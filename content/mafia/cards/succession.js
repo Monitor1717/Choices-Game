@@ -12,7 +12,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.street",
-    text: "A patrolman on Kiln Street stops you for nothing and takes his time with your license. “You have the same walk as {last.first},” he says. “{last.first} is upstate now. Walked right into it.”",
+    text: "A patrolman on Kiln Street stops you for nothing and takes his time with your license. “Same walk as {last.first},” he says. Keeping quiet [[costs face|costs you face|costs some face]]. Denying you knew {last.first} gets your name in his notebook.",
     left: {
       label: "Say nothing.",
       meters: { heat: "-m", respect: "-s" },
@@ -33,7 +33,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} passes a coffee can down the counter. It's for {last.name}, upstate, who never gave anybody up. Commissary, stamps, a lawyer for the appeal. Everybody puts in. Everybody watches who doesn't.",
+    text: "{crumbs} passes a coffee can down the counter for {last.name}, upstate, who never gave anybody up. Putting in [[costs real money|costs serious money|costs plenty]]. Keeping it means the crew, and upstate, hear you wouldn't.",
     left: {
       label: "Keep your money.",
       meters: { cash: "+s", loyalty: "-m" },
@@ -54,7 +54,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "lindqvist",
     background: "bg.booth",
-    text: "{lindqvist} sits down in your booth uninvited. He represented {last.name}, he says, and lost, because his client used the telephone like a confessional. He'd like a client who listens. His retainer is reasonable.",
+    text: "{lindqvist} sits in your booth uninvited. He lost {last.name}'s case, he says, because the client talked on the phone. His retainer [[costs real money|costs serious money|costs plenty]]. Refusing it leaves you learning about phones the hard way.",
     left: {
       label: "Refuse the retainer.",
       meters: { respect: "+s", heat: "+m" },
@@ -76,7 +76,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.street",
-    text: "The government is auctioning what it took from {last.name}: a Lincoln, two televisions, and a set of golf clubs nobody ever saw used. The crew says it's bad luck to bid. The Lincoln is very cheap.",
+    text: "The government is auctioning what it took from {last.name}, and the Lincoln is [[very|awfully|quite]] cheap. The crew says bidding is bad luck. Buying it [[looks bold|looks brave|reads as bold]] and spooks them. Skipping it [[looks timid|looks scared|reads as timid]].",
     left: {
       label: "Buy the Lincoln.",
       meters: { cash: "-s", respect: "+m" },
@@ -98,7 +98,7 @@ Game.pack("mafia").cards([
     speaker: "con",
     slots: { con: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{con}, two weeks out of Kiln County, shared a tier with {last.name} for three years. He has a message for whoever does the old work now. He thinks that's you. It costs a drink to hear it.",
+    text: "{con}, out of Kiln County, shared a tier with {last.name} for three years, and has a message for whoever does the old work now. It costs a drink, and money. Denying {last.first} [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Buy the drink.",
       meters: { cash: "-m", heat: "-s" },
@@ -119,7 +119,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.church",
-    text: "{last.first}'s mother is collecting letters for the parole board. She has one from a priest, one from a grocer, and one from a Little League coach. She'd like one from somebody in the life, whose name means something.",
+    text: "{last.first}'s mother is collecting letters for the parole board: a priest, a grocer, a Little League coach. She'd like one from somebody in the life. Writing it [[draws heat|brings heat|draws the heat]]. Flowers cost money, and say no.",
     left: {
       label: "Write the letter.",
       meters: { respect: "+m", heat: "+s" },
@@ -140,7 +140,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "Since {last.name} went away, {crumbs} blames the telephone, and has banned it from the bakery. Business is done on foot now, and somebody has to walk it. He'd like that to be you, at five in the morning.",
+    text: "Since {last.name} went away, {crumbs} has banned the phone from the bakery, and wants you walking the route at five in the morning. Walking it costs sleep and money. Using the phone anyway [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Refuse. Use the phone.",
       meters: { loyalty: "-s", heat: "+m" },
@@ -182,7 +182,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.church",
-    text: "{last.first}'s mother stops you outside Our Lady of the Tides. She has decided you look like somebody who knows things. She'd like to know who killed her child. She asks it the way people ask the time.",
+    text: "{last.first}'s mother stops you outside Our Lady of the Tides and asks who killed her child. Promising to find out means asking questions the crew wants dropped. Saying you don't know costs her respect.",
     left: {
       label: "Promise to find out.",
       meters: { respect: "+s", heat: "+m" },
@@ -204,7 +204,7 @@ Game.pack("mafia").cards([
     speaker: "loud",
     slots: { loud: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{loud} has had three drinks and a theory about {last.name}. He knows who did it, he says, and what they were paid, and that it wasn't enough. The bar has gone very quiet in his part of the room.",
+    text: "{loud} has had three drinks and a theory about who did {last.name}. The bar has gone quiet. Taking him outside makes noise of its own. Letting him talk looks like you're scared.",
     left: {
       label: "Take him outside.",
       meters: { respect: "+m", heat: "+s" },
@@ -226,7 +226,7 @@ Game.pack("mafia").cards([
     speaker: "shark",
     slots: { shark: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{shark} lent {last.name} six thousand dollars, and then {last.first} went where people in this business go. {shark.first} would like somebody to collect it from the family. He offers you half.",
+    text: "{shark} lent {last.name} six thousand dollars before {last.first} died, and offers you half to collect it from the family. Collecting [[costs loyalty|costs you loyalty|costs some loyalty]]. Letting it die [[costs face|costs you face|costs some face]].",
     left: {
       label: "Let the debt die.",
       meters: { respect: "-m", loyalty: "+s" },
@@ -247,7 +247,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} hands you a good leather jacket from the back room. It fits. “It was {last.first}'s,” he says. “Nobody claimed it.” He watches to see what you do with a dead person's coat.",
+    text: "{crumbs} hands you a leather jacket that fits. “It was {last.first}'s,” he says. “Nobody claimed it.” Wearing a dead man's coat wins the crew and unsettles the old-timers. Giving it back insults {crumbs}.",
     left: {
       label: "Wear the jacket.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -268,7 +268,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.bar",
-    text: "Behind the bar at the social club hangs a photograph of {last.name}, laughing, holding up a fish. On the anniversary the crew drinks to it. The bartender pours you one too, and waits to see if you know the words.",
+    text: "On the anniversary, the crew at the social club drinks to a photograph of {last.name}. The bartender pours you one too. Drinking costs a round. Refusing the toast costs you [[with the crew|with your crew|with the men]].",
     left: {
       label: "Drink to {last.first}.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -289,7 +289,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.street",
-    text: "The car they found {last.name} in is for sale on Gantry Street, cleaned, with new seats and a very good price. Nobody in the neighborhood will touch it. The dealer would take half to see it driven away.",
+    text: "The car they found {last.name} in is for sale on Gantry Street, cleaned, at a good price. Nobody will touch it. Buying it [[costs money|costs you money|costs cash]], and earns face. Leaving it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Leave the car.",
       meters: { respect: "-m", heat: "-s" },
@@ -310,7 +310,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.church",
-    text: "A year to the day, the crew pays for a Mass for {last.name}. A man in a parked car outside photographs who sits with whom. The priest prays for the dead and for whoever did it, in that order.",
+    text: "A year on, the crew pays for a Mass for {last.name}, and a man in a parked car photographs who sits with whom. Sitting [[with the crew|with your crew|with the men]] puts you in his album. Sitting alone, the crew notices.",
     left: {
       label: "Sit alone in the back.",
       meters: { heat: "-s", loyalty: "-m" },
@@ -331,7 +331,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.booth",
-    text: "At the social club there's a chair nobody sits in. It was {last.name}'s, back when {last.first} ran the whole city from it. Tonight the place is full, and it's the only seat left.",
+    text: "The social club is full, and the only seat left is the chair nobody sits in, {last.name}'s. Taking it makes a statement the old-timers won't like. Standing all night looks like you know your place.",
     left: {
       label: "Sit in the chair.",
       meters: { respect: "+m", loyalty: "-m" },
@@ -353,7 +353,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{capo}, a captain since the days of {last.name}, tells you how it was when {last.first} was Boss. No drugs, no cops, no Sundays. He says it the way people read a will. He waits to hear yours.",
+    text: "{capo}, a captain since {last.name}, recites the old rules: no drugs, no cops, no Sundays, and waits to hear yours. Keeping them [[costs money|costs cash|costs you money]]. Calling them dead [[costs his loyalty|loses his loyalty|costs you his loyalty]].",
     left: {
       label: "Say the old rules are dead.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -374,7 +374,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.linen",
-    text: "A painter has finished a portrait of {last.name}, ordered years ago and never paid for. He brings it to the linen company in a blanket. The frame is gold. The eyes follow whoever is holding the bill.",
+    text: "A painter brings a portrait of {last.name}, ordered years ago and never paid for, gold frame and all. Paying [[costs real money|costs serious money|costs plenty]]. Sending him away means the portrait hangs somewhere else, toasted by somebody else.",
     left: {
       label: "Send him away.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -395,7 +395,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.docks",
-    text: "A man from the port authority made an arrangement with {last.name} years ago: one crate a month, no questions. He'd like to know if it survived {last.first}. He doesn't know whom to ask. He asks you.",
+    text: "A port authority man had a deal with {last.name}: one crate a month, no questions. He asks if it survived. Keeping it [[pays well|pays nicely|pays handsomely]] and draws attention, eventually. Ending it [[costs the income|costs the money|loses the income]].",
     left: {
       label: "Keep the deal going.",
       meters: { cash: "+m", heat: "+m" },
@@ -416,7 +416,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.church",
-    text: "The caretaker at Holy Cross has a question about the mausoleum with {last.name}'s name over the door. The upkeep was paid through last year. Nobody has paid this year. Weeds are starting. People notice weeds.",
+    text: "The upkeep on {last.name}'s mausoleum at Holy Cross is unpaid this year, and weeds are starting. People notice weeds. Paying [[costs real money|costs serious money|costs plenty]]. [[Refusing|Saying no|Turning it down]] tells the old-timers how you treat the dead.",
     left: {
       label: "Pay the upkeep.",
       meters: { cash: "-m", respect: "+s" },
@@ -438,7 +438,7 @@ Game.pack("mafia").cards([
     speaker: "frisker",
     slots: { frisker: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "Ever since {last.name}, {frisker} pats down every new face before the card game, slowly, under the arms and down the back. Tonight the new face is yours. The whole table is watching your hands.",
+    text: "Since {last.name}, {frisker} pats down every new face before the card game. Tonight it's you, and the table is watching. Lifting your arms costs face. Refusing makes them wonder what you're wearing.",
     left: {
       label: "Lift your arms.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -459,7 +459,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.street",
-    text: "The house where {last.name} lived is empty, with plywood on the windows and RAT painted across the door. Kids throw stones at it on the way to school. The crew wants it burned, so the street can stop looking at it.",
+    text: "{last.name}'s old house stands empty, plywood on the windows, RAT painted on the door. The crew wants it burned. Burning it draws the fire marshal. Leaving it standing [[looks weak|looks soft|reads as weak]] to the street.",
     left: {
       label: "Burn the house.",
       meters: { respect: "+m", heat: "+m" },
@@ -501,7 +501,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "okoro",
     background: "bg.docks",
-    text: "{okoro} sits down beside you on a bench by the ferry. “{last.name} gave me forty hours of tape,” she says. “You're on none of it. Yet.” She leaves a card on the bench and walks away.",
+    text: "{okoro} sits beside you on a bench. “{last.name} gave me forty hours of tape,” she says. “You're on none of it. Yet.” She leaves her card. Pocketing it looks bad if the crew sees. Leaving it, somebody else might.",
     left: {
       label: "Leave the card.",
       meters: { heat: "+m", loyalty: "+s" },
@@ -523,7 +523,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.bakery",
-    text: "{kid} is {last.first}'s cousin, and he wants work. Nobody on the crew will stand next to him. He has done nothing but share a grandmother. He has asked you because you're new, and don't know better yet.",
+    text: "{kid} is {last.first}'s cousin and wants work, and nobody on the crew will stand near him. Hiring him costs you [[with the crew|with your crew|with the men]]. Turning him away costs you a hard worker and [[looks cold|looks heartless|reads as cold]].",
     left: {
       label: "Turn him away.",
       meters: { loyalty: "+s", respect: "-m" },
@@ -544,7 +544,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.bar",
-    text: "Somebody is selling the transcript of {last.name}'s testimony by the page, in the back of a bar on Kiln Street. Five dollars a page. The crew buys it the way people buy horoscopes, looking for their own names.",
+    text: "A bar on Kiln Street sells {last.name}'s testimony at five dollars a page, and the crew reads it looking for their own names. Buying every copy [[costs real money|costs serious money|costs plenty]]. Letting them read [[starts fights|starts trouble|causes fights]].",
     left: {
       label: "Buy every copy.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -565,7 +565,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.church",
-    text: "The wake for {last.name} runs three days at the funeral home on Ferry Street. Old, in bed, with all the teeth. The old-timers stand around the casket like men around a trophy case. They need one more to carry.",
+    text: "The wake for {last.name}, who died old in bed, runs three days on Ferry Street, and they need one more to carry the casket. Carrying puts your name in an agent's notebook. Leaving early [[looks cold|looks heartless|reads as cold]].",
     left: {
       label: "Pay your respects and go.",
       meters: { loyalty: "-s", heat: "-m" },
@@ -586,7 +586,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "lindqvist",
     background: "bg.booth",
-    text: "{lindqvist} is settling the estate of {last.name}, who died in bed owing nobody. There's a tab at the bakery, paid ten years ahead, for whoever does the old work now. He has decided that means you.",
+    text: "{lindqvist} is settling the estate of {last.name}, who died owing nobody. There's a tab at the bakery, paid ten years ahead, for whoever does the old work now. Keeping it [[costs loyalty|costs you loyalty|costs some loyalty]]. Giving it to the crew [[costs money|costs you money|costs cash]].",
     left: {
       label: "Take the tab.",
       meters: { cash: "+m", loyalty: "-s" },
@@ -607,7 +607,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.bar",
-    text: "The old-timers at the social club have a pool going. {last.name} got old and died in bed, the first in years. Now they're betting on which of the new ones makes it that far. You're a long shot.",
+    text: "The old-timers have a pool on which new face lives as long as {last.name} did, and you're a long shot. Betting on yourself [[costs money|costs cash|costs you money]] and [[looks cocky|looks arrogant|reads as cocky]]. Refusing it as bad luck [[looks timid|looks scared|reads as timid]].",
     left: {
       label: "Refuse. It's bad luck.",
       meters: { loyalty: "+s", respect: "-m" },
@@ -628,7 +628,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.booth",
-    text: "The restaurant on Ferry Street has a back table nobody books. {last.name} ate there once, and nobody else at the table ordered. Tonight the host seats you there. Everybody is watching to see if you sit.",
+    text: "The host seats you at the back table nobody books since {last.name} ate there. The room is watching. Sitting and ordering [[looks bold|looks brave|reads as bold]] and puts off the old-timers. Asking for another table looks humble.",
     left: {
       label: "Ask for another table.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -649,7 +649,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "You ask {crumbs} what happened to {last.name}. He goes on wiping the counter. “Forgot who the work was for,” he says. “It's a long list of things to remember. Start now.”",
+    text: "You ask {crumbs} what happened to {last.name}. “Forgot who the work was for,” he says, wiping the counter. Asking who did it [[costs his trust|loses his trust|costs you his trust]]. Dropping it costs you face.",
     left: {
       label: "Ask nothing else.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -670,7 +670,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "decimal",
     background: "bg.booth",
-    text: "{decimal} has stopped writing anything down since {last.name}. It's all in his head now, he says, tapping it. The crew finds this reassuring, and also terrifying, often in the same minute.",
+    text: "Since {last.name}, {decimal} writes nothing down. It's all in his head, he says. Paying what he says you owe [[costs money|costs cash|costs you money]] on his word. Asking to see the numbers [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Pay him to the dollar.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -712,7 +712,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "prokop",
     background: "bg.night",
-    text: "{prokop} counts your envelope in the car, twice, with the dome light on. Then he checks under the seat for a microphone. Since {last.name}, he says, he trusts nobody. He says it while taking your money.",
+    text: "{prokop} counts your envelope twice under the dome light, then checks the car for a microphone. Since {last.name}, he trusts nobody. Letting him search [[costs face|costs you face|costs some face]]. Telling him to hurry raises his price.",
     left: {
       label: "Let him check.",
       meters: { heat: "-m", respect: "-s" },
@@ -733,7 +733,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "renzo",
     background: "bg.bar",
-    text: "{renzo} watches you across the bar for an hour before he comes over. “You remind me of {last.first},” he says. “We were friends, once.” He leaves the word once on the bar between you.",
+    text: "{renzo} watches you for an hour, then says, “You remind me of {last.first}. We were friends, once.” Buying him a drink [[costs money|costs cash|costs you money]] and ties you to the name. Saying you're nothing alike [[costs his warmth|cools him on you|costs his fondness]].",
     left: {
       label: "Buy him a drink.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -754,7 +754,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} counts your envelope twice, then a third time out loud. The last one who stood where you stand, {last.first}, made a fool of him, he says. He isn't going to be made a fool of twice.",
+    text: "{crumbs} counts your envelope three times. {last.first} made a fool of him, he says, and nobody will again. Letting him count [[costs face|costs you face|costs some face]] in front of the counter. [[Refusing|Saying no|Turning it down]] [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Let him count.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -775,7 +775,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "deacon",
     background: "bg.linen",
-    text: "{deacon|cap} stops at your table and looks at you for a long time. “You have something of {last.first} in the face,” he says. “I was fond of {last.first}.” Everybody at the table hears it. Some of them write it down.",
+    text: "{deacon|cap} studies you. “You have something of {last.first} in the face. I was fond of {last.first}.” The table hears it. Kissing his hand wins favor and [[looks soft|looks weak|reads as soft]]. Insisting you're your own [[costs his warmth|cools him on you|costs his fondness]].",
     left: {
       label: "Kiss his hand.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -796,7 +796,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.docks",
-    text: "The boat that sent {last.name} to prison is at the marina with a government sticker on it, for sale. It's a beautiful boat. It was used twice. The crew wants to know if you're the kind who buys a boat.",
+    text: "The boat that sent {last.name} to prison is for sale at the marina, government sticker and all. Buying it [[costs real money|costs serious money|costs plenty]] and [[looks bold|looks brave|reads as bold]]. Only admiring it looks like you know your limits.",
     left: {
       label: "Admire it from the dock.",
       meters: { respect: "-m", heat: "-s" },
@@ -817,7 +817,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} tells it again: {last.name} took fourteen years for the warehouse and never said a name. Now there's a smaller thing, a truck, eighteen months. He'd like to know if you're that kind.",
+    text: "{crumbs} tells it again: {last.name} took fourteen years and never said a name. Now there's a truck job worth eighteen months. Promising silence ties you to it. Admitting nobody's that loyal [[costs his trust|loses his trust|costs you his trust]].",
     left: {
       label: "Promise you'd stay silent.",
       meters: { loyalty: "+m", heat: "+s" },

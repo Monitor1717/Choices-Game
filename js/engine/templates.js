@@ -349,7 +349,7 @@
   // leaves the nickname off.
   function person(pack, kind, s, rng, options) {
     var def = pack.people[kind];
-    var key, first, last, nick, portrait, name;
+    var key, first, last, nick, portrait, name, met;
     options = options || {};
     if (!def || !def.pronouns.length) { return null; }
     if (options.pronoun) {
@@ -358,16 +358,34 @@
     } else {
       key = def.pronouns[def.pronouns.length > 1 ? rng.int(def.pronouns.length) : 0];
     }
-    first = drawEntry(pack.pools[def.first[key]] || [], s, rng);
+    // A stranger does not take the player's first name, while the pool has
+    // others; it would read as the player.
+    first = (s && s.player && s.player.first ? drawEntry(pack.pools[def.first[key]] || [], s, rng, function (entry) {
+      return entry.text === s.player.first;
+    }) : null) || drawEntry(pack.pools[def.first[key]] || [], s, rng);
     if (!first) { return null; }
+    // A stranger does not share a surname or a nickname with one this
+    // career has shown, nor the player's surname, nor a first name and
+    // nickname pair, while the pools allow (s.met, kept by the engine). The
+    // skips leave the number of draws as it was.
+    met = s && s.met ? s.met : null;
     last = null;
     if (def.last) {
-      last = drawEntry(pack.pools[def.last] || [], s, rng);
+      last = (met ? drawEntry(pack.pools[def.last] || [], s, rng, function (entry) {
+        return met.last.indexOf(entry.text) >= 0 || (s.player && s.player.last === entry.text);
+      }) : null) || drawEntry(pack.pools[def.last] || [], s, rng);
       if (!last) { return null; }
     }
     nick = null;
     if (!options.plain && def.nick > 0 && pack.pools[def.nicks] && rng.next() < def.nick) {
-      nick = drawEntry(pack.pools[def.nicks], s, rng);
+      if (met) {
+        nick = drawEntry(pack.pools[def.nicks], s, rng, function (entry) {
+          return met.nick.indexOf(entry.text) >= 0 || met.pair.indexOf(first.text + "|" + entry.text) >= 0;
+        }) || drawEntry(pack.pools[def.nicks], s, rng, function (entry) {
+          return met.pair.indexOf(first.text + "|" + entry.text) >= 0;
+        });
+      }
+      if (!nick) { nick = drawEntry(pack.pools[def.nicks], s, rng); }
     }
     portrait = def.portraits.length ? def.portraits[def.portraits.length > 1 ? rng.int(def.portraits.length) : 0] : null;
     name = first.text + (nick ? " “" + nick.text + "”" : "") + (last ? " " + last.text : "");

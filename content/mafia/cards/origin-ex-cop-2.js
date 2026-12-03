@@ -13,7 +13,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "You know what a police bug looks like, because you used to plant them. {soldier}'s social club has three. Nobody asked you to look.",
+    text: "You know a police bug on sight; you used to plant them. {soldier}'s social club has three. Nobody asked you to look. Showing the crew costs money and wins them. Keeping quiet costs loyalty later.",
     left: {
       label: "Keep it to yourself.",
       meters: { loyalty: "-s", respect: "-s" },
@@ -37,7 +37,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{soldier} stands in a lineup at the Fourth tomorrow. You know the detective, the witness, and which number they'll steer her toward.",
+    text: "{soldier} stands in a lineup at the Fourth tomorrow. You know the detective, the witness, and which number they'll steer her to. Coaching him [[draws heat|brings heat|draws attention]] and costs money. Staying out costs loyalty.",
     left: {
       label: "Coach him through it.",
       meters: { loyalty: "+l", heat: "+s", cash: "-s" },
@@ -81,7 +81,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.office",
-    text: "A police report on {soldier}'s arrest has a mistake in it, the kind you made once and got a lecture for. A good lawyer could drive a truck through it. You know which page.",
+    text: "A police report on {soldier}'s arrest has a mistake in it, the kind you once got a lecture for. Showing the lawyer the page [[costs money|costs you money|costs cash]], and shows what you know. Silence [[costs loyalty|costs you loyalty|costs some loyalty]] and face.",
     left: {
       label: "Let the lawyer find it.",
       meters: { loyalty: "-s", respect: "-s" },
@@ -102,7 +102,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.linen",
-    text: "You still know how the department files its informants: by number, in a cabinet, in a room you once had a key to[[|, on the third floor|, behind the property room]]. The family would pay [[a great deal|a fortune|anything]] to read that cabinet.",
+    text: "You still know how the department files its informants: by number, in a cabinet, in a room you once had a key to. The family would pay [[a great deal|a fortune|anything]] to read it. Getting them in [[draws heat|brings heat|draws the heat]]. Refusing [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Get them the cabinet.",
       meters: { loyalty: "+xl", heat: "+m" },
@@ -124,7 +124,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.street",
-    text: "A patrol car pulls you over with [[two|three]] of the crew in the back and [[a bag|a box|a suitcase]] in the trunk. The patrolman is [[young|young|very young|new]]. You know his sergeant, and how his sergeant thinks.",
+    text: "A patrol car pulls you over with [[two|three]] of the crew in back and [[a bag|a box|a suitcase]] in the trunk. The patrolman is [[young|very young|new]], and you know how his sergeant thinks. Talking cop to cop costs money. Staying quiet [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Say nothing.",
       meters: { heat: "+m", cash: "-s" },
@@ -169,7 +169,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { sergeant: { person: "townsman" } },
     background: "bg.precinct",
-    text: "{sergeant}, who sat across from you at the Fourth for nine years, says a complaint with your name on it came across his desk. He can lose it. He'd just like to be asked.",
+    text: "{sergeant}, who sat across from you at the Fourth for nine years, says a complaint with your name on it crossed his desk. He can lose it, if asked. Asking [[costs loyalty|costs you loyalty|costs some loyalty]]: a cop owns you. Not asking leaves the heat on.",
     left: {
       label: "Ask him to lose it.",
       meters: { heat: "-l", loyalty: "-s" },
@@ -190,7 +190,7 @@ Game.pack("mafia").cards([
     cooldown: 8,
     speaker: "prokop",
     background: "bg.precinct",
-    text: "{prokop} says the Fourth has decided, as a body, that you're still one of theirs. Plates get lost. Warrants get misfiled. Nobody asked you, and nobody will tell you why.",
+    text: "{prokop} says the Fourth has decided, as a body, that you're still one of theirs. Plates get lost, warrants misfiled. Accepting [[costs face|costs you face|costs some face]]. Refusing and making noise [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Accept their protection.",
       meters: { heat: "-l", respect: "-s" },

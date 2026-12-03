@@ -15,7 +15,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { contract: { pool: "contract" } },
     background: "bg.chamber",
-    text: "The contract for {contract} comes before the council. The [[winning|lowest|only]] bidder is a client of Prescott and Vail, and you wrote [[half the bid|the whole bid|most of the bid]] yourself, two years ago. The ethics form asks if you have a conflict.",
+    text: "The contract for {contract} comes up. The [[winning|lowest|only]] bidder is a Prescott and Vail client, and you wrote [[half|all|most]] of the bid. The ethics form asks about conflicts. Voting [[risks scandal|invites scandal|risks a scandal]]. Recusing [[costs Club favor|costs you Club favor|costs Club goodwill]].",
     left: {
       label: "Vote for the client.",
       meters: { chest: "+m", scandal: "+m" },
@@ -38,7 +38,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.office",
-    text: "The managing partner invites you back to the forty-first floor. There is a corner office with your name on the door, a senior partnership, and four times your city salary. The clients need someone who knows City Hall.",
+    text: "Prescott and Vail offers a corner office, a partnership, and four times your pay, for City Hall knowledge. Taking it costs the Club. Staying [[costs money|costs cash|costs you money]].",
     left: {
       label: "Take the corner office.",
       meters: { chest: "+l", party: "-l" },
@@ -62,7 +62,7 @@ Game.pack("cityhall").cards([
     maxPerRun: 1,
     speaker: "dorrance",
     background: "bg.hall",
-    text: "The city is being sued over [[the towing lots|a police chase|the school roofs]], and the corporation counsel is out sick. {dorrance} asks if you would write the city's answer over the weekend, as a favor. It is a very bad case for the city.",
+    text: "The city is being sued over [[the towing lots|a police chase|the school roofs]], and {dorrance} asks you to write the city's answer over the weekend. It is a bad case for the city. Winning it costs votes. Advising a settlement costs Club favor.",
     left: {
       label: "Write it, brilliantly.",
       meters: { party: "+m", chest: "-s", approval: "-s" },
@@ -85,7 +85,7 @@ Game.pack("cityhall").cards([
     speaker: "lindqvist",
     slots: { builder: { person: "builder" } },
     background: "bg.diner",
-    text: "{lindqvist} has a client, {builder}, who needs [[a permit moved up the line|an inspection rescheduled|a stop-work order lifted]]. It is a small thing. He reminds you, warmly, that he never sent you a bill for your first two years of advice.",
+    text: "{lindqvist}'s client {builder} needs [[a permit moved up|an inspection rescheduled|a stop-work order lifted]], and {lindqvist} never billed your first two years. Doing it [[risks scandal|invites scandal|risks a scandal]]. A counter-bill [[costs money|costs cash|costs you money]] and Club favor.",
     left: {
       label: "Do the small thing.",
       meters: { party: "+m", scandal: "+m", chest: "+m" },

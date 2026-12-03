@@ -35,7 +35,7 @@ Game.pack("mafia").cards([
     tags: ["money"],
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "Your first score clears eleven hundred dollars. Nobody has told you how much of it belongs to {crumbs}. {renzo} says half. {renzo} also said the dog was friendly.",
+    text: "Your first score clears eleven hundred dollars, and nobody has said how much belongs to {crumbs}. {renzo} says half. {renzo} also said the dog was friendly. Half costs money. Less costs {crumbs}' trust.",
     left: {
       label: "Give half.",
       meters: { cash: "-s", loyalty: "+m" },
@@ -61,9 +61,9 @@ Game.pack("mafia").cards([
     background: "bg.bakery",
     text: [
       { when: { flags: { has: ["heir"] }, last: {} },
-        say: "Your first day at Passarelli & Sons Bakery. {deacon|cap} has told every crew in town you're family of {last.name}. {crumbs} pulls out the chair by the window. “That was {last.first}'s chair. Sit. They're watching.”" },
+        say: "First day at the bakery. {deacon|cap} told every crew you're {last.name}'s family. {crumbs} pulls out a chair. “That was {last.first}'s chair. Sit. They're watching.” Sitting looks soft. Asking for work costs loyalty." },
       { when: { last: {} },
-        say: "Your first day at Passarelli & Sons Bakery. {crumbs} pulls out a chair by the window. “Sit. Watch. That's the job.” The last one who sat there was {last.name}. The crew is being very polite." },
+        say: "Your first day at Passarelli & Sons Bakery. {crumbs} pulls out a chair by the window. “Sit. Watch. That's the job.” The last one who sat there was {last.name}. Sitting looks soft. Asking for real work costs loyalty." },
       "Your first day at Passarelli & Sons Bakery. {crumbs} has been told to keep you busy and keep you breathing. He pulls out a chair by the window. “Sit. Watch. That's the job.” The whole crew is being very polite."
     ],
     left: {
@@ -84,7 +84,7 @@ Game.pack("mafia").cards([
     tags: ["money"],
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} holds up an envelope with your mother's handwriting on it. “Your end for the month. Paid in advance.” He says it loud enough for the back room. Somebody back there laughs.",
+    text: "{crumbs} holds up an envelope in your mother's handwriting. “Your end for the month. Paid in advance.” The back room laughs. Keeping it looks like a mama's boy. Paying your own costs money.",
     left: {
       label: "Keep the free envelope.",
       meters: { cash: "+m", respect: "-s" },
@@ -131,7 +131,7 @@ Game.pack("mafia").cards([
     tags: ["money"],
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} hugs you for a long time, then hands you an envelope. “To get you on your feet.” You can feel how thin it is without opening it. Ten years. Everyone in the bakery is watching you hold it.",
+    text: "{crumbs} hugs you a long time, then hands you an envelope. “To get you on your feet.” It's thin, for ten years. The bakery is watching. Thanking him looks small. Asking where the rest is costs his goodwill.",
     left: {
       label: "Say thank you.",
       meters: { cash: "+s", loyalty: "+s", respect: "-s" },
@@ -176,7 +176,7 @@ Game.pack("mafia").cards([
     tags: ["money", "crew"],
     speaker: "decimal",
     background: "bg.office",
-    text: "{decimal} drops his sports book on your desk. “{archie} says you're good. Check it.” Two pages in, you find the skim: small, steady, years old. {decimal} watches you read.",
+    text: "{decimal} drops his sports book on your desk. “{archie} says you're good. Check it.” You find a skim, years old. Covering it pays and makes you complicit. Naming the skimmer costs loyalty.",
     left: {
       label: "Cover for the skim.",
       meters: { loyalty: "+m", cash: "+s", respect: "-s" },
@@ -223,7 +223,7 @@ Game.pack("mafia").cards([
     tags: ["orders", "money"],
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{deacon|cap} doesn't hand it to you himself. {crumbs} does, in the bakery washroom, without looking at you. A name, an address, and a figure. The figure is half what you charge.",
+    text: "{crumbs} hands it to you in the bakery washroom, without looking: a name, an address, and a figure half what you charge. Doing it for half costs money. Demanding full price costs loyalty.",
     left: {
       label: "Do it for half.",
       meters: { loyalty: "+m", cash: "-m" },
@@ -269,7 +269,7 @@ Game.pack("mafia").cards([
     tags: ["crew", "orders"],
     speaker: "deacon",
     background: "bg.night",
-    text: "On the way back from the linen plant, {deacon} tells {crumbs} in the back seat that {renzo} is going to be passed over this year. Then he leans forward. “Turn the radio up, kid.”",
+    text: "Driving back from the linen plant, {deacon} tells {crumbs} that {renzo} will be passed over this year. Then: “Turn the radio up, kid.” Forgetting it looks meek. Remembering it costs some trust, if he notices.",
     left: {
       label: "Turn it up. Forget it.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -292,10 +292,10 @@ Game.pack("mafia").cards([
     background: "bg.church",
     text: [
       { when: { flags: { has: ["heir"] }, last: {} },
-        say: "After the funeral, at the repast, {deacon} holds both your hands. The trucking racket was {last.name}'s before it was ever Vic's, and the old drivers still say so. The seat is yours until things settle. So is the past." },
+        say: "At the repast, {deacon} holds your hands. The trucks were {last.name}'s before they were Vic's. The seat is yours until things settle. Thanking him looks meek. Claiming it now costs loyalty." },
       { when: { last: {} },
-        say: "After the funeral, at the repast, {deacon} holds both your hands and says Vic's seat is yours until things settle. The last time he said that, it was to {last.name}. Every captain in the room remembers." },
-      "After the funeral, at the repast, {deacon} holds both your hands and says Vic's seat is yours until things settle. Every captain in the room hears him say until. So do you."
+        say: "After the funeral, at the repast, {deacon} says Vic's seat is yours until things settle. The last time he said that, it was to {last.name}. Thanking him looks meek. Claiming it now costs loyalty." },
+      "After the funeral, at the repast, {deacon} says Vic's seat is yours until things settle. Every captain hears him say until. Thanking him looks meek. Claiming it now costs loyalty."
     ],
     left: {
       label: "Thank him.",
@@ -359,7 +359,7 @@ Game.pack("mafia").cards([
     tags: ["law", "favors"],
     speaker: "prokop",
     background: "bg.booth",
-    text: "{prokop}, your old partner, finds you at the diner on your first week out. He still has your coffee order memorized. He says he heard where you're working now, and he doesn't say anything else about it.",
+    text: "{prokop}, your old partner, finds you at the diner your first week out. He still knows your coffee order, and where you work now. Letting him buy draws heat. Paying for both costs money.",
     left: {
       label: "Let him buy.",
       meters: { cash: "+s", heat: "+s" },
@@ -403,7 +403,7 @@ Game.pack("mafia").cards([
     tags: ["crew", "money"],
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} slides an envelope across the counter. It's two weeks of union scale for one night on pier six. He'd like a crane to be slow on Thursday, and he'd like you to know the family has always loved the waterfront.",
+    text: "{crumbs} slides you two weeks of union scale for one night on pier six. He'd like a crane slow on Thursday. Taking it pays and draws heat. Sending him to Dunleavy costs his goodwill.",
     left: {
       label: "Take the envelope.",
       meters: { cash: "+s", heat: "+s" },
@@ -492,7 +492,7 @@ Game.pack("mafia").cards([
     tags: ["crew", "collections"],
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} gives you your first collection: four bars, one envelope each. He says you have an honest face. You have {okoro}'s number written inside your shoe.",
+    text: "{crumbs} gives you your first collection: four bars, one envelope each. You have {okoro}'s number inside your shoe. Collecting every one draws heat. Going slow costs his trust.",
     left: {
       label: "Collect every one.",
       meters: { loyalty: "+s", heat: "+s" },
@@ -536,7 +536,7 @@ Game.pack("mafia").cards([
     tags: ["crew", "rivals"],
     speaker: "renzo",
     background: "bg.bar",
-    text: "{renzo} buys you a drink at the bar on Ferry Street. He was on the other side that night, in the second car. He says he's glad it wasn't you. He says it twice.",
+    text: "{renzo}, who was in the second car that night, buys you a drink on Ferry Street. He says he's glad it wasn't you. He says it twice. Drinking with him looks meek. Leaving costs loyalty.",
     left: {
       label: "Drink with him.",
       meters: { loyalty: "+s", respect: "-s" },

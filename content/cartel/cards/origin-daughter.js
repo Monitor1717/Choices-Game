@@ -14,7 +14,7 @@ Game.pack("cartel").cards([
     speaker: "cousin",
     slots: { cousin: { person: "gunman" } },
     background: "bg.ranch",
-    text: "Your cousin {cousin} has started sitting [[in your father's chair at lunch|in your father's office|at the head of the table]]. He says it's out of respect, to keep it warm. The men who used to report to your father have started reporting to him, also out of respect.",
+    text: "Your cousin {cousin} sits [[in your father's chair|at the head of the table]] now, to keep it warm, and the men report to him, out of respect. Leaving it [[costs fear|costs you fear|costs some fear]]. Taking it back [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Let him keep the chair.",
       meters: { fear: "-m", loyalty: "+s" },
@@ -60,7 +60,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.church",
-    text: "{evaristo} dies in the capital, and is buried in Puerto Garza, and every family on the coast comes. Your cousin stands at the front, accepting condolences [[like a man accepting a job|for both of you|with your father's watch on]].",
+    text: "{evaristo} is buried in Puerto Garza, and your cousin stands at the front accepting condolences [[like a man accepting a job|with your father's watch on]]. Grieving [[costs fear|costs you fear|costs some fear]]. Killing him [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Let the funeral be a funeral.",
       meters: { fear: "-m", loyalty: "+m" },
@@ -85,7 +85,7 @@ Game.pack("cartel").cards([
     speaker: "suitor",
     slots: { suitor: { person: "gunman" } },
     background: "bg.ranch",
-    text: "{suitor} has come to Sunday lunch for the [[fourth|sixth|eighth]] week running. He brings flowers for your mother and a ledger for you, so you can see how many trucks he has. He has a lot of trucks. He'd like a date.",
+    text: "{suitor} has come to Sunday lunch [[four|six|eight]] weeks running with a ledger of his trucks. He'd like a date. Sending him home [[costs loyalty|costs you loyalty|costs some loyalty]]. A distant date [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Send him home with the flowers.",
       meters: { fear: "+m", loyalty: "-m" },
@@ -106,7 +106,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.ranch",
-    text: "{tavo} and the [[four|three|five]] oldest men on the payroll ask to see you, hats in their hands. Your father's men. They'll work for you, they say, if you'll promise them [[their routes|their pensions|that nothing changes]]. Behind them, the young men are watching.",
+    text: "{tavo} and the [[four|three|five]] oldest men ask, hats in hand, for [[their routes|their pensions|nothing to change]]. The young men watch. No change [[costs product|costs you product|costs some product]]. Pensions cost loyalty.",
     left: {
       label: "Promise nothing changes.",
       meters: { loyalty: "+m", product: "-s" },
@@ -151,7 +151,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "ines",
     background: "bg.office",
-    text: "{ines} brings you the papers {last.name} left: promises to [[three families|a navy captain|a mayor]], a debt to [[the Partners|a bank in the islands|the church]], and a list of people who were waiting for {last.name} to [[slip|die|be gone]]. They're waiting for you now.",
+    text: "{ines} brings what {last.name} left: promises to [[three families|a navy captain|a mayor]], a debt to [[the Partners|the church]], and people waiting for you to [[slip|be gone]]. Tearing them up [[costs loyalty|costs you loyalty|costs some loyalty]]. Honoring them [[costs product|costs you product|costs some product]].",
     left: {
       label: "Tear up the promises.",
       meters: { fear: "+s", loyalty: "-m", product: "+s" },

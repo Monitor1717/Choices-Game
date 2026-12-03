@@ -12,7 +12,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.docks",
-    text: "There are [[thirty|forty|thirty-two]] stone steps from the Malecón down to the boats. You've taken them all your life. Now they take you a while, and the young men wait at the bottom, very politely, watching your knees.",
+    text: "There are [[thirty|forty|thirty-two]] stone steps down to the boats, and the young men watch your knees. Taking them [[costs fear|costs you fear|costs some fear]]. A ramp [[costs product|costs you product|costs some product]].",
     left: {
       label: "Keep taking the steps.",
       meters: { fear: "-l", heat: "-s" },
@@ -34,7 +34,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { kid: { person: "gunman" } },
     background: "bg.ranch",
-    text: "{kid} is thirty, moves more in a month than you did in a year at that age, and has started answering the radio before you can. The Partners like him. Nobody has said what for, yet.",
+    text: "{kid} is thirty, moves more in a month than you did in a year, and answers the radio first. Dressing him down [[costs loyalty|costs you loyalty|costs some loyalty]]. A seat beside you [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Dress him down at the table.",
       meters: { fear: "+m", loyalty: "-l" },
@@ -55,7 +55,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.clinic",
-    text: "The clinic in Puerto Garza listens to your chest twice and writes down the name of a heart doctor in the capital. The capital has federal police in every hotel lobby, and they all know your face.",
+    text: "The clinic writes down a heart doctor in the capital, where federal police sit in every hotel lobby. The trip [[draws heat|brings heat|draws attention]]. Skipping it [[costs fear|costs you fear|costs some fear]], every time you sit down on the docks.",
     left: {
       label: "Skip the doctor. Keep working.",
       meters: { fear: "-l", product: "+s" },
@@ -76,7 +76,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.office",
-    text: "A young prosecutor in the capital has found a box from [[the eighties|before the free port|your first years]] with your name in it. Most of the people in that box are dead. That leaves you.",
+    text: "A young prosecutor found a box from [[the eighties|before the free port|your first years]] with your name in it. Most of the others are dead. Fighting it [[draws heat|brings heat|draws attention]]. Losing the box [[costs product|costs you product|costs some product]].",
     left: {
       label: "Let the lawyers fight it.",
       meters: { heat: "+l", loyalty: "+s" },
@@ -97,7 +97,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.home",
-    text: "You can no longer read the numbers in the ledger without holding it at arm's length, and the men have noticed you holding it at arm's length.",
+    text: "The numbers in the ledger have started to blur, and the men see you squint. A nephew reading [[costs product|costs you product|costs some product]], a little at a time. Squinting and signing [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Let a nephew read them to you.",
       meters: { product: "-l", loyalty: "+s" },
@@ -118,7 +118,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.church",
-    text: "Everyone you started with is going now, [[one a month|two this spring|three since Easter]]. Every funeral has a man across the street with a long lens, photographing who comes.",
+    text: "Your old crew is going, [[one a month|two this spring|three since Easter]], and every funeral has a long lens across the street. Going [[draws heat|brings heat|draws attention]]. Flowers cost loyalty.",
     left: {
       label: "Go to every funeral.",
       meters: { heat: "+l", loyalty: "+m" },
@@ -139,7 +139,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.rooftop",
-    text: "Your [[grandson|sister's grandson|godson]] is twelve and has asked a lookout for a radio. He wants to work the roofs, the way you did. He says it like it is the family business, because it is.",
+    text: "Your [[grandson|sister's grandson|godson]], twelve, wants a lookout's radio. A radio [[draws heat|brings heat|draws attention]] to the family. School inland [[costs product|costs you product|costs some product]].",
     left: {
       label: "Give him a radio.",
       meters: { loyalty: "+s", heat: "+l" },
@@ -160,7 +160,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.radio",
-    text: "The young men run loads now on little phones that change every week, with codes you can't follow. When you ask how it works, they explain it slowly and kindly, which is worse.",
+    text: "The young men run loads on phones that change every week. The old radio [[draws heat|brings heat|draws attention]]; the navy records it. Learning the phones [[costs product|costs you product|costs some product]].",
     left: {
       label: "Run your loads by radio.",
       meters: { product: "+s", heat: "+l" },
@@ -181,7 +181,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.ranch",
-    text: "At a christening someone asks, very lightly, who will sit where you sit when you're gone. The whole patio goes quiet to hear the answer.",
+    text: "At a christening someone asks who will sit where you sit. The patio goes quiet. Naming nobody [[costs loyalty|costs you loyalty|costs some loyalty]]. Naming someone [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Refuse to name anyone.",
       meters: { fear: "+m", loyalty: "-l" },
@@ -202,7 +202,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.beach",
-    text: "A hurricane comes in over {village} and takes the docks, half the boats, and the roof of the church. You rebuilt it all once, thirty years ago. You aren't sure you can do it twice.",
+    text: "A hurricane takes the docks, half the boats, and the church roof at {village}. Rebuilding [[costs product|costs you product|costs some product]]. Leaving it to the government [[costs loyalty|costs you loyalty|costs some loyalty]].",
     slots: { village: { pool: "village" } },
     left: {
       label: "Pay to rebuild it all.",
@@ -224,7 +224,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.clinic",
-    text: "Thirty years of cooking in sheds with the doors shut has left you coughing every morning until something gives. The clinic doctor holds your X-ray up to the window and doesn't say anything for a while.",
+    text: "Thirty years of cooking in shut sheds; the doctor holds your X-ray to the window. A student's batches cost product. Cooking on [[costs fear|costs you fear|costs some fear]] as the men hear you cough.",
     left: {
       label: "Hand the cooking to a student.",
       meters: { product: "-l", loyalty: "+s" },
@@ -245,7 +245,7 @@ Game.pack("cartel").cards([
     cooldown: 14,
     speaker: "narrator",
     background: "bg.ranch",
-    text: "Everyone on the coast knows you're getting older, and that your recipe lives only in your head. Two different men have offered, very respectfully, to write it down for you.",
+    text: "Your recipe lives only in your head, and two men have offered to write it down. Keeping it [[costs loyalty|costs you loyalty|costs some loyalty]]. Writing it down [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Keep it in your head.",
       meters: { fear: "+m", loyalty: "-l" },

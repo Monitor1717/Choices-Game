@@ -10,7 +10,7 @@ Game.pack("cartel").cards([
     speaker: "agent",
     slots: { agent: { person: "townie" }, cover: { pool: "cover" } },
     background: "bg.docks",
-    text: "{agent}, the new customs inspector at the free port, has [[held|opened|flagged]] a container of {cover} for [[six days|a week|nine days]]. {agent.he|cap} has a [[clipboard|stamp|checklist]] and no price. Everybody has a price, {tavo} says. {agent.first} hasn't found {agent.his} yet.",
+    text: "{agent}, new at customs, has [[held|opened|flagged]] a container of {cover} [[six days|a week|nine days]], with a [[clipboard|stamp]] and no price. Writing it off [[costs product|costs you product|costs some product]]. Finding {agent.his} price [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Let the container go.",
       meters: { product: "-m", heat: "-s" },
@@ -31,7 +31,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { a: { person: "gunman" }, b: { person: "gunman" } },
     background: "bg.cantina",
-    text: "{a} and {b} both say the [[money from the dance hall|money from the car wash|cut from the last boat]] is theirs. They have each brought [[four|five|six]] men to the cantina to say it. The cantina owner has [[taken down the mirror|hidden the good bottles|sent his daughter home]].",
+    text: "{a} and {b} each claim the [[dance hall money|car wash money|cut from the last boat]], with [[four|five|six]] men each in the cantina. Splitting it [[costs fear|costs you fear|costs some fear]]. Picking one [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Split it down the middle.",
       meters: { fear: "-m", loyalty: "+s", heat: "-s" },
@@ -51,7 +51,7 @@ Game.pack("cartel").cards([
     speaker: "teacher",
     slots: { teacher: { person: "townie" }, village: { pool: "village" } },
     background: "bg.street",
-    text: "{teacher}, the only teacher in {village}, has [[forty|thirty-eight|fifty]] children in one room with a roof that leaks. {teacher.he|cap} has come to ask you for a new school, [[in person|on the bus|with a list]], because the government said no [[twice|three times|in writing]].",
+    text: "{teacher} has [[forty|fifty]] children under a leaking roof and asks you for a school, [[in person|with a list]]. Either way [[costs product|costs you product|costs some product]]. Your name on it buys fear. No plaque costs some.",
     left: {
       label: "Build it with your name on it.",
       meters: { product: "-m", fear: "+m" },
@@ -72,7 +72,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { village: { pool: "village" } },
     background: "bg.beach",
-    text: "A body washed up on the beach at {village} [[this morning|at dawn|with the tide]], with the Tailor's [[mark|calling card|kind of knot]] on it. The man was yours. The whole village is standing on the sand, [[waiting for the police|watching the water|not touching anything]].",
+    text: "Your man washed up at {village} [[this morning|with the tide]] with the Tailor's [[mark|calling card|kind of knot]]. The village watches. Revenge [[draws heat|brings heat|draws attention]]. Silence [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Kill one of the Tailor's men.",
       meters: { fear: "+m", heat: "+m", loyalty: "-s" },
@@ -93,7 +93,7 @@ Game.pack("cartel").cards([
     speaker: "farmer",
     slots: { farmer: { person: "fisher" } },
     background: "bg.ranch",
-    text: "{farmer} has a [[sorghum field|cattle pasture|melon farm]] long enough and flat enough for a small plane. The Company wants it for [[one night a month|two nights a month|a season]]. {farmer.first} says the cows won't like it. {farmer.first} means {farmer.he} won't.",
+    text: "{farmer} has a [[sorghum field|cattle pasture|melon farm]] long enough for a small plane, and the Company wants it for [[one night a month|two nights a month|a season]]. {farmer.first} doesn't want to sell. Forcing {farmer.him} [[draws heat|brings heat|draws the heat]]. Renting [[costs product|costs you product|costs some product]].",
     left: {
       label: "Force him to sell.",
       meters: { product: "+m", fear: "+s", heat: "+m" },
@@ -114,7 +114,7 @@ Game.pack("cartel").cards([
     speaker: "doctor",
     slots: { doctor: { person: "townie" } },
     background: "bg.clinic",
-    text: "One of your men has a bullet in [[his thigh|his shoulder|his side]] and can't go to a hospital. {doctor}, from the clinic, will come [[if you send a car|after dark|if nobody watches]], but {doctor.he} wants something in return: [[an ambulance|a generator|a second nurse]] for the clinic.",
+    text: "Your man has a bullet in [[his thigh|his shoulder|his side]]. {doctor} will come [[after dark|if nobody watches]] for [[an ambulance|a generator|a second nurse]]. Paying [[costs product|costs you product|costs some product]]. Refusing [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Pay the doctor's price.",
       meters: { product: "-s", loyalty: "+m" },
@@ -133,7 +133,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant", max: "plaza_boss" } },
     speaker: "narrator",
     background: "bg.road",
-    text: "[[No rain|Not a drop of rain]] [[since April|for five months|all season]]. The [[melon farms|bean fields|cattle ranches]] up the coast road are dying, and the men who worked them are [[standing at the bus station|asking your runners for work|selling their trucks]]. [[Every one of them knows how to drive.|They can all drive.|All of them can drive a truck.]]",
+    text: "No rain [[since April|for five months|all season]]. The [[melon farms|bean fields|cattle ranches]] are dying, and every idle farmhand can drive. Water trucks cost product. Hiring them all [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Send water trucks.",
       meters: { product: "-m", fear: "-s", heat: "-m" },
@@ -153,7 +153,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant" } },
     speaker: "narrator",
     background: "bg.home",
-    text: "Your sister's husband [[drinks|gambles|hits her]], and [[everyone in the family knows it|the whole street knows it|everyone at church knows it]], and nobody does anything. Your sister hasn't asked you for [[anything|help|a thing]]. [[Your mother has.|Your mother has, though.|Your mother has asked.]] [[Twice.|At Sunday lunch.|In the church, in front of the saint.]]",
+    text: "Your sister's husband [[drinks|gambles|hits her]], and [[the family|the street|the church]] knows. Your mother asked, [[twice|at Sunday lunch]]. Roughing him up [[draws heat|brings heat|draws attention]]. Paying him off [[costs product|costs you product|costs some product]].",
     left: {
       label: "Have your men rough him up.",
       meters: { fear: "+s", heat: "+s", product: "+m" },
@@ -173,7 +173,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant", max: "plaza_boss" } },
     speaker: "rosa",
     background: "bg.radio",
-    text: "{rosa} sends you [[a question|one question|a single question]], [[through your mother's priest|written on a napkin|through a cousin of a cousin]]: where were your men on the night [[the bus station café burned|a boy disappeared in La Salina|a nurse was shot on the coast road]]? [[She says|She promises|She writes that]] she'll read your answer on the air, [[whatever it is|word for word|on Friday]].",
+    text: "{rosa} asks [[through a priest|on a napkin|through a cousin]] where your men were when [[a café burned|a boy disappeared|a nurse was shot]], and will read your answer on air. Silence [[draws heat|brings heat|draws attention]]. The truth [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Ignore the question.",
       meters: { fear: "+s", loyalty: "+s", heat: "+s" },
@@ -192,7 +192,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant", max: "plaza_boss" } },
     speaker: "narrator",
     background: "bg.street",
-    text: "Your [[lookouts|kids|boys]] at the bus station have counted [[nine|eleven|twelve]] young men getting off the night bus from the south [[this week|in five days|since Sunday]], [[all with new boots|none with luggage|all with the same haircut]]. They're staying at [[the hotel by the free port|a boarding house near the market|a ranch nobody owns]].",
+    text: "[[Nine|Eleven|Twelve]] young men got off the night bus [[this week|since Sunday]], [[all with new boots|none with luggage|same haircut]]. Watching [[costs product|costs you product|costs some product]]. Meeting the next bus [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Watch them. Wait.",
       meters: { fear: "-s", heat: "-s", product: "-m" },
@@ -213,7 +213,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant" } },
     speaker: "ruelas",
     background: "bg.base",
-    text: "{ruelas} [[invites you|sends you an invitation|asks you]] to the base's [[anniversary ball|Navy Day dinner|change of command]], as a [[local businessman|benefactor of the officers' club|friend of the navy]]. There will be an admiral, [[a band|a priest|a photographer]], and [[a seating chart|place cards|assigned seats]].",
+    text: "{ruelas} invites you to the base's [[anniversary ball|Navy Day dinner|change of command]] as a [[local businessman|friend of the navy]]. There'll be [[a photographer|a seating chart]]. Going [[draws heat|brings heat|draws attention]]. A gift [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Send a gift instead.",
       meters: { product: "-s", heat: "-m", fear: "-s" },
@@ -232,7 +232,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "lieutenant" }, age: { min: 40 } },
     speaker: "anselmo",
     background: "bg.church",
-    text: "Your [[first|newest|youngest]] grandchild is being [[baptized|christened]], and {anselmo} will [[do it|pour the water|say the words]]. He asks you, [[at the font|in the sacristy|in a whisper]], to leave your men outside the church [[this once|for an hour|for the child]].",
+    text: "Your [[first|newest|youngest]] grandchild is being baptized, and {anselmo} asks [[at the font|in a whisper]] that your men wait outside [[this once|for the child]]. Bringing them [[draws heat|brings heat|draws attention]]. Leaving them [[costs fear|costs you fear|costs some fear]].",
     left: {
       label: "Leave your men outside.",
       meters: { fear: "-m", heat: "-m" },

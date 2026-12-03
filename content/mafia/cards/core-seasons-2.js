@@ -12,7 +12,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.home",
-    text: "You rented a house at the shore for August. So did three FBI agents, two doors down, who also rented for August. They wave every morning. Your grandchildren wave back.",
+    text: "You rented a shore house for August, and so did three FBI agents, two doors down. They wave every morning, and your grandchildren wave back. Meeting on the beach shows nerve, on film. Going home early [[costs face|costs you face|costs some face]].",
     left: {
       label: "Hold meetings on the beach.",
       meters: { respect: "+m", heat: "+m" },
@@ -33,7 +33,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { one: { person: "wiseguy" }, two: { person: "wiseguy" } },
     background: "bg.street",
-    text: "Ninety-eight degrees, nine days running. {one} and {two} have stopped arguing over a parking space and started using a tire iron, by a fire hydrant, in daylight.",
+    text: "Ninety-eight degrees for nine days, and {one} and {two} took a tire iron to a card debt in daylight. Letting them settle it brings heat. Sending both away costs loyalty.",
     left: {
       label: "Let them settle it.",
       meters: { respect: "+m", heat: "+m" },
@@ -54,7 +54,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.church",
-    text: "The feast committee wants the other family's captain to carry the statue this year. It's the first time in forty years it wouldn't be one of yours. The whole neighborhood will be watching who carries it.",
+    text: "The feast committee wants the other family's captain to carry the statue, the first time in forty years it isn't one of yours. Carrying it yourself starts a feud. Letting him carry it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Carry it yourself.",
       meters: { respect: "+l", heat: "+m", loyalty: "-m" },
@@ -75,7 +75,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.night",
-    text: "The power goes out across Port Calder at [[nine|ten|eight]] on a {day} night. [[Every alarm in the city|Every alarm in town|Every burglar alarm|Every alarm on Mercer Street|Every alarm for miles]] is dead. Your crew is calling, all of them at once, asking what you want them to do.",
+    text: "The power goes out across Port Calder on a {day} night, and every alarm is dead. Your crew is calling, [[all at once|every one of them|all of them at once]]. Turning them loose is [[a fortune|a fortune in goods|big money]], and heat. Keeping them home [[costs their loyalty|loses their loyalty|costs you their loyalty]].",
     left: {
       label: "Keep them home.",
       meters: { loyalty: "-m", heat: "-s" },
@@ -96,7 +96,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { judge: { person: "townsman" } },
     background: "bg.street",
-    text: "Judge {judge} would love to see a ballgame from your box seats, with his grandson. He has a case on his docket next month with one of your captains in it. He hasn't mentioned the case.",
+    text: "Judge {judge} would love your box seats for a ballgame with his grandson. One of your captains is on his docket next month. Giving him the box [[draws heat|brings heat|draws the heat]]. Other seats cost face.",
     left: {
       label: "Find him other seats.",
       meters: { respect: "-m", heat: "-m" },
@@ -116,7 +116,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.docks",
-    text: "Every Fourth of July, a barge full of fireworks goes off over the harbor. This year the barge is yours, and the fireworks fell off a truck in [[Pennsylvania|Ohio|South Carolina]], and some of them aren't technically fireworks.",
+    text: "The Fourth of July barge is yours this year, and its fireworks fell off a truck, and some aren't technically fireworks. Setting it all off is a show, and heat. Only the real ones [[costs money|costs cash|costs you money]].",
     left: {
       label: "Set off everything.",
       meters: { respect: "+l", heat: "+m" },
@@ -136,7 +136,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your family wants a swimming pool. A contractor who owes you will build it for nothing. The IRS will notice a pool that cost nothing, and so will the captains who don't have pools.",
+    text: "Your family wants a pool, and a contractor who owes you will build it free. The IRS will notice a free pool, and so will captains without pools. Free [[costs face|costs you face|costs some face]] and [[draws heat|brings heat|draws the heat]]. Full price costs a lot of money.",
     left: {
       label: "Let him build it.",
       meters: { respect: "-m", heat: "+m", loyalty: "-s" },
@@ -156,7 +156,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.yard",
-    text: "Every captain's nephew wants a summer job, and every captain is asking you. There are [[four|three|five]] no-show jobs left on the [[airport|county|sanitation]] payroll and [[eleven|nine|twelve]] nephews.",
+    text: "Every captain wants a summer job for a nephew. There are [[four|three|five]] no-show jobs left and [[eleven|nine|twelve]] nephews. A hat looks fair, and weak. Picking the useful captains costs the rest.",
     left: {
       label: "Draw names from a hat.",
       meters: { respect: "-m", loyalty: "+s" },
@@ -176,7 +176,7 @@ Game.pack("mafia").cards([
     cooldown: 24,
     speaker: "narrator",
     background: "bg.docks",
-    text: "A hurricane takes the roofs off half the waterfront. The city needs roofers, trucks, and lumber by Monday. You own most of the roofers, trucks, and lumber in Port Calder.",
+    text: "A hurricane takes the roofs off half the waterfront, and you own most of the roofers, trucks, and lumber in town. Fixing it at cost wins the city. Naming your price wins money, and heat.",
     left: {
       label: "Fix it at cost.",
       meters: { cash: "-m", respect: "+l" },
@@ -199,7 +199,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your grandson's new teacher assigned an essay about what his grandparent does for a living. He wrote four pages. The teacher would like to meet you, and so, it turns out, would her husband, who's a prosecutor.",
+    text: "Your grandson wrote four pages on what his grandparent does for a living. The teacher would like to meet you, and so would her husband, a prosecutor. Charming them [[draws heat|brings heat|draws the heat]]. Skipping it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Charm the teacher.",
       meters: { respect: "+m", heat: "+m" },
@@ -219,7 +219,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.street",
-    text: "The council race in your ward is close. The candidate who owes you is [[four hundred|three hundred|five hundred]] votes behind. Your crew knows that many people who could be persuaded, and a few who could be invented.",
+    text: "The council race in your ward is close, and the candidate who owes you is [[four hundred|three hundred|five hundred]] votes behind. Inventing a few voters [[draws heat|brings heat|draws the heat]]. Getting out the real vote [[costs money|costs you money|costs cash]].",
     left: {
       label: "Invent a few.",
       meters: { respect: "+m", heat: "+m" },
@@ -240,7 +240,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.night",
-    text: "{capo} has invited you on a hunting trip upstate, just the two of you, in a cabin with no phone. He has never hunted before. He has recently bought a very nice rifle.",
+    text: "{capo} invites you hunting upstate, just the two of you, in a cabin with no phone. He has never hunted, and just bought a very nice rifle. [[Refusing|Saying no|Turning it down]] insults him. Going is a risk, even with a bodyguard.",
     left: {
       label: "Send your regrets.",
       meters: { respect: "-m", loyalty: "-m" },
@@ -261,7 +261,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.home",
-    text: "Thanksgiving. Your [[family|mother|whole family]] wants you home all day. Your crew is [[short-handed|short two men|down a driver]], and the boss expects his envelope on Friday, holiday or no holiday. The turkey goes in at [[six|five|seven]].",
+    text: "Thanksgiving. Your [[family|mother|whole family]] wants you home, and the crew is [[short-handed|short two men|down a driver]] with the envelope due Friday. The turkey goes in at [[six|five|seven]]. Staying home makes the envelope light. Working means they carve without you.",
     left: {
       label: "Stay home all day.",
       meters: { loyalty: "-m", cash: "-m" },
@@ -281,7 +281,7 @@ Game.pack("mafia").cards([
     cooldown: 24,
     speaker: "narrator",
     background: "bg.office",
-    text: "A Senate committee is holding hearings on organized crime in Port Calder, on television, every afternoon. They have a chart with your photograph at the top. They'd like you to testify.",
+    text: "A Senate committee is holding televised hearings on Port Calder, with your photograph atop their chart, and wants you to testify. Taking the Fifth looks guilty. Testifying puts your face on every set.",
     left: {
       label: "Take the Fifth.",
       meters: { respect: "-m", heat: "+s" },
@@ -301,7 +301,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.street",
-    text: "The grape festival on Ferry Street: [[wine in the gutters|sausage smoke|zeppole grease]], [[a band on a flatbed|a brass band|an accordion on every corner]], and every booth paying somebody. This year the man taking the booth money is [[new|young and new|somebody you've never seen]], and he works for the other family.",
+    text: "At the Ferry Street grape festival every booth pays somebody, and this year the man collecting is [[new|young and new|a stranger]], and works for the other family. Beating him to it [[brings heat|draws heat|brings the police]]. Letting him [[costs face|costs you face|costs some face]].",
     left: {
       label: "Beat him to the booth money.",
       meters: { cash: "+m", heat: "+m", respect: "+s" },
@@ -321,7 +321,7 @@ Game.pack("mafia").cards([
     cooldown: 24,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your doctor says the cold is bad for your heart. Your family has picked out a condo in Florida, near the water, with a view of other people's boats. The family would let you go, with a party.",
+    text: "Your doctor says the cold is bad for your heart, and the family has picked out a condo in Florida. Staying [[costs money|costs you money|costs cash]] and loyalty. Leaving [[costs face|costs you face|costs some face]] for good.",
     left: {
       label: "Refuse to retire.",
       meters: { respect: "+s", loyalty: "-m", cash: "-m" },
@@ -341,7 +341,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.street",
-    text: "On Halloween your block gives out full-size candy bars, because you do. The kids come from [[six|five|eight]] neighborhoods. A boy knocks dressed as a G-man, with a [[little|cardboard|tin]] badge. His father is the agent who sits in the gray car down the block.",
+    text: "On Halloween your block gives out full-size candy bars. A boy comes as a G-man with a [[cardboard|tin]] badge. His father is the agent in the gray car down the block. Being kind [[looks soft|looks weak|reads as soft]]. The door makes a story.",
     left: {
       label: "Give the little G-man two bars.",
       meters: { cash: "-s", respect: "+s" },
@@ -362,7 +362,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.docks",
-    text: "The state is building a new bridge over the harbor, the biggest contract in Port Calder in thirty years. {rival|cap} wants in. So do two other families. The bidding is at a restaurant on [[Saturday|Friday|Sunday|Monday]].",
+    text: "The new harbor bridge is the biggest contract in thirty years, and {rival} and two other families want in. Bidding is at a restaurant on [[Saturday|Friday|Sunday]]. Splitting it [[costs money|costs cash|costs you money]]. Taking it all starts a war.",
     left: {
       label: "Split it four ways.",
       meters: { cash: "+m", respect: "-m" },

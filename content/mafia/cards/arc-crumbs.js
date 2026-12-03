@@ -16,7 +16,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "The [[Dock Road|Tannery Row|Ferry Street]] score came to [[nine|eight|ten]] thousand. Your end, from {crumbs}, is [[six|five|seven]] hundred. He counts it into your hand slowly, with [[flour|powdered sugar|flour and sugar|cannoli cream]] on his thumb, and watches to see whether you can count [[too|too|as well]].",
+    text: "The [[Dock Road|Tannery Row|Ferry Street]] score came to [[nine|eight|ten]] thousand. Your end, from {crumbs}, is [[six|five|seven]] hundred. He counts it slowly, with [[flour|powdered sugar|cannoli cream]] on his thumb. Thanking him costs you [[the difference|the rest|what's missing]]. Going to the Deacon costs you {crumbs}.",
     left: {
       label: "Accept it. Say thank you.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -46,7 +46,7 @@ Game.pack("mafia").cards([
     background: "bg.bakery",
     text: [
       { when: { cast: { crumbs: { remembers: "went_over_head" } } },
-        say: "A grand jury has dug up an old fire at a laundromat. {witness} saw {crumbs} that night. He asks you to have a word with {witness.him}, and adds that he hopes you can do this without going to anybody." },
+        say: "A grand jury has dug up an old fire at a laundromat. {witness} saw {crumbs} that night. He asks you to have a word with {witness.him}. Leaning on a witness [[brings heat|draws heat|brings the police]]. Saying no tells {crumbs} what kind of soldier you are." },
       "A grand jury has dug up an old fire at a laundromat. {witness} saw {crumbs} that night, and has a good memory. He asks you to have a word with {witness.him}. A short word."
     ],
     left: {
@@ -78,7 +78,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "The case fell apart, but the Deacon says {crumbs} made too much noise getting it to. He's retiring to Florida, which is what they call it. On his last morning he asks who should get the crew.",
+    text: "The Deacon says {crumbs} made too much noise beating the case, so he's retiring to Florida. He asks who should get the crew. Asking for it looks hungry. Letting him choose means waiting to hear your name.",
     left: {
       label: "Ask for the crew yourself.",
       meters: { respect: "+s", loyalty: "-s" },
@@ -105,7 +105,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "crumbs",
     background: "bg.precinct",
-    text: "{crumbs} gets five years at Kiln County for the laundromat fire. At the courthouse he doesn't look at you once. The bakery stays open. The crew needs a captain by Monday.",
+    text: "{crumbs} gets five years at Kiln County for the laundromat fire. He doesn't look at you once. The crew needs a captain by Monday. Taking his chair wins the crew and loses him. Paying his commissary keeps him, at a price.",
     left: {
       label: "Put money on his books.",
       meters: { cash: "-m", loyalty: "+s" },
@@ -134,7 +134,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.precinct",
     warning: "{renzo} says Crumbs has had visitors at Kiln County. Not family.",
-    text: "Word comes out of Kiln County that {crumbs} has had visitors, twice, and neither of them was his sister. He has eighteen months left. He was always cheap, and eighteen months is a lot of money.",
+    text: "Word comes out of Kiln County that {crumbs} has had visitors, twice, and neither of them was his sister. He has eighteen months left. Trusting him bets the crew on a cheap man. Silencing him inside [[brings heat|draws heat|brings the police]], and the bakery knows why.",
     left: {
       label: "Trust him to stay quiet.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -162,8 +162,8 @@ Game.pack("mafia").cards([
     background: "bg.bakery",
     text: [
       { when: { cast: { crumbs: { remembers: "took_his_chair" } } },
-        say: "{crumbs} is home, thinner, in a suit that fit him five years ago. He comes into the bakery and stands next to his old chair, where you're sitting. Half the crew stands up. Half doesn't." },
-      "{crumbs} is home, thinner, in a suit that fit him five years ago. He sits at the counter of his old bakery and orders a coffee, and he wants his crew back. Some of it would go."
+        say: "{crumbs} is home, thinner, in an old suit. He stands next to his old chair at the bakery, where you're sitting. Half the crew stands up. Keeping the chair splits the crew. Giving him men makes him a captain under you, for now." },
+      "{crumbs} is home, thinner, in an old suit. He sits at the counter of his old bakery and orders a coffee, and he wants his crew back. Some of it would go."
     ],
     left: {
       label: "Refuse. The crew is yours.",
@@ -189,7 +189,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} has been telling your crew how things were done in his day, when captains were generous. Two of your earners are late with their envelopes this week, and both of them had lunch at the bakery.",
+    text: "{crumbs} tells your crew how generous captains were in his day. Two earners are late with their envelopes, and both had lunch at the bakery. An example [[brings heat|draws heat|brings the police]]. [[Letting it go|Letting it slide|Letting it pass]] pays for his lunches.",
     left: {
       label: "Make an example.",
       meters: { respect: "+m", heat: "+s", loyalty: "-s" },

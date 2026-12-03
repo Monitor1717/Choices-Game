@@ -17,7 +17,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { survivor: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{survivor}, who was a Corvaia like you, turns up alive in a diner across the river. He thought he was the only one. He'd like to talk about the others, and about the Deacon.",
+    text: "{survivor}, a Corvaia like you, turns up alive in a diner across the river, and wants to talk about the others, and the Deacon. Listening [[costs loyalty|costs you loyalty|loses you loyalty]] if it gets back. Walking out [[costs face|costs you face|costs some face]].",
     left: {
       label: "Walk out.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -41,7 +41,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.yard",
-    text: "There are seven Corvaias left, in Jersey and Philadelphia and one in a seminary. They meet in [[a junkyard|a diner off the turnpike|a church basement]] and ask whether you're still one of them. They'd like a date.",
+    text: "Seven Corvaias are left. They meet in [[a junkyard|a diner off the turnpike|a church basement]] and ask if you're still one of them. They want a date. Giving one costs money and starts something. Refusing costs their respect.",
     left: {
       label: "Set a date for revenge.",
       meters: { respect: "+s", cash: "-s" },
@@ -65,7 +65,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.church",
-    text: "Sunday. The Deacon comes out of eleven o'clock Mass and stops on the steps to talk to a widow. Seven men in two cars are waiting for your signal. Your hand is on the door.",
+    text: "Sunday. The Deacon stops on the church steps to talk to a widow. Seven men in two cars wait for your signal, and your hand is on the door. The signal brings real heat. Calling it off costs the Corvaias, for good.",
     left: {
       label: "Call it off.",
       meters: { respect: "-m", cash: "-s" },
@@ -91,7 +91,7 @@ Game.pack("mafia").cards([
     speaker: "deacon",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.linen",
-    text: "{deacon|cap} wants {rival} gone, all of it, in one night, the way the Corvaias went, [[before the feast|by spring|before Christmas|this month]]. He wants you to plan it. You know better than anyone how it was done.",
+    text: "{deacon|cap} wants {rival} gone in one night, the way the Corvaias went, [[before the feast|by spring|before Christmas|this month]], and wants you to plan it. Planning it wins him and draws heat. Refusing costs his trust.",
     left: {
       label: "Plan it.",
       meters: { loyalty: "+l", heat: "+s" },
@@ -118,7 +118,7 @@ Game.pack("mafia").cards([
     cooldown: 10,
     speaker: "deacon",
     background: "bg.booth",
-    text: "{deacon|cap} takes you to dinner at the restaurant where the Corvaias ended, to say thank you. He orders for both of you. He keeps looking at you like a number he's adding up.",
+    text: "{deacon|cap} takes you to dinner where the Corvaias ended, to say thank you, and looks at you like a number he's adding up. Leaving early costs money and face. Staying for dessert may be the last thing you do.",
     left: {
       label: "Leave before dessert.",
       meters: { cash: "-m", respect: "-m" },
@@ -142,7 +142,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.church",
-    text: "All Souls' Day. Eleven Corvaias are buried at Holy Cross, in a row [[the Vescaris paid for|the Vescaris bought|that the Vescaris paid for, to be polite]]. [[Two|Three]] of the Deacon's men are parked by the [[gate|front gate|chapel gate]], to see who visits.",
+    text: "All Souls' Day. Eleven Corvaias lie at Holy Cross, in a row [[the Vescaris paid for|the Vescaris bought]]. [[Two|Three]] of the Deacon's men watch the [[gate|front gate|chapel gate]]. Visiting [[costs loyalty|costs you loyalty|loses you loyalty]]. Driving past costs face.",
     left: {
       label: "Visit the row.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -163,7 +163,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.bar",
-    text: "You still wear your old captain's ring, the Corvaia crest worn almost flat. Somebody at the bar asks about it, [[loudly|twice|in front of everyone]]. The Vescaris at the bar want to hear whose man you are now.",
+    text: "You still wear your old captain's ring, the Corvaia crest worn flat. Somebody at the bar asks about it, [[loudly|twice|in front of everyone]]. Taking it off [[costs face|costs you face|costs some face]]. Keeping it on costs the Vescaris' trust.",
     left: {
       label: "Take it off.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -184,7 +184,7 @@ Game.pack("mafia").cards([
     cooldown: 18,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your old captain's widow is selling her [[furniture|dining room furniture|good furniture]]. The Vescaris pay her nothing, which is [[the point|the message|the whole point]]. She hasn't asked you for anything, and [[she won't|she never will|she'd die first]].",
+    text: "Your old captain's widow is selling her [[furniture|dining room furniture|good furniture]]. The Vescaris pay her nothing, which is [[the point|the message]]. Paying her rent [[costs money|costs cash|costs you money]] and some trust. Staying away costs face.",
     left: {
       label: "Pay her rent.",
       meters: { cash: "-m", loyalty: "-s" },
@@ -206,7 +206,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { shooter: { person: "wiseguy" } },
     background: "bg.street",
-    text: "{deacon|cap} wants an envelope delivered to {shooter}, as a thank you. {shooter} drove the first car that night. Everybody knows that. {deacon|cap} knows that you know.",
+    text: "{deacon|cap} wants an envelope taken to {shooter}, as thanks. He drove the first car that night, and the Deacon knows you know. Delivering it smiling [[costs face|costs you face|costs some face]]. Sending someone costs his trust.",
     left: {
       label: "Deliver it, smiling.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -227,7 +227,7 @@ Game.pack("mafia").cards([
     cooldown: 14,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} gives you the worst routes [[again|for the third month|in the rain]]: the deadbeats, [[the bars with dogs|the walk-ups|the bars that open at six]], [[the man in the wheelchair who bites|the widow with the shotgun|the dentist who cries]]. He's watching to see what you do with them.",
+    text: "{crumbs} gives you the worst routes [[again|for the third month|in the rain]]: [[the bars with dogs|the walk-ups|the bars that open at six]], [[the man in the wheelchair who bites|the widow with the shotgun]]. Working them costs money. Asking for better costs loyalty.",
     left: {
       label: "Work the worst.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -250,7 +250,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { drunk: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "At a wedding, {drunk}, very drunk, introduces you to his date as “one of the Corvaias,” and then, louder, as “one of the ones they missed.”",
+    text: "At a wedding, {drunk}, very drunk, introduces you as “one of the Corvaias,” then louder, “one of the ones they missed.” Taking him outside costs loyalty. Laughing it off [[costs face|costs you face|costs some face]].",
     left: {
       label: "Take him outside.",
       meters: { respect: "+m", loyalty: "-m" },
@@ -272,7 +272,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.office",
-    text: "You still know where your old captain kept [[the crew's money|the crew's money, and his own|the money nobody counted]]: a safe deposit box in [[a bank in Yonkers|a savings bank in the Heights|a bank across the river]], under a dead man's name. The Vescaris never found it.",
+    text: "You know where your old captain kept [[the crew's money|the money nobody counted]]: a box in [[a bank in Yonkers|a savings bank in the Heights|a bank across the river]], under a dead man's name. Keeping it pays big and costs loyalty. Telling the Deacon wins his trust.",
     left: {
       label: "Keep the box secret.",
       meters: { cash: "+l", loyalty: "-m" },
@@ -296,7 +296,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.bar",
-    text: "It's the night the Corvaias ended, [[years ago now|nine years ago|a long time ago now]]. The bar knows the date. [[Every man in the room|Everybody at the bar|The whole bar]] is watching to see what you drink, and who you drink it with.",
+    text: "It's the night the Corvaias ended, [[years ago now|nine years ago|a long time ago now]]. [[Every man in the room|The whole bar]] watches what you drink, and with whom. Drinking with the Vescaris [[costs face|costs you face|costs some face]]. Drinking alone costs loyalty.",
     left: {
       label: "Drink with the Vescaris.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -317,7 +317,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "A [[cousin|second cousin|cousin in Ohio]] mails you a photograph of the whole Corvaia crew in one row, [[squinting into the sun|in their good suits|holding cigars]]. You're on the end. The family you work for now put most of the rest in the ground.",
+    text: "A [[cousin|second cousin|cousin in Ohio]] mails you a photo of the Corvaia crew [[squinting into the sun|in their good suits|holding cigars]], you on the end. Hanging it [[draws heat|brings heat|draws attention]]. Burning it costs face.",
     left: {
       label: "Hang it in the hall.",
       meters: { respect: "+m", heat: "+s" },
@@ -339,7 +339,7 @@ Game.pack("mafia").cards([
     speaker: "shooter",
     slots: { shooter: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{shooter}, who was in the second car that night, is drunk at a wake and wants to tell you he's sorry. He wants it badly. He has been wanting it for years.",
+    text: "{shooter}, who was in the second car that night, is drunk at a wake and badly wants to tell you he's sorry. Walking away costs loyalty. Letting him say it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Walk away.",
       meters: { respect: "+m", loyalty: "-s" },
@@ -361,7 +361,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid}, your old captain's son, is nineteen now and wants in with the Vescaris. He wants you to vouch for him. He doesn't remember his father's face, only the name.",
+    text: "{kid}, your old captain's son, is nineteen and wants you to vouch for him with the Vescaris. Vouching wins the Deacon and [[draws heat|brings heat|draws attention]]. Paying for college instead [[costs money|costs cash|costs you money]] and the boy's anger.",
     left: {
       label: "Vouch for him.",
       meters: { loyalty: "+m", heat: "+s" },
@@ -382,7 +382,7 @@ Game.pack("mafia").cards([
     cooldown: 18,
     speaker: "narrator",
     background: "bg.booth",
-    text: "Your route this week includes the restaurant where the Corvaias ended. It has [[new carpet|new wallpaper|a new name]]. The owner pays you at table [[nine|six|four]], and you both know why he chose [[it|that table|that one]].",
+    text: "Your route includes the restaurant where the Corvaias ended, with [[new carpet|new wallpaper|a new name]]. The owner pays you at table [[nine|six|four]], on purpose. Taking it standing [[costs face|costs you face|costs some face]]. Counting it at his table [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Take it standing up.",
       meters: { respect: "-m", cash: "+s" },
@@ -403,7 +403,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "deacon",
     background: "bg.linen",
-    text: "{deacon|cap} says, [[kindly|very kindly|almost gently]], that somebody in the Corvaia crew was talking to the Vescaris before the end. Otherwise how would they have known [[where to sit|which car|what night]]. He'd like to know [[if it was you|whether it was you|if it was you, and he'll know]].",
+    text: "{deacon|cap} says, [[kindly|very kindly|almost gently]], that somebody in the Corvaia crew talked to the Vescaris before the end, or how did they know [[where to sit|which car|what night]]? Blaming a dead man [[costs face|costs you face|costs some face]]. Denying it [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Blame a dead man.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -425,7 +425,7 @@ Game.pack("mafia").cards([
     speaker: "debtor",
     slots: { debtor: { person: "townsman" } },
     background: "bg.street",
-    text: "{debtor} owed the Corvaias eleven thousand dollars when they died. He has assumed for years that the debt died with them. You remember the number. You remember the date it was due.",
+    text: "{debtor} owed the Corvaias eleven thousand when they died, and assumes the debt died with them. You remember the number. Letting it die [[costs money|costs cash|costs you money]]. Collecting it costs loyalty.",
     left: {
       label: "Let it die.",
       meters: { cash: "-m", respect: "-s" },
@@ -446,7 +446,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.church",
-    text: "The priest who buried eleven Corvaias, [[old now|very old now|retired now]], asks you to come to confession. He says it has been a long time. He says he heard the other side's confessions too, and he [[can't sleep|isn't sleeping|hasn't slept well in years]].",
+    text: "The priest who buried eleven Corvaias, [[old now|very old now|retired now]], asks you to confession. He heard the other side's too, and he [[can't sleep|isn't sleeping]]. A donation [[costs money|costs cash|costs you money]]. Going [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Send a donation.",
       meters: { cash: "-m", respect: "+s" },

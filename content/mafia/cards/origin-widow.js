@@ -14,7 +14,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "Clearing out Vic's [[closet|side of the closet|dresser]], you find a second ledger in [[a shoebox|a hatbox|a cigar box]], in his handwriting, which was always [[terrible|a scrawl|impossible]]. [[Twelve|Eleven|Nine]] payments to somebody called only “the Saint,” stopping the week he died.",
+    text: "Clearing Vic's [[closet|dresser]], you find a second ledger in [[a shoebox|a hatbox|a cigar box]], in his [[terrible|impossible]] hand: [[twelve|eleven|nine]] payments to “the Saint,” stopping the week he died. Reading it [[draws heat|brings heat|draws attention]]. Burning it costs face.",
     left: {
       label: "Burn the ledger.",
       meters: { heat: "-s", respect: "-s" },
@@ -39,7 +39,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { attendant: { person: "townsman" } },
     background: "bg.street",
-    text: "{attendant} worked the parking lot where Vic's heart stopped. He says there was a man in the passenger seat that night, in a good coat, who got out and walked away before anyone called it in.",
+    text: "{attendant} worked the lot where Vic's heart stopped. A man in a good coat sat in the passenger seat, he says, and walked away before anyone called it in. Asking about the coat [[draws heat|brings heat|draws attention]]. Paying him to forget [[costs money|costs cash|costs you money]].",
     left: {
       label: "Ask about the coat.",
       meters: { heat: "+s", respect: "+s" },
@@ -63,7 +63,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "nico",
     background: "bg.church",
-    text: "{nico} admits it at the eleven o'clock Mass, under his breath, during the sign of peace. Vic was skimming. {deacon|cap} gave the order. {nico} wore the coat. “He didn't feel a thing,” he says. “Peace be with you.”",
+    text: "{nico} admits it at the eleven o'clock Mass, during the sign of peace: Vic was skimming, {deacon} gave the order, {nico} wore the coat. “Peace be with you.” Revenge brings real heat. Letting it go [[costs face|costs you face|costs some face]].",
     left: {
       label: "Let it go. Finish Mass.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -89,7 +89,7 @@ Game.pack("mafia").cards([
     speaker: "capo",
     slots: { capo: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "At the captains' table, {capo} answers every question you ask by talking to {nico}, who's sitting behind you. He has done it three times now. The table is waiting to see if you've noticed.",
+    text: "At the captains' table, {capo} answers your every question by talking to {nico}, behind you. Three times now, and the table is waiting. Making him look at you costs loyalty. Ignoring it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Ignore the snub.",
       meters: { respect: "-m", loyalty: "+s" },
@@ -111,7 +111,7 @@ Game.pack("mafia").cards([
     speaker: "nico",
     slots: { swag: { pool: "swag" } },
     background: "bg.yard",
-    text: "{nico} has {swag} lined up on the turnpike, the way Vic used to do it. He didn't ask you. He's telling you, the way Vic used to tell you, at the kitchen table, after.",
+    text: "{nico} has {swag} lined up on the turnpike, the way Vic did it. He isn't asking. He's telling you, the way Vic did, after. Letting him run it pays and [[costs face|costs you face|costs some face]]. Calling it off [[costs money|costs cash|costs you money]].",
     left: {
       label: "Call it off.",
       meters: { cash: "-m", respect: "+s" },
@@ -134,7 +134,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.office",
-    text: "{soldier}'s envelope is light, and he says it with a smile, because he thinks a widow can't count. You have counted Vic's envelopes since before this boy could ride a bicycle.",
+    text: "{soldier}'s envelope is light, and he smiles, because he thinks a widow can't count. You counted Vic's envelopes for years. Recounting [[costs loyalty|costs you loyalty|costs some loyalty]]. Letting it go [[costs face|costs you face|costs some face]].",
     left: {
       label: "Recount it in front of him.",
       meters: { respect: "+m", loyalty: "-s" },
@@ -156,7 +156,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "{dunleavy} invites you for [[tea|coffee|a sherry]] at [[the union hall|her kitchen table|the union office]]. One widow to another, she says. She [[knows|has heard]] what the captains say about you, and she'd like to offer her piers, at a widow's rate.",
+    text: "{dunleavy} pours [[tea|coffee|a sherry]] at [[the union hall|her kitchen table]]. One widow to another, she offers her piers at a widow's rate. Accepting pays and costs the family's trust. Declining [[costs money|costs cash|costs you money]].",
     left: {
       label: "Decline politely.",
       meters: { cash: "-s", loyalty: "+s" },
@@ -179,7 +179,7 @@ Game.pack("mafia").cards([
     speaker: "suitor",
     slots: { suitor: { person: "wiseguy" } },
     background: "bg.bar",
-    text: "{suitor}, a captain from Ferry Street, is taking you to dinner. He's charming. He's also, the bartender mentions, very interested in what happens to Vic's trucks when you remarry.",
+    text: "{suitor}, a charming Ferry Street captain, takes you to dinner. The bartender mentions he's very interested in Vic's trucks if you remarry. Walking out costs loyalty. Playing along [[costs face|costs you face|costs some face]].",
     left: {
       label: "Finish dinner. Play along.",
       meters: { respect: "-s", cash: "+s" },
@@ -200,7 +200,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.church",
-    text: "[[Vic's old friends|Vic's old crew|The men Vic came up with]] still come by on Sundays, with [[pastry|cannoli|a box from the bakery]], to tell you how much they miss him. Lately they have also been telling you what Vic would have done, about [[everything|the trucks, the books, the captains|you]].",
+    text: "[[Vic's old friends|Vic's old crew|The men Vic came up with]] come by on Sundays, with [[pastry|cannoli|a box from the bakery]], to tell you what Vic would have done about [[everything|the trucks, the books, the captains|you]]. Stopping them [[costs loyalty|costs you loyalty|costs some loyalty]]. Listening [[costs face|costs you face|costs some face]].",
     left: {
       label: "Stop the Sunday visits.",
       meters: { respect: "+m", loyalty: "-m" },
@@ -221,7 +221,7 @@ Game.pack("mafia").cards([
     cooldown: 12,
     speaker: "nico",
     background: "bg.yard",
-    text: "{nico} has started calling Vic's crew “my guys” when he thinks you're out of earshot, and “your guys” when he knows you aren't. [[Four|Three|Five]] of them now [[eat lunch at his table|sit at his table at lunch|drink at his end of the bar]].",
+    text: "{nico} calls Vic's crew “my guys” when he thinks you're out of earshot. [[Four|Three|Five]] of them [[eat lunch at his table|drink at his end of the bar]]. A crew of his own [[costs money|costs cash|costs you money]] and face. Exiling him [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Give him a crew of his own.",
       meters: { cash: "-m", respect: "-s" },
@@ -247,7 +247,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "An envelope comes to the house [[on the first of the month|on the first, as always|by hand, on the first]], [[the one the family sends every widow|the one every widow in the family gets|the same one Vic's mother got]]. You're running Vic's crew. The family is still sending you [[the widow's envelope|a widow's envelope|the widow's money]].",
+    text: "The widow's envelope comes [[on the first of the month|by hand, on the first]], though you're running Vic's crew. Cashing it [[costs face|costs you face|costs some face]]. Sending it back [[costs money|costs cash|costs you money]].",
     left: {
       label: "Send it back.",
       meters: { respect: "+m", cash: "-s" },
@@ -268,7 +268,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "nico",
     background: "bg.bar",
-    text: "You walk into the social club and {nico} is sitting in Vic's chair, the one by the window, with his feet on [[Vic's stool|the card table|Vic's ashtray stand]]. He doesn't get up. Nobody in the room breathes.",
+    text: "You walk into the social club and {nico} sits in Vic's chair by the window, feet on [[Vic's stool|the card table]]. He doesn't get up. Taking it back costs loyalty. Sitting elsewhere [[costs face|costs you face|costs some face]].",
     left: {
       label: "Sit somewhere else.",
       meters: { respect: "-m", heat: "-s" },
@@ -291,7 +291,7 @@ Game.pack("mafia").cards([
     speaker: "wife",
     slots: { wife: { person: "townie" } },
     background: "bg.home",
-    text: "{wife}'s husband drove for Vic for fifteen years and broke his back unloading a truck that wasn't on any manifest. {wife.he|cap} calls you, not the family. {wife.he|cap} says you'd understand.",
+    text: "{wife}'s husband drove for Vic fifteen years and broke his back on an off-manifest truck. {wife.he|cap} calls you, not the family. Paying the hospital [[costs money|costs cash|costs you money]]. Sending it upstairs costs loyalty and face.",
     left: {
       label: "Send it upstairs.",
       meters: { loyalty: "-m", respect: "-s" },
@@ -312,7 +312,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.church",
-    text: "At a captain's [[daughter's wedding|son's wedding|anniversary party]], the place card puts you at the wives' table, between two women who ask after your health. The captains' table is across the room, and has an empty chair.",
+    text: "At a captain's [[daughter's wedding|anniversary party]], your place card is at the wives' table. The captains' table has an empty chair. Taking it costs loyalty. Staying [[costs face|costs you face|costs some face]].",
     left: {
       label: "Stay with the wives.",
       meters: { respect: "-m", cash: "-s" },
@@ -355,7 +355,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "deacon",
     background: "bg.linen",
-    text: "{deacon|cap} suggests, gently, that a widow should have a full year of mourning, [[away from the table and the trucks|away from the club and the books|at home, in black]]. He says it's [[out of respect|what Vic would want|tradition]]. He says {nico} could mind things for a year.",
+    text: "{deacon|cap} suggests a widow should mourn a full year, [[away from the table and the trucks|away from the club and the books|at home, in black]], [[out of respect|what Vic would want|tradition]], while {nico} minds things. Stepping back [[costs face|costs you face|costs some face]]. Refusing [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Step back. Keep the books.",
       meters: { loyalty: "+s", respect: "-m" },
@@ -378,7 +378,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" }, swag: { pool: "swag" } },
     background: "bg.yard",
-    text: "{rival|cap} hijacked one of Vic's trucks on the turnpike, {swag}, and they didn't even bother to hide it. They want to see what a widow does. So does everybody else.",
+    text: "{rival|cap} hijacked one of Vic's trucks, {swag}, without hiding it, to see what a widow does. Taking it back tonight [[draws heat|brings heat|draws attention]]. Demanding payment [[costs face|costs you face|costs some face]].",
     left: {
       label: "Take it back, tonight.",
       meters: { respect: "+m", heat: "+m" },
@@ -400,7 +400,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "nico",
     background: "bg.home",
-    text: "{nico} comes by to collect Vic's gun from the nightstand. He says it's crew property, and it should be with somebody who might need it. He's [[very polite|very polite about it|polite, and patient]]. He's looking at [[the stairs|the bedroom door|your hands]].",
+    text: "{nico} comes by for Vic's gun from the nightstand: crew property, he says. He's [[very polite|very polite about it|polite, and patient]], looking at [[the stairs|the bedroom door|your hands]]. Giving it [[costs face|costs you face|costs some face]]. Keeping it [[draws heat|brings heat|draws the heat]].",
     left: {
       label: "Give it to him.",
       meters: { heat: "-s", respect: "-m" },

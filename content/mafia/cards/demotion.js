@@ -12,7 +12,7 @@ Game.pack("mafia").cards([
     tags: ["rituals", "crew"],
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} says the books can close on a name as well as open. Nobody in the crew will stand next to you at the bakery. The Deacon wants your button back, quietly, before somebody takes it loudly.",
+    text: "{crumbs} says the books can close on a name as well as open. Nobody will stand next to you at the bakery. Giving the button back drops you to associate. Keeping it [[costs face|costs you face|costs some face]] and the crew's loyalty.",
     left: {
       label: "Give the button back.",
       rank: "down",
@@ -32,7 +32,7 @@ Game.pack("mafia").cards([
     tags: ["rituals", "crew"],
     speaker: "deacon",
     background: "bg.linen",
-    text: "{deacon|cap} says the Gantry Street crew isn't listening to you anymore, and a crew that doesn't listen is a crew that talks. He has a man in mind for it. He wants you to hand it over yourself.",
+    text: "{deacon|cap} says the Gantry Street crew has stopped listening to you, and he has a man in mind. Handing it over drops you a rank. Keeping it [[costs face|costs you face|costs some face]], and half the crew goes around you.",
     left: {
       label: "Hand over the crew.",
       rank: "down",
@@ -52,7 +52,7 @@ Game.pack("mafia").cards([
     tags: ["rituals", "orders"],
     speaker: "deacon",
     background: "bg.linen",
-    text: "{deacon|cap} says the captains have stopped bringing things to you. They bring them to him, around you. He says a right hand that the captains walk around isn't a right hand. He has your old crew ready.",
+    text: "{deacon|cap} says the captains walk around you now, and a right hand they walk around isn't one. Taking back a crew drops you a rank. Keeping the office [[costs face|costs you face|costs some face]] and loyalty.",
     left: {
       label: "Take back a crew.",
       rank: "down",
@@ -72,7 +72,7 @@ Game.pack("mafia").cards([
     tags: ["rituals", "rivals"],
     speaker: "table",
     background: "bg.booth",
-    text: "{table|cap} meets without you, which has never happened before, and then sends for you. The family isn't following you, they say. Step back to the right hand, or the Table chooses for the family.",
+    text: "{table|cap} met without you, then sent for you. The family isn't following you, they say. Stepping back to right hand costs the chair. Keeping it [[costs face|costs you face|costs some face]], and other families start circling.",
     left: {
       label: "Give up the chair.",
       rank: "down",
@@ -96,7 +96,7 @@ Game.pack("mafia").cards([
     speaker: "deacon",
     slots: { day: { pool: "day" } },
     background: "bg.linen",
-    text: "The piece of work went to the wrong house: same street, same [[color door|porch|green door]], a retired [[fireman|mailman|teacher]] inside. It's in [[every paper|every paper in town]] by {day}. {deacon|cap} wants someone to answer for it, and it was your job.",
+    text: "The piece of work went to the wrong house: same street, same [[color door|porch|green door]], a retired [[fireman|mailman|teacher]] inside. It's in [[every paper|every paper in town]] by {day}. Taking the blame costs a rank. Blaming the driver costs the crew's trust.",
     left: {
       label: "Take the blame and the demotion.",
       rank: "down",
@@ -118,7 +118,7 @@ Game.pack("mafia").cards([
     speaker: "deacon",
     slots: { day: { pool: "day" } },
     background: "bg.linen",
-    text: "You [[backed|sided with|stood with]] {tramontana} in the dispute over the [[fish market|car lot|bakery]], and the Table ruled the other way on {day}. {deacon|cap} says a man who picks the wrong side in public can't keep a seat [[that high|that close to him]].",
+    text: "You [[backed|sided with|stood with]] {tramontana} over the [[fish market|car lot|bakery]], and the Table ruled the other way on {day}. Defending your choice costs the Deacon's trust. Apologizing costs face and a rank.",
     left: {
       label: "Defend your choice.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -164,7 +164,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { old: { person: "wiseguy" } },
     background: "bg.bakery",
-    text: "{old}, who used to wait for you to sit first, calls you by your first name now, loudly, at the bakery counter. He waits to see what you do about it. So does everyone holding a coffee.",
+    text: "{old}, who used to wait for you to sit first, calls you by your first name now, loudly, at the bakery counter. Everyone holding a coffee waits. Taking him outside brings heat. Letting it go [[costs face|costs you face|costs some face]].",
     left: {
       label: "Take him outside.",
       meters: { respect: "+s", heat: "+s" },
@@ -227,7 +227,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "kid" } },
     background: "bg.street",
-    text: "{kid}, who ran coffee for you three years ago, outranks you now. He gives you an order on the sidewalk, and it's a good order. He looks like he wants to apologize for it.",
+    text: "{kid}, who ran coffee for you three years ago, outranks you now, and gives you a good order on the sidewalk. Doing it your own way costs his trust. Following it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Do it your own way.",
       meters: { respect: "+s", loyalty: "-s" },
@@ -269,7 +269,7 @@ Game.pack("mafia").cards([
     speaker: "tramontana",
     slots: { day: { pool: "day" } },
     background: "bg.docks",
-    text: "{tramontana} finds you on the [[pier|fish market steps|ferry dock]] on {day} and offers [[condolences|sympathy]] on your career, with all of his teeth. Then he [[offers|quietly offers]] you work across the [[bridge|river]], at the rank you used to have.",
+    text: "{tramontana} finds you on the [[pier|fish market steps|ferry dock]] on {day}, offers [[condolences|sympathy]] on your career, then [[offers|quietly offers]] you work across the [[bridge|river]]. Asking what it pays costs the family's trust. Laughing it off costs face.",
     left: {
       label: "Ask what it pays.",
       meters: { cash: "+s", loyalty: "-m" },
@@ -290,7 +290,7 @@ Game.pack("mafia").cards([
     speaker: "okoro",
     slots: { day: { pool: "day" } },
     background: "bg.street",
-    text: "{okoro} [[falls into step|falls in]] beside you on [[Kiln Street|Cable Street|Mercer Street]] on {day}. She heard about your step down. People who get stepped on, she says, [[sometimes|often]] want to step back. She has a [[card|business card]] with a phone number on it.",
+    text: "{okoro} [[falls into step|falls in]] beside you on [[Kiln Street|Cable Street|Mercer Street]] on {day}. People who get stepped on, she says, [[sometimes|often]] want to step back. Taking her card risks being seen. Walking away keeps her watching.",
     left: {
       label: "Take the card.",
       meters: { heat: "-s", loyalty: "-m" },
@@ -311,7 +311,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.night",
-    text: "A truck of [[cigarettes|televisions|razor blades]], [[unguarded|unlocked|keys in it]], on the Route 9 lot {day} night. It's the kind of job you'd have handed to a kid, once. Tonight it's the kind of job that gets a name [[said upstairs|noticed upstairs]].",
+    text: "A truck of [[cigarettes|televisions|razor blades]], [[unguarded|unlocked|keys in it]], sits on the Route 9 lot {day} night: a kid's job, once, but one that gets a name [[said upstairs|noticed upstairs]]. Taking it [[brings heat|draws heat|brings the police]]. Leaving it costs face.",
     left: {
       label: "Take the truck.",
       meters: { respect: "+m", heat: "+m" },

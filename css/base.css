@@ -300,3 +300,63 @@ h1:focus-visible { outline: none; }
   height: 100%;
   font: 700 11px/1 var(--font-ui);
 }
+
+/* ---- high contrast (DESIGN.md 14.27) ------------------------------------- */
+/* Set from the menu and kept in game.shell: solid backgrounds, heavier
+   borders, the brightest text, and no text over pictures. */
+
+:root[data-contrast="high"] {
+  --bg: #000;
+  --panel: #000;
+  --panel-2: #141414;
+  --line: #bdb6a8;
+  --line-strong: #fff;
+  --ink: #fff;
+  --ink-dim: #f2ecdf;
+  --ink-faint: #e2dccf;
+  --accent: #ffc642;
+  --danger: #ff7350;
+  --shadow: #000;
+}
+
+:root[data-contrast="high"] body { background: var(--bg); }
+
+:root[data-contrast="high"] :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+:root[data-contrast="high"] .btn,
+:root[data-contrast="high"] .choice,
+:root[data-contrast="high"] .card,
+:root[data-contrast="high"] .meters,
+:root[data-contrast="high"] .meter-track,
+:root[data-contrast="high"] .menu,
+:root[data-contrast="high"] .pack-choice,
+:root[data-contrast="high"] .field,
+:root[data-contrast="high"] .notice,
+:root[data-contrast="high"] .hint,
+:root[data-contrast="high"] .life,
+:root[data-contrast="high"] .wall-life,
+:root[data-contrast="high"] .end-tile,
+:root[data-contrast="high"] .choose-life,
+:root[data-contrast="high"] .switch-state {
+  border-width: 3px;
+}
+
+:root[data-contrast="high"] .card-body,
+:root[data-contrast="high"] .ledger-entry,
+:root[data-contrast="high"] .ledger-person,
+:root[data-contrast="high"] .to-find-row,
+:root[data-contrast="high"] .origin-before {
+  border-color: var(--line-strong);
+}
+
+/* No text over pictures: whatever sits on the scene gets a solid ground. */
+:root[data-contrast="high"] .card-body,
+:root[data-contrast="high"] .card-nameplate { background: var(--panel); }
+:root[data-contrast="high"] .card-nameplate,
+:root[data-contrast="high"] .card-lean { border-color: var(--line-strong); }
+:root[data-contrast="high"] .card-bg::after { background: none; }
+:root[data-contrast="high"] .card-body.has-more { box-shadow: inset 0 -4px 0 var(--accent); }
+:root[data-contrast="high"] h1:focus-visible { outline: none; }

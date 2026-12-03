@@ -12,7 +12,7 @@ Game.pack("mafia").cards([
     when: { flags: { has: ["did_pay_retainer"] } },
     speaker: "lindqvist",
     background: "bg.office",
-    text: "The warrant is typed and waiting for a signature. {lindqvist} has known since [[Tuesday|Monday|Thursday]], because you paid him to know things [[early|first|before anyone]]. He has a plan. He has also prepared [[a bill|a bill, itemized|an invoice]].",
+    text: "The warrant is typed and waiting for a signature. {lindqvist} has known since [[Tuesday|Monday|Thursday]], because you paid him to know [[early|first|before anyone]]. His plan costs a fortune. Pleading to something small costs face.",
     left: {
       label: "Pay what he asks.",
       meters: { heat: "-l", cash: "-xl" },
@@ -32,7 +32,7 @@ Game.pack("mafia").cards([
     when: { cast: { prokop: { status: "active", bond: { min: 1 } } } },
     speaker: "prokop",
     background: "bg.street",
-    text: "{prokop} finds you first. “People are saying nobody's that clean.” He takes out his cuffs. “Disorderly conduct. You'll be home for dinner. Don't say I never did anything for you.”",
+    text: "{prokop} finds you first. “People are saying nobody's that clean.” He takes out his cuffs: disorderly conduct, home for dinner. Taking the small arrest [[costs money|costs cash|costs you money]]. Swinging at him makes it real, and hot.",
     left: {
       label: "Take the small arrest.",
       meters: { heat: "+l", cash: "-s" },
@@ -54,7 +54,7 @@ Game.pack("mafia").cards([
     when: { cast: { bernie: { status: "active", bond: { min: 2 } } } },
     speaker: "bernie",
     background: "bg.home",
-    text: "There's no money, and you owe it to people who don't take [[checks|excuses|IOUs]]. {bernie} goes to [[the freezer|the back of the pantry|the closet]] without a word and comes back with a coffee can. It's heavier than a coffee can should be.",
+    text: "There's no money, and you owe people who don't take [[checks|excuses|IOUs]]. {bernie} comes back from [[the freezer|the back of the pantry|the closet]] with a heavy coffee can. Taking it is {bernie.his} savings. A loan [[costs face|costs you face|costs some face]].",
     left: {
       label: "Take the coffee can.",
       meters: { cash: "+l", loyalty: "+s" },
@@ -75,7 +75,7 @@ Game.pack("mafia").cards([
     when: { cast: { decimal: { status: "active", bond: { min: 2 } } } },
     speaker: "decimal",
     background: "bg.office",
-    text: "You have too much money and nowhere to explain it, and an accountant with a sensible haircut is asking. {decimal} has a bank on an island, and a spreadsheet that makes the money stop existing.",
+    text: "You have too much money and nowhere to explain it, and an accountant with a sensible haircut is asking. {decimal} has a bank on an island. Sending it there costs his favor. A restaurant to lose it in draws heat.",
     left: {
       label: "Send it to the island.",
       meters: { cash: "-l", loyalty: "-s" },
@@ -96,7 +96,7 @@ Game.pack("mafia").cards([
     when: { cast: { renzo: { status: "active", bond: { min: 2 } } } },
     speaker: "renzo",
     background: "bg.bar",
-    text: "A kid with something to prove is coming for you tonight, because you're the cheapest name in Port Calder. {renzo} hears first. He puts on his [[good jacket|good jacket and his ring|church coat]] and tells you to stay [[home|home tonight|inside]].",
+    text: "A kid with something to prove is coming for you tonight. {renzo} hears first, puts on his [[good jacket|good jacket and his ring|church coat]], and tells you to stay [[home|home tonight|inside]]. Staying home costs him. Going with him [[brings heat|draws heat|brings the police]].",
     left: {
       label: "Stay home.",
       meters: { respect: "+l", loyalty: "-s" },
@@ -139,7 +139,7 @@ Game.pack("mafia").cards([
     when: { cast: { crumbs: { status: "active", bond: { min: 2 } } } },
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "Nobody trusts you anymore, and in this family that's a sentence with a date on it. Then {crumbs} stands up at the Sunday table, with flour on his sleeve, and says he'll answer for you.",
+    text: "Nobody trusts you anymore, and in this family that's a sentence with a date on it. Then {crumbs} stands up at the Sunday table and says he'll answer for you. Letting him costs money, for good. Standing with him [[costs face|costs you face|costs some face]].",
     left: {
       label: "Let him answer for you.",
       meters: { loyalty: "+l", cash: "-m" },
@@ -160,7 +160,7 @@ Game.pack("mafia").cards([
     when: { cast: { bernie: { status: "active", bond: { min: 2 } } } },
     speaker: "bernie",
     background: "bg.home",
-    text: "Somebody has to take the weight for the warehouse, and everybody agrees it should be someone reliable. You're packing a bag. {bernie} takes the bag out of your hands and says no.",
+    text: "Somebody has to take the weight for the warehouse, and it should be someone reliable. You're packing a bag. {bernie} takes it out of your hands and says no. Staying costs the family's trust. Paying a stand-in costs that and money.",
     left: {
       label: "Listen. Don't take the fall.",
       meters: { loyalty: "-l", respect: "-m" },
@@ -180,7 +180,7 @@ Game.pack("mafia").cards([
     when: { cast: { dunleavy: { status: "active", bond: { min: 2 } } } },
     speaker: "dunleavy",
     background: "bg.docks",
-    text: "You're behind with [[everyone|everyone, the bookie included|the landlord and the bookie]], and everyone knows. {dunleavy} invites you to the union hall, pours [[tea|coffee|two fingers of whiskey]], and slides an envelope across the table. It's from the widows and orphans fund.",
+    text: "You're behind with [[everyone|everyone, the bookie included|the landlord and the bookie]]. {dunleavy} pours [[tea|coffee|two fingers of whiskey]] and slides you an envelope from the widows and orphans fund. Taking it costs face. A loan costs the crew, later.",
     left: {
       label: "Take it, with thanks.",
       meters: { cash: "+l", respect: "-m" },
@@ -201,7 +201,7 @@ Game.pack("mafia").cards([
     when: { cast: { nico: { status: "active", bond: { min: 1 } } } },
     speaker: "nico",
     background: "bg.yard",
-    text: "Vic's crew is ready to walk, all of them, tonight. {nico} gets there first. He stands in the yard and tells them what Vic would have said. They listen to him. They always did.",
+    text: "Vic's crew is ready to walk, all of them, tonight. {nico} gets there first and stands in the yard, about to tell them what Vic would have said. Letting him speak costs you face. Paying them to stay [[costs money|costs you money|costs cash]].",
     left: {
       label: "Let him speak for you.",
       meters: { loyalty: "+l", respect: "-m" },

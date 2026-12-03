@@ -18,7 +18,7 @@ Game.pack("mafia").cards([
     speaker: "deacon",
     slots: { day: { pool: "day" } },
     background: "bg.linen",
-    text: "One {day} after Mass, your first [[audience|sit-down|real meeting]] with {deacon} as one of his own, in the [[back office|boiler room|loading dock]] of the linen plant, among the [[folded tablecloths|stacked napkins|steam presses]]. He holds out his hand, palm down, and waits[[|, smiling| a long moment]].",
+    text: "One {day} after Mass, your first [[audience|sit-down|real meeting]] with {deacon} as one of his own, in the [[back office|boiler room|loading dock]] of the linen plant. He holds out his hand, palm down. Kissing the ring costs you [[some pride|a little pride|your pride]]. Shaking it costs you his warmth.",
     left: {
       label: "Kiss his ring.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -44,7 +44,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "deacon",
     background: "bg.church",
-    text: "[[After Mass|At the linen plant|Over espresso]], {deacon} tells you to close the Thursday card game on Ferry Street. You built that game from [[one table|a single table|a card table]]. A cousin of the Table's wants the night, and he has asked [[nicely|politely|very nicely]], which the Deacon [[respects|admires|always respects|values]].",
+    text: "[[After Mass|At the linen plant|Over espresso]], {deacon} tells you to close the Thursday card game on Ferry Street. You built that game from [[one table|nothing|scratch]]. A cousin of the Table's [[wants the night|wants Thursdays|wants that night]]. Closing it costs you [[the money|the income|the take]]. Moving it costs the Deacon's patience.",
     left: {
       label: "Close the game.",
       meters: { cash: "-m", loyalty: "+m" },
@@ -102,7 +102,7 @@ Game.pack("mafia").cards([
     background: "bg.linen",
     text: [
       { when: { cast: { deacon: { remembers: "sat_with_him" } } },
-        say: "{deacon|cap} is back at the plant, slower now. He says he'll name his successor at Easter. He looks at you when he says it, and then out the window, at nothing, for a long time." },
+        say: "{deacon|cap} is back at the plant, slower now. He says he'll name his successor at Easter. Moving now could win the chair or lose his blessing. Waiting keeps his blessing and gives him the credit." },
       "{deacon|cap} is back at the plant, slower now. He says he will name his successor when God tells him to. God, so far, has not mentioned a date. Some of the captains are tired of waiting."
     ],
     left: {
@@ -133,7 +133,7 @@ Game.pack("mafia").cards([
     speaker: "deacon",
     background: "bg.church",
     warning: "{renzo} says the Deacon has asked to stand on the church steps after Easter Mass.",
-    text: "Easter Sunday. After Mass, on the church steps, in front of everybody, {deacon} puts his hand on your shoulder and leaves it there. He's moving to his sister's in Florida. The chair is empty. He doesn't say for whom.",
+    text: "After Easter Mass, {deacon} puts his hand on your shoulder and says he's moving to Florida. He doesn't say who gets the chair. Kissing his cheek gives the photographers a picture. Asking for the chair risks his goodwill.",
     left: {
       label: "Kiss his cheek.",
       meters: { loyalty: "+s", cash: "-s" },
@@ -158,7 +158,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.booth",
     warning: "{renzo} says four captains have booked a restaurant for a night it's closed.",
-    text: "Four captains meet {deacon} at a restaurant that closed for the night and tell him, with great respect, that it's time for Florida. He looks at each of them, then at you, and asks for his coat.",
+    text: "Four captains meet {deacon} in a closed restaurant and tell him, with great respect, that it's time for Florida. He asks for his coat. Helping him with it looks soft to the captains. Letting him fetch it shames him in front of them all.",
     left: {
       label: "Help him with his coat.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -185,7 +185,7 @@ Game.pack("mafia").cards([
     speaker: "deacon",
     background: "bg.church",
     warning: "{renzo} says one of your captains has been to the Deacon's house, after dark.",
-    text: "{deacon|cap} calls at six in the morning. He'd like you to drive him to Mass, just the two of you, like the old days. His voice is very warm. One of your four captains has stopped answering his phone.",
+    text: "{deacon|cap} calls at six in the morning. He'd like you to drive him to Mass, just the two of you. One of your four captains has stopped answering his phone. Going alone with him could be forgiveness or a trap. Striking first ends it, loudly.",
     left: {
       label: "Drive him to Mass.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -214,7 +214,7 @@ Game.pack("mafia").cards([
     speaker: "kid",
     slots: { kid: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{kid}, your underboss, has started meeting captains one at a time, in cars. You know the route. You drove it yourself, the year you took the chair. He has learned the job by watching you. All of it.",
+    text: "{kid}, your underboss, has started meeting captains one at a time, in cars. You drove that route yourself, the year you took the chair. Trusting him could cost you the chair. Moving first costs blood.",
     left: {
       label: "Trust your underboss.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -237,7 +237,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.home",
-    text: "A postcard from Florida: an alligator in sunglasses. On the back, in fountain pen, {deacon} has written the name of a captain, and nothing else. He was always right about people.",
+    text: "A postcard from Florida. On the back, in fountain pen, {deacon} has written the name of a captain, and nothing else. Watching the captain [[costs money|costs cash|costs you money]] and his goodwill. Tossing it bets the Deacon was wrong, for once.",
     left: {
       label: "Watch the captain.",
       meters: { loyalty: "+s", cash: "-s" },

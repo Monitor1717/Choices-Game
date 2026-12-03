@@ -10,7 +10,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { ward: { pool: "ward" } },
     background: "bg.night",
-    text: "Thirty inches overnight, and the city has plows enough for [[half|a third of|two thirds of]] it. The Club's wards always go first. {ward} voted against you, and it has [[a hospital|two schools|the bus garage]].",
+    text: "Thirty inches, plows for [[half|a third|two thirds]] of the city. Club wards go first. {ward} voted against you and has [[a hospital|two schools|the bus garage]]. By need costs much Club favor. Club first costs many votes.",
     left: {
       label: "Plow by need, not by vote.",
       meters: { approval: "+m", party: "-l" },
@@ -30,7 +30,7 @@ Game.pack("cityhall").cards([
     when: { rank: "mayor" },
     speaker: "narrator",
     background: "bg.office",
-    text: "The Governor's office will send the city [[forty|sixty|ninety]] million for schools if your aldermen vote for [[his road plan|a new prison downstate|his brother's racetrack]]. The Club's aldermen would rather not.",
+    text: "The Governor's office will send the city [[forty|sixty|ninety]] million for schools if your aldermen vote for [[his road plan|a new prison downstate|his brother's racetrack]]. Delivering them costs Club favor. Saying no costs the schools that money.",
     left: {
       label: "Deliver the votes.",
       meters: { chest: "+m", party: "-m" },
@@ -50,7 +50,7 @@ Game.pack("cityhall").cards([
     speaker: "narrator",
     slots: { pol: { person: "pol" } },
     background: "bg.street",
-    text: "Every year the Mayor marches at the front of the [[Saint Casimir's Day|Columbus Day|Labor Day]] parade. This year {pol}, an alderman who wants your job, has bought a bigger car and plans to drive it right behind you.",
+    text: "You lead the [[Saint Casimir's Day|Columbus Day|Labor Day]] parade. {pol}, who wants your job, has a bigger car right behind you. Moving {pol.him} back [[risks scandal|invites scandal|risks a scandal]]. Walking it all [[costs money|costs cash|costs you money]].",
     left: {
       label: "Move {pol.him} to the back.",
       meters: { party: "+m", scandal: "+s", approval: "-m" },
@@ -71,7 +71,7 @@ Game.pack("cityhall").cards([
     speaker: "kubiak",
     slots: { pol: { person: "pol" }, job: { pool: "job" } },
     background: "bg.club",
-    text: "{kubiak} has a list of [[forty|sixty|a hundred and twelve]] names for city jobs, starting with {pol}'s son as {job}. You are the Mayor. He is the Chairman. He reminds you of the difference, warmly.",
+    text: "{kubiak|cap} has [[forty|sixty|a hundred twelve]] names for city jobs, starting with {pol}'s son as {job}. He reminds you, warmly, who's who. Half [[costs Club favor|costs you Club favor|costs Club goodwill]]. All of it [[risks scandal|invites scandal|risks a scandal]].",
     left: {
       label: "Hire half the list.",
       meters: { party: "-m", scandal: "-s" },
@@ -91,7 +91,7 @@ Game.pack("cityhall").cards([
     when: { rank: "mayor" },
     speaker: "narrator",
     background: "bg.waterfront",
-    text: "The city's [[baseball|football|hockey]] team says it will move to the suburbs unless Port Calder builds it a new stadium. The owner would like the city to pay. He has said so on every channel, and the fans are listening.",
+    text: "The city's [[baseball|football|hockey]] team will move to the suburbs unless Port Calder builds it a stadium, and the owner wants the city to pay. Paying costs a fortune. Refusing costs every fan's vote.",
     left: {
       label: "Let them move.",
       meters: { chest: "+m", approval: "-l" },
@@ -110,7 +110,7 @@ Game.pack("cityhall").cards([
     when: { rank: "mayor", cast: { dorrance: { status: "active" } } },
     speaker: "dorrance",
     background: "bg.home",
-    text: "{dorrance} has opinions about how you are running his city. He shares them [[at funerals|with the Ledger|at the Club's Tuesday lunch]], always starting with “Now, when I was Mayor.” Half the council still takes his calls, and votes the way he talks.",
+    text: "{dorrance} critiques your city [[at funerals|in the Ledger|at the Club lunch]]: “Now, when I was Mayor.” Half the council follows him. Asking advice [[costs votes|costs you votes|costs some votes]]. A bridge in his name [[costs money|costs cash|costs you money]].",
     left: {
       label: "Ask him for advice.",
       meters: { party: "+m", approval: "-s" },

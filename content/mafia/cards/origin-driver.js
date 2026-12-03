@@ -13,7 +13,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "deacon",
     background: "bg.street",
-    text: "A [[gray|tan|dark green]] sedan has been three cars behind you [[for a week|since Monday|for nine days]]: to the linen plant, to Mass, to the old man's girlfriend's building on [[Kiln Street|Pell Street|Halyard Street]]. Today it parked across from [[the church|the linen plant|the rectory|the funeral home]] and waited.",
+    text: "A [[gray|tan|dark green]] sedan has trailed you [[for a week|since Monday]]: to the plant, to Mass, to the old man's girlfriend's building. Today it parked across from [[the church|the linen plant|the funeral home]]. Losing it [[draws heat|brings heat|draws attention]]. Telling him [[costs face|costs you face|costs some face]].",
     left: {
       label: "Lose it on Dock Road.",
       meters: { respect: "+m", heat: "+s", loyalty: "-s" },
@@ -37,7 +37,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "deacon",
     background: "bg.night",
-    text: "Since you told him about the sedan, the old man takes a different route every day and sometimes a different car. Tonight, at a red light, he asks what size coat you wear. You're about his height.",
+    text: "Since you told him about the sedan, the old man changes routes daily. Tonight at a red light he asks your coat size. You're about his height. Telling him [[costs face|costs you face|costs some face]]. Asking why costs real trust.",
     left: {
       label: "Tell him your size.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -63,7 +63,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "deacon",
     background: "bg.street",
-    text: "{deacon|cap} hands you his keys and his good camel coat. “Take my car home tonight. You work too hard.” He has never let anybody else drive it home. He's getting a ride from {crumbs}.",
+    text: "{deacon|cap} hands you his keys and his camel coat. “Take my car home tonight.” He has never let anyone drive it home. Taking it may make you the target. A cab instead costs real trust.",
     left: {
       label: "Call a cab instead.",
       meters: { loyalty: "-l", respect: "-s" },
@@ -88,7 +88,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "renzo",
     background: "bg.bar",
-    text: "{renzo} buys [[the round|you a beer|the round at the club]] and then, very casually, asks whether the old man ever mentions him in the car. Good things, bad things. Anything. He has been waiting for his button for [[four|five|six]] years.",
+    text: "{renzo} buys [[the round|you a beer]] and asks, casually, if the old man mentions him in the car. He has waited [[four|five|six]] years for his button. Telling him the truth costs the old man's trust. Keeping quiet [[costs face|costs you face|costs some face]].",
     left: {
       label: "Keep the old man's secrets.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -113,7 +113,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "tramontana",
     background: "bg.night",
-    text: "{tramontana} rides with the old man to a sit-down. In the back seat they agree on a [[shipment|truckload|cargo]], a pier number, and a Thursday. [[Neither of them lowers his voice.|Neither man lowers his voice.|Nobody lowers his voice.]] You're the driver.",
+    text: "{tramontana} rides with the old man to a sit-down, and they agree on a [[shipment|truckload|cargo]], a pier, and a Thursday, out loud. You're the driver. Remembering it [[draws heat|brings heat|draws attention]]. Forgetting it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Remember the pier number.",
       meters: { respect: "+s", heat: "+s" },
@@ -137,7 +137,7 @@ Game.pack("mafia").cards([
     speaker: "buyer",
     slots: { buyer: { person: "wiseguy" } },
     background: "bg.docks",
-    text: "{buyer} from a crew out past the airport has heard that the Deacon's driver hears things. He wants to know which pier, which night. He has brought an envelope thick enough to stand up on its own.",
+    text: "{buyer} from a crew past the airport heard the Deacon's driver hears things. He wants the pier and night, for a thick envelope. Selling pays big and costs loyalty. Playing dumb [[costs face|costs you face|costs some face]].",
     left: {
       label: "Sell him the pier.",
       meters: { cash: "+l", loyalty: "-m", heat: "+m" },
@@ -160,7 +160,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "okoro",
     background: "bg.street",
-    text: "A patrol car pulls you over on [[Dock Road|the bridge|Kiln Street]] with the back seat empty. The officer stays in the car. {okoro} gets out of the other one, leans on your window, and says, “[[Drivers hear things|Drivers hear everything|You hear things, up front]].” She holds out [[a card|a card|a business card]].",
+    text: "A patrol car pulls you over on [[Dock Road|the bridge|Kiln Street]]. {okoro} gets out of the other car: “[[Drivers hear things|You hear things, up front]].” She holds out a card. Taking it costs your loyalty. Handing it back [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Hand it back.",
       meters: { heat: "+m", loyalty: "+s", respect: "+s" },
@@ -184,7 +184,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { bar: { pool: "bar" } },
     background: "bg.night",
-    text: "The old man goes into {bar} at [[eight|seven|nine]] for a quick drink. At midnight he's still in there. You haven't eaten since breakfast, and the place across the street makes a sandwich you can smell from the car.",
+    text: "The old man went into {bar} at [[eight|seven|nine]] for a quick drink. It's midnight, you haven't eaten since breakfast, and you can smell the sandwiches across the street. Running for one costs loyalty. Waiting [[costs face|costs you face|costs some face]].",
     left: {
       label: "Wait in the car.",
       meters: { loyalty: "+s", respect: "-s" },
@@ -204,7 +204,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "narrator",
     background: "bg.street",
-    text: "Somebody rode in the back seat last night who wasn't the Deacon, and left some of himself on the [[upholstery|leather|floor mats]]. [[Nobody tells you anything.|Nobody says a word.|Nobody tells you who.]] The car is due at [[church|a funeral|a christening]] at nine.",
+    text: "Somebody rode in the back last night who wasn't the Deacon, and left some of himself on the [[upholstery|leather|floor mats]]. The car is due at [[church|a funeral|a christening]] at nine. A new seat [[costs money|costs cash|costs you money]]. Scrubbing it yourself [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Have the seat replaced.",
       meters: { cash: "-m", heat: "-m" },
@@ -225,7 +225,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} buys you a [[coffee|coffee and a pastry|coffee, with cream]], which has never happened, and asks what the old man has been saying about him in the car. Lately. In general. He has his hand on your [[shoulder|shoulder|arm]] the whole time[[| he asks| you talk]].",
+    text: "{crumbs} buys you a [[coffee|coffee and a pastry]], a first, and asks what the old man says about him in the car, his hand on your [[shoulder|arm]]. Telling him something nice [[costs face|costs you face|costs some face]]. Telling him nothing costs his trust.",
     left: {
       label: "Tell him something nice.",
       meters: { loyalty: "+s", respect: "-m" },
@@ -247,7 +247,7 @@ Game.pack("mafia").cards([
     weight: 16,
     speaker: "narrator",
     background: "bg.street",
-    text: "The old man is asleep in the back by [[noon|eleven|lunch]] most days now. A florist on [[Ferry Street|Mercer Street|Kiln Street]] will pay you to park outside his shop for an hour every Tuesday, so people can see whose car it is[[|, and think twice|, and pay on time]].",
+    text: "The old man sleeps in the back by [[noon|eleven]] most days. A florist on [[Ferry Street|Mercer Street]] will pay you to park outside his shop every Tuesday, so people see whose car it is. Taking it pays and costs loyalty. Refusing [[costs money|costs cash|costs you money]].",
     left: {
       label: "Park outside the florist.",
       meters: { cash: "+m", loyalty: "-m" },
@@ -270,7 +270,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "narrator",
     background: "bg.yard",
-    text: "{deacon|cap} wants the car washed by hand every morning, inside and out, before [[seven|six-thirty|seven sharp]]. This morning, [[under the passenger seat|in the back seat crease|under the floor mat]], you find a woman's [[earring|pearl earring|gold earring]]. His wife wears clip-ons. This isn't a clip-on.",
+    text: "Washing the car this morning, you find a woman's [[earring|pearl earring|gold earring]] [[under the passenger seat|under the floor mat]]. His wife wears clip-ons. This isn't one. Leaving it out costs loyalty. Pocketing it [[costs face|costs you face|costs some face]].",
     left: {
       label: "Leave it out in plain sight.",
       meters: { respect: "+s", loyalty: "-m" },
@@ -292,7 +292,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { rival: { pool: "rival.crew" } },
     background: "bg.street",
-    text: "The fastest way to the linen plant runs through blocks that belong to {rival}. You're [[late|ten minutes late|very late|late again]], and the old man hates being late. He also hates being shot at.",
+    text: "The fast way to the linen plant runs through {rival}'s blocks. You're [[late|ten minutes late|late again]], and the old man hates being late, and being shot at. The shortcut [[draws heat|brings heat|draws attention]]. The long way costs his patience.",
     left: {
       label: "Take the shortcut.",
       meters: { respect: "+m", heat: "+s" },
@@ -314,7 +314,7 @@ Game.pack("mafia").cards([
     speaker: "mechanic",
     slots: { mechanic: { person: "townsman" } },
     background: "bg.yard",
-    text: "{mechanic}, who services the Deacon's car, says somebody has been under the hood who wasn't him. Nothing is missing. Something might be extra. He'd rather not look too closely, for the price.",
+    text: "{mechanic}, who services the Deacon's car, says somebody has been under the hood. Nothing is missing. Something might be extra. Paying him to look [[costs money|costs you money|costs cash]]. A new mechanic [[costs money|costs you money|costs cash]] and an old friend.",
     left: {
       label: "Pay him to look.",
       meters: { cash: "-s", heat: "-s" },
@@ -336,7 +336,7 @@ Game.pack("mafia").cards([
     speaker: "girlfriend",
     slots: { girlfriend: { pool: "name.town.f" } },
     background: "bg.street",
-    text: "{girlfriend}, the old man's friend on Kiln Street, gets in the front seat while he's upstairs and asks you to drive her to the doctor on Tuesday. She doesn't want him to know. She won't say why.",
+    text: "{girlfriend}, the old man's friend on Kiln Street, gets in the front seat and asks you to drive her to the doctor Tuesday, without telling him. Driving her costs loyalty. Refusing [[costs face|costs you face|costs some face]].",
     left: {
       label: "Drive her.",
       meters: { loyalty: "-m", heat: "+s" },
@@ -357,7 +357,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "deacon",
     background: "bg.yard",
-    text: "{deacon|cap} is buying a new car and wants your opinion. The dealer is [[a cousin|a nephew|a brother-in-law]] of {crumbs}, the price is a family price, and the old car, he says, can be yours. It has [[two hundred thousand|a hundred and ninety thousand|two hundred and ten thousand]] miles and a trunk you have cleaned.",
+    text: "{deacon|cap} is buying a new car from {crumbs}' [[cousin|nephew|brother-in-law]], and the old one, with [[two hundred thousand|a hundred and ninety thousand]] miles and a trunk you've cleaned, can be yours. Keeping it [[draws heat|brings heat|draws attention]]. Selling it for parts costs loyalty.",
     left: {
       label: "Take the old car.",
       meters: { cash: "+m", heat: "+s" },
@@ -378,7 +378,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.church",
-    text: "The old man is in Saint Brendan's for three nights, under another name. Somebody has to sit in the hall and watch the door. Everybody assumes it will be you. Nobody asked.",
+    text: "The old man is in Saint Brendan's three nights under another name, and somebody has to watch the door. Everybody assumes it's you. Sitting the hall [[costs money|costs cash|costs you money]] in lost work. Sending a soldier costs loyalty.",
     left: {
       label: "Sit in the hall.",
       meters: { loyalty: "+m", cash: "-s" },
@@ -400,7 +400,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.street",
-    text: "[[Forty|Thirty-two|Fifty]] parking tickets, all in your name, all outside places where the old man had meetings. A clerk at City Hall has started [[a folder|a file|a manila folder]]. Someone has asked the clerk for a copy.",
+    text: "[[Forty|Thirty-two|Fifty]] parking tickets in your name, all outside the old man's meetings. A City Hall clerk keeps [[a folder|a file]], and someone asked for a copy. Paying them [[costs money|costs cash|costs you money]]. Fixing them with pull [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Pay them all.",
       meters: { cash: "-s", heat: "-s" },

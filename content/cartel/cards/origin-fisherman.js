@@ -13,7 +13,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "ines",
     background: "bg.office",
-    text: "{ines} has bought your debt from the bank. The Santa Rita is clear, she says, [[as of this morning|since Tuesday|with one phone call]]. She slides a paper across the desk: the Company will use the boat when it needs to, and you'll keep your name on it.",
+    text: "{ines} bought your boat debt [[this morning|with one call]], and slides a paper over: the Company uses the boat when it needs. Signing [[draws heat|brings heat|draws attention]]. Paying the bank yourself [[costs product|costs you product|costs some product]].",
     left: {
       label: "Keep paying the bank yourself.",
       meters: { product: "-l", loyalty: "-s", heat: "-s" },
@@ -36,7 +36,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.docks",
-    text: "Three men you've never seen are on your boat when you arrive at dawn, coiling your ropes [[wrong|badly|the way nobody on this coast does]]. {tavo} says they're your new crew. You're still the captain, he says. It says so on the paper.",
+    text: "Three strangers on your boat at dawn coil your ropes [[wrong|the way nobody here does]]. {tavo} says they're your crew. Staying captain [[costs fear|costs you fear|costs some fear]]. Handing over the keys [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Stay on as captain.",
       meters: { product: "+m", fear: "-s" },
@@ -59,7 +59,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "tavo",
     background: "bg.night",
-    text: "Tonight's run goes out past the reef, where the navy patrols on [[Thursdays|the new moon|weeknights]]. {tavo} swears the patrol has been paid. Your oldest deckhand, who has never been wrong about the sea, says he saw the gray boat at anchor this afternoon.",
+    text: "Tonight's run goes past the reef, patrolled on [[Thursdays|the new moon]]. {tavo} says it's paid. Your oldest deckhand saw the gray boat at anchor. Refusing [[costs loyalty|costs you loyalty|costs some loyalty]]. Sailing [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Refuse to sail.",
       meters: { loyalty: "-l", fear: "-s", heat: "-s" },
@@ -82,7 +82,7 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.docks",
-    text: "Your nephew, the one who learned the knots, has quit school. He has a pager now, and [[a gold chain|new boots|a girlfriend in Puerto Garza]], and he calls {tavo} by his first name. Your sister wants to know what you did to her son.",
+    text: "Your nephew quit school, with a pager and [[a gold chain|new boots|a girlfriend in town]]. Your sister asks what you did. Keeping him on [[draws heat|brings heat|draws attention]]. A real boat [[costs loyalty|costs you loyalty|costs some loyalty]].",
     left: {
       label: "Keep him on your crew.",
       meters: { loyalty: "+m", heat: "+s", product: "+s" },
@@ -124,7 +124,7 @@ Game.pack("cartel").cards([
     speaker: "old",
     slots: { old: { person: "fisher" } },
     background: "bg.docks",
-    text: "{old}, who fished with your father, won't sell to you at the fish market anymore. [[He turns his back.|He sells to the man behind you.|He tells you the fish are spoken for.]] The other old men on the dock are watching to see whether you notice.",
+    text: "{old}, who fished with your father, won't sell to you. [[He turns his back.|He sells to the man behind you.]] The old men watch. Buying elsewhere [[costs fear|costs you fear|costs some fear]]. Confronting him [[draws heat|brings heat|draws attention]].",
     left: {
       label: "Buy from someone else.",
       meters: { fear: "-m", loyalty: "+s", heat: "-s" },

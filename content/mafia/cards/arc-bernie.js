@@ -16,7 +16,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "bernie",
     background: "bg.home",
-    text: "{bernie}'s mother is coming for [[Sunday dinner|Easter|her birthday dinner]], and she [[has started asking|keeps asking|is asking]] questions. {bernie} asks you, while [[drying a glass|folding a napkin|wiping a plate]] for [[a long time|a very long time|much too long|a while]], what exactly {bernie.he} is supposed to tell her you do[[| for a living| all day]].",
+    text: "{bernie}'s mother is coming for [[Sunday dinner|Easter|her birthday dinner]], and she [[has started asking|keeps asking|is asking]] questions. {bernie} asks, while [[drying a glass|folding a napkin|wiping a plate]], what to tell her you do. A lie means keeping it up [[every Sunday|for years|every visit]]. The truth makes {bernie} [[part of it|an accomplice|a part of it]].",
     left: {
       label: "Lie. Say you're in linens.",
       meters: { loyalty: "+s" },
@@ -44,7 +44,7 @@ Game.pack("mafia").cards([
     speaker: "bernie",
     background: "bg.home",
     slots: { day: { pool: "day" } },
-    text: "{bernie} has found a house on Linden Street with [[a yard|a garden|a porch]] and a real [[dining room|dining room and a pantry|dining room, finally|dining room with a chandelier|dining table]]. The owners want an answer by {day}, and a down payment that isn't in any bank account you'd want to explain.",
+    text: "{bernie} found a house on Linden Street with [[a yard|a garden|a porch]] and a [[dining room|dining room and a pantry|dining room, finally|dining table]]. The owners [[want an answer|need an answer|want to hear]] by {day}. Paying cash puts money no bank could explain on a lawyer's desk. Saying no means {bernie} drives past it for years.",
     left: {
       label: "Buy the house.",
       meters: { cash: "-l", heat: "+s" },
@@ -71,7 +71,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "bernie",
     background: "bg.home",
-    text: "A water stain on the bedroom ceiling. {bernie} got up on a chair to look, and found [[forty|thirty-five|forty-two]] thousand dollars in a [[cereal box|shoebox|coffee can]] between the joists. It's sitting on the kitchen table now. So is {bernie}.",
+    text: "Looking at a water stain on the ceiling, {bernie} found [[forty|thirty-five|forty-two]] thousand dollars in a [[cereal box|shoebox|coffee can]] between the joists. It's on the kitchen table now. The truth makes {bernie} a witness. A lie makes {bernie} wonder what else is up there.",
     left: {
       label: "Tell {bernie.him} everything.",
       meters: { heat: "+s", loyalty: "-s" },
@@ -98,7 +98,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "bernie",
     background: "bg.home",
-    text: "While you were [[out|at the club|out on Tuesday]], a woman from the government came by the house. {okoro}. She was very nice, {bernie} says. She admired [[the kitchen|the curtains|the kitchen tile]], and she knew exactly where the freezer was.",
+    text: "While you were [[out|at the club|out on Tuesday]], a woman from the government came by the house. {okoro}. She was very nice. She knew where the freezer was, and she left a card. Burning it tells {bernie} not to ask. Listening means hearing everything she asked.",
     left: {
       label: "Tell {bernie.him} to burn the card.",
       meters: { heat: "+s" },
@@ -126,7 +126,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "bernie",
     background: "bg.home",
-    text: "{bernie} has a lawyer now, a woman downtown who doesn't take your calls. She explains, very politely, that spousal privilege belongs to the spouse who would be testifying. Not to you.",
+    text: "{bernie} has a lawyer now, a woman downtown who doesn't take your calls. Spousal privilege, she explains, belongs to the spouse who would testify. Making it right [[costs money|costs you money|costs cash]] and face. Trusting {bernie.him} risks heat.",
     left: {
       label: "Make it right with {bernie.him}.",
       meters: { cash: "-m", respect: "-s" },
@@ -151,7 +151,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "bernie",
     background: "bg.home",
-    text: "{bernie}'s suitcase is by the door, and {bernie.his} mother's car is idling outside. {bernie.he|cap} isn't angry. {bernie.he|cap} is just done waiting for dinner with you, and with everything else.",
+    text: "{bernie}'s suitcase is by the door, and {bernie.his} mother's car is idling outside. {bernie.he|cap} isn't angry, just done waiting. Begging {bernie.him} to stay costs your pride in front of {bernie.his} mother. Letting go costs the lawyers and the house.",
     left: {
       label: "Ask {bernie.him} to stay.",
       meters: { respect: "-m", loyalty: "-s" },
@@ -176,7 +176,7 @@ Game.pack("mafia").cards([
     cooldown: 16,
     speaker: "bernie",
     background: "bg.home",
-    text: "{bernie} has been keeping the books at home, in a coffee can and a composition notebook, and {bernie.his} numbers are better than the family accountant's. {bernie.he|cap} has a question about the third quarter.",
+    text: "{bernie} keeps the books at home, in a coffee can and a notebook, and {bernie.his} numbers are better than the family accountant's. Letting {bernie.him} run them stops the leaks and ties {bernie.him} to the money. Keeping {bernie.him} out keeps the leaks.",
     left: {
       label: "Let {bernie.him} run the books.",
       meters: { cash: "+m", heat: "+s" },

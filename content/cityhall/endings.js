@@ -119,6 +119,7 @@ Game.pack("cityhall").endings([
   // ---- The natural end (tuning.oldAge 76) ----
   {
     id: "emeritus",
+    natural: true,
     type: "death",
     title: "Emeritus",
     art: "end.emeritus",

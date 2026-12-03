@@ -99,7 +99,7 @@ Game.pack("cartel").pools({
   ],
   "name.first.f": [
     "Adela", "Alma", "Amparo", "Ana", "Araceli", "Beatriz", "Blanca", "Carmen", "Cecilia", "Claudia",
-    "Consuelo", "Dolores", "Elena", "Elvira", "Esperanza", "Estela", "Eva", "Fernanda", "Gloria", "Graciela",
+    "Consuelo", "Dolores", "Elena", "Elvira", "Esperanza", "Estela", "Eva", "Fernanda", "Graciela",
     "Guadalupe", "Irma", "Isabel", "Josefina", "Juana", "Laura", "Leticia", "Lidia", "Lorena", "Lucía",
     "Luz", "Magdalena", "Marcela", "Margarita", "María", "Mercedes", "Mónica", "Norma", "Olga", "Patricia",
     "Paz", "Pilar", "Raquel", "Reyna", "Rocío", "Rosario", "Socorro", "Susana", "Verónica", "Yolanda"
@@ -127,7 +127,7 @@ Game.pack("cartel").pools({
     "Karen", "Denise", "Lori", "Tammy", "Joanne", "Sheila", "Brenda", "Paula", "Lynn", "Robin"
   ],
   "name.us.last": [
-    "Kessler", "Pruitt", "Halvorsen", "McAllister", "Durand", "Breck", "Tolliver", "Ashby", "Strand",
+    "Kessler", "Pruitt", "McAllister", "Durand", "Breck", "Tolliver", "Strand",
     "Fenwick", "Garrity", "Ostrowski", "Hollis", "Lindgren", "Varner", "Coyle"
   ]
 });
