@@ -55,8 +55,10 @@
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
+  function t(key, slots) { return UI.lang.t(key, slots); }
+
   function when(h, words) {
-    return h.turn === 0 ? "at the start" : "in " + words.turn + " " + h.turn;
+    return h.turn === 0 ? t("ui.chart.atStart") : t("ui.chart.inTurn", { turn: words.turn, n: h.turn });
   }
 
   /** Spoken in place of the picture. */
@@ -69,9 +71,10 @@
         if (v > hi) { hi = v; hiAt = i; }
         if (v < lo) { lo = v; loAt = i; }
       });
-      return m.name + " went from " + clamp(history[0].meters[m.id]) + " to " + clamp(history[n - 1].meters[m.id]) +
-        ", highest " + hi + " " + when(history[hiAt], words) +
-        ", lowest " + lo + " " + when(history[loAt], words) + ".";
+      return t("ui.chart.went", {
+        meter: m.name, from: clamp(history[0].meters[m.id]), to: clamp(history[n - 1].meters[m.id]),
+        hi: hi, hiWhen: when(history[hiAt], words), lo: lo, loWhen: when(history[loAt], words)
+      });
     }).join(" ");
   }
 
@@ -85,7 +88,7 @@
       history.every(function (h) { return h && h.meters && typeof h.meters === "object"; });
     dom.show(root, ok);
     if (!ok) return false;
-    words = words || { turn: "turn" };
+    words = words || { turn: t("ui.word.turn") };
     const n = history.length;
 
     const lines = meters.map(function (m, i) {
@@ -138,7 +141,7 @@
     });
     dom.swap(root.querySelector(".chart-marks"), marks);
 
-    const label = function (h) { return h.turn === 0 ? "Start" : capital(words.turn) + " " + h.turn; };
+    const label = function (h) { return h.turn === 0 ? t("ui.chart.start") : t("ui.chart.turnN", { turn: capital(words.turn), n: h.turn }); };
     dom.swap(root.querySelector(".chart-axis"), [
       dom.el("span", { text: label(history[0]) }),
       dom.el("span", { text: label(history[n - 1]) })

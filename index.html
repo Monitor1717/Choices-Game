@@ -18,16 +18,16 @@
 
   <!-- Shown until the engine says the content has loaded. -->
   <section class="screen screen-loading" id="screen-loading">
-    <p class="loading-text" id="loading-text" role="status">Loading</p>
+    <p class="loading-text" id="loading-text" role="status" data-t="ui.loading">Loading</p>
     <noscript><p class="loading-help">This game needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
   </section>
 
   <!-- Shown instead of a blank page when the game cannot run. -->
   <section class="screen screen-error" id="screen-error" hidden aria-labelledby="error-title">
-    <h1 class="error-title" id="error-title" tabindex="-1">The game could not start</h1>
+    <h1 class="error-title" id="error-title" tabindex="-1" data-t="ui.error.title">The game could not start</h1>
     <p class="error-message" id="error-message"></p>
     <ul class="problem-list" id="error-problems" hidden></ul>
-    <button class="btn" id="btn-retry" type="button">Try again</button>
+    <button class="btn" id="btn-retry" type="button" data-t="ui.error.retry">Try again</button>
   </section>
 
   <section class="screen screen-title" id="screen-title" hidden aria-labelledby="game-title">
@@ -39,21 +39,22 @@
     <div class="title-scene" id="title-scene" aria-hidden="true"></div>
     <div class="title-actions">
       <div class="pack-picker" id="pack-picker" role="group" aria-labelledby="pack-picker-head" hidden>
-        <h2 class="kicker" id="pack-picker-head">Choose a game</h2>
+        <h2 class="kicker" id="pack-picker-head" data-t="ui.title.chooseGame">Choose a game</h2>
         <div class="pack-list" id="pack-list"></div>
       </div>
       <button class="btn btn-primary btn-continue-run" id="btn-resume" type="button" hidden>
-        <span class="btn-line" id="btn-resume-label">Continue</span>
+        <span class="btn-line" id="btn-resume-label" data-t="ui.title.continue">Continue</span>
         <span class="btn-detail" id="btn-resume-detail"></span>
       </button>
       <button class="btn btn-primary" id="btn-start" type="button">New career</button>
       <p class="title-confirm" id="title-confirm" role="status" hidden></p>
-      <button class="btn" id="btn-records" type="button" hidden>Records</button>
+      <button class="btn" id="btn-records" type="button" hidden data-t="ui.records.title">Records</button>
       <p class="title-records" id="title-records" hidden></p>
-      <button class="btn btn-quiet" id="btn-move" type="button" aria-haspopup="dialog" hidden>Move progress</button>
+      <button class="btn btn-quiet" id="btn-move" type="button" aria-haspopup="dialog" hidden data-t="ui.move.title">Move progress</button>
     </div>
     <div class="title-notices">
       <p class="notice" id="notice-storage" hidden></p>
+      <p class="notice" id="notice-lang" hidden></p>
       <details class="problems" id="title-problems" hidden>
         <summary id="title-problems-summary"></summary>
         <ul class="problem-list" id="title-problems-list"></ul>
@@ -64,30 +65,30 @@
   <section class="screen screen-origin" id="screen-origin" hidden aria-labelledby="origin-title">
     <div class="origin-scroll">
       <p class="origin-before" id="origin-before" hidden></p>
-      <p class="kicker" id="origin-kicker">This time you are</p>
+      <p class="kicker" id="origin-kicker" data-t="ui.origin.kicker">This time you are</p>
       <div class="origin-art" id="origin-art"></div>
       <h1 class="origin-title" id="origin-title" tabindex="-1"></h1>
       <p class="origin-who" id="origin-who"></p>
       <p class="origin-blurb" id="origin-blurb"></p>
       <div class="origin-name">
-        <label class="kicker" for="origin-name-input">Your name</label>
+        <label class="kicker" for="origin-name-input" data-t="ui.origin.name">Your name</label>
         <div class="origin-name-row">
           <input class="field" id="origin-name-input" type="text" maxlength="30" autocomplete="off" spellcheck="false" enterkeyhint="done">
-          <button class="btn btn-small" id="btn-roll-name" type="button">Roll</button>
+          <button class="btn btn-small" id="btn-roll-name" type="button" data-t="ui.origin.roll">Roll</button>
         </div>
         <p class="field-error" id="origin-name-error" role="alert" hidden></p>
       </div>
       <div class="meters" id="origin-meters"></div>
     </div>
-    <button class="btn btn-primary" id="btn-begin" type="button">Begin</button>
+    <button class="btn btn-primary" id="btn-begin" type="button" data-t="ui.origin.begin">Begin</button>
     <button class="btn btn-quiet" id="btn-choose" type="button" hidden aria-haspopup="dialog">Choose another life</button>
   </section>
 
-  <section class="screen screen-career" id="screen-career" hidden aria-label="The game">
+  <section class="screen screen-career" id="screen-career" hidden aria-label="The game" data-t-label="ui.career.label">
     <div class="meters" id="career-meters"></div>
 
     <div class="card-zone">
-      <article class="card" id="card" tabindex="-1" aria-label="Card">
+      <article class="card" id="card" tabindex="-1" aria-label="Card" data-t-label="ui.card.label">
         <div class="card-bg" id="card-bg"></div>
         <header class="card-stage">
           <div class="card-portrait" id="card-portrait"></div>
@@ -100,7 +101,7 @@
           <p class="card-stops" id="card-stops" hidden></p>
           <p class="card-because" id="card-because" hidden></p>
           <p class="card-text" id="card-text"></p>
-          <button class="card-reworded" id="card-reworded" type="button" aria-pressed="false" title="Show the written text (O)" hidden>Reworded</button>
+          <button class="card-reworded" id="card-reworded" type="button" aria-pressed="false" title="Show the written text (O)" hidden data-t="ui.card.reworded" data-t-title="ui.card.showWritten">Reworded</button>
           <div class="card-outcome" id="card-outcome" hidden>
             <p class="card-chosen" id="card-chosen"></p>
             <div class="card-moment" id="card-moment" hidden>
@@ -127,7 +128,7 @@
         <span class="choice-label" id="choice-right-label"></span>
         <svg class="choice-arrow" viewBox="0 0 8 12" aria-hidden="true"><path d="M0 0l8 6-8 6z"/></svg>
       </button>
-      <button class="btn btn-continue" id="btn-continue" type="button" hidden>Continue</button>
+      <button class="btn btn-continue" id="btn-continue" type="button" hidden data-t="ui.card.continue">Continue</button>
     </div>
 
     <footer class="status" id="status">
@@ -143,11 +144,11 @@
             <path class="sound-off" d="M11 5.5l4 5M15 5.5l-4 5"/>
           </svg>
         </button>
-        <button class="btn btn-menu btn-ledger" id="btn-ledger" type="button" aria-haspopup="dialog" aria-label="Ledger" title="Ledger (L)" hidden>
+        <button class="btn btn-menu btn-ledger" id="btn-ledger" type="button" aria-haspopup="dialog" aria-label="Ledger" title="Ledger (L)" hidden data-t-label="ui.ledger.title" data-t-title="ui.ledger.buttonTitle">
           <span class="ledger-icon" aria-hidden="true"></span>
           <span class="ledger-badge" id="ledger-badge" aria-hidden="true" hidden></span>
         </button>
-        <button class="btn btn-menu" id="btn-menu" type="button" aria-haspopup="dialog" aria-label="Menu" title="Menu (Esc)">
+        <button class="btn btn-menu" id="btn-menu" type="button" aria-haspopup="dialog" aria-label="Menu" title="Menu (Esc)" data-t-label="ui.menu.label" data-t-title="ui.menu.buttonTitle">
           <span class="menu-bars" aria-hidden="true"></span>
         </button>
       </div>
@@ -166,15 +167,15 @@
       <ul class="tags" id="ending-tags" hidden></ul>
       <p class="ending-text" id="ending-text"></p>
       <p class="ending-epitaph" id="ending-epitaph"></p>
-      <ul class="ending-opened" id="ending-opened" hidden aria-label="Lives opened"></ul>
+      <ul class="ending-opened" id="ending-opened" hidden aria-label="Lives opened" data-t-label="ui.ending.opened"></ul>
       <section class="loose-ends" id="ending-loose" hidden aria-labelledby="ending-loose-head">
-        <h2 class="kicker" id="ending-loose-head">Loose ends</h2>
+        <h2 class="kicker" id="ending-loose-head" data-t="ui.ledger.looseEnds">Loose ends</h2>
         <ul class="ledger-list"></ul>
       </section>
       <dl class="summary" id="ending-summary"></dl>
       <div class="meters meters-final" id="ending-meters"></div>
       <section class="chart" id="ending-chart" hidden aria-labelledby="ending-chart-head">
-        <h2 class="kicker" id="ending-chart-head">The seasons</h2>
+        <h2 class="kicker" id="ending-chart-head" data-t="ui.ending.chartHead">The seasons</h2>
         <div class="chart-frame">
           <div class="chart-plot"></div>
           <div class="chart-marks" aria-hidden="true"></div>
@@ -191,44 +192,48 @@
 
   <section class="screen screen-records" id="screen-records" hidden aria-labelledby="records-title">
     <div class="records-scroll" id="records-scroll">
-      <h1 class="records-title" id="records-title" tabindex="-1">Records</h1>
+      <h1 class="records-title" id="records-title" tabindex="-1" data-t="ui.records.title">Records</h1>
       <dl class="summary" id="records-summary"></dl>
       <h2 class="kicker records-lives-head" id="records-wall-head" hidden>Last careers</h2>
       <ul class="wall" id="records-wall" hidden></ul>
       <h2 class="kicker records-lives-head" id="records-lives-head">Lives</h2>
       <ul class="lives" id="records-lives"></ul>
-      <h2 class="kicker records-lives-head" id="records-endings-head" hidden>Endings</h2>
+      <h2 class="kicker records-lives-head" id="records-endings-head" hidden data-t="ui.records.endingsHead">Endings</h2>
       <ul class="gallery" id="records-endings" hidden></ul>
-      <h2 class="kicker records-lives-head" id="records-tofind-head" hidden>Still to find</h2>
+      <h2 class="kicker records-lives-head" id="records-tofind-head" hidden data-t="ui.records.toFindHead">Still to find</h2>
       <ul class="to-find" id="records-tofind" hidden></ul>
     </div>
-    <button class="btn btn-primary" id="btn-records-back" type="button">Back</button>
+    <button class="btn btn-primary" id="btn-records-back" type="button" data-t="ui.records.back">Back</button>
   </section>
 
   <dialog class="menu" id="menu" aria-labelledby="menu-title">
-    <h2 class="menu-title" id="menu-title">Paused</h2>
+    <h2 class="menu-title" id="menu-title" data-t="ui.menu.paused">Paused</h2>
     <p class="menu-note" id="menu-note"></p>
     <div class="menu-actions">
-      <button class="btn btn-primary" id="menu-resume" type="button">Resume</button>
-      <button class="btn" id="menu-records" type="button">Records</button>
+      <button class="btn btn-primary" id="menu-resume" type="button" data-t="ui.menu.resume">Resume</button>
+      <button class="btn" id="menu-records" type="button" data-t="ui.records.title">Records</button>
       <button class="btn" id="menu-title-btn" type="button">Back to title</button>
-      <button class="btn" id="menu-move" type="button" aria-haspopup="dialog">Move progress</button>
-      <button class="btn" id="menu-install" type="button" hidden>Install the game</button>
+      <button class="btn" id="menu-move" type="button" aria-haspopup="dialog" data-t="ui.move.title">Move progress</button>
+      <button class="btn" id="menu-install" type="button" hidden data-t="ui.install.button">Install the game</button>
     </div>
     <p class="menu-note menu-install-hint" id="menu-install-hint" hidden></p>
     <div class="menu-size" role="group" aria-labelledby="menu-size-label">
-      <p class="menu-size-label" id="menu-size-label">Text size</p>
+      <p class="menu-size-label" id="menu-size-label" data-t="ui.menu.textSize">Text size</p>
       <div class="menu-size-row">
-        <button class="btn" type="button" data-scale="0.9" aria-pressed="false" aria-label="Smaller text" style="font-size: 13px">A</button>
-        <button class="btn" type="button" data-scale="1" aria-pressed="true" aria-label="Normal text">A</button>
-        <button class="btn" type="button" data-scale="1.15" aria-pressed="false" aria-label="Larger text" style="font-size: 19px">A</button>
+        <button class="btn" type="button" data-scale="0.9" aria-pressed="false" aria-label="Smaller text" data-t-label="ui.menu.smaller" style="font-size: 13px">A</button>
+        <button class="btn" type="button" data-scale="1" aria-pressed="true" aria-label="Normal text" data-t-label="ui.menu.normal">A</button>
+        <button class="btn" type="button" data-scale="1.15" aria-pressed="false" aria-label="Larger text" data-t-label="ui.menu.larger" style="font-size: 19px">A</button>
       </div>
     </div>
+    <div class="menu-size" role="group" aria-labelledby="menu-lang-label" id="menu-lang" hidden>
+      <p class="menu-size-label" id="menu-lang-label" data-t="ui.menu.language">Language</p>
+      <div class="menu-size-row menu-lang-row" id="menu-lang-row"></div>
+    </div>
     <div class="menu-size" role="group" aria-labelledby="menu-sound-label">
-      <p class="menu-size-label" id="menu-sound-label">Sound</p>
+      <p class="menu-size-label" id="menu-sound-label" data-t="ui.menu.sound">Sound</p>
       <div class="menu-size-row menu-sound-row">
-        <button class="btn" type="button" id="menu-mute" aria-pressed="false">Mute (M)</button>
-        <button class="btn" type="button" id="menu-quiet" aria-pressed="false">Quiet: no ambience</button>
+        <button class="btn" type="button" id="menu-mute" aria-pressed="false" data-t="ui.menu.mute">Mute (M)</button>
+        <button class="btn" type="button" id="menu-quiet" aria-pressed="false" data-t="ui.menu.quiet">Quiet: no ambience</button>
       </div>
     </div>
     <div class="menu-size" role="group" aria-labelledby="menu-assists-label">
@@ -243,59 +248,59 @@
       </div>
     </div>
     <div class="menu-size menu-flavor" role="group" aria-labelledby="menu-flavor-label">
-      <p class="menu-size-label" id="menu-flavor-label">Flavor</p>
+      <p class="menu-size-label" id="menu-flavor-label" data-t="ui.flavor.label">Flavor</p>
       <div class="menu-switches">
         <button class="btn menu-switch" type="button" role="switch" id="menu-flavor-on" aria-checked="false" aria-describedby="flavor-about">
-          <span class="switch-text">Reword cards with a local AI</span><span class="switch-state" aria-hidden="true">Off</span>
+          <span class="switch-text" data-t="ui.flavor.switch">Reword cards with a local AI</span><span class="switch-state" aria-hidden="true">Off</span>
         </button>
       </div>
-      <p class="flavor-about" id="flavor-about">A small model on this computer rewords each card as it is dealt. Off, nothing loads and the game never uses the network.</p>
+      <p class="flavor-about" id="flavor-about" data-t="ui.flavor.about">A small model on this computer rewords each card as it is dealt. Off, nothing loads and the game never uses the network.</p>
       <div class="flavor-panel" id="flavor-panel" hidden>
-        <div class="flavor-ways" role="radiogroup" aria-label="How it runs">
-          <label class="flavor-way"><input type="radio" name="flavor-way" value="browser" id="flavor-way-browser"> In the browser</label>
-          <label class="flavor-way"><input type="radio" name="flavor-way" value="server" id="flavor-way-server"> Local server</label>
+        <div class="flavor-ways" role="radiogroup" aria-label="How it runs" data-t-label="ui.flavor.ways">
+          <label class="flavor-way"><input type="radio" name="flavor-way" value="browser" id="flavor-way-browser"> <span data-t="ui.flavor.wayBrowser">In the browser</span></label>
+          <label class="flavor-way"><input type="radio" name="flavor-way" value="server" id="flavor-way-server"> <span data-t="ui.flavor.wayServer">Local server</span></label>
         </div>
         <div class="flavor-box" id="flavor-browser">
           <p class="flavor-gpu" id="flavor-gpu"></p>
-          <label class="flavor-field"><span>Model</span> <select class="field" id="flavor-model"></select></label>
+          <label class="flavor-field"><span data-t="ui.flavor.model">Model</span> <select class="field" id="flavor-model"></select></label>
           <div class="flavor-row">
-            <button class="btn" id="flavor-download" type="button">Download</button>
-            <button class="btn" id="flavor-remove" type="button">Remove</button>
+            <button class="btn" id="flavor-download" type="button" data-t="ui.flavor.download">Download</button>
+            <button class="btn" id="flavor-remove" type="button" data-t="ui.flavor.remove">Remove</button>
           </div>
           <progress class="flavor-progress" id="flavor-progress" max="1" value="0" hidden></progress>
           <p class="flavor-status" id="flavor-status" role="status"></p>
         </div>
         <div class="flavor-box" id="flavor-server" hidden>
-          <label class="flavor-field"><span>Address</span> <input class="field" id="flavor-address" type="url" spellcheck="false" autocomplete="off"></label>
-          <label class="flavor-field"><span>Model</span> <input class="field" id="flavor-server-model" type="text" spellcheck="false" autocomplete="off" placeholder="The first one the server lists"></label>
+          <label class="flavor-field"><span data-t="ui.flavor.address">Address</span> <input class="field" id="flavor-address" type="url" spellcheck="false" autocomplete="off"></label>
+          <label class="flavor-field"><span data-t="ui.flavor.model">Model</span> <input class="field" id="flavor-server-model" type="text" spellcheck="false" autocomplete="off" placeholder="The first one the server lists" data-t-placeholder="ui.flavor.serverModelHint"></label>
           <div class="flavor-row">
-            <button class="btn" id="flavor-test" type="button">Test</button>
+            <button class="btn" id="flavor-test" type="button" data-t="ui.flavor.test">Test</button>
           </div>
           <p class="flavor-status" id="flavor-server-status" role="status"></p>
         </div>
-        <p class="flavor-note">Only card text is reworded. A rewording that drops a name, adds one, or takes over 2 seconds is not used, and the card shows as written. O, or the Reworded mark, shows the written text.</p>
+        <p class="flavor-note" data-t="ui.flavor.note">Only card text is reworded. A rewording that drops a name, adds one, or takes over 2 seconds is not used, and the card shows as written. O, or the Reworded mark, shows the written text.</p>
       </div>
     </div>
     <details class="menu-help">
-      <summary>How to play</summary>
+      <summary data-t="ui.help.title">How to play</summary>
       <ul>
-        <li>Each card is one season. Choose left or right.</li>
-        <li>Lean first to see what a choice moves: an arrow key, a short drag, or point at a button. Arrows by the meters show the direction and size.</li>
-        <li>Choose with the same arrow key again, by dragging past the edge, or by pressing the button again. Enter continues after a result.</li>
-        <li>A meter that reaches either end finishes the career. Too much of anything gets you killed, arrested, or replaced.</li>
-        <li>L opens the Ledger: what you owe, what came due, and who remembers you.</li>
-        <li>M mutes or unmutes the sound. Sound starts after your first tap or key press, and never says anything the screen does not.</li>
-        <li>Assists, above, can move results on after a reading pause, and mark a choice that would push a meter into danger.</li>
-        <li>Flavor, above, can have a small AI on this computer reword the cards. O shows a reworded card as written.</li>
-        <li>Esc opens this menu.</li>
+        <li id="help-turn">Each card is one season. Choose left or right.</li>
+        <li data-t="ui.help.lean">Lean first to see what a choice moves: an arrow key, a short drag, or point at a button. Arrows by the meters show the direction and size.</li>
+        <li data-t="ui.help.choose">Choose with the same arrow key again, by dragging past the edge, or by pressing the button again. Enter continues after a result.</li>
+        <li id="help-ends">A meter that reaches either end finishes the career, with a death, an arrest, or a betrayal. Too much of anything is as bad as too little.</li>
+        <li data-t="ui.help.ledger">L opens the Ledger: what you owe, what came due, and who remembers you.</li>
+        <li data-t="ui.help.mute">M mutes or unmutes the sound. Sound starts after your first tap or key press, and never says anything the screen does not.</li>
+        <li data-t="ui.help.assists">Assists, above, can move results on after a reading pause, and mark a choice that would push a meter into danger.</li>
+        <li data-t="ui.help.flavor">Flavor, above, can have a small AI on this computer reword the cards. O shows a reworded card as written.</li>
+        <li data-t="ui.help.menu">Esc opens this menu.</li>
       </ul>
     </details>
   </dialog>
 
   <dialog class="menu ledger" id="ledger" aria-labelledby="ledger-title">
     <div class="ledger-head">
-      <h2 class="menu-title" id="ledger-title">Ledger</h2>
-      <button class="btn btn-small" id="ledger-close" type="button" title="Close (L or Esc)">Close</button>
+      <h2 class="menu-title" id="ledger-title" data-t="ui.ledger.title">Ledger</h2>
+      <button class="btn btn-small" id="ledger-close" type="button" title="Close (L or Esc)" data-t="ui.close" data-t-title="ui.ledger.closeTitle">Close</button>
     </div>
     <div class="ledger-body" id="ledger-body" tabindex="-1">
       <section class="ledger-running" hidden><h3 class="kicker"></h3><p class="ledger-none"></p><ul class="ledger-list"></ul></section>
@@ -307,21 +312,21 @@
 
   <dialog class="menu ledger mover" id="mover" aria-labelledby="mover-title">
     <div class="ledger-head">
-      <h2 class="menu-title" id="mover-title">Move progress</h2>
-      <button class="btn btn-small" id="mover-close" type="button" title="Close (Esc)">Close</button>
+      <h2 class="menu-title" id="mover-title" data-t="ui.move.title">Move progress</h2>
+      <button class="btn btn-small" id="mover-close" type="button" title="Close (Esc)" data-t="ui.close" data-t-title="ui.closeTitle">Close</button>
     </div>
     <div class="ledger-body mover-body">
       <p class="menu-note" id="mover-note"></p>
       <div class="menu-actions" id="mover-actions">
-        <button class="btn btn-primary" id="mover-save" type="button">Save to a file</button>
-        <button class="btn" id="mover-load" type="button">Load from a file</button>
+        <button class="btn btn-primary" id="mover-save" type="button" data-t="ui.move.save">Save to a file</button>
+        <button class="btn" id="mover-load" type="button" data-t="ui.move.load">Load from a file</button>
         <input class="sr-only" id="mover-file" type="file" accept=".json,application/json,text/plain" tabindex="-1" aria-hidden="true">
       </div>
       <div class="mover-confirm" id="mover-confirm" hidden>
         <p class="mover-summary" id="mover-summary"></p>
         <div class="menu-actions">
-          <button class="btn btn-primary" id="mover-replace" type="button">Replace</button>
-          <button class="btn" id="mover-keep" type="button">Keep what is here</button>
+          <button class="btn btn-primary" id="mover-replace" type="button" data-t="ui.move.replace">Replace</button>
+          <button class="btn" id="mover-keep" type="button" data-t="ui.move.keep">Keep what is here</button>
         </div>
       </div>
       <p class="mover-status" id="mover-status" role="status"></p>
@@ -331,7 +336,7 @@
   <dialog class="menu ledger chooser" id="chooser" aria-labelledby="chooser-title">
     <div class="ledger-head">
       <h2 class="menu-title" id="chooser-title">Choose another life</h2>
-      <button class="btn btn-small" id="chooser-close" type="button" title="Close (Esc)">Close</button>
+      <button class="btn btn-small" id="chooser-close" type="button" title="Close (Esc)" data-t="ui.close" data-t-title="ui.closeTitle">Close</button>
     </div>
     <div class="ledger-body chooser-body" id="chooser-body">
       <p class="field-error" id="chooser-error" role="alert" hidden></p>
@@ -347,13 +352,17 @@
 <!-- A phone held sideways (DESIGN.md 14.19): the game is laid out for portrait. -->
 <div class="turn-phone" id="turn-phone">
   <svg class="turn-phone-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="18" width="4" height="1.6" fill="currentColor"/></svg>
-  <p class="turn-phone-text" id="turn-phone-text">Turn your phone upright to play.</p>
+  <p class="turn-phone-text" id="turn-phone-text" data-t="ui.phone.turn">Turn your phone upright to play.</p>
 </div>
 
 <!-- The engine loads its own files and every content pack. See docs/DESIGN.md 14.3. -->
-<script src="js/engine/registry.js"></script>
-<script src="js/ui/dom.js"></script>
 <script src="js/ui/shell.js"></script>
+<script src="js/engine/registry.js"></script>
+<script src="js/ui/lang.js"></script>
+<script src="lang/index.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/es.js"></script>
+<script src="js/ui/dom.js"></script>
 <script src="js/ui/install.js"></script>
 <script src="js/ui/art.js"></script>
 <script src="js/ui/meters.js"></script>

@@ -24,13 +24,17 @@
   const dom = UI.dom;
   const screens = UI.screens;
 
-  const DEFAULT_WORDS = { turn: "season", run: "career" };
+  // The shell's own words for a pack that names none, from the language table.
+  const DEFAULT_WORDS = { get turn() { return t("ui.word.turn"); }, get run() { return t("ui.word.run"); } };
 
   // Short pauses that stop one press from doing two things, such as a double
   // click that would choose on a card nobody has read yet.
   const WAIT = { newCard: 300, result: 250, ending: 800, autoNext: 1300 };
 
   const query = new URLSearchParams(window.location.search);
+
+  // Every word the shell shows comes from the language table (DESIGN.md 14.24).
+  function t(key, slots) { return UI.lang.t(key, slots); }
   // The pack in play (DESIGN.md 14.20): ?pack= forces one; otherwise the last
   // one played, else the first installed. Settled when the engine is ready;
   // until then, the shell's best guess, so the shared settings can be read.
@@ -180,8 +184,8 @@
     const off = UI.sound.muted();
     const button = dom.byId("btn-sound");
     button.setAttribute("aria-pressed", off ? "true" : "false");
-    button.setAttribute("aria-label", off ? "Unmute sound" : "Mute sound");
-    button.title = (off ? "Unmute sound" : "Mute sound") + " (M)";
+    button.setAttribute("aria-label", t(off ? "ui.sound.unmute" : "ui.sound.mute"));
+    button.title = t(off ? "ui.sound.unmuteTitle" : "ui.sound.muteTitle");
     dom.byId("menu-mute").setAttribute("aria-pressed", off ? "true" : "false");
     dom.byId("menu-quiet").setAttribute("aria-pressed", UI.sound.quiet() ? "true" : "false");
   }
@@ -198,22 +202,27 @@
   function toggleMute() {
     if (!UI.sound) return;
     setSound(!UI.sound.muted(), UI.sound.quiet());
-    announce(UI.sound.muted() ? "Sound off." : "Sound on.");
+    announce(t(UI.sound.muted() ? "ui.sound.off" : "ui.sound.on"));
   }
 
   // ---- assists (DESIGN.md 14.15) --------------------------------------------
 
-  const ASSIST_WORDS = {
-    assists: "Assists",
-    assistAdvance: "Results move on by themselves",
-    assistDanger: "Mark dangerous moves",
-    assistHint: "Assists in the menu make the game slower and plainer."
-  };
-
-  function assistWord(key) {
-    const w = (packInfo && packInfo.words) || {};
-    return typeof w[key] === "string" && w[key].trim() ? w[key].trim() : ASSIST_WORDS[key];
+  /**
+   * A word the pack may set (words.<key>), else the shell's: ui.word.<key>.
+   * The pack's own words count only when the pack is written in the language
+   * in play (DESIGN.md 14.24); otherwise the shell says it in that language.
+   */
+  function packOrShell(key) {
+    const w = speaksWords();
+    return typeof w[key] === "string" && w[key].trim() ? w[key].trim() : t("ui.word." + key);
   }
+
+  /** The pack's words when it speaks the language in play, else none. */
+  function speaksWords() {
+    return UI.lang.speaks(packInfo) ? (packInfo && packInfo.words) || {} : {};
+  }
+
+  function assistWord(key) { return packOrShell(key); }
 
   function drawAssistControls() {
     dom.setText(dom.byId("menu-assists-label"), assistWord("assists"));
@@ -222,7 +231,7 @@
       const on = assists[x[1]];
       button.setAttribute("aria-checked", on ? "true" : "false");
       dom.setText(button.querySelector(".switch-text"), assistWord(x[2]));
-      dom.setText(button.querySelector(".switch-state"), on ? "On" : "Off");
+      dom.setText(button.querySelector(".switch-state"), t(on ? "ui.on" : "ui.off"));
     });
     dom.byId("career-meters").classList.toggle("assist-danger", assists.danger);
   }
@@ -238,29 +247,7 @@
 
   // ---- phones (DESIGN.md 14.19) ------------------------------------------------
 
-  const PHONE_WORDS = {
-    moveProgress: "Move progress",
-    moveProgressHint: "Save your records, endings, and settings to a file, then load that file on another device: your PC history can move to your phone. A career in progress stays where it is.",
-    exportProgress: "Save to a file",
-    importProgress: "Load from a file",
-    moveSaved: "Saved. Open the file on the other device with Load from a file.",
-    importConfirm: "Loading replaces the records on this device with the ones in the file.",
-    importYes: "Replace",
-    importNo: "Keep what is here",
-    importDone: "Loaded. The records are the file's now.",
-    moveKept: "Nothing changed.",
-    importUnreadable: "That file is not a saved game.",
-    importWrongPack: "That file is from another game.",
-    importNewer: "That file is from a newer version of the game. Update this one first.",
-    install: "Install the game",
-    installHint: "To play offline, add this page to your Home Screen from the browser's Share or menu button.",
-    turnPhone: "Turn your phone upright to play."
-  };
-
-  function phoneWord(key) {
-    const w = (packInfo && packInfo.words) || {};
-    return typeof w[key] === "string" && w[key].trim() ? w[key].trim() : PHONE_WORDS[key];
-  }
+  function phoneWord(key) { return packOrShell(key); }
 
   /** A short vibration on a phone, only while sound is on (DESIGN.md 14.19). */
   function buzz(pattern) {
@@ -378,11 +365,13 @@
     const here = safeRecords() || {};
     const parts = [];
     if (typeof info.careers === "number") parts.push(screens.plural(info.careers, words.run));
-    if (typeof info.endingsFound === "number") parts.push(info.endingsFound + (info.endingsFound === 1 ? " ending found" : " endings found"));
-    if (typeof info.bestLegacy === "number") parts.push("best Legacy " + info.bestLegacy);
-    const date = typeof info.date === "string" && info.date ? " saved " + info.date.slice(0, 10) : "";
-    const file = parts.length ? "The file holds " + parts.join(", ") + (date ? "," + date : "") + ". " : "";
-    const mine = "This device has " + screens.plural(Number(here.careers) || 0, words.run) + ". ";
+    if (typeof info.endingsFound === "number") parts.push(t("ui.move.endingsFound", { n: info.endingsFound }));
+    if (typeof info.bestLegacy === "number") parts.push(t("ui.move.bestLegacy", { n: info.bestLegacy }));
+    const holds = parts.join(t("ui.listComma"));
+    const file = parts.length ? (typeof info.date === "string" && info.date
+      ? t("ui.move.fileHoldsDated", { what: holds, date: info.date.slice(0, 10) })
+      : t("ui.move.fileHolds", { what: holds })) + " " : "";
+    const mine = t("ui.move.deviceHas", { what: screens.plural(Number(here.careers) || 0, words.run) }) + " ";
     return file + mine + phoneWord("importConfirm");
   }
 
@@ -469,7 +458,7 @@
     const set = st.settings;
     const button = dom.byId("menu-flavor-on");
     button.setAttribute("aria-checked", set.on ? "true" : "false");
-    dom.setText(button.querySelector(".switch-state"), set.on ? "On" : "Off");
+    dom.setText(button.querySelector(".switch-state"), t(set.on ? "ui.on" : "ui.off"));
     dom.show(dom.byId("flavor-panel"), set.on);
     if (!set.on) return;
     // No WebGPU at all (most phones, DESIGN.md 14.19): the browser way is not
@@ -488,29 +477,29 @@
     // In the browser: WebGPU, the model and its size, Download and Remove.
     const select = dom.byId("flavor-model");
     if (select.options.length !== st.models.length) {
-      dom.swap(select, st.models.map(function (m) { return dom.el("option", { value: m.id, text: m.label + ", " + m.size }); }));
+      dom.swap(select, st.models.map(function (m) { return dom.el("option", { value: m.id, text: t("ui.flavor.modelOption", { label: m.label, size: t("ui.flavor.size." + m.id) }) }); }));
     }
     select.value = set.model;
     const noGpu = st.webgpu === false;
     dom.setText(dom.byId("flavor-gpu"), noGpu
-      ? st.webgpuWhy + " The browser way cannot run here; Local server still can."
-      : st.webgpu === null ? "Checking for WebGPU." : "WebGPU is ready.");
+      ? t("ui.flavor.noBrowserWay", { why: t("ui.flavor.why." + (st.webgpuWhyCode || "none"), { error: st.webgpuError }) })
+      : t(st.webgpu === null ? "ui.flavor.checkingGpu" : "ui.flavor.gpuReady"));
     dom.byId("flavor-gpu").classList.toggle("is-bad", noGpu);
     const p = st.progress;
     const working = !!p && !p.failed;
     const download = dom.byId("flavor-download");
     download.disabled = noGpu || working || st.ready;
-    dom.setText(download, st.ready ? "Loaded" : st.downloaded ? "Load" : "Download");
+    dom.setText(download, t(st.ready ? "ui.flavor.loaded" : st.downloaded ? "ui.flavor.load" : "ui.flavor.download"));
     dom.byId("flavor-remove").disabled = working || !(st.downloaded || st.ready);
     const bar = dom.byId("flavor-progress");
     dom.show(bar, working);
     bar.value = working ? Math.max(0, Math.min(1, p.fraction)) : 0;
     let line = "";
-    if (p && p.failed) line = p.text;
-    else if (working) line = Math.round(p.fraction * 100) + "%. " + p.text;
-    else if (st.ready) line = st.model.label + " is loaded. Cards are reworded as they are dealt.";
-    else if (st.downloaded) line = st.model.label + " is downloaded. It loads with the next card, or press Load.";
-    else if (!noGpu) line = st.model.label + " is not downloaded yet (" + st.model.size + "). Until it is, cards show as written.";
+    if (p && p.failed) line = t("ui.flavor.failed", { error: p.text });
+    else if (working) line = t("ui.flavor.progress", { percent: Math.round(p.fraction * 100), text: p.text || t("ui.flavor.starting") });
+    else if (st.ready) line = t("ui.flavor.isLoaded", { model: st.model.label });
+    else if (st.downloaded) line = t("ui.flavor.isDownloaded", { model: st.model.label });
+    else if (!noGpu) line = t("ui.flavor.notDownloaded", { model: st.model.label, size: t("ui.flavor.size." + st.model.id) });
     dom.setText(dom.byId("flavor-status"), line);
 
     // A local server: the address, the model, and Test.
@@ -519,8 +508,8 @@
     const model = dom.byId("flavor-server-model");
     if (document.activeElement !== model) model.value = set.serverModel;
     const server = dom.byId("flavor-server-status");
-    dom.setText(server, st.server ? st.server.text : "Ollama works: start it with OLLAMA_ORIGINS=* so a page opened from disk may ask it.");
-    server.classList.toggle("is-bad", !!st.server && !st.server.ok && !/^Asking/.test(st.server.text));
+    dom.setText(server, st.server ? t("ui.flavor.server." + st.server.code, st.server) : t("ui.flavor.serverHint"));
+    server.classList.toggle("is-bad", !!st.server && !st.server.ok && st.server.code !== "asking");
   }
 
   function wireFlavorControls() {
@@ -592,7 +581,7 @@
   /** About 1.5 s plus 50 ms a word, at most 6 s. */
   function readingMs(result) {
     const text = [result.text || ""].concat(result.notes || [])
-      .concat(UI.card.ongoingLines(result, meterNames(), packInfo && packInfo.words).map(function (l) { return l.text; })).join(" ");
+      .concat(UI.card.ongoingLines(result, meterNames(), speaksWords()).map(function (l) { return l.text; })).join(" ");
     const words = text.split(/\s+/).filter(Boolean).length;
     return Math.min(6000, 1500 + 50 * words);
   }
@@ -698,12 +687,28 @@
     if (UI.flavor) UI.flavor.configure(packId, info, drawFlavorControls);
     if (el.next) drawFlavorControls();
     if (el.mover) drawPhoneWords();
-    const w = (info && info.words) || {};
+    // The pack's words only when it is written in the language in play (14.24).
+    const w = UI.lang.speaks(info) ? (info && info.words) || {} : {};
+    screens.setEndingTypes(w.endingTypes);
     words = {
       turn: typeof w.turn === "string" && w.turn ? w.turn : DEFAULT_WORDS.turn,
-      run: typeof w.run === "string" && w.run ? w.run : DEFAULT_WORDS.run
+      run: typeof w.run === "string" && w.run ? w.run : DEFAULT_WORDS.run,
+      // The heading over the origins in Records (DESIGN.md 14.22).
+      origins: typeof w.origins === "string" && w.origins.trim() ? w.origins.trim() : t("ui.word.origins")
     };
+    screens.setPlurals({
+      run: words.run, runs: typeof w.run === "string" && w.run ? w.runs : t("ui.word.runs"),
+      turn: words.turn, turns: typeof w.turn === "string" && w.turn ? w.turns : t("ui.word.turns")
+    });
+    drawHelp();
     return info && typeof info.title === "string" ? info.title : "";
+  }
+
+  /** The menu's How to play, in the pack's words (DESIGN.md 14.20 and 14.21). */
+  function drawHelp() {
+    const a = function (type) { return screens.typeWithArticle(type); };
+    dom.setText(dom.byId("help-turn"), t("ui.help.turn", { turn: words.turn }));
+    dom.setText(dom.byId("help-ends"), t("ui.help.ends", { run: words.run, death: a("death"), arrest: a("arrest"), betrayal: a("betrayal") }));
   }
 
   function meterNames() {
@@ -738,10 +743,23 @@
     }
   }
 
+  /** The packs the engine loaded, or null from an engine that loads them all. */
+  function loadedPacks() {
+    try {
+      const list = typeof Game.loadedPacks === "function" ? Game.loadedPacks() : null;
+      return Array.isArray(list) ? list.slice() : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   /** Which pack this page plays, now the engine knows what is installed. */
   function settlePack() {
     const list = installedPacks();
     packId = UI.shell.choosePack(list, query.get("pack"));
+    // The engine loaded one pack (DESIGN.md 14.23): play that one.
+    const loaded = loadedPacks();
+    if (loaded && loaded.length && loaded.indexOf(packId) < 0) packId = loaded[0];
     if (!list || list.indexOf(packId) >= 0) UI.shell.rememberPack(packId);
     if (UI.install && packId) UI.install.usePack(packId);
     // The flavor and phone words now come from this pack.
@@ -767,19 +785,25 @@
       let info = null, records = null, saved = null;
       try { info = Game.packInfo(id); } catch (e) { info = null; }
       try { records = Game.records(id); } catch (e) { records = null; }
-      try { saved = typeof Game.savedRun === "function" ? Game.savedRun(id) : null; } catch (e) { saved = null; }
-      const run = packWord(info, "run") || DEFAULT_WORDS.run;
+      // Another pack is not loaded, so ask storage only (DESIGN.md 14.23).
+      try {
+        saved = typeof Game.hasSavedRun === "function" ? Game.hasSavedRun(id)
+          : typeof Game.savedRun === "function" ? Game.savedRun(id) : null;
+      } catch (e) { saved = null; }
+      const speaks = UI.lang.speaks(info);
+      const run = (speaks && packWord(info, "run")) || DEFAULT_WORDS.run;
+      const runs = speaks && packWord(info, "run") ? packWord(info, "runs") : t("ui.word.runs");
       const parts = [];
       if (records && records.careers > 0) {
-        parts.push(screens.plural(records.careers, run));
-        if (typeof records.bestLegacy === "number") parts.push("best Legacy " + records.bestLegacy);
+        parts.push(screens.plural(records.careers, run, runs));
+        if (typeof records.bestLegacy === "number") parts.push(t("ui.move.bestLegacy", { n: records.bestLegacy }));
       }
-      if (saved) parts.push("a " + run + " in progress");
+      if (saved) parts.push(t("ui.title.inProgress", { run: run }));
       return {
         id: id,
         title: (info && typeof info.title === "string" && info.title) || id,
         pitch: packWord(info, "pitch"),
-        summary: parts.length ? parts.join("  \u00b7  ") : "Not played yet",
+        summary: parts.length ? parts.join("  \u00b7  ") : t("ui.title.notPlayed"),
         current: id === packId
       };
     });
@@ -811,11 +835,64 @@
       gameTitle: gameTitle, packTitle: packTitle, words: words, records: safeRecords(), problems: problems, saved: saved,
       packs: packChoices(), onPick: pickPack, titleArt: titleArt()
     });
+    drawPackLanguage(packTitle || gameTitle);
     problems.forEach(function (line) { if (window.console && console.warn) console.warn("[content] " + line); });
     const picked = typeof focusPack === "string" && Array.prototype.find.call(document.querySelectorAll("#pack-list .pack-choice"), function (b) {
       return b.getAttribute("data-pack") === focusPack;
     });
     (picked || (saved ? el.resume : el.start)).focus();
+  }
+
+  // ---- language (DESIGN.md 14.24) ------------------------------------------
+
+  /** A one-line note when the pack's cards are not in the language in play. */
+  function drawPackLanguage(title) {
+    const note = dom.byId("notice-lang");
+    if (!note) return;
+    const langs = packInfo && Array.isArray(packInfo.languages) && packInfo.languages.length ? packInfo.languages : ["en"];
+    const off = !UI.lang.speaks(packInfo);
+    dom.setText(note, off ? t("ui.title.packLanguage", { pack: title || "", language: languageName(langs[0]) }) : "");
+    dom.show(note, off);
+  }
+
+  /** A language's name in the language in play ("inglés"), else its own name. */
+  function languageName(code) {
+    const key = "ui.langName." + code;
+    const said = t(key);
+    return said !== key ? said : UI.lang.nameOf(code);
+  }
+
+  /** The Language setting: one button per table, each in its own language. */
+  function drawLanguages() {
+    const group = dom.byId("menu-lang");
+    if (!group) return;
+    const list = UI.lang.list();
+    const now = UI.lang.code();
+    dom.swap(dom.byId("menu-lang-row"), list.map(function (l) {
+      const button = dom.el("button", {
+        class: "btn", type: "button", lang: l.code, "data-lang": l.code,
+        "aria-pressed": l.code === now ? "true" : "false", title: t("ui.menu.languageNote"), text: l.name || l.code
+      });
+      button.addEventListener("click", function () { setLanguage(l.code); });
+      return button;
+    }));
+    dom.show(group, list.length > 1);
+  }
+
+  /** Keep the choice in game.shell and reopen the page in it. */
+  function setLanguage(code) {
+    if (code === UI.lang.code()) return;
+    UI.shell.set("lang", code);
+    let url = null;
+    try {
+      url = new URL(window.location.href);
+      // A ?lang= in the address would win over the setting; when the browser
+      // keeps nothing, it is the only way the choice survives the reload.
+      if ((UI.shell.readJson("game.shell") || {}).lang === code) url.searchParams.delete("lang");
+      else url.searchParams.set("lang", code);
+    } catch (e) { url = null; }
+    if (url && url.href !== window.location.href) window.location.replace(url.href);
+    else window.location.reload();
   }
 
   // ---- a career ------------------------------------------------------------
@@ -855,10 +932,8 @@
     if (!el.menu || dialogOpen() || screens.current() !== "career" || busy) return;
     setLean(null);
     const kept = !!safeSaved();
-    dom.setText(el.menuNote, kept
-      ? "Your " + words.run + " is saved after every choice. Back to title keeps it, and Continue picks it up."
-      : "This browser is not keeping progress, so going back to the title ends this " + words.run + ".");
-    dom.setText(el.menuTitle, kept ? "Back to title" : "Quit this " + words.run);
+    dom.setText(el.menuNote, t(kept ? "ui.menu.kept" : "ui.menu.notKept", { run: words.run }));
+    dom.setText(el.menuTitle, t(kept ? "ui.menu.backToTitle" : "ui.menu.quit", { run: words.run }));
     if (typeof el.menu.showModal === "function") el.menu.showModal();
     else el.menu.setAttribute("open", "");
     pauseAuto();
@@ -889,7 +964,7 @@
     const n = UI.ledger.openCount(view.ledger);
     dom.setText(el.ledgerBadge, n > 99 ? "99+" : String(n));
     dom.show(el.ledgerBadge, n > 0);
-    el.ledgerButton.setAttribute("aria-label", "Ledger" + (n ? ", " + n + " owed" : ""));
+    el.ledgerButton.setAttribute("aria-label", n ? t("ui.ledger.buttonOwed", { n: n }) : t("ui.ledger.title"));
   }
 
   function openLedger() {
@@ -1111,7 +1186,7 @@
     }
     rememberName(typed);
     screens.originName(view, "");
-    announce("Your name is " + screens.fullName(view.player) + ".");
+    announce(t("ui.origin.yourName", { name: screens.fullName(view.player) }));
     return true;
   }
 
@@ -1125,7 +1200,7 @@
     }
     rememberName("");
     screens.originName(view, "");
-    announce("Your name is " + screens.fullName(view.player) + ".");
+    announce(t("ui.origin.yourName", { name: screens.fullName(view.player) }));
   }
 
   function draw(next) {
@@ -1158,10 +1233,10 @@
 
   function drawStatus() {
     const cal = view.calendar || {};
-    whenText = [cal.season, "Year " + cal.year, "Age " + cal.age];
-    dom.setText(el.when, whenText.join("  ·  "));
+    whenText = [cal.season, t("ui.status.year", { year: cal.year }), t("ui.status.age", { age: cal.age }), t("ui.status.yearShort", { year: cal.year })];
+    dom.setText(el.when, whenText.slice(0, 3).join("  ·  "));
     el.when.removeAttribute("title");
-    dom.setText(el.legacy, "Legacy " + view.legacy);
+    dom.setText(el.legacy, t("ui.status.legacy", { legacy: view.legacy }));
     dom.setText(el.who, screens.fullName(view.player));
     drawLedgerButton();
     fitStatus();
@@ -1177,8 +1252,9 @@
     if (whenText && screens.current() === "career") {
       // A phone's 44 px buttons leave less room: then a short season, and
       // last of all no season (the full date stays in the title).
-      const year = whenText[1].replace(/^Year /, "Y");
-      const tries = [whenText.join("  ·  "), whenText.join(" · "),
+      const year = whenText[3];
+      const full = whenText.slice(0, 3);
+      const tries = [full.join("  ·  "), full.join(" · "),
         [whenText[0], year, whenText[2]].join(" · "),
         [String(whenText[0]).slice(0, 3), year, whenText[2]].join(" · "),
         [year, whenText[2]].join(" · ")];
@@ -1204,11 +1280,9 @@
     if (firstCareer && view.card && view.card.kind === "intro") {
       introCount += 1;
       if (introCount === 1) {
-        text = dom.coarsePointer()
-          ? "Drag the card to one side and hold it. The marks by the meters show what that choice moves. Let go past the edge to choose."
-          : "An arrow key leans: the marks by the meters show what that choice moves. The same key again chooses. You can also drag the card.";
+        text = t(dom.coarsePointer() ? "ui.hint.drag" : "ui.hint.keys");
       } else if (introCount === 2) {
-        text = "More marks mean a bigger move. Every choice costs something, and a meter that reaches either end finishes the " + words.run + ".";
+        text = t("ui.hint.marks", { run: words.run });
       } else if (introCount === 3 && !assistHinted) {
         text = assistWord("assistHint");
         assistHinted = true;
@@ -1279,9 +1353,9 @@
     leanArmed = false;
     applyLean(false);
     lock(WAIT.newCard);
-    announce((data.stops && data.stops.title ? "This would have been " + data.stops.title + ". " : "") +
-      (data.speaker ? data.speaker.name + ". " : "") + (reworded ? reworded.text + " Reworded: O shows it as written." : data.text) +
-      " Left: " + data.left.label + " Right: " + data.right.label);
+    announce((data.stops && data.stops.title ? t("ui.card.stops", { title: data.stops.title }) + " " : "") +
+      (data.speaker ? data.speaker.name + ". " : "") + (reworded ? reworded.text + " " + t("ui.card.rewordedSpoken") : data.text) +
+      " " + t("ui.card.sidesSpoken", { left: data.left.label, right: data.right.label }));
     // Keep keyboard and screen reader users on the card, not lost on the page.
     if (hadFocus || focusLost()) card.node.focus();
     // A mouse that is already resting on a button leans the new card at once.
@@ -1318,17 +1392,19 @@
     // The hint goes first: the card measures its own room when it shows a result.
     dom.show(el.hint, false);
     setChoices(false);
-    card.showResult(result, meterNames(), packInfo && packInfo.words);
+    card.showResult(result, meterNames(), speaksWords());
     drawStatus();
     lock(WAIT.result);
     if (hadFocus) el.next.focus();
 
     const label = view.card ? view.card[result.side === "right" ? "right" : "left"].label : "";
-    const moment = (result.promoted && result.promoted.title ? " Promoted to " + result.promoted.title + "." : "") +
-      (demoted ? " Stepped down" + (demoted.from && demoted.from.title ? " from " + demoted.from.title : "") + " to " + demoted.title + "." : "") +
-      (result.nickname ? " From now on they call you " + result.nickname + "." : "");
-    const running = UI.card.ongoingLines(result, meterNames(), packInfo && packInfo.words).map(function (l) { return l.text; });
-    announce("You chose: " + label + " " + (result.text || "") + " " +
+    const moment = (result.promoted && result.promoted.title ? " " + t("ui.result.promotedSpoken", { title: result.promoted.title }) : "") +
+      (demoted ? " " + (demoted.from && demoted.from.title
+        ? t("ui.result.demotedFromSpoken", { from: demoted.from.title, title: demoted.title })
+        : t("ui.result.demotedSpoken", { title: demoted.title })) : "") +
+      (result.nickname ? " " + t("ui.result.nicknameSpoken", { nick: result.nickname }) : "");
+    const running = UI.card.ongoingLines(result, meterNames(), speaksWords()).map(function (l) { return l.text; });
+    announce(t("ui.result.choseSpoken", { label: label }) + " " + (result.text || "") + " " +
       UI.meters.describeChanges(result.changes, meterNames()) + " " + (result.notes || []).concat(running).join(" ") + moment);
 
     // DESIGN.md 4: a result line stays up until the player continues.
@@ -1702,8 +1778,13 @@
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", fitStatus);
 
+    UI.lang.apply();
+    drawLanguages();
+
     Game.ready(function () {
       try {
+        UI.lang.apply();
+        drawLanguages();
         settlePack();
         showTitle(UI.shell.takePicked());
       } catch (error) { fatal(error); }

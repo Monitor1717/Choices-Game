@@ -78,17 +78,17 @@ Game.pack("cartel").cards([
     tags: ["orders", "rivals"],
     speaker: "partners",
     background: "bg.ranch",
-    text: "The chair is empty, and the Partners meet at [[a beach hotel closed for the season|a ranch nobody owns on paper|a seafood place with the shutters down]]. [[Four|Five]] families say your name. [[Two|Two|Three]] don't, and they don't look away when you notice.",
+    text: "The chair is empty, and the Partners meet at [[a beach hotel closed for the season|a ranch nobody owns on paper|a seafood place with the shutters down]]. [[Four|Five]] families raise a glass to you. [[Two|Two|Three]] leave theirs on the table and watch you count them.",
     left: {
       label: "Turn down the chair.",
       meters: { loyalty: "-xl" },
-      result: "A plaza boss from the south takes the chair. He keeps you on, and for the rest of his life he never once sits with his back to you."
+      result: "A plaza boss from the south takes the chair. He keeps you on the plaza and sends a case of mezcal every Christmas, carried in by four men."
     },
     right: {
       label: "Take the chair. Become Patrón.",
       promote: true,
       meters: { heat: "+m", loyalty: "-m" },
-      result: "You sit. The families who didn't say your name are at your first meeting, smiling, and very helpful."
+      result: "You sit. The families who left their glasses down send the finest gifts of anyone, and ask the most questions about your health."
     }
   },
 
@@ -103,18 +103,18 @@ Game.pack("cartel").cards([
     slots: { boss: { person: "gunman" } },
     background: "bg.church",
     warning: "{tavo} says the man who runs the coast road has started taking his blood pressure pills with beer.",
-    text: "{boss}, who ran the coast road for [[fourteen|nineteen|twenty-two]] years, has a heart attack [[at a cockfight|in a hammock|at his daughter's wedding]]. At the wake {tavo} says the road is open, and looks at you while he says it.",
+    text: "{boss}, who ran the coast road for [[fourteen|nineteen|twenty-two]] years, has a heart attack [[at a cockfight|in a hammock|at his daughter's wedding]]. At the wake {tavo} mentions, to nobody in particular, that the road needs a man now, and hands you a cup of coffee.",
     left: {
       label: "Send flowers. Don't ask.",
       meters: { product: "-s" },
       set: ["route_open"],
-      result: "You send the biggest wreath in the room. The widow notices. So does {tavo}, who notices everything that costs money."
+      result: "You send white lilies, a truckload, and stay out of the kitchen where the men are talking. The widow thanks you by name. {tavo} counts the lilies."
     },
     right: {
       label: "Ask about the road.",
       meters: { fear: "+s", loyalty: "-s" },
       set: ["route_open"],
-      result: "You ask at the wake. {tavo} says that's very forward of you, in a voice that means he'd have thought less of you if you hadn't."
+      result: "You ask by the coffee urn. {tavo} says a wake is no place for business, then tells you all of it before the rosary starts."
     }
   },
   {
@@ -150,20 +150,20 @@ Game.pack("cartel").cards([
     speaker: "evaristo",
     background: "bg.ranch",
     warning: "{tavo} says Don Evaristo has been seeing a heart doctor in the capital.",
-    text: "{evaristo}'s doctor in the capital gives his heart [[one more year|a year, maybe two|until the rains, maybe]]. He's going to live with his [[sister|daughter|brother]] there and find out if the doctor is right. The chair will be empty by Easter. The Partners are already counting.",
+    text: "{evaristo}'s doctor in the capital gives his heart [[one more year|a year, maybe two|until the rains, maybe]]. He's going to live with his [[sister|daughter|brother]] there and find out if the doctor is right. The chair will be empty by the rains. The Partners are very polite to each other.",
     left: {
       label: "Help him pack.",
       meters: { product: "-s", loyalty: "+s" },
       set: ["chair_empty"],
       cast: { evaristo: { status: "away" } },
-      result: "You carry his boxes to the car. He gives you his good pen and tells you to sign nothing with it."
+      result: "You load his saddles into the truck yourself. He gives you his father's rosary and tells you not to pray for anything you can buy."
     },
     right: {
       label: "Start counting votes.",
       meters: { fear: "+s", loyalty: "-s" },
       set: ["chair_empty"],
       cast: { evaristo: { status: "away", bond: -1 } },
-      result: "You count votes before his car reaches the highway. He hears about it in the capital and sends you a postcard of the cathedral."
+      result: "You've counted the families before his truck is past the gate. He hears about it in the capital and sends you a bottle with a note: “Count twice.”"
     }
   }
 ]);

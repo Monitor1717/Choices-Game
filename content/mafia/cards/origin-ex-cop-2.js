@@ -145,7 +145,7 @@ Game.pack("mafia").cards([
     cooldown: 18,
     speaker: "narrator",
     background: "bg.linen",
-    text: "The underboss asks you to explain to the captains how the FBI picks its targets. It's the first time anybody upstairs has asked an ex-cop to talk at the table.",
+    text: "The underboss asks you to explain to the captains how the FBI picks its targets. It's the first time anybody has asked an ex-cop to talk at the table. Holding back would look like you still have friends downtown.",
     left: {
       label: "Tell them everything.",
       meters: { loyalty: "+l", cash: "-m" },

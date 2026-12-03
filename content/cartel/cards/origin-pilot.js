@@ -15,15 +15,15 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: "{tavo} wants [[ten|twelve|fifteen]] percent more on every flight. The plane can lift it, he says, he asked a man. You ask which man. He says a man who knows planes. The man [[sells tractors|is his cousin|has never seen your plane]].",
     left: {
-      label: "Fly at the old weight.",
-      meters: { loyalty: "-m", product: "-s", heat: "-s" },
-      result: "You fly at the old weight. {tavo} sends the extra on a truck, which gets stopped, which he mentions to you every week for a year."
-    },
-    right: {
       label: "Take the extra weight.",
       meters: { product: "+m", loyalty: "+s", heat: "+s" },
       set: ["arc_pilot_heavy"],
       result: "The plane takes it, just. On takeoff the wheels clip the top of the windsock. Nobody mentions it but the windsock."
+    },
+    right: {
+      label: "Fly at the old weight.",
+      meters: { loyalty: "-m", product: "-s", heat: "-s" },
+      result: "You fly at the old weight. {tavo} sends the extra on a truck, which gets stopped, which he mentions to you every week for a year."
     }
   },
   {
@@ -39,15 +39,15 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: "{mechanic}, who keeps your plane flying, says the landing gear is [[cracked|bending|tired]] from the extra weight. A new one comes from up north in [[six weeks|two months|a while]]. {tavo} has a flight on Friday that can't wait.",
     left: {
-      label: "Ground the plane.",
-      meters: { loyalty: "-m", product: "-m", heat: "-s" },
-      result: "The plane sits under a tarp until the part comes. {tavo} rents a pilot from the Tailor's side, at a price, and tells you the price."
-    },
-    right: {
       label: "Weld it and fly.",
       meters: { product: "+m", heat: "+s" },
       set: ["arc_pilot_welded"],
       result: "{mechanic.first} welds it by flashlight and says a prayer over it, out loud, which {mechanic.he} has never done before."
+    },
+    right: {
+      label: "Ground the plane.",
+      meters: { loyalty: "-m", product: "-m", heat: "-s" },
+      result: "The plane sits under a tarp until the part comes. {tavo} rents a pilot from the Tailor's side, at a price, and tells you the price."
     }
   },
   {
@@ -105,15 +105,15 @@ Game.pack("cartel").cards([
     background: "bg.cantina",
     text: "{ruelas}'s dinners have gotten bigger. Last Tuesday it was [[lobster for twelve|a christening party|his whole officers' mess]]. The radar was switched off for exactly the length of the meal, and the meal was [[two hours|very fast|three courses]].",
     left: {
-      label: "Pay for his dinners.",
-      meters: { product: "-s", fear: "-s", heat: "-s" },
-      result: "You pay, and shave four minutes off the route. {ruelas} adds dessert."
-    },
-    right: {
       label: "Refuse to pay for dinner.",
       meters: { fear: "+m", heat: "+s", product: "+s" },
       cast: { ruelas: { bond: -1 } },
       result: "He eats at home the next Tuesday. The radar is on. You fly on Wednesday instead, which is when the Americans fly."
+    },
+    right: {
+      label: "Pay for his dinners.",
+      meters: { product: "-s", fear: "-s", heat: "-s" },
+      result: "You pay, and shave four minutes off the route. {ruelas} adds dessert."
     }
   },
   {
@@ -126,15 +126,15 @@ Game.pack("cartel").cards([
     background: "bg.docks",
     text: "{dunleavy} meets your plane herself at a strip [[in a potato field|by a lake|behind a racetrack]] up north, in a raincoat. She looks at the load, then at you. “You're early,” she says. “Nobody's early. Who are you running from?”",
     left: {
-      label: "Credit a good tail wind.",
-      meters: { fear: "-s", loyalty: "+s", heat: "+s" },
-      result: "She says she'll remember that the wind is good for you. She pays exactly. She doesn't ask again."
-    },
-    right: {
       label: "Say you're always early.",
       meters: { fear: "+m", product: "-s", heat: "-s" },
       cast: { dunleavy: { bond: 1 } },
       result: "She almost smiles. Next time she asks for you by name, and pays a little extra, which she says is for being early."
+    },
+    right: {
+      label: "Credit a good tail wind.",
+      meters: { fear: "-s", loyalty: "+s", heat: "+s" },
+      result: "She says she'll remember that the wind is good for you. She pays exactly. She doesn't ask again."
     }
   }
 ]);

@@ -18,17 +18,17 @@ Game.pack("cartel").cards([
     background: "bg.road",
     text: "{tailor|cap} has put a checkpoint of his own on the coast road outside {village}: [[two trucks and a folding table|a tent and six men|a school bus across both lanes]]. Every truck that passes pays him [[a toll|a tenth|five hundred dollars]]. Yours included.",
     left: {
-      label: "Pay the toll.",
-      meters: { product: "-m", fear: "-m", heat: "-s" },
-      set: ["tailor_paid"],
-      result: "Your drivers pay, and get a receipt, [[handwritten|stamped|with a smiley face]]. {tailor|cap} sends word that he appreciates a reasonable neighbor."
-    },
-    right: {
       label: "Ram the checkpoint.",
       meters: { fear: "+m", heat: "+s", product: "+m" },
       set: ["tailor_war_on"],
       add: { war: 1, style_violent: 1 },
       result: "Your first truck goes through the folding table at eighty. The second one doesn't get that far. The war has a start date now."
+    },
+    right: {
+      label: "Pay the toll.",
+      meters: { product: "-m", fear: "-m", heat: "-s" },
+      set: ["tailor_paid"],
+      result: "Your drivers pay, and get a receipt, [[handwritten|stamped|with a smiley face]]. {tailor|cap} sends word that he appreciates a reasonable neighbor."
     }
   },
   {
@@ -44,15 +44,15 @@ Game.pack("cartel").cards([
     text: "[[Three|Four|Five]] of your trucks burn [[on one night|in one week|at the same gas station]], up and down the coast road. The drivers got out. The {cover} didn't. The fire trucks came from Puerto Garza and [[watched|took photographs|arrived after]].",
     slots: { cover: { pool: "cover" } },
     left: {
-      label: "Reroute through the villages.",
-      meters: { product: "-s", fear: "-m", heat: "-m" },
-      result: "Your trucks crawl through every village on the coast. The children learn the drivers' names. So does the Tailor."
-    },
-    right: {
       label: "Burn his warehouse.",
       meters: { fear: "+m", heat: "+m", product: "-s" },
       add: { war: 1, style_violent: 1 },
       result: "His warehouse burns for two days. You can see the smoke from {evaristo}'s ranch. He calls to ask whether that's yours."
+    },
+    right: {
+      label: "Reroute through the villages.",
+      meters: { product: "-s", fear: "-m", heat: "-m" },
+      result: "Your trucks crawl through every village on the coast. The children learn the drivers' names. So does the Tailor."
     }
   },
   {
@@ -68,17 +68,17 @@ Game.pack("cartel").cards([
     background: "bg.church",
     text: "{anselmo} has been driving up and down the coast road with [[a basket of bread|holy water|the bishop's letter]], talking to both sides. He has terms: a sit-down, on [[a beach|neutral ground|the church steps]], with no guns. He has the Tailor's word. He'd like yours.",
     left: {
+      label: "Tell him the war goes on.",
+      meters: { fear: "+m", heat: "+s" },
+      add: { war: 1 },
+      result: "{anselmo} closes his little book. “Then I'll do your funerals,” he says. “Both sides. I'm not proud.”"
+    },
+    right: {
       label: "Give your word.",
       meters: { fear: "-m", loyalty: "-s", heat: "-s" },
       set: ["tailor_truce"],
       cast: { anselmo: { bond: 1 } },
       result: "{anselmo} writes it in his little book and blesses you, which he has never done before. He looks very tired."
-    },
-    right: {
-      label: "Tell him the war goes on.",
-      meters: { fear: "+m", heat: "+s" },
-      add: { war: 1 },
-      result: "{anselmo} closes his little book. “Then I'll do your funerals,” he says. “Both sides. I'm not proud.”"
     }
   },
   {

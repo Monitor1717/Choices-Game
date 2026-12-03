@@ -131,7 +131,7 @@ Game.pack("mafia").cards([
     tags: ["money"],
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "{crumbs} hugs you for a long time, then hands you an envelope. “To get you on your feet.” You can feel how thin it's without opening it. Ten years. Everyone in the bakery is watching you hold it.",
+    text: "{crumbs} hugs you for a long time, then hands you an envelope. “To get you on your feet.” You can feel how thin it is without opening it. Ten years. Everyone in the bakery is watching you hold it.",
     left: {
       label: "Say thank you.",
       meters: { cash: "+s", loyalty: "+s", respect: "-s" },

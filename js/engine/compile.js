@@ -57,6 +57,7 @@
     lifelines: 2,                                // lifeline cards a run may use, at most
     startAge: 22,                                // unless the origin says
     oldAge: 68,                                  // the age old age begins; the pack's health cards carry it too
+    lateStart: 36,                               // an origin starting at this age or older is a late starter (simulator only, 6.5)
     turnsPerYear: 4,
     seasons: ["spring", "summer", "autumn", "winter"],
     bondMin: -3,
@@ -126,6 +127,7 @@
   var SLOT_KEYS = keys("pool tags person cast role castWhere unlike");
   var SAY_KEYS = keys("when say");
   var ENDING_KEYS = keys("id type title art text epitaph");
+  var ENDING_TYPES = ["death", "arrest", "betrayal"];   // DESIGN.md 7.1; a pack may rename them for display (14.21)
   var TWIST_KEYS = keys("id fits when weight text left right");
   var TWIST_FORBIDDEN = keys("set clear add cast schedule end promote result");
   var NAME = /^[A-Za-z_][A-Za-z0-9_]*$/;
@@ -275,6 +277,19 @@
       Object.keys(manifest.words).forEach(function (key) {
         if (typeof manifest.words[key] === "string") { pack.words[key] = manifest.words[key]; }
       });
+      // endingTypes (DESIGN.md 14.21): display names for the ending types,
+      // { <type>: { one, many } }. Only whole entries are kept; the UI shows
+      // its own names for a type the pack leaves out, and the validator warns
+      // about the rest (an unknown type or an empty name).
+      if (isPlain(manifest.words.endingTypes)) {
+        pack.words.endingTypes = {};
+        ENDING_TYPES.forEach(function (type) {
+          var names = manifest.words.endingTypes[type];
+          if (isPlain(names) && typeof names.one === "string" && names.one.trim() && typeof names.many === "string" && names.many.trim()) {
+            pack.words.endingTypes[type] = { one: names.one, many: names.many };
+          }
+        });
+      }
     }
 
     if (manifest.art != null && !isPlain(manifest.art)) { say("manifest", "art must be an object"); }
@@ -2137,13 +2152,19 @@
     var pack = get(id);
     var words = {};
     var key;
-    if (!pack) { return { id: id, title: "", words: { turn: "turn", run: "run" }, ledger: null, sounds: null, flavor: null, art: { title: null } }; }
+    // A pack this page did not load (14.23): what content/packs.js says.
+    if (!pack && Game._isUnloaded && Game._isUnloaded(id)) { return Game._unloadedInfo(id); }
+    if (!pack) { return { id: id, title: "", words: { turn: "turn", run: "run" }, ledger: null, sounds: null, flavor: null, art: { title: null }, loaded: false }; }
     for (key in pack.words) { words[key] = pack.words[key]; }
+    if (pack.words.endingTypes) {
+      words.endingTypes = {};
+      for (key in pack.words.endingTypes) { words.endingTypes[key] = { one: pack.words.endingTypes[key].one, many: pack.words.endingTypes[key].many }; }
+    }
     // sounds is the compiled table itself: frozen all the way down, so shared.
     // flavor is frozen too (14.17). art.title is the pack's "scene.title" art
     // object for the title screen, or null when the pack draws none (14.20).
     return { id: pack.id, title: pack.title, words: words, ledger: copyLedger(pack.ledger), sounds: pack.sounds, flavor: pack.flavor,
-      art: { title: pack.art["scene.title"] ? art(pack, "scene.title") : null } };
+      art: { title: pack.art["scene.title"] ? art(pack, "scene.title") : null }, loaded: true };
   };
 
   // Checks a reworded card text (DESIGN.md 14.17): { ok, reasons }. card is
@@ -2151,7 +2172,7 @@
   // it the names are found by their capitals. packId picks the denylist and
   // the cast names a rewrite may not bring in; it defaults to the first pack.
   Game.flavorCheck = function (written, rewrite, card, packId) {
-    var pack = get(packId != null ? packId : Game.packs()[0]);
+    var pack = get(packId != null ? packId : Game.loadedPacks()[0]);
     var known = [];
     var id;
     if (pack) {

@@ -72,16 +72,16 @@ Game.pack("cartel").cards([
     background: "bg.radio",
     text: "{rosa} asks you, [[over a plate of shrimp|at the bus station|in the church]], if you know who burned the [[school bus|clinic van|bakery]] in La Salina. You do. It was the Tailor's men, and you could prove it, [[with one phone call|with a license plate|with a name]].",
     left: {
-      label: "Claim you don't know.",
-      meters: { loyalty: "+s", fear: "-m" },
-      result: "She nods and finishes her shrimp. She knows you know. She tells you she'll ask again, about something else."
-    },
-    right: {
       label: "Give her the license plate.",
       meters: { fear: "+m", loyalty: "-m" },
       set: ["rosa_source"],
       add: { rosa_trust: 1 },
       result: "She reads the plate on the radio that Friday. The Tailor's man is arrested on Monday. The Company never learns how, yet."
+    },
+    right: {
+      label: "Claim you don't know.",
+      meters: { loyalty: "+s", fear: "-m" },
+      result: "She nods and finishes her shrimp. She knows you know. She tells you she'll ask again, about something else."
     }
   },
 
@@ -104,7 +104,7 @@ Game.pack("cartel").cards([
       result: "She says she understands. She keeps reading the names. You listen every Friday, to make sure yours isn't one."
     },
     right: {
-      label: "Expose the navy's Tuesdays.",
+      label: "Tell her what she asked for.",
       meters: { heat: "-m", loyalty: "-m" },
       add: { rosa_trust: 1 },
       result: "{rosa} reads {ruelas}'s Tuesdays on the air, with dates. The navy transfers him for a month. The Company asks everybody who knew about Tuesdays."

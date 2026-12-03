@@ -130,6 +130,13 @@
   .title-scene { display: none; }
 }
 
+/* A scene squeezed to a thin band is hidden (art.js marks it); its room stays. */
+.title-scene.is-sliver { visibility: hidden; }
+
+/* With the game picker on the title, less empty room above the name leaves
+   the scene enough height to read on a laptop or a small phone. */
+.screen-title:has(.pack-picker:not([hidden])) { padding-top: min(9vh, 32px); }
+
 /* The games installed (DESIGN.md 14.20), shown only with more than one. The
    one in play is marked; choosing another reopens the page on it. */
 .pack-picker {
@@ -194,6 +201,43 @@
   .pack-pitch { display: none; }
 }
 
+/* Four games or more (DESIGN.md 14.23): a compact list, one line a game with
+   its records beside the name (wrapping under it when there is no room). The
+   pitch shows only under the game in play; the others keep theirs for screen
+   readers, as part of the button's name. */
+.pack-list.is-compact {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.pack-list.is-compact .pack-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 6px 12px;
+}
+
+.pack-list.is-compact .pack-summary { margin-left: auto; text-align: right; }
+.pack-list.is-compact .pack-pitch { flex: 1 0 100%; order: 3; }
+
+.pack-list.is-compact .pack-choice:not([aria-pressed="true"]) .pack-pitch {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* A short screen with many games: the tagline gives way too. */
+@media (max-height: 660px) {
+  .screen-title:has(.pack-list.is-compact) .game-tagline { display: none; }
+}
+
 .btn-continue-run {
   display: grid;
   gap: 4px;
@@ -226,6 +270,9 @@
   gap: 8px;
   min-height: 0;
 }
+
+/* With nothing to say it takes no room, not even the screen's gap. */
+.title-notices:not(:has(> :not([hidden]))) { display: none; }
 
 .problems summary {
   color: var(--ink-faint);
@@ -362,7 +409,9 @@
    32-pixel sprite) and the spacing tightens, and every origin still fits. */
 @media (max-height: 700px) {
   .screen-origin:has(.origin-before:not([hidden])) { --portrait: 64px; }
-  .screen-origin:has(.origin-before:not([hidden])) .origin-scroll { gap: 8px; }
+  .screen-origin:has(.origin-before:not([hidden])) .origin-scroll { gap: 6px; }
+  .screen-origin:has(.origin-before:not([hidden])) .meters { margin-top: 4px; }
+  .screen-origin:has(.origin-before:not([hidden])) .origin-blurb { font-size: calc(16px * var(--text-scale)); line-height: 1.4; }
   .screen-origin:has(.origin-before:not([hidden])) .origin-art { margin: 2px 0 4px; }
   .screen-origin:has(.origin-before:not([hidden])) .origin-before { padding-bottom: 4px; margin-bottom: 2px; font-size: calc(13px * var(--text-scale)); line-height: 1.3; }
 }

@@ -56,7 +56,7 @@ Game.pack("cartel").cards([
     speaker: "man",
     slots: { man: { person: "gunman" } },
     background: "bg.church",
-    text: "{man}, one of your best, is getting married [[in May|at the cathedral|on a beach]] and wants you to be his best man. His bride's family [[runs a pharmacy|are teachers|are very religious]].",
+    text: "{man}, one of your best, is marrying [[in May|at the cathedral|on a beach]] and wants you as best man, which puts your face in every photo.",
     left: {
       label: "Send a gift instead.",
       meters: { loyalty: "-s", heat: "-m" },
@@ -110,7 +110,7 @@ Game.pack("cartel").cards([
     right: {
       label: "Pay, and let everyone know.",
       meters: { fear: "+m", heat: "+s" },
-      result: "The band plays your song three times. The Tailor's men leave early, which is the point. So does the mayor, which isn't."
+      result: "The whole town drinks to you three times. The Tailor's men leave early, which is the point. So does the mayor, which isn't."
     }
   },
   {
@@ -141,7 +141,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.church",
-    text: "Someone has been lighting a candle in the church [[every morning|on Fridays|at dawn]] with your name on a card beside it. [[You don't know who.|Nobody saw who.|It isn't your mother.]]",
+    text: "Someone lights a candle in the church [[every morning|on Fridays|at dawn]] by a card with your name on it. People pray for the dying, and the Tailor's men go to Mass too.",
     left: {
       label: "Leave it alone.",
       meters: { fear: "-m", loyalty: "+s" },
@@ -293,7 +293,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your cousin has joined the [[army|navy|state police]]. He's home on leave, in uniform, at Sunday lunch. He keeps [[not looking at you|asking about your work|passing you the salt]].",
+    text: "Your cousin has joined the [[army|navy|state police]]. He's home on leave, in uniform, at Sunday lunch. Whatever you say here, he can repeat in the barracks.",
     left: {
       label: "Talk about soccer.",
       meters: { fear: "-s", loyalty: "+s" },
@@ -447,7 +447,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.home",
-    text: "It's your birthday. Your men have planned [[a party|a mariachi band|a whole roast pig]] at the [[cantina|beach|ranch]]. Your mother has planned a quiet dinner at home.",
+    text: "It's your birthday. Your men have planned [[a party|a mariachi band|a whole roast pig]]. Your mother has planned a quiet dinner. Whoever you skip will take it personally.",
     left: {
       label: "Eat with your mother.",
       meters: { loyalty: "-s", fear: "-s" },

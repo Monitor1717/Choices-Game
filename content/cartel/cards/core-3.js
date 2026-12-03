@@ -11,14 +11,14 @@ Game.pack("cartel").cards([
     background: "bg.cantina",
     text: "The whole cantina has money on [[Sunday's final|the derby|the state cup]]. {tavo} says the referee has been [[spoken to|paid|visited]], and you could [[double|triple|nearly double]] your month on the right side. Your friends are all betting on the other side.",
     left: {
-      label: "Bet with your friends.",
-      meters: { product: "-m", loyalty: "+s" },
-      result: "You lose with your friends, loudly, all together. It's a very good afternoon. It costs a month."
-    },
-    right: {
       label: "Bet on the right side.",
       meters: { product: "+m", loyalty: "-s" },
       result: "You win. Your friends lose. When the referee's call comes, they all turn around and look at you, at the same time."
+    },
+    right: {
+      label: "Bet with your friends.",
+      meters: { product: "-m", loyalty: "+s" },
+      result: "You lose with your friends, loudly, all together. It's a very good afternoon. It costs a month."
     }
   },
   {
@@ -29,7 +29,7 @@ Game.pack("cartel").cards([
     speaker: "brother",
     slots: { brother: { person: "policeman" } },
     background: "bg.home",
-    text: "Your girlfriend's brother is {brother}, a [[new|young|very serious]] officer in the state police. He has asked you to [[Sunday lunch|a ballgame|a beer]], just the two of you. He hasn't said why.",
+    text: "Your girlfriend's brother is {brother}, a [[new|young|very serious]] officer in the state police. He has asked you to [[Sunday lunch|a ballgame|a beer]], just the two of you. Go, and a policeman studies your face. Refuse, and her family wants to know why.",
     left: {
       label: "Go to lunch. Say little.",
       meters: { heat: "+s", fear: "-s" },
@@ -50,14 +50,14 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: "{tavo} offers you a motorcycle for runs, [[red|black|very loud]], almost new, from a [[runner who quit|man who left town|boy who no longer needs it]]. He doesn't say why it's free. He does say it's fast.",
     left: {
-      label: "Keep the bicycle.",
-      meters: { product: "-s", fear: "-s", heat: "-s" },
-      result: "You keep pedaling. The motorcycle goes to another boy, who's very fast, for about a month."
-    },
-    right: {
       label: "Take the motorcycle.",
       meters: { product: "+m", heat: "+s" },
       result: "It's fast. It's also known. Every cop in Puerto Garza can name the boy who rides it, and now it's you."
+    },
+    right: {
+      label: "Keep the bicycle.",
+      meters: { product: "-s", fear: "-s", heat: "-s" },
+      result: "You keep pedaling. The motorcycle goes to another boy, who's very fast, for about a month."
     }
   },
   {
@@ -89,14 +89,14 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "The Company's scale is broken, and the only good one in town is in the [[high school|secondary school|technical school]] chemistry lab. The teacher leaves the window [[unlocked|open|half open]] on [[Fridays|weekends|hot nights]].",
     left: {
-      label: "Wait for a new scale.",
-      meters: { product: "-s", loyalty: "-s", heat: "-s" },
-      result: "You wait a week. {tavo} weighs everything by hand, guessing, and is wrong in the Company's favor every time."
-    },
-    right: {
       label: "Sneak in and borrow the scale.",
       meters: { product: "+s", heat: "+s" },
       result: "You borrow it Friday and return it Sunday. On Monday the chemistry class finds the scale very slightly dusty."
+    },
+    right: {
+      label: "Wait for a new scale.",
+      meters: { product: "-s", loyalty: "-s", heat: "-s" },
+      result: "You wait a week. {tavo} weighs everything by hand, guessing, and is wrong in the Company's favor every time."
     }
   },
   {
@@ -108,14 +108,14 @@ Game.pack("cartel").cards([
     background: "bg.church",
     text: "The hurricane is [[a day out|coming tonight|already at sea]], and the church is the shelter. You're on duty with the stash, [[two streets|four blocks|a short run]] from the church. Your mother is already inside.",
     left: {
-      label: "Go to the church.",
-      meters: { loyalty: "-m", fear: "-s", heat: "-s" },
-      result: "You sit out the storm with your mother and the whole barrio. The stash floods. {tavo} doesn't ask where you were."
-    },
-    right: {
       label: "Stay with the stash.",
       meters: { loyalty: "+m", heat: "+s" },
       result: "You spend the storm on top of the bales with a flashlight. The stash is dry in the morning. Your mother isn't speaking to you."
+    },
+    right: {
+      label: "Go to the church.",
+      meters: { loyalty: "-m", fear: "-s", heat: "-s" },
+      result: "You sit out the storm with your mother and the whole barrio. The stash floods. {tavo} doesn't ask where you were."
     }
   },
   {
@@ -126,7 +126,7 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { tailor_shop: { pool: "business" } },
     background: "bg.street",
-    text: "You need a suit for [[a funeral|a christening|a wedding]], and you've never owned one. The man at {tailor_shop} has a [[gray one|blue one|black one]] in your size. {tavo} wears a white one.",
+    text: "You need a suit for [[a funeral|a christening|a wedding]], and you've never owned one. The man at {tailor_shop} has a [[gray one|blue one|black one]] in your size. {tavo} wears a white one, and everybody on the coast knows what a white suit means.",
     left: {
       label: "Buy the plain one.",
       meters: { product: "-s", fear: "-s", heat: "-s" },
@@ -147,14 +147,14 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: "{evaristo}'s [[old dog|favorite dog|guard dog]] has followed you home from the ranch, [[twice|three times|in the rain]]. Your men think it's a sign. {evaristo} has noticed it's missing.",
     left: {
-      label: "Walk it back yourself.",
-      meters: { loyalty: "+s", product: "-s" },
-      result: "You walk the dog back up the hill. {evaristo} is waiting at the gate. He says the dog has good taste, and goes inside."
-    },
-    right: {
       label: "Keep the dog for the night.",
       meters: { fear: "+s", loyalty: "-s", product: "+s" },
       result: "The dog sleeps at the foot of your bed. In the morning one of {evaristo}'s men comes for it, and looks around your room."
+    },
+    right: {
+      label: "Walk it back yourself.",
+      meters: { loyalty: "+s", product: "-s" },
+      result: "You walk the dog back up the hill. {evaristo} is waiting at the gate. He says the dog has good taste, and goes inside."
     }
   },
 
@@ -169,14 +169,14 @@ Game.pack("cartel").cards([
     background: "bg.road",
     text: "{mechanic} keeps your trucks running and has [[never sent a bill|sent a bill for a year|sent one bill, for everything]]. Now {mechanic.he} wants [[a share|a truck of {mechanic.his} own|{mechanic.his} son on the payroll]].",
     left: {
-      label: "Pay cash, not a share.",
-      meters: { product: "-m", loyalty: "+s", heat: "-s" },
-      result: "You pay every peso. {mechanic.first} says that wasn't what {mechanic.he} meant, and keeps the trucks running, a little slower."
-    },
-    right: {
-      label: "Give {mechanic.him} the share.",
+      label: "Agree to {mechanic.his} terms.",
       meters: { product: "-s", heat: "+s", loyalty: "+s" },
       result: "{mechanic.first} is in the Company now. The trucks have never run better. {mechanic.he|cap} has also never been more interesting to the police."
+    },
+    right: {
+      label: "Pay {mechanic.him} in cash.",
+      meters: { product: "-m", loyalty: "+s", heat: "-s" },
+      result: "You pay every peso. {mechanic.first} says that wasn't what {mechanic.he} meant, and keeps the trucks running, a little slower."
     }
   },
   {
@@ -189,14 +189,14 @@ Game.pack("cartel").cards([
     background: "bg.road",
     text: "{driver} drives the [[clinic's|Red Cross|hospital's]] ambulance and has offered to carry a load north, lights on. Nobody stops an ambulance. {driver.he|cap} has [[four kids|a sick wife|a debt]].",
     left: {
-      label: "Turn the ambulance down.",
-      meters: { product: "-s", loyalty: "-s", heat: "-s" },
-      result: "You say no. {driver.first} is disappointed. A month later the Tailor's people say yes, and the ambulance is stopped anyway."
-    },
-    right: {
       label: "Use the ambulance once.",
       meters: { product: "+m", heat: "+s" },
       result: "It goes through three checkpoints with the siren on. On the way back, a real emergency waits forty minutes for it."
+    },
+    right: {
+      label: "Turn the ambulance down.",
+      meters: { product: "-s", loyalty: "-s", heat: "-s" },
+      result: "You say no. {driver.first} is disappointed. A month later the Tailor's people say yes, and the ambulance is stopped anyway."
     }
   },
   {
@@ -289,14 +289,14 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: "{rancher} has a [[long, flat|very long|perfectly flat]] field behind {rancher.his} cattle and would like to rent it to someone with a plane. The Tailor's people have [[asked already|made an offer|been to see it]].",
     left: {
-      label: "Let the Tailor have it.",
-      meters: { fear: "-m", heat: "-s" },
-      result: "The Tailor's planes land there every Thursday. You can hear them from the ranch. So can the navy."
-    },
-    right: {
       label: "Outbid the Tailor.",
       meters: { product: "+s", heat: "+s", fear: "+s" },
       result: "The field is yours. {rancher.first} buys more cows, which graze on the runway and have to be shooed off before every landing."
+    },
+    right: {
+      label: "Let the Tailor have it.",
+      meters: { fear: "-m", heat: "-s" },
+      result: "The Tailor's planes land there every Thursday. You can hear them from the ranch. So can the navy."
     }
   },
   {
@@ -308,14 +308,14 @@ Game.pack("cartel").cards([
     background: "bg.radio",
     text: "The DJ on the [[afternoon|late night|Saturday]] show has started dedicating songs [[to the Tailor|to “the man from La Salina”|to the coast's new owners]]. The whole coast listens to that show.",
     left: {
-      label: "Call in a request of your own.",
-      meters: { product: "-s", fear: "-s", heat: "-s" },
-      result: "You request a love song, for your mother. The DJ plays it and says your mother's name on air. She's thrilled."
-    },
-    right: {
       label: "Lean on the DJ.",
       meters: { fear: "+m", heat: "+s", product: "+s" },
       result: "On the next show, the DJ dedicates nothing to anyone. He plays polka for three hours and sounds very tired."
+    },
+    right: {
+      label: "Call in a request of your own.",
+      meters: { product: "-s", fear: "-s", heat: "-s" },
+      result: "You request a love song, for your mother. The DJ plays it and says your mother's name on air. She's thrilled."
     }
   },
   {
@@ -328,14 +328,14 @@ Game.pack("cartel").cards([
     background: "bg.road",
     text: "A bus went off the road outside {village} [[last night|in the rain|on the curve]]. [[Six|Nine|Four]] people dead, [[twenty|a dozen|thirty]] in the clinic. The clinic is out of blood, and out of beds.",
     left: {
-      label: "Send money to the clinic.",
-      meters: { product: "-m", loyalty: "+s", heat: "-s" },
-      result: "The money arrives in an hour. The clinic doesn't ask from where. Two of the people it saves are federal police, off duty."
-    },
-    right: {
       label: "Send your men to give blood.",
       meters: { loyalty: "+m", heat: "+s", product: "+s" },
       result: "Forty of your men line up at the clinic with their sleeves rolled up. The nurses are very professional. The newspaper takes a picture."
+    },
+    right: {
+      label: "Send money to the clinic.",
+      meters: { product: "-m", loyalty: "+s", heat: "-s" },
+      result: "The money arrives in an hour. The clinic doesn't ask from where. Two of the people it saves are federal police, off duty."
     }
   },
 
@@ -347,7 +347,7 @@ Game.pack("cartel").cards([
     when: { rank: { min: "plaza_boss" } },
     speaker: "narrator",
     background: "bg.church",
-    text: "A senator's daughter is marrying in the capital, and you've been invited, [[by the bride|by mistake|by the senator, privately]]. There will be [[four hundred guests|two bishops|a television crew]].",
+    text: "A senator's daughter is marrying in the capital, and you've been invited, [[by the bride|by mistake|by the senator, privately]]. There will be [[four hundred guests|two bishops|a television crew]]. Go, and the capital sees whose friend you are. So do the cameras.",
     left: {
       label: "Send a gift and stay home.",
       meters: { product: "-s", fear: "-s", heat: "-s" },
@@ -369,14 +369,14 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "{lawyer}, a lawyer from up north, flies down to offer [[advice|a retainer|a plan]] for the day you're extradited. {lawyer.he|cap} says “when,” not “if.” {lawyer.he|cap} charges by the hour, in [[dollars|cash|advance]].",
     left: {
-      label: "Thank {lawyer.him} and decline.",
-      meters: { heat: "+s", fear: "-s", product: "+s" },
-      result: "{lawyer.first} leaves {lawyer.his} card. You keep it in a drawer. Every time you open the drawer, you see it."
-    },
-    right: {
       label: "Hire {lawyer.him}.",
       meters: { product: "-m", heat: "-s" },
       result: "{lawyer.first} sends you a thick binder about the American courts. You read it at night. Some of the pages are underlined in red."
+    },
+    right: {
+      label: "Thank {lawyer.him} and decline.",
+      meters: { heat: "+s", fear: "-s", product: "+s" },
+      result: "{lawyer.first} leaves {lawyer.his} card. You keep it in a drawer. Every time you open the drawer, you see it."
     }
   },
   {
@@ -444,16 +444,16 @@ Game.pack("cartel").cards([
     when: { rank: "patron" },
     speaker: "narrator",
     background: "bg.ranch",
-    text: "A painter from [[the capital|Spain|the university]] would like to paint your portrait, for the ranch. [[In oils|Life size|On a horse]]. He has painted two presidents and a bishop.",
+    text: "A painter from [[the capital|Spain|the university]] would like to paint your portrait, for the ranch. [[In oils|Life size|On a horse]]. He has painted two presidents and a bishop. A portrait says you're here to stay, and it's a very good likeness for a wanted poster.",
     left: {
-      label: "Ask him to paint your mother.",
-      meters: { fear: "-m", loyalty: "+s", heat: "-s" },
-      result: "He paints your mother in her garden. It's the best thing he has ever done. She hangs it in her kitchen, facing the stove."
-    },
-    right: {
       label: "Sit for it.",
       meters: { fear: "+m", heat: "+s" },
       result: "You sit for six weeks. The portrait is enormous and looks almost like you. Visitors to the ranch stand in front of it and say nothing."
+    },
+    right: {
+      label: "Ask him to paint your mother.",
+      meters: { fear: "-m", loyalty: "+s", heat: "-s" },
+      result: "He paints your mother in her garden. It's the best thing he has ever done. She hangs it in her kitchen, facing the stove."
     }
   },
   {
@@ -465,14 +465,14 @@ Game.pack("cartel").cards([
     background: "bg.church",
     text: "The oldest families on the coast, the ones who were moving [[liquor|cattle|cigarettes]] before anyone moved product, want to host a peace between you and the Tailor [[at a christening|at a funeral|at a cockfight]].",
     left: {
-      label: "Go to the peace talk.",
-      meters: { fear: "-m", product: "+m" },
-      result: "You and the Tailor sit at the same table and don't look at each other. The old men talk. The roads are quiet for a season."
-    },
-    right: {
       label: "Skip the peace talk.",
       meters: { fear: "+m", loyalty: "-s" },
       result: "The old families are offended. They say so in the way old families do, which is by inviting the Tailor to everything."
+    },
+    right: {
+      label: "Go to the peace talk.",
+      meters: { fear: "-m", product: "+m" },
+      result: "You and the Tailor sit at the same table and don't look at each other. The old men talk. The roads are quiet for a season."
     }
   },
 
@@ -483,7 +483,7 @@ Game.pack("cartel").cards([
     tags: ["home", "rituals"],
     speaker: "narrator",
     background: "bg.street",
-    text: "An old woman at the market sells you a [[prayer card|saint's medal|lottery ticket]] and says she'll pray for you, [[every night|every Sunday|until you stop]]. She says it as if she has seen how it ends.",
+    text: "An old woman at the market sells you a [[prayer card|saint's medal|lottery ticket]] and says she'll pray for you, [[every night|every Sunday|until you stop]]. She says it as if she has seen how it ends, loud enough for the whole market to hear.",
     left: {
       label: "Ask her what she saw.",
       meters: { fear: "-s", loyalty: "+s", heat: "-s" },
@@ -502,16 +502,16 @@ Game.pack("cartel").cards([
     speaker: "classmate",
     slots: { classmate: { person: "townie" } },
     background: "bg.street",
-    text: "{classmate}, who sat next to you in [[the fourth grade|catechism|secondary school]], is a [[nurse|bus driver|schoolteacher]] now, with three kids. {classmate.he|cap} stops you in the street to say hello, as if nothing has changed.",
+    text: "{classmate}, who sat next to you in [[the fourth grade|catechism|secondary school]], is a [[nurse|bus driver|schoolteacher]] now, with three kids. {classmate.he|cap} stops you in the street to say hello. Anyone you're friendly with becomes someone your enemies can reach.",
     left: {
+      label: "Be polite and brief.",
+      meters: { fear: "+s", loyalty: "-s" },
+      result: "You say hello and goodbye. {classmate.first} nods, and goes, and doesn't stop you in the street again."
+    },
+    right: {
       label: "Talk like old times.",
       meters: { fear: "-s", loyalty: "+s" },
       result: "You talk for an hour about teachers you both hated. When you leave, {classmate.first} says to be careful. {classmate.he|cap} means it."
-    },
-    right: {
-      label: "Be polite and brief.",
-      meters: { fear: "+s", loyalty: "-s" },
-      result: "You say hello and goodbye. {classmate.first} looks at you the way people look at a house they used to live in."
     }
   },
   {

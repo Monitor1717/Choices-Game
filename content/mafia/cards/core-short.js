@@ -487,14 +487,14 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     background: "bg.home",
     slots: { sum: { pool: "sum", tags: ["big"] } },
-    text: "There's {sum} in [[your mattress|a coffee can|the freezer]] and [[a man|a nice man|a young man in a bow tie]] at the bank who says it [[could be earning|ought to be earning|should be earning]] four percent.",
+    text: "There's {sum} in [[your mattress|a coffee can|the freezer]]. The bank would pay four percent on it, and report a cash deposit that size to the government.",
     left: {
       label: "Leave it where it is.",
       meters: { cash: "-s", heat: "-s" },
       result: "It earns nothing. It also asks nothing. You sleep on it fine."
     },
     right: {
-      label: "Put it in the bank.",
+      label: "Deposit it at the bank.",
       meters: { cash: "+m", heat: "+s" },
       result: "It earns four percent. The bank also files a form about you, which earns somebody else a promotion."
     }

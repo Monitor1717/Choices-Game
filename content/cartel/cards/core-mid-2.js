@@ -1,5 +1,5 @@
 // More core cards for the middle ranks (Lieutenant and Plaza Boss).
-// Restraint on the left where there is a restrained choice.
+// Sides are mixed: either side may be the careful one.
 Game.pack("cartel").cards([
 
   {
@@ -53,15 +53,15 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: "{teacher}, the only teacher in {village}, has [[forty|thirty-eight|fifty]] children in one room with a roof that leaks. {teacher.he|cap} has come to ask you for a new school, [[in person|on the bus|with a list]], because the government said no [[twice|three times|in writing]].",
     left: {
+      label: "Build it with your name on it.",
+      meters: { product: "-m", fear: "+m" },
+      result: "The children learn to read under your name, [[painted in blue|carved over the door|on a brass plaque]]. A reporter from the capital photographs it."
+    },
+    right: {
       label: "Build it without a plaque.",
       meters: { product: "-m", fear: "-s" },
       add: { style_generous: 1 },
       result: "The school opens in [[the spring|four months|time for the new year]]. {teacher.first} doesn't thank you. {teacher.he|cap} sends you the children's drawings of it."
-    },
-    right: {
-      label: "Build it with your name on it.",
-      meters: { product: "-m", fear: "+m" },
-      result: "The children learn to read under your name, [[painted in blue|carved over the door|on a brass plaque]]. A reporter from the capital photographs it."
     }
   },
   {
@@ -74,15 +74,15 @@ Game.pack("cartel").cards([
     background: "bg.beach",
     text: "A body washed up on the beach at {village} [[this morning|at dawn|with the tide]], with the Tailor's [[mark|calling card|kind of knot]] on it. The man was yours. The whole village is standing on the sand, [[waiting for the police|watching the water|not touching anything]].",
     left: {
-      label: "Bury him. Say nothing.",
-      meters: { fear: "-m", heat: "-m" },
-      result: "You pay for the funeral and send no message to anyone. The Tailor takes your silence for exactly what it is, and [[waits|sends a second one|moves a truck onto your road]]."
-    },
-    right: {
       label: "Kill one of the Tailor's men.",
       meters: { fear: "+m", heat: "+m", loyalty: "-s" },
       add: { style_violent: 1 },
       result: "One of the Tailor's men washes up on his own beach [[two days later|by the weekend|on Sunday]]. {rosa} reads both names on Friday, one after the other."
+    },
+    right: {
+      label: "Bury him. Say nothing.",
+      meters: { fear: "-m", heat: "-m" },
+      result: "You pay for the funeral and send no message to anyone. The Tailor takes your silence for exactly what it is, and [[waits|sends a second one|moves a truck onto your road]]."
     }
   },
   {
@@ -95,15 +95,15 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: "{farmer} has a [[sorghum field|cattle pasture|melon farm]] long enough and flat enough for a small plane. The Company wants it for [[one night a month|two nights a month|a season]]. {farmer.first} says the cows won't like it. {farmer.first} means {farmer.he} won't.",
     left: {
-      label: "Rent the field fairly.",
-      meters: { product: "-s", loyalty: "+s", heat: "-m" },
-      result: "{farmer.first} takes the money, buys [[a new tractor|six heifers|a pickup]], and plants a row of trees down one side so the road can't see the lights."
-    },
-    right: {
       label: "Force him to sell.",
       meters: { product: "+m", fear: "+s", heat: "+m" },
       add: { style_violent: 1 },
       result: "{farmer.first} signs, [[with a shaking hand|without reading it|in front of his sons]], and moves his family to his brother's house in town."
+    },
+    right: {
+      label: "Rent the field fairly.",
+      meters: { product: "-s", loyalty: "+s", heat: "-m" },
+      result: "{farmer.first} takes the money, buys [[a new tractor|six heifers|a pickup]], and plants a row of trees down one side so the road can't see the lights."
     }
   },
   {
@@ -155,15 +155,15 @@ Game.pack("cartel").cards([
     background: "bg.home",
     text: "Your sister's husband [[drinks|gambles|hits her]], and [[everyone in the family knows it|the whole street knows it|everyone at church knows it]], and nobody does anything. Your sister hasn't asked you for [[anything|help|a thing]]. [[Your mother has.|Your mother has, though.|Your mother has asked.]] [[Twice.|At Sunday lunch.|In the church, in front of the saint.]]",
     left: {
-      label: "Pay him to leave town.",
-      meters: { product: "-m", loyalty: "-s", heat: "-s" },
-      result: "He takes the money and a bus ticket north, and sends a postcard [[from the border|once|at Christmas]]. Your sister cries for a week, and then she stops."
-    },
-    right: {
       label: "Have your men rough him up.",
       meters: { fear: "+s", heat: "+s", product: "+m" },
       add: { style_violent: 1 },
       result: "Your men have the word with him behind the [[pool hall|bus station|church]]. He's very careful with your sister after that. He's very careful with everything."
+    },
+    right: {
+      label: "Pay him to leave town.",
+      meters: { product: "-m", loyalty: "-s", heat: "-s" },
+      result: "He takes the money and a bus ticket north, and sends a postcard [[from the border|once|at Christmas]]. Your sister cries for a week, and then she stops."
     }
   },
   {
@@ -175,14 +175,14 @@ Game.pack("cartel").cards([
     background: "bg.radio",
     text: "{rosa} sends you [[a question|one question|a single question]], [[through your mother's priest|written on a napkin|through a cousin of a cousin]]: where were your men on the night [[the bus station café burned|a boy disappeared in La Salina|a nurse was shot on the coast road]]? [[She says|She promises|She writes that]] she'll read your answer on the air, [[whatever it is|word for word|on Friday]].",
     left: {
-      label: "Answer her truthfully.",
-      meters: { fear: "-m", heat: "+s" },
-      result: "Your men weren't there. She reads that on the air, then names the company whose men were. The Tailor doesn't send her a thank-you."
-    },
-    right: {
       label: "Ignore the question.",
       meters: { fear: "+s", loyalty: "+s", heat: "+s" },
       result: "She reads the question on the air anyway, and then [[thirty seconds of silence|the sound of the clock|nothing, for a long time]] where your answer would have gone."
+    },
+    right: {
+      label: "Answer her truthfully.",
+      meters: { fear: "-m", heat: "+s" },
+      result: "Your men weren't there. She reads that on the air, then names the company whose men were. The Tailor doesn't send her a thank-you."
     }
   },
   {

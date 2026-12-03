@@ -66,15 +66,15 @@ Game.pack("cartel").cards([
     background: "bg.rooftop",
     text: "{tavo} moves you to a new roof [[on the far side of town|out by the gas station|over the bus station]], where nothing ever happens. “Fresh air,” he says. He doesn't say whose idea it was, and he doesn't look at you while he doesn't say it.",
     left: {
-      label: "Take the new roof.",
-      meters: { product: "-s", loyalty: "+s" },
-      result: "Nothing happens on the new roof for a year. You get very good at noticing nothing."
-    },
-    right: {
       label: "Ask him whose idea it was.",
       meters: { fear: "+s", loyalty: "-m", product: "+s" },
       cast: { tavo: { bond: -1 } },
       result: "“Mine,” {tavo} says, which is the kindest lie he has ever told you, and he'd like you to stop asking."
+    },
+    right: {
+      label: "Take the new roof.",
+      meters: { product: "-s", loyalty: "+s" },
+      result: "Nothing happens on the new roof for a year. You get very good at noticing nothing."
     }
   },
 
@@ -87,17 +87,17 @@ Game.pack("cartel").cards([
     speaker: "rival",
     slots: { rival: { person: "kid" } },
     background: "bg.rooftop",
-    text: "There's a kid on the roof across the street now, with a radio of {rival.his} own. {rival.he|cap} is the Tailor's. {rival.he|cap} [[waves at you every morning|eats lunch facing you|reads comic books facing you]], and {rival.he} is maybe sixteen.",
+    text: "There's a kid on the roof across the street now, with a radio of {rival.his} own. {rival.he|cap} is the Tailor's. {rival.he|cap} [[waves at you every morning|eats lunch facing you|reads comic books facing you]], and {rival.he} is maybe sixteen. Report {rival.him}, and Tavo will deal with it his way.",
     left: {
-      label: "Wave back.",
-      meters: { fear: "-m", loyalty: "-s", heat: "-s" },
-      result: "[[By the second week you know each other's lunches.|By the end of the month you know {rival.first}'s birthday.|By summer you have a game of tic-tac-toe going in chalk on the walls.]] Neither of you writes the other down."
-    },
-    right: {
       label: "Report the kid to Tavo.",
       meters: { fear: "+m", heat: "+s" },
       add: { style_violent: 1 },
       result: "The next morning the roof across the street is empty. Nobody tells you where {rival.first} went, and you've learned not to ask."
+    },
+    right: {
+      label: "Wave back.",
+      meters: { fear: "-m", loyalty: "-s", heat: "-s" },
+      result: "[[By the second week you know each other's lunches.|By the end of the month you know {rival.first}'s birthday.|By summer you have a game of tic-tac-toe going in chalk on the walls.]] Neither of you writes the other down."
     }
   },
   {

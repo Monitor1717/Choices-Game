@@ -37,17 +37,17 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "evaristo",
     background: "bg.clinic",
-    text: "A letter from {evaristo} in the capital, in a shaking hand. He has heard about your cousin. He writes what he'd do, [[in four lines|in one sentence|without using the word]]. At the bottom he writes that he loves you, which he has never written before.",
+    text: "A letter from {evaristo} in the capital, in a shaking hand. He has heard about your cousin. He writes what he'd do, [[in four lines|in one sentence|without using the word]], and signs that he loves you. If anyone else reads it, it's an order with your father's name on it.",
     left: {
-      label: "Burn the letter.",
-      meters: { fear: "-m", loyalty: "+s", heat: "-s" },
-      result: "You burn it in the ashtray in his office. You keep the last line, torn off, in your wallet."
-    },
-    right: {
       label: "Keep it. Read it again.",
       meters: { fear: "+m", heat: "+s" },
       set: ["arc_daughter_letter"],
       result: "You read it every night for a week. By the end of the week you have it by heart, including the four lines."
+    },
+    right: {
+      label: "Burn the letter.",
+      meters: { fear: "-m", loyalty: "+s", heat: "-s" },
+      result: "You burn it in the ashtray in his office. You keep the last line, torn off, in your wallet."
     }
   },
   {
@@ -87,15 +87,15 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: "{suitor} has come to Sunday lunch for the [[fourth|sixth|eighth]] week running. He brings flowers for your mother and a ledger for you, so you can see how many trucks he has. He has a lot of trucks. He'd like a date.",
     left: {
-      label: "Set a date, far away.",
-      meters: { loyalty: "+m", fear: "-m" },
-      result: "You set a date two years out. The Partners are delighted. {suitor.first} is delighted. You've bought two years."
-    },
-    right: {
       label: "Send him home with the flowers.",
       meters: { fear: "+m", loyalty: "-m" },
       cast: { partners: { bond: -1 } },
       result: "He takes the flowers home to his mother, who calls the Partners before he's out of the drive."
+    },
+    right: {
+      label: "Set a date, far away.",
+      meters: { loyalty: "+m", fear: "-m" },
+      result: "You set a date two years out. The Partners are delighted. {suitor.first} is delighted. You've bought two years."
     }
   },
   {
@@ -129,15 +129,15 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "{ines} shows you the books your father never let you see: [[eleven|nine|fourteen]] families, [[thirty|forty|twenty-six]] police chiefs, a bishop, and a line that just says “the Americans.” She asks if you want to know what that line costs.",
     left: {
-      label: "Close the book for now.",
-      meters: { loyalty: "+s", fear: "-s", product: "-s" },
-      result: "She closes the book. “Your father said that too,” she says. “For about ten years.”"
-    },
-    right: {
       label: "Ask what the line costs.",
       meters: { fear: "+m", heat: "+m", product: "+s" },
       cast: { ines: { bond: 1 } },
       result: "She shows you. You don't sleep that night. In the morning you ask her to show you again, slower."
+    },
+    right: {
+      label: "Close the book for now.",
+      meters: { loyalty: "+s", fear: "-s", product: "-s" },
+      result: "She closes the book. “Your father said that too,” she says. “For about ten years.”"
     }
   },
 
@@ -153,14 +153,14 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "{ines} brings you the papers {last.name} left: promises to [[three families|a navy captain|a mayor]], a debt to [[the Partners|a bank in the islands|the church]], and a list of people who were waiting for {last.name} to [[slip|die|be gone]]. They're waiting for you now.",
     left: {
-      label: "Honor the promises.",
-      meters: { loyalty: "+m", product: "-s" },
-      result: "You keep every promise on the list. It costs a year of profit. The families who were owed start calling you by your father's title."
-    },
-    right: {
       label: "Tear up the promises.",
       meters: { fear: "+s", loyalty: "-m", product: "+s" },
       result: "You tear the list in half in front of {ines}. She picks up both halves and files them, because somebody on that list will remember."
+    },
+    right: {
+      label: "Honor the promises.",
+      meters: { loyalty: "+m", product: "-s" },
+      result: "You keep every promise on the list. It costs a year of profit. The families who were owed start calling you by your father's title."
     }
   }
 ]);

@@ -310,16 +310,16 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.church",
-    text: "A year to the day, the crew pays for a Mass for {last.name}. Everybody comes and sits with the people they came with. The priest asks the church to pray for the dead and for whoever did it, in that order.",
+    text: "A year to the day, the crew pays for a Mass for {last.name}. A man in a parked car outside photographs who sits with whom. The priest prays for the dead and for whoever did it, in that order.",
     left: {
-      label: "Sit in the back.",
+      label: "Sit alone in the back.",
       meters: { heat: "-s", loyalty: "-m" },
       result: "You sit in the back, alone. The crew notices where you sat. So does the man in the parked car."
     },
     right: {
       label: "Sit with the crew.",
       meters: { loyalty: "+m", heat: "+s" },
-      result: "You sit with the crew. Outside, a man in a parked car takes pictures of everybody, for an album he keeps."
+      result: "You sit with the crew. The man in the car gets a good picture of all of you, for an album he keeps."
     }
   },
   {
@@ -480,7 +480,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "crumbs",
     background: "bg.bakery",
-    text: "A postcard comes to the bakery from a state with no ocean. A tile showroom on the front, and on the back only: say hello to everybody. {crumbs} pins it to the wall. Then he looks at who's looking at it.",
+    text: "A postcard comes to the bakery from a state with no ocean, in {last.first}'s hand: say hello to everybody. {crumbs} pins it up. Taking it down means overruling him. Leaving it means reading it every day.",
     left: {
       label: "Leave the postcard up.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -628,7 +628,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.booth",
-    text: "At the restaurant on Ferry Street there's a back table nobody books. {last.name} was invited to dinner there once. Everybody was very polite, and nobody ordered. Tonight the host has seated you there.",
+    text: "The restaurant on Ferry Street has a back table nobody books. {last.name} ate there once, and nobody else at the table ordered. Tonight the host seats you there. Everybody is watching to see if you sit.",
     left: {
       label: "Ask for another table.",
       meters: { loyalty: "+m", respect: "-s" },

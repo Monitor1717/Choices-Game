@@ -10,6 +10,9 @@
   "use strict";
 
   const UI = (window.UI = window.UI || {});
+
+  // Every word the shell shows comes from the language table (DESIGN.md 14.24).
+  function t(key, slots) { return UI.lang.t(key, slots); }
   const dom = UI.dom;
 
   const NAMES = ["loading", "error", "title", "origin", "career", "ending", "records"];
@@ -24,8 +27,26 @@
     current = name;
   }
 
-  function plural(count, word) {
-    return count + " " + word + (count === 1 ? "" : "s");
+  // The plurals the pack in play gives for its own words, by the word
+  // (words.runs and words.turns, DESIGN.md 14.22): "life" counts as "lives".
+  let plurals = {};
+
+  function setPlurals(w) {
+    plurals = {};
+    if (!w) return;
+    [["run", "runs"], ["turn", "turns"]].forEach(function (k) {
+      if (typeof w[k[0]] === "string" && w[k[0]] && typeof w[k[1]] === "string" && w[k[1]]) plurals[w[k[0]]] = w[k[1]];
+    });
+  }
+
+  /** More than one `word`: `given` when there is one, else the pack's, else the word plus "s". */
+  function many(word, given) {
+    word = String(word || "");
+    return (typeof given === "string" && given) || plurals[word] || word + "s";
+  }
+
+  function plural(count, word, given) {
+    return t("ui.count", { n: count, one: word, many: many(word, given) });
   }
 
   function fullName(player) {
@@ -44,9 +65,14 @@
    * The games installed, when there is more than one: each pack's title, its
    * pitch, and how far the player has got in it. The one in play is pressed.
    */
+  const COMPACT_PICKER = 4;
+
   function packPicker(packs, onPick) {
     const box = dom.byId("pack-picker");
     dom.show(box, packs.length > 1);
+    // Four games or more make a compact list (DESIGN.md 14.23): one line a
+    // game, the pitch only under the one in play, so New stays in reach.
+    dom.byId("pack-list").classList.toggle("is-compact", packs.length >= COMPACT_PICKER);
     dom.swap(dom.byId("pack-list"), packs.map(function (p) {
       const button = dom.el("button", {
         class: "pack-choice", type: "button", "data-pack": p.id,
@@ -65,8 +91,8 @@
   /** Ask before a new career replaces the saved one, or stop asking. */
   function confirmNew(on, words) {
     words = words || { run: "career" };
-    dom.setText(dom.byId("btn-start"), on ? "Yes, start over" : "New " + words.run);
-    dom.setText(dom.byId("title-confirm"), on ? "Your saved " + words.run + " ends if you start a new one." : "");
+    dom.setText(dom.byId("btn-start"), on ? t("ui.title.startOver") : t("ui.title.new", { run: words.run }));
+    dom.setText(dom.byId("title-confirm"), on ? t("ui.title.confirm", { run: words.run }) : "");
     dom.show(dom.byId("title-confirm"), on);
     dom.byId("btn-start").classList.toggle("is-confirming", on);
   }
@@ -84,9 +110,7 @@
     dom.setText(dom.byId("game-pack"), sub);
     dom.show(dom.byId("game-pack"), !!sub);
     packPicker(options.packs || [], options.onPick);
-    dom.setText(dom.byId("game-tagline"),
-      "One card a " + words.turn + ". Two choices. Four meters. " +
-      "Let any meter reach either end and the " + words.run + " is over.");
+    dom.setText(dom.byId("game-tagline"), t("ui.title.tagline", { turn: words.turn, run: words.run }));
     // A saved career comes first. Starting a new one replaces it, so that
     // button asks once before it does (see main.js).
     const saved = options.saved || null;
@@ -96,13 +120,13 @@
     start.classList.toggle("btn-primary", !saved);
     if (saved) {
       const cal = saved.calendar || {};
-      dom.setText(dom.byId("btn-resume-label"), "Continue");
+      dom.setText(dom.byId("btn-resume-label"), t("ui.title.continue"));
       dom.setText(dom.byId("btn-resume-detail"), [
         saved.origin && saved.origin.title,
         saved.rank && saved.rank.title,
-        cal.season && cal.year ? cal.season + ", year " + cal.year : ""
+        cal.season && cal.year ? t("ui.date.seasonYear", { season: cal.season, year: cal.year }) : ""
       ].filter(Boolean).join("  ·  "));
-      resume.setAttribute("aria-label", "Continue: " + dom.byId("btn-resume-detail").textContent);
+      resume.setAttribute("aria-label", t("ui.title.continueLabel", { detail: dom.byId("btn-resume-detail").textContent }));
     }
     confirmNew(false, words);
     dom.show(dom.byId("btn-records"), !!records && records.careers > 0);
@@ -111,8 +135,8 @@
     if (records && records.careers > 0) {
       dom.setText(line, [
         plural(records.careers, words.run),
-        "best Legacy " + records.bestLegacy,
-        "endings " + records.endingsFound + " of " + records.endingsTotal
+        t("ui.move.bestLegacy", { n: records.bestLegacy }),
+        t("ui.title.endingsOf", { found: records.endingsFound, total: records.endingsTotal })
       ].join("  ·  "));
       dom.show(line, true);
     } else {
@@ -121,14 +145,14 @@
 
     // DESIGN.md 16: the game plays normally without storage and says so once.
     const storage = dom.byId("notice-storage");
-    dom.setText(storage, "Progress will not be kept. This browser is not letting the page store anything.");
+    dom.setText(storage, t("ui.title.noStorage"));
     dom.show(storage, !!records && records.persistent === false);
 
     UI.art.titleScene(dom.byId("title-scene"), options.titleArt || null);
 
     const problems = options.problems || [];
     dom.show(dom.byId("title-problems"), problems.length > 0);
-    dom.setText(dom.byId("title-problems-summary"), plural(problems.length, "content problem"));
+    dom.setText(dom.byId("title-problems-summary"), t("ui.title.problems", { n: problems.length }));
     dom.swap(dom.byId("title-problems-list"), problemItems(problems));
 
     show("title");
@@ -160,10 +184,10 @@
    */
   function beforeLine(last) {
     if (!last || typeof last !== "object" || !last.name) return "";
-    const type = last.type ? (TYPE_WORDS[last.type] || dom.capital(last.type)) : "";
+    const type = last.type ? typeOne(last.type) : "";
     const ending = titleOf(last.ending).replace(/[.!?]+$/, "");
-    const parts = [lifeName(last), titleOf(last.rank), ending ? ending + (type ? " (" + type + ")" : "") : ""];
-    return "Before you: " + parts.filter(Boolean).join(", ") + ".";
+    const parts = [lifeName(last), titleOf(last.rank), ending ? (type ? t("ui.origin.endingTyped", { ending: ending, type: type }) : ending) : ""];
+    return t("ui.origin.before", { who: parts.filter(Boolean).join(t("ui.listComma")) });
   }
 
   /**
@@ -172,7 +196,7 @@
    */
   function heirLine(last) {
     if (!last || typeof last !== "object" || !last.name) return "";
-    return "Heir to " + [lifeName(last), titleOf(last.rank)].filter(Boolean).join(", ") + ".";
+    return t("ui.origin.heir", { who: [lifeName(last), titleOf(last.rank)].filter(Boolean).join(t("ui.listComma")) });
   }
 
   /** Who you are this time. `view` is in phase "origin". */
@@ -187,7 +211,7 @@
     if (!originMeters) originMeters = UI.meters.create(dom.byId("origin-meters"));
     originMeters.render(view.meters);
     originMeters.clearMarks();
-    dom.setText(dom.byId("btn-begin"), "Begin");
+    dom.setText(dom.byId("btn-begin"), t("ui.origin.begin"));
     show("origin");
     dom.byId("screen-origin").querySelector(".origin-scroll").scrollTop = 0;
   }
@@ -201,7 +225,7 @@
     const o = view.origin || {};
     dom.setText(dom.byId("origin-who"), [
       fullName(view.player),
-      view.calendar ? "Age " + view.calendar.age : "",
+      view.calendar ? t("ui.status.age", { age: view.calendar.age }) : "",
       view.rank ? view.rank.title : ""
     ].filter(Boolean).join("  ·  "));
     dom.setText(dom.byId("origin-blurb"), o.blurb || "");
@@ -214,12 +238,68 @@
 
   // ---- ending --------------------------------------------------------------
 
-  const TYPE_WORDS = { death: "Death", arrest: "Arrest", betrayal: "Betrayal" };
+  // DESIGN.md 14.21: the three ending types keep their ids (death, arrest,
+  // betrayal) in data, sound, and art, but a pack may name them for display
+  // in words.endingTypes: { death: { one: "Downfall", many: "downfalls" }, ... }.
+  const TYPE_DEFAULTS = {};
+  ["death", "arrest", "betrayal"].forEach(function (id) {
+    Object.defineProperty(TYPE_DEFAULTS, id, {
+      enumerable: true,
+      get: function () { return { one: t("ui.type." + id + ".one"), many: t("ui.type." + id + ".many") }; }
+    });
+  });
+  let typeNames = {};
+
+  /** Take the pack's words.endingTypes; anything missing keeps the defaults. */
+  function setEndingTypes(map) {
+    typeNames = {};
+    if (!map || typeof map !== "object") return;
+    Object.keys(TYPE_DEFAULTS).forEach(function (id) {
+      const t = map[id];
+      if (!t || typeof t !== "object") return;
+      const one = typeof t.one === "string" ? t.one.trim() : "";
+      const many = typeof t.many === "string" ? t.many.trim() : "";
+      if (one || many) typeNames[id] = { one: one, many: many };
+    });
+  }
+
+  /** "Downfall": a type's name for one, capitalized. */
+  function typeOne(type) {
+    const t = typeNames[type];
+    const word = (t && t.one) || (TYPE_DEFAULTS[type] && TYPE_DEFAULTS[type].one) || String(type || "");
+    return dom.capital(word);
+  }
+
+  /** "downfalls": a type's name in a count of more than one. */
+  function typeMany(type) {
+    const t = typeNames[type];
+    if (t && t.many) return t.many;
+    if (t && t.one) return t.one.toLowerCase() + "s";
+    return (TYPE_DEFAULTS[type] && TYPE_DEFAULTS[type].many) || String(type || "") + "s";
+  }
+
+  /** "1 downfall", "3 downfalls". */
+  function typeCount(n, type) {
+    return t("ui.count", { n: n, one: typeOne(type).toLowerCase(), many: typeMany(type) });
+  }
+
+  /** "a downfall", "an arrest": a type with its article, for How to play. */
+  function typeWithArticle(type) {
+    if (!typeNames[type]) return t("ui.type." + type + ".a");
+    const word = typeOne(type).toLowerCase();
+    return t(/^[aeiou]/i.test(word) ? "ui.article.vowel" : "ui.article.consonant", { word: word });
+  }
+
   const RECORD_WORDS = {
-    bestLegacy: function (r) { return "Best Legacy: " + r.bestLegacy; },
-    longestSeasons: function (r, words) { return "Longest " + words.run + ": " + plural(r.longestSeasons, words.turn); },
-    highestRank: function (r) { return "Highest rank: " + (r.highestRank ? r.highestRank.title : ""); }
+    bestLegacy: function (r) { return t("ui.record.bestLegacy", { n: r.bestLegacy }); },
+    longestSeasons: function (r, words) { return t("ui.record.longest", { run: words.run, length: plural(r.longestSeasons, words.turn) }); },
+    highestRank: function (r) { return t("ui.record.highestRank", { rank: r.highestRank ? r.highestRank.title : "" }); }
   };
+
+  /** "The Bake Sale: “Buy the whole table.”": the card and the choice that ended it. */
+  function causeOf(cause) {
+    return cause.choice ? t("ui.ending.cardChoice", { card: cause.card, choice: cause.choice }) : cause.card;
+  }
 
   function row(label, value) {
     return [dom.el("dt", { text: label }), dom.el("dd", { text: value })];
@@ -235,13 +315,13 @@
 
     UI.art.endingIcon(dom.byId("ending-icon"), e.art || null, e.type);
     dom.byId("screen-ending").setAttribute("data-type", e.type || "");
-    dom.setText(dom.byId("ending-type"), TYPE_WORDS[e.type] || dom.capital(e.type || "The end"));
+    dom.setText(dom.byId("ending-type"), e.type ? typeOne(e.type) : t("ui.ending.theEnd"));
     dom.setText(dom.byId("ending-title"), e.title || "");
 
     const tags = [];
-    if (e.isNew) tags.push("New ending");
-    if (e.originOnly && view.origin) tags.push("Only " + view.origin.title + " ends this way");
-    dom.swap(dom.byId("ending-tags"), tags.map(function (t) { return dom.el("li", { class: "tag", text: t }); }));
+    if (e.isNew) tags.push(t("ui.ending.new"));
+    if (e.originOnly && view.origin) tags.push(t("ui.ending.originOnly", { origin: view.origin.title }));
+    dom.swap(dom.byId("ending-tags"), tags.map(function (x) { return dom.el("li", { class: "tag", text: x }); }));
     dom.show(dom.byId("ending-tags"), tags.length > 0);
 
     dom.setText(dom.byId("ending-text"), e.text || "");
@@ -251,23 +331,23 @@
     drawOpened(e.opened);
 
     let summary = [];
-    summary = summary.concat(row("Name", fullName(view.player) || "Nobody"));
-    if (view.origin) summary = summary.concat(row("Origin", view.origin.title));
-    if (view.rank) summary = summary.concat(row("Rank", view.rank.title));
-    summary = summary.concat(row("Lasted",
-      plural(view.turn, words.turn) + (cal.season ? ", to " + cal.season + " of year " + cal.year : "") +
-      (cal.age !== undefined ? ", age " + cal.age : "")));
-    summary = summary.concat(row("Legacy", String(view.legacy)));
+    summary = summary.concat(row(t("ui.ending.name"), fullName(view.player) || t("ui.ending.nobody")));
+    if (view.origin) summary = summary.concat(row(t("ui.ending.origin"), view.origin.title));
+    if (view.rank) summary = summary.concat(row(t("ui.ending.rank"), view.rank.title));
+    summary = summary.concat(row(t("ui.ending.lasted"),
+      plural(view.turn, words.turn) + (cal.season ? t("ui.ending.lastedTo", { season: cal.season, year: cal.year }) : "") +
+      (cal.age !== undefined ? t("ui.ending.lastedAge", { age: cal.age }) : "")));
+    summary = summary.concat(row(t("ui.ending.legacy"), String(view.legacy)));
     const drift = e.cause && e.cause.ongoing && typeof e.cause.ongoing === "object" ? e.cause.ongoing : null;
     if (drift && (drift.label || drift.id)) {
       // DESIGN.md 14.16: a running effect took the meter to its end.
-      summary = summary.concat(row("Because of", [
+      summary = summary.concat(row(t("ui.ending.because"), [
         drift.label || drift.id,
-        e.cause.card ? "from " + e.cause.card + (e.cause.choice ? ": “" + e.cause.choice + "”" : "") : "",
+        e.cause.card ? t("ui.ending.from", { card: causeOf(e.cause) }) : "",
         typeof e.cause.ago === "string" ? e.cause.ago : ""
-      ].filter(Boolean).join(", ")));
+      ].filter(Boolean).join(t("ui.listComma"))));
     } else if (e.cause && e.cause.card) {
-      summary = summary.concat(row("Ended by", e.cause.card + (e.cause.choice ? ": “" + e.cause.choice + "”" : "")));
+      summary = summary.concat(row(t("ui.ending.endedBy"), causeOf(e.cause)));
     }
     dom.swap(dom.byId("ending-summary"), summary);
 
@@ -281,15 +361,15 @@
       // On a first career every record is new, which says nothing.
       if (records.careers > 1) {
         (e.newRecords || []).forEach(function (key) {
-          if (RECORD_WORDS[key]) lines.push(dom.el("li", { class: "is-new", text: "New record. " + RECORD_WORDS[key](records, words) }));
+          if (RECORD_WORDS[key]) lines.push(dom.el("li", { class: "is-new", text: t("ui.record.new", { record: RECORD_WORDS[key](records, words) }) }));
         });
       }
-      lines.push(dom.el("li", { text: "Endings found: " + records.endingsFound + " of " + records.endingsTotal }));
-      lines.push(dom.el("li", { text: dom.capital(words.run) + "s: " + records.careers + ". Best Legacy: " + records.bestLegacy + "." }));
+      lines.push(dom.el("li", { text: t("ui.record.endingsFound", { found: records.endingsFound, total: records.endingsTotal }) }));
+      lines.push(dom.el("li", { text: t("ui.record.runs", { runs: dom.capital(many(words.run)), n: records.careers, best: records.bestLegacy }) }));
     }
     dom.swap(dom.byId("ending-records"), lines);
-    dom.setText(dom.byId("ending-seed"), "Seed " + view.seed);
-    dom.setText(dom.byId("btn-again"), "New " + words.run);
+    dom.setText(dom.byId("ending-seed"), t("ui.ending.seed", { seed: view.seed }));
+    dom.setText(dom.byId("btn-again"), t("ui.title.new", { run: words.run }));
 
     show("ending");
     dom.byId("ending-scroll").scrollTop = 0;
@@ -319,7 +399,7 @@
       if (face) UI.art.portrait(face, o.art);
       return dom.el("li", { class: "opened" + (face ? " has-face" : "") }, [
         face,
-        dom.el("span", { class: "opened-text", text: "A new life is open: " + (o.title || o.id) + "." })
+        dom.el("span", { class: "opened-text", text: t("ui.ending.opened.one", { title: o.title || o.id }) })
       ]);
     }));
     dom.show(list, shown.length > 0);
@@ -329,7 +409,7 @@
 
   /** Shown instead of a blank page (docs/DESIGN.md 14.3). */
   function error(message, problems, canRetry) {
-    dom.setText(dom.byId("error-message"), message || "Something went wrong and the game did not say what.");
+    dom.setText(dom.byId("error-message"), message || t("ui.error.unknown"));
     const list = dom.byId("error-problems");
     dom.swap(list, problemItems(problems));
     dom.show(list, !!(problems && problems.length));
@@ -340,7 +420,6 @@
   // ---- records ------------------------------------------------------------
 
   /** The records screen (DESIGN.md 6.4 and 15). `records` is Game.records(). */
-  const TYPE_SINGLE = { death: "Death", arrest: "Arrest", betrayal: "Betrayal" };
 
   /**
    * The endings gallery (DESIGN.md 14.4, Game.endings). A found ending opens
@@ -359,11 +438,11 @@
       return;
     }
     const found = endings.filter(function (e) { return e && e.found; });
-    dom.setText(head, "Endings  ·  " + found.length + " of " + endings.length + " found");
+    dom.setText(head, t("ui.records.endingsCount", { found: found.length, total: endings.length }));
     // Found endings as tiles that open to their text, in the pack's order.
     dom.show(list, found.length > 0);
     dom.swap(list, found.map(function (e) {
-      const type = TYPE_SINGLE[e.type] || dom.capital(e.type || "Ending");
+      const type = e.type ? typeOne(e.type) : t("ui.records.ending");
       const originTitle = e.origin ? ((origins[e.origin] && origins[e.origin].title) || e.origin) : "";
       const icon = dom.el("span", { class: "end-tile-icon", "aria-hidden": "true" });
       UI.art.endingIcon(icon, e.art || null, e.type);
@@ -373,7 +452,7 @@
         dom.el("summary", {}, [
           icon,
           dom.el("span", { class: "end-tile-title", text: e.title || e.id }),
-          dom.el("span", { class: "end-tile-type", text: [type, originTitle && "only " + originTitle].filter(Boolean).join("  ·  ") })
+          dom.el("span", { class: "end-tile-type", text: [type, originTitle && t("ui.records.onlyOrigin", { origin: originTitle })].filter(Boolean).join("  ·  ") })
         ]),
         dom.el("div", { class: "end-tile-body" }, body)
       ]);
@@ -385,8 +464,6 @@
     drawToFind(endings.filter(function (e) { return e && !e.found; }), origins);
   }
 
-  const TYPE_PLURAL = { death: "deaths", arrest: "arrests", betrayal: "betrayals" };
-
   /**
    * The endings not found yet, as one short line per life: how many of each
    * type are left. Any life first, then each origin in the pack's order.
@@ -395,7 +472,7 @@
   function drawToFind(locked, origins) {
     const head = dom.byId("records-tofind-head");
     const list = dom.byId("records-tofind");
-    const groups = [{ id: "", title: "Any life", left: {}, total: 0 }];
+    const groups = [{ id: "", title: t("ui.records.anyLife"), left: {}, total: 0 }];
     const byId = { "": groups[0] };
     Object.keys(origins).forEach(function (id) {
       byId[id] = { id: id, title: (origins[id] && origins[id].title) || id, left: {}, total: 0 };
@@ -412,7 +489,7 @@
     const rows = groups.filter(function (g) { return g.total > 0; });
     dom.show(head, rows.length > 0);
     dom.show(list, rows.length > 0);
-    dom.setText(head, "Still to find  ·  " + locked.length);
+    dom.setText(head, t("ui.records.toFindCount", { n: locked.length }));
     dom.swap(list, rows.map(function (g) {
       const order = ["death", "arrest", "betrayal"];
       const types = Object.keys(g.left).sort(function (a, b) {
@@ -420,10 +497,8 @@
         return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || (a < b ? -1 : a > b ? 1 : 0);
       });
       const counts = types.map(function (type) {
-        const n = g.left[type];
-        const word = n === 1 ? (TYPE_SINGLE[type] || dom.capital(type)).toLowerCase() : (TYPE_PLURAL[type] || type + "s");
-        return n + " " + word;
-      }).join(", ");
+        return typeCount(g.left[type], type);
+      }).join(t("ui.listComma"));
       return dom.el("li", { class: "to-find-row" + (g.id ? "" : " is-any") }, [
         dom.el("span", { class: "to-find-who", text: g.title }),
         dom.el("span", { class: "to-find-what", text: counts })
@@ -442,7 +517,7 @@
     const shown = Array.isArray(lives) ? lives.filter(function (l) { return l && typeof l === "object"; }).slice(0, 12) : [];
     dom.show(head, shown.length > 0);
     dom.show(list, shown.length > 0);
-    dom.setText(head, "Last " + words.run + "s  \u00b7  " + shown.length + ", newest first");
+    dom.setText(head, t("ui.records.wallHead", { runs: many(words.run), n: shown.length }));
     // A family (DESIGN.md 14.11): life i is the heir of life i + 1 when it
     // says so. Every life in a chain gets the family rail, and an heir names
     // the life before it, so the chain reads without color too.
@@ -454,25 +529,25 @@
       const heirOf = life.heir === true && shown[i + 1] ? shown[i + 1] : null;
       const art = dom.el("span", { class: "wall-art", "aria-hidden": "true" });
       UI.art.portrait(art, (life.origin && typeof life.origin === "object" && life.origin.art) || null);
-      const type = life.type ? (TYPE_SINGLE[life.type] || dom.capital(life.type)) : "";
+      const type = life.type ? typeOne(life.type) : "";
       const ending = titleOf(life.ending);
       const legacy = Number(life.legacy);
       return dom.el("li", { class: "wall-life" + (life.type ? " is-" + life.type : "") + (family[i] ? " in-family" : "") + (heirOf ? " is-heir" : "") }, [
         dom.el("span", { class: "wall-top" }, [
           art,
-          isFinite(legacy) ? dom.el("span", { class: "wall-legacy", text: "Legacy " + legacy }) : null
+          isFinite(legacy) ? dom.el("span", { class: "wall-legacy", text: t("ui.status.legacy", { legacy: legacy }) }) : null
         ]),
-        dom.el("span", { class: "wall-name", text: lifeName(life) || "Unknown" }),
+        dom.el("span", { class: "wall-name", text: lifeName(life) || t("ui.records.unknown") }),
         dom.el("span", { class: "wall-origin" }, [
           titleOf(life.origin),
           // DESIGN.md 14.14: a life the player picked rather than drew.
-          life.chosen === true ? dom.el("span", { class: "wall-chosen", text: "Chosen" }) : null
+          life.chosen === true ? dom.el("span", { class: "wall-chosen", text: t("ui.word.chosen") }) : null
         ]),
         dom.el("span", { class: "wall-rank", text: titleOf(life.rank) +
           // DESIGN.md 14.16: a life that stepped down shows how high it got.
-          (life.peak && life.rank && life.peak.id && life.peak.id !== life.rank.id && titleOf(life.peak) ? "  \u00b7  once " + titleOf(life.peak) : "") }),
+          (life.peak && life.rank && life.peak.id && life.peak.id !== life.rank.id && titleOf(life.peak) ? "  \u00b7  " + t("ui.records.once", { rank: titleOf(life.peak) }) : "") }),
         dom.el("span", { class: "wall-end", text: [ending, type].filter(Boolean).join("  \u00b7  ") }),
-        heirOf ? dom.el("span", { class: "wall-heir", text: "Heir to " + (lifeName(heirOf) || "the one before") }) : null
+        heirOf ? dom.el("span", { class: "wall-heir", text: t("ui.records.heirTo", { who: lifeName(heirOf) || t("ui.records.theOneBefore") }) }) : null
       ]);
     }));
   }
@@ -508,11 +583,11 @@
   function recordsScreen(records, words, endings) {
     const r = records || {};
     let summary = [];
-    summary = summary.concat(row(dom.capital(words.run) + "s", String(r.careers || 0)));
-    summary = summary.concat(row("Best Legacy", String(r.bestLegacy || 0)));
-    summary = summary.concat(row("Longest", plural(r.longestSeasons || 0, words.turn)));
-    summary = summary.concat(row("Highest rank", r.highestRank && r.highestRank.title ? r.highestRank.title : "None yet"));
-    summary = summary.concat(row("Endings found", (r.endingsFound || 0) + " of " + (r.endingsTotal || 0)));
+    summary = summary.concat(row(dom.capital(many(words.run)), String(r.careers || 0)));
+    summary = summary.concat(row(t("ui.records.bestLegacy"), String(r.bestLegacy || 0)));
+    summary = summary.concat(row(t("ui.records.longest"), plural(r.longestSeasons || 0, words.turn)));
+    summary = summary.concat(row(t("ui.records.highestRank"), r.highestRank && r.highestRank.title ? r.highestRank.title : t("ui.records.noneYet")));
+    summary = summary.concat(row(t("ui.records.endingsFound"), t("ui.records.ofTotal", { n: r.endingsFound || 0, total: r.endingsTotal || 0 })));
     dom.swap(dom.byId("records-summary"), summary);
 
     const origins = r.origins && typeof r.origins === "object" ? r.origins : {};
@@ -521,18 +596,19 @@
     const openIds = ids.filter(function (id) { return !closed[id]; });
     const closedIds = ids.filter(function (id) { return !!closed[id]; });
     const lived = ids.filter(function (id) { return origins[id] && origins[id].careers > 0; }).length;
+    const livesHead = (words && typeof words.origins === "string" && words.origins) || t("ui.word.origins");
     dom.setText(dom.byId("records-lives-head"), closedIds.length
-      ? "Lives  ·  " + lived + " lived  ·  " + openIds.length + " of " + ids.length + " open"
-      : "Lives  ·  " + lived + " of " + ids.length + " lived");
+      ? t("ui.records.livesOpen", { head: livesHead, lived: lived, open: openIds.length, total: ids.length })
+      : t("ui.records.livesLived", { head: livesHead, lived: lived, total: ids.length }));
     dom.swap(dom.byId("records-lives"), openIds.map(function (id) {
       const o = origins[id] || {};
       const careers = Number(o.careers) || 0;
       const detail = careers > 0
-        ? plural(careers, words.run) + (r.lastOrigin === id ? "  ·  last played" : "")
-        : "Not lived yet";
+        ? plural(careers, words.run) + (r.lastOrigin === id ? "  ·  " + t("ui.records.lastPlayed") : "")
+        : t("ui.records.notLived");
       return dom.el("li", { class: "life" + (careers > 0 ? "" : " is-unlived") }, [
         dom.el("span", { class: "life-title", text: o.title || id }),
-        dom.el("span", { class: "life-best", text: careers > 0 ? "Best Legacy " + (Number(o.bestLegacy) || 0) : "" }),
+        dom.el("span", { class: "life-best", text: careers > 0 ? t("ui.records.bestLegacyOf", { n: Number(o.bestLegacy) || 0 }) : "" }),
         dom.el("span", { class: "life-detail", text: detail })
       ]);
     }).concat(closedIds.map(function (id) {
@@ -541,7 +617,7 @@
       UI.art.silhouette(face, c.art);
       return dom.el("li", { class: "life is-closed" }, [
         face,
-        dom.el("span", { class: "life-title", text: "Not open yet" }),
+        dom.el("span", { class: "life-title", text: t("ui.records.notOpen") }),
         c.hint ? dom.el("span", { class: "life-hint", text: c.hint }) : null
       ]);
     })));
@@ -565,6 +641,11 @@
     confirmNew: confirmNew,
     fullName: fullName,
     plural: plural,
+    typeWithArticle: typeWithArticle,
+    many: many,
+    setPlurals: setPlurals,
+    setEndingTypes: setEndingTypes,
+    typeOne: typeOne,
     closedOrigins: closedOrigins
   };
 })();

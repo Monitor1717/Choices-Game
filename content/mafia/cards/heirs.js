@@ -97,7 +97,7 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.office",
-    text: "The office still has {last.name}'s photograph on the wall, behind the desk, so everybody who sits across from you looks at it instead of you. The crew has noticed. So have you.",
+    text: "{last.name}'s photograph still hangs behind your desk, so everybody across from you looks at it instead of you. The old crew would take it hard if it came down. The new crew wonders why it hasn't.",
     left: {
       label: "Leave the photo up.",
       meters: { loyalty: "+m", respect: "-s" },
@@ -140,16 +140,16 @@ Game.pack("mafia").cards([
     cooldown: 200,
     speaker: "narrator",
     background: "bg.booth",
-    text: "The captains who stood behind {last.name} meet you in the back room, all at once, which is a message. They'd like one thing from you to show you know whose chair it was. They don't say what.",
+    text: "The captains who stood behind {last.name} meet you in the back room, all at once, which is a message. {last.first} raised their envelopes every new year. They'd like to see whether the heir does too.",
     left: {
-      label: "Make them wait for it.",
+      label: "Make them wait. Raise nothing.",
       meters: { respect: "+m", loyalty: "-m" },
       result: "You make them wait. They wait. By the end of the month you know which of them will wait longest, and which won't."
     },
     right: {
       label: "Raise their envelopes.",
       meters: { cash: "-m", loyalty: "+m" },
-      result: "You raise every envelope. They thank you. One of them says {last.first} never had to."
+      result: "You raise every envelope. They thank you, and leave sure they can ask for more next year."
     }
   },
   {

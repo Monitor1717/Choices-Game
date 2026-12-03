@@ -115,7 +115,7 @@ Game.pack("mafia").cards([
     background: "bg.bar",
     text: "{asker} covered for you once, years ago, with a lie to a capo that could have cost him his ears. He has never mentioned it. Tonight he mentions it, and then he asks for something.",
     left: {
-      label: "Ask what it's first.",
+      label: "Ask what it is first.",
       meters: { loyalty: "-m", respect: "+s" },
       result: "You ask first. He tells you, and is offended that you asked. He does it himself, and never asks you for anything again."
     },

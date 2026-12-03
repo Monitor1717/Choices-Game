@@ -764,7 +764,7 @@ Game.pack("mafia").cards([
     warning: "{renzo} says {cop.first} has been telling the precinct whose nephew you are.",
     text: "{cop}, who let you go on Dock Road, has told the whole Fourth Precinct about it, as a funny story. A detective in the back didn't laugh. He has started a file with your mother's name on it.",
     left: {
-      label: "Gift {cop.him} to keep quiet.",
+      label: "Pay {cop.him} to keep quiet.",
       meters: { cash: "-s", heat: "-s" },
       result: "The ham arrives at the precinct at Christmas, with a card. {cop.first} stops telling the story. The detective eats some of the ham."
     },

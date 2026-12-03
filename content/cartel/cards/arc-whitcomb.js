@@ -19,18 +19,18 @@ Game.pack("cartel").cards([
     background: "bg.cantina",
     text: "A tall American woman sits down at your table in the cantina, [[orders in perfect Spanish|asks the waiter about his kids|steals one of your fries]], and slides over a card. {whitcomb}, of the American agency. “For when you want to talk,” she says. “Not today. People never want to today.”",
     left: {
-      label: "Keep the card.",
-      meters: { heat: "+s", loyalty: "-s" },
-      set: ["whit_card"],
-      cast: { whitcomb: { status: "active" } },
-      result: "You put it in your wallet behind a photo of your mother. She pays for your lunch on the way out, [[which is worse|loudly|with a large tip]]."
-    },
-    right: {
       label: "Tear it up in front of her.",
       meters: { fear: "+s", heat: "+s" },
       set: ["arc_whit_cold"],
       cast: { whitcomb: { status: "active", bond: -1 } },
       result: "She watches you tear it into eight pieces, then hands you another. “I have a box of them,” she says. “It's a government box.”"
+    },
+    right: {
+      label: "Keep the card.",
+      meters: { heat: "+s", loyalty: "-s" },
+      set: ["whit_card"],
+      cast: { whitcomb: { status: "active" } },
+      result: "You put it in your wallet behind a photo of your mother. She pays for your lunch on the way out, [[which is worse|loudly|with a large tip]]."
     }
   },
   {
@@ -46,16 +46,16 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: "{whitcomb} gets into the passenger seat of your truck at a red light [[on Calle Real|by the fish market|outside the church]] and hands you a photograph: you and {ruelas}, [[on a Tuesday|shaking hands|with an envelope between you]]. “He's selling you to us too,” she says. “On Thursdays.”",
     left: {
-      label: "Ask what she wants.",
-      meters: { heat: "+s", loyalty: "-m" },
-      set: ["arc_whit_photo"],
-      result: "“Everything,” she says, “eventually. Today, coffee.” She gets out at the next light and waves at you through the window like an aunt."
-    },
-    right: {
       label: "Drive her to the navy base.",
       meters: { fear: "+s", heat: "+m" },
       set: ["arc_whit_photo"],
       result: "You drive her straight to the base gate. She thanks you for the ride, gets out, and walks in. The sentry salutes her. That's worse than anything she said."
+    },
+    right: {
+      label: "Ask what she wants.",
+      meters: { heat: "+s", loyalty: "-m" },
+      set: ["arc_whit_photo"],
+      result: "“Everything,” she says, “eventually. Today, coffee.” She gets out at the next light and waves at you through the window like an aunt."
     }
   },
   {
@@ -145,14 +145,14 @@ Game.pack("cartel").cards([
     background: "bg.beach",
     text: "You see {whitcomb} on the beach on [[a Sunday|her day off|a holiday]], with [[a little boy|two kids|a husband and a cooler]], in a terrible hat. She sees you see her. She doesn't look away. Neither do your two men in the truck.",
     left: {
-      label: "Drive on. Leave her be.",
-      meters: { fear: "-m", loyalty: "+s", heat: "-s" },
-      result: "You drive on. On Monday a card arrives at your mother's house: “Thank you for the drive.” Nothing else."
-    },
-    right: {
       label: "Wave at the kids.",
       meters: { fear: "+m", heat: "+s" },
       result: "You wave. The kids wave back. {whitcomb} doesn't. By Wednesday her family is on a plane north, and she has three more agents."
+    },
+    right: {
+      label: "Drive on. Leave her be.",
+      meters: { fear: "-m", loyalty: "+s", heat: "-s" },
+      result: "You drive on. On Monday a card arrives at your mother's house: “Thank you for the drive.” Nothing else."
     }
   },
 
@@ -215,18 +215,18 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "whitcomb",
     background: "bg.office",
-    text: "There's a meeting at the ranch [[on Sunday|after the feast day|next week]]. {whitcomb} wants you to wear a wire to it: tape, a battery, a microphone sewn into [[a belt|a collar|a rosary]]. “You'll forget it's there,” she says. You won't.",
+    text: "There's a meeting at the ranch [[on Sunday|after the feast day|next week]]. {whitcomb} wants you to wear a wire to it: tape, a battery, a microphone sewn into [[a belt|a collar|a rosary]]. “It's lighter than a wallet,” she says. Nothing has ever been heavier.",
     left: {
-      label: "Refuse the wire.",
-      meters: { loyalty: "+m", heat: "+m" },
-      add: { whit_stalls: 1 },
-      result: "She doesn't argue. She just writes the date of the meeting on her hand, which is how you know she'll find another way in."
-    },
-    right: {
       label: "Wear it.",
       meters: { heat: "-l", fear: "-m" },
       add: { whit_trust: 1, wire_risk: 1 },
       result: "You sweat through the whole meeting. {evaristo} talks about the weather, and his grandchildren, and a boat that will leave on Friday."
+    },
+    right: {
+      label: "Refuse the wire.",
+      meters: { loyalty: "+m", heat: "+m" },
+      add: { whit_stalls: 1 },
+      result: "She doesn't argue. She just writes the date of the meeting on her hand, which is how you know she'll find another way in."
     }
   },
   {
@@ -264,15 +264,15 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: "At the ranch gate, a man you've never seen asks everyone to raise their arms. [[Everyone.|Even the priest.|Even the Partners.]] He starts at the far end of the line. You're [[sixth|fourth|eighth]]. The wire is in your belt.",
     left: {
-      label: "Fake a heart attack.",
-      meters: { fear: "-l", heat: "+s" },
-      result: "You go down in the dust holding your chest. They put you in the back of a truck and drive you to the clinic. Nobody frisks a man having a heart attack. Yet."
-    },
-    right: {
       label: "Raise your arms.",
       meters: { fear: "+m", heat: "+m" },
       add: { wire_risk: 1 },
       result: "He pats your ribs, your back, your legs, and stops just above the belt, because the man behind you sneezes. He moves on."
+    },
+    right: {
+      label: "Fake a heart attack.",
+      meters: { fear: "-l", heat: "+s" },
+      result: "You go down in the dust holding your chest. They put you in the back of a truck and drive you to the clinic. Nobody frisks a man having a heart attack. Yet."
     }
   },
   {

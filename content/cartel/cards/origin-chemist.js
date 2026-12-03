@@ -48,15 +48,15 @@ Game.pack("cartel").cards([
       "Your dentist, cleaning your teeth, mentions that the Tailor has heard about your notebook of ratios. The Tailor admires a careful person, he says, and pays one double. He leaves a phone number in the little cup with the rinse."
     ],
     left: {
-      label: "Tell Inés about the dentist.",
-      meters: { loyalty: "+m", fear: "-s" },
-      result: "{ines} thanks you. The dentist closes his practice that month and moves, everyone says, to the capital. Nobody you know has his new address."
-    },
-    right: {
       label: "Keep the number.",
       meters: { product: "+s", loyalty: "-m" },
       set: ["arc_chem_number"],
       result: "You copy it into the back of your notebook, in the column where you keep the things that are dangerous to mix."
+    },
+    right: {
+      label: "Tell Inés about the dentist.",
+      meters: { loyalty: "+m", fear: "-s" },
+      result: "{ines} thanks you. The dentist closes his practice that month and moves, everyone says, to the capital. Nobody you know has his new address."
     }
   },
   {
@@ -114,14 +114,14 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "{tavo} has started showing you off. He brings men to the back room to watch you guess the purity of a brick by its color, [[like a trick at a party|like a dog that counts|like a fortune teller]]. One of tonight's men is from the federal police, off duty.",
     left: {
-      label: "Get one wrong on purpose.",
-      meters: { fear: "-m", heat: "-m" },
-      result: "You say forty-five. The lab says seventy. {tavo} stops bringing people around. The off-duty man loses interest."
-    },
-    right: {
       label: "Get them all right.",
       meters: { fear: "+m", heat: "+m" },
       result: "You get eleven in a row. The off-duty man applauds. In a federal office, a file on you gets a nickname."
+    },
+    right: {
+      label: "Get one wrong on purpose.",
+      meters: { fear: "-m", heat: "-m" },
+      result: "You say forty-five. The lab says seventy. {tavo} stops bringing people around. The off-duty man loses interest."
     }
   },
   {
@@ -161,15 +161,15 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: "The [[widow|schoolteacher|mechanic]] next door to the lab has started closing her windows in the afternoon. Yesterday a patrol car slowed down outside, then sped up again.",
     left: {
+      label: "Pay the street to forget.",
+      meters: { heat: "-m", loyalty: "-m" },
+      result: "Envelopes go to the patrol, the neighbor, and the neighbor's son. The street forgets, and the Company asks why your costs went up."
+    },
+    right: {
       label: "Move the lab inland.",
       meters: { heat: "-m", product: "-m" },
       set: ["chemist_second_lab"],
       result: "You pack the glassware in newspaper and move it all to a chicken farm two hours inland. You lose a season of batches setting it up again."
-    },
-    right: {
-      label: "Pay the street to forget.",
-      meters: { heat: "-m", loyalty: "-m" },
-      result: "Envelopes go to the patrol, the neighbor, and the neighbor's son. The street forgets, and the Company asks why your costs went up."
     }
   }
 ]);

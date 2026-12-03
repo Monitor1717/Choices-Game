@@ -84,14 +84,14 @@ Game.pack("cartel").cards([
     background: "bg.docks",
     text: "Your nephew, the one who learned the knots, has quit school. He has a pager now, and [[a gold chain|new boots|a girlfriend in Puerto Garza]], and he calls {tavo} by his first name. Your sister wants to know what you did to her son.",
     left: {
-      label: "Get him a job on a real boat.",
-      meters: { loyalty: "-m", product: "-s", heat: "-s" },
-      result: "You find him a berth on a tuna boat out of El Ancla. He goes, for your sister. He comes back in a month, with more chains."
-    },
-    right: {
       label: "Keep him on your crew.",
       meters: { loyalty: "+m", heat: "+s", product: "+s" },
       result: "At least he's on your boat, you tell your sister. She says, “That's what I'm afraid of.”"
+    },
+    right: {
+      label: "Get him a job on a real boat.",
+      meters: { loyalty: "-m", product: "-s", heat: "-s" },
+      result: "You find him a berth on a tuna boat out of El Ancla. He goes, for your sister. He comes back in a month, with more chains."
     }
   },
   {
@@ -102,18 +102,18 @@ Game.pack("cartel").cards([
     maxPerRun: 1,
     speaker: "marisol",
     background: "bg.home",
-    text: "Your hands have shaken every night since the first trip. {marisol} has noticed. She has started making you [[chamomile tea|a hot bath|a drink of mezcal]] before bed, without asking, and setting it next to you without saying anything.",
+    text: "Your hands have shaken every night since the first trip. {marisol} has noticed. She makes you [[chamomile tea|a hot bath|a drink of mezcal]] before bed and says nothing. Tell her, and she's in it with you. Don't, and she'll keep guessing.",
     left: {
-      label: "Tell her about the trips.",
-      meters: { loyalty: "-m", fear: "-s", product: "+s" },
-      cast: { marisol: { bond: 1 } },
-      result: "She listens with her hands around your hands. She doesn't tell you to stop. She tells you to be careful, which is harder to hear."
-    },
-    right: {
       label: "Lie. Blame the cold.",
       meters: { fear: "+s", product: "-s" },
       cast: { marisol: { bond: -1 } },
       result: "“It's thirty degrees,” she says. She keeps making the tea. She stops sitting with you while you drink it."
+    },
+    right: {
+      label: "Tell her about the trips.",
+      meters: { loyalty: "-m", fear: "-s", product: "+s" },
+      cast: { marisol: { bond: 1 } },
+      result: "She listens with her hands around your hands. She doesn't tell you to stop. She tells you to be careful, which is harder to hear."
     }
   },
   {

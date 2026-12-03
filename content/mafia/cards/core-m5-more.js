@@ -448,16 +448,16 @@ Game.pack("mafia").cards([
     when: { rank: { min: "underboss" }, age: { min: 50 } },
     speaker: "narrator",
     background: "bg.home",
-    text: "Clearing out a drawer, you find a photograph of yourself at nineteen, on a corner, in a borrowed jacket, laughing. You don't remember what was funny. Everyone else in the photograph is dead or in prison.",
+    text: "In a drawer, a photograph: you at nineteen, on a corner, laughing. Everyone else in it is dead or in prison. Your grandson wants it for the hall. Your captains would see a boss getting sentimental.",
     left: {
       label: "Put it back in the drawer.",
-      meters: { loyalty: "+s", cash: "-s" },
-      result: "You put it back in the drawer, under the insurance papers, and close it. You think about the corner all night anyway."
+      meters: { respect: "+s", loyalty: "-s" },
+      result: "You put it back under the insurance papers. Nobody sees a soft old man. Your grandson stops asking. You think about the corner all night anyway."
     },
     right: {
-      label: "Put it on the wall.",
-      meters: { respect: "-s", heat: "-s" },
-      result: "You frame it and hang it in the hall. Your grandchildren ask who the boy is. You tell them he was somebody you used to know."
+      label: "Hang it in the hall.",
+      meters: { respect: "-s", loyalty: "+s" },
+      result: "You hang it in the hall. The old-timers stop in front of it and tell stories about the dead. Your captains hear the stories and start counting your years."
     }
   },
   {

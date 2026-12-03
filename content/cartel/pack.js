@@ -4,7 +4,7 @@
 Game.pack("cartel").define({
   title: "La Costa",
   words: { pitch: "A fishing coast, a company that moves product north, and one life to spend on it.",
-    turn: "season", run: "life", chooseOrigin: "Choose another life", chooseTitle: "Whose life is next", drawn: "Drawn",
+    turn: "season", run: "life", runs: "lives", origins: "People", chooseOrigin: "Choose another life", chooseTitle: "Whose life is next", drawn: "Drawn",
     assistHint: "Too fast, or too much to read? Assists in the menu slow the results and flag the risky moves.",
     assists: "Assists", assistAdvance: "Results move on by themselves", assistDanger: "Mark dangerous moves",
     // Phone (DESIGN.md 14.19): install, landscape, and moving progress between devices.

@@ -100,16 +100,16 @@ Game.pack("cartel").cards([
     background: "bg.road",
     text: "A truck you sent north is gone, driver and all, somewhere past {village}. {tavo} says the Partners want a name for it. He says he can give them yours, or the driver's, and the driver has [[four kids|a sick mother|a new baby]].",
     left: {
+      label: "Blame the driver.",
+      meters: { fear: "+m", loyalty: "-m" },
+      result: "{tavo} gives them the driver's name. Nobody ever finds the driver, so there's nobody to ask what he thinks of it."
+    },
+    right: {
       label: "Take the blame yourself.",
       rank: "down",
       meters: { loyalty: "+m", fear: "-m" },
       cast: { tavo: { bond: 1 } },
       result: "You go down a step for a truck you never saw. The driver's family hears about it. His wife brings you a chicken, every Christmas."
-    },
-    right: {
-      label: "Blame the driver.",
-      meters: { fear: "+m", loyalty: "-m" },
-      result: "{tavo} gives them the driver's name. Nobody ever finds the driver, so there's nobody to ask what he thinks of it."
     }
   },
   {
@@ -123,17 +123,17 @@ Game.pack("cartel").cards([
     background: "bg.clinic",
     text: "{marisol} is sick, the slow kind, the kind with a specialist in the capital. She doesn't ask you for anything. The specialist does: [[a month|every other week|Tuesdays and Fridays]], in a waiting room, for a year.",
     left: {
+      label: "Send her with a driver.",
+      meters: { fear: "+s", loyalty: "-s", product: "+m" },
+      cast: { marisol: { bond: -1 } },
+      result: "The driver is very kind to her. She tells you so, often, in detail, as if you should take notes."
+    },
+    right: {
       label: "Step down and go with her.",
       rank: "down",
       meters: { loyalty: "+m", product: "-m" },
       cast: { marisol: { bond: 1 } },
       result: "You step down a rank and sit in a lot of waiting rooms. You read every magazine in them. She gets better, slowly, and holds your hand on the bus."
-    },
-    right: {
-      label: "Send her with a driver.",
-      meters: { fear: "+s", loyalty: "-s", product: "+m" },
-      cast: { marisol: { bond: -1 } },
-      result: "The driver is very kind to her. She tells you so, often, in detail, as if you should take notes."
     }
   },
 
@@ -149,14 +149,14 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: "{kid}, who used to bring you sodas, has your old job now, and {kid.he} is better at it. {kid.he|cap} asks whether you want a soda. {kid.he|cap} means it kindly, which is worse.",
     left: {
-      label: "Take the soda.",
-      meters: { loyalty: "+m", fear: "-s" },
-      result: "You drink it together on the curb. {kid.he|cap} tells you who's moving where. Half of it is new to you, which tells you something."
-    },
-    right: {
       label: "Send {kid.him} back to work.",
       meters: { fear: "+s", loyalty: "-m" },
       result: "{kid.he|cap} gets back to work, fast, and looks at you the way you used to look at the people above you. You remember that look."
+    },
+    right: {
+      label: "Take the soda.",
+      meters: { loyalty: "+m", fear: "-s" },
+      result: "You drink it together on the curb. {kid.he|cap} tells you who's moving where. Half of it is new to you, which tells you something."
     }
   },
   {
@@ -210,15 +210,15 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "{ines} shows you your line in the ledger. It has moved down the page, between [[a man who sells tires|the bus company|a dentist]] and a man who cleans the pool. She says the page doesn't care. She says she does.",
     left: {
+      label: "Say you like it down here.",
+      meters: { fear: "-s", heat: "-s", product: "+m" },
+      result: "She laughs, once. “Nobody likes it down there,” she says. “But it's quieter.” It is. You sleep better, for a while."
+    },
+    right: {
       label: "Ask how to move back up.",
       meters: { loyalty: "+m", product: "-m" },
       cast: { ines: { bond: 1 } },
       result: "She tells you, in three steps, with numbers. The numbers aren't kind. She writes them on a napkin, which you keep."
-    },
-    right: {
-      label: "Say you like it down here.",
-      meters: { fear: "-s", heat: "-s", product: "+m" },
-      result: "She laughs, once. “Nobody likes it down there,” she says. “But it's quieter.” It is. You sleep better, for a while."
     }
   },
   {
@@ -231,14 +231,14 @@ Game.pack("cartel").cards([
     background: "bg.night",
     text: "The second time up is slower, and you know the steps. You know which men will push and which will only watch. The young ones who passed you on the way down aren't sure yet what you're going to do about it.",
     left: {
-      label: "Leave the young ones be.",
-      meters: { loyalty: "+m", fear: "-s", heat: "-m" },
-      result: "You leave them be. Some of them come to you for advice, later, when they're going down. You give it, for free, which surprises them."
-    },
-    right: {
       label: "Remind them who you were.",
       meters: { fear: "+m", heat: "+m" },
       result: "You remind one of them, in public, at the market. The others hear about it by lunch. The climb goes a little faster after that."
+    },
+    right: {
+      label: "Leave the young ones be.",
+      meters: { loyalty: "+m", fear: "-s", heat: "-m" },
+      result: "You leave them be. Some of them come to you for advice, later, when they're going down. You give it, for free, which surprises them."
     }
   }
 ]);

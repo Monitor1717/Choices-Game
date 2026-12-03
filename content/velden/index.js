@@ -1,0 +1,21 @@
+// The Velden pack's files, in load order. Adding a content file means adding it here and nowhere else.
+Game.pack("velden").files([
+  "pack.js",
+  "pools.js",
+  "cast.js",
+  "origins.js",
+  "endings.js",
+  "cards/intro.js",
+  "cards/core-street.js",
+  "cards/core-mid.js",
+  "cards/core-top.js",
+  "cards/core-all.js",
+  "cards/origin-clerk.js",
+  "cards/origin-soldier.js",
+  "cards/origin-professor.js",
+  "cards/origin-defector.js",
+  "cards/health.js",
+  "cards/scheduled.js",
+  "cards/promotions.js",
+  "cards/pressure.js"
+]);

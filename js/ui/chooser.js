@@ -16,11 +16,19 @@
 
   const dom = UI.dom;
 
-  const DEFAULT_WORDS = { choose: "Choose another life", title: "Choose another life", drawn: "Drawn", chosen: "Chosen" };
+  // Every word the shell shows comes from the language table (DESIGN.md 14.24).
+  function t(key, slots) { return UI.lang.t(key, slots); }
 
-  /** Pack words for the chooser (manifest words), with the English defaults. */
+  const DEFAULT_WORDS = {
+    get choose() { return t("ui.word.chooseOrigin"); },
+    get title() { return t("ui.word.chooseTitle"); },
+    get drawn() { return t("ui.word.drawn"); },
+    get chosen() { return t("ui.word.chosen"); }
+  };
+
+  /** Pack words for the chooser (manifest words), with the shell's defaults. */
   function wordsOf(info) {
-    const w = (info && info.words) || {};
+    const w = UI.lang.speaks(info) ? (info && info.words) || {} : {};
     const pick = function (key, fallback) { return typeof w[key] === "string" && w[key].trim() ? w[key].trim() : fallback; };
     return {
       choose: pick("chooseOrigin", DEFAULT_WORDS.choose),
@@ -77,7 +85,7 @@
           dom.el("div", { class: "choose-life" }, [
             face,
             dom.el("span", { class: "choose-text" }, [
-              dom.el("span", { class: "choose-title", text: "Not open yet" }),
+              dom.el("span", { class: "choose-title", text: t("ui.records.notOpen") }),
               e.hint ? dom.el("span", { class: "choose-hint", text: e.hint }) : null
             ])
           ])
@@ -88,8 +96,8 @@
         ? (e.id === state.drawn ? w.drawn : w.chosen)
         : (e.id === state.drawn ? w.drawn : "");
       const stats = e.careers > 0
-        ? UI.screens.plural(e.careers, run) + "  ·  Best Legacy " + e.bestLegacy
-        : "Not lived yet";
+        ? UI.screens.plural(e.careers, run) + "  ·  " + t("ui.records.bestLegacyOf", { n: e.bestLegacy })
+        : t("ui.records.notLived");
       const button = dom.el("button", {
         class: "choose-life" + (e.id === state.current ? " is-current" : ""),
         type: "button",

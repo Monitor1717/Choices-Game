@@ -252,11 +252,11 @@ Game.pack("mafia").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your [[daughter's|son's|granddaughter's]] school wants a family photo for the [[yearbook|newsletter|yearbook]]. The school would also like to know, quietly, if it could leave out the last name.",
+    text: "Your [[daughter's|son's|granddaughter's]] school wants a family photo for the [[yearbook|newsletter]], minus the last name. Print the name, and every parent knows whose kid it is.",
     left: {
       label: "Leave out the name.",
       meters: { respect: "-s", heat: "-s" },
-      result: "The photo runs with first names only. Your daughter says it looks like a witness protection catalog."
+      result: "The photo runs with first names only. At home they say it looks like a witness protection catalog."
     },
     right: {
       label: "Print the whole name.",

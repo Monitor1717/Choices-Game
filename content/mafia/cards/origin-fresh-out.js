@@ -232,9 +232,9 @@ Game.pack("mafia").cards([
       changed: { pool: "changed" }
     },
     background: "bg.street",
-    text: "Your old social club on Ferry Street is {changed} now. The kid behind the counter has never heard of you, of {crumbs}, or of the club. He asks if he can help you find anything.",
+    text: "Your old social club on Ferry Street is {changed} now. The kid behind the counter has never heard of you, of {crumbs}, or of the club. You could teach him the name. Somebody would hear that you did.",
     left: {
-      label: "Explain who used to sit here.",
+      label: "Tell him who you are.",
       meters: { respect: "+s", heat: "+s" },
       result: "You explain it slowly, with your hand on the counter. {clerk.first} understands by the end. He also calls somebody after you go."
     },

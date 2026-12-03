@@ -365,14 +365,14 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.church",
-    text: "The young priest at Saint Brendan's catches you after Mass. He notices you never go to confession, and he'd like you to know the door is always open. He has no idea who you are. He's the only one.",
+    text: "The young priest at Saint Brendan's stops you on the steps after Mass and invites you to confession. He has no idea who you are. Half the parish does, and they're watching to see if you go in.",
     left: {
       label: "Go to confession.",
       meters: { cash: "-s", respect: "-s" },
       result: "You confess to impatience, and to taking the Lord's name in vain on the turnpike. He gives you three Hail Marys and asks about the roof fund."
     },
     right: {
-      label: "Decline politely.",
+      label: "Turn the priest down.",
       meters: { loyalty: "-s", heat: "-s" },
       result: "You thank him and say some other Sunday. An old woman at the back of the church has seen you say it, and she tells the whole rosary society."
     }

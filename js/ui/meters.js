@@ -18,7 +18,9 @@
 
   // How many arrows each size shows.
   const STEPS = { s: 1, m: 2, l: 3, xl: 4 };
-  const SIZE_WORDS = { s: "small", m: "medium", l: "large", xl: "very large" };
+  function t(key, slots) { return UI.lang.t(key, slots); }
+  function sizeWord(size) { return t("ui.meter.size." + (STEPS[size] ? size : "s")); }
+  function signed(n) { return (n > 0 ? "+" : "") + n; }
 
   function clamp(value) {
     const n = Number(value);
@@ -41,7 +43,7 @@
   // danger: true carries a warning triangle with "!" beside its arrows. A
   // shape, so it never rests on color alone.
   function dangerMark(name) {
-    const label = "pushes " + name + " into danger";
+    const label = t("ui.meter.pushesDanger", { meter: name });
     return dom.el("span", { class: "danger-mark", role: "img", "aria-label": label, title: dom.capital(label) }, [
       dom.svg("svg", { viewBox: "0 0 10 10", "aria-hidden": "true", focusable: "false" }, [
         dom.svg("path", { d: "M5 0.5 L9.6 9.3 L0.4 9.3 Z", class: "danger-mark-shape" }),
@@ -91,6 +93,10 @@
       const list = Array.isArray(meters) ? meters : [];
       const ids = list.map(function (m) { return m.id; }).join("|");
       if (ids !== signature) { rebuild(list); signature = ids; }
+      // The name column fits the pack's longest meter name (the names are
+      // monospace capitals), at least the 7 letters every column was built for.
+      const longest = list.reduce(function (n, m) { return Math.max(n, String(m.name || "").length); }, 7);
+      box.style.setProperty("--meter-name-ch", String(Math.min(longest, 14)));
 
       list.forEach(function (meter, i) {
         const row = rows[i];
@@ -141,7 +147,7 @@
         dom.setText(row.drift, n ? (n > 0 ? "+" : "") + n : "");
         dom.show(row.drift, !!n);
         row.row.classList.toggle("has-drift", !!n);
-        if (n) row.drift.title = row.label + " " + (n > 0 ? "+" : "") + n + " a season";
+        if (n) row.drift.title = t("ui.meter.perSeason", { meter: row.label, by: signed(n) });
         else row.drift.removeAttribute("title");
         row.row.setAttribute("aria-valuetext", row.text + driftWords(n));
       });
@@ -199,16 +205,16 @@
   }
 
   function driftWords(n) {
-    return n ? ", drifting " + (n > 0 ? "+" : "") + n + " a season" : "";
+    return n ? t("ui.meter.drifting", { by: signed(n) }) : "";
   }
 
   /** "Heat up, medium. Cash down, small." for screen readers. */
   function describeMoves(moves, names) {
-    if (!moves || !moves.length) return "No meter moves.";
+    if (!moves || !moves.length) return t("ui.meter.noMoves");
     return moves.map(function (move) {
       const name = names[move.meter] || move.meter;
-      return name + " " + (move.dir === "down" ? "down" : "up") + ", " + (SIZE_WORDS[move.size] || "small") + "." +
-        (move.danger === true ? " Pushes " + name + " into danger." : "");
+      const said = t("ui.meter.move", { meter: name, dir: t(move.dir === "down" ? "ui.meter.down" : "ui.meter.up"), size: sizeWord(move.size) });
+      return move.danger === true ? t("ui.meter.moveDanger", { move: said, meter: name }) : said;
     }).join(" ");
   }
 
@@ -216,7 +222,7 @@
   function describeChanges(changes, names) {
     if (!changes || !changes.length) return "";
     return changes.map(function (change) {
-      return (names[change.meter] || change.meter) + " " + (change.delta > 0 ? "+" : "") + change.delta + ".";
+      return t("ui.meter.change", { meter: names[change.meter] || change.meter, delta: signed(change.delta) });
     }).join(" ");
   }
 

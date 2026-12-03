@@ -1,6 +1,6 @@
 // The late years (DESIGN.md 6.5). From 55 the coast gets harder to hold: the
 // young ones circle, the body slows, and old business comes back. These cards
-// swing hard so that most lives end before old age at 68 ends them.
+// swing hard, and harder from 62, so that most lives end before old age at 68 ends them.
 Game.pack("cartel").cards([
 
   {
@@ -8,20 +8,20 @@ Game.pack("cartel").cards([
     title: "The Steps",
     tags: ["crew", "town"],
     when: { age: { min: 55 } },
-    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     background: "bg.docks",
     text: "There are [[thirty|forty|thirty-two]] stone steps from the Malecón down to the boats. You've taken them all your life. Now they take you a while, and the young men wait at the bottom, very politely, watching your knees.",
     left: {
-      label: "Pour a ramp over the steps.",
-      meters: { product: "-l", loyalty: "+s" },
-      result: "The ramp goes in by Sunday. The fishermen say it's a kindness to the old men. Everyone on the docks knows which old man."
-    },
-    right: {
       label: "Keep taking the steps.",
       meters: { fear: "-l", heat: "-s" },
       result: "You take them every morning, one hand on the wall. Nobody says anything. Nobody needs to."
+    },
+    right: {
+      label: "Pour a ramp over the steps.",
+      meters: { product: "-l", loyalty: "+s" },
+      result: "The ramp goes in by Sunday. The fishermen say it's a kindness to the old men. Everyone on the docks knows which old man."
     }
   },
   {
@@ -29,21 +29,21 @@ Game.pack("cartel").cards([
     title: "Ready",
     tags: ["crew", "rivals"],
     when: { age: { min: 55 } },
-    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     slots: { kid: { person: "gunman" } },
     background: "bg.ranch",
-    text: "{kid} is thirty, moves twice what you moved at thirty, and has started finishing your sentences on the radio. Everyone says he's ready. Nobody says for what.",
+    text: "{kid} is thirty, moves more in a month than you did in a year at that age, and has started answering the radio before you can. The Partners like him. Nobody has said what for, yet.",
     left: {
-      label: "Give him a seat beside you.",
-      meters: { loyalty: "+m", fear: "-l" },
-      result: "{kid.first} thanks you with real feeling. Then he starts taking the calls you used to take, and the men stop calling you first."
-    },
-    right: {
       label: "Dress him down at the table.",
       meters: { fear: "+m", loyalty: "-l" },
-      result: "You take him apart in front of everyone. {kid.first} smiles through all of it. Half the table eats dinner at his house that night."
+      result: "You cut him down in front of the table. {kid.first} thanks you for the lesson. By Sunday half your drivers are eating at his mother's."
+    },
+    right: {
+      label: "Give him a seat beside you.",
+      meters: { loyalty: "+m", fear: "-l" },
+      result: "{kid.first} sits beside you and is very useful. Within a season the drivers radio him first and you second, as a courtesy."
     }
   },
   {
@@ -51,20 +51,20 @@ Game.pack("cartel").cards([
     title: "The Specialist",
     tags: ["home", "law"],
     when: { age: { min: 55 } },
-    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     background: "bg.clinic",
     text: "The clinic in Puerto Garza listens to your chest twice and writes down the name of a heart doctor in the capital. The capital has federal police in every hotel lobby, and they all know your face.",
     left: {
-      label: "Fly to the capital.",
-      meters: { heat: "+l", loyalty: "+s" },
-      result: "The doctor is excellent. So is the man from the federal police who reads a newspaper in the waiting room all three days."
-    },
-    right: {
       label: "Skip the doctor. Keep working.",
       meters: { fear: "-l", product: "+s" },
       result: "You keep working. Some afternoons you have to sit down on the docks, and the men pretend to need a rest too."
+    },
+    right: {
+      label: "Fly to the capital.",
+      meters: { heat: "+l", loyalty: "+s" },
+      result: "The doctor is excellent. So is the man from the federal police who reads a newspaper in the waiting room all three days."
     }
   },
   {
@@ -72,20 +72,20 @@ Game.pack("cartel").cards([
     title: "An Old File",
     tags: ["law", "money"],
     when: { age: { min: 55 } },
-    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     background: "bg.office",
     text: "A young prosecutor in the capital has found a box from [[the eighties|before the free port|your first years]] with your name in it. Most of the people in that box are dead. That leaves you.",
     left: {
-      label: "Pay to lose the box.",
-      meters: { product: "-l", heat: "-m" },
-      result: "The box goes missing in a move between offices. It costs what a good season costs. The prosecutor is promoted somewhere far away."
-    },
-    right: {
       label: "Let the lawyers fight it.",
       meters: { heat: "+l", loyalty: "+s" },
       result: "Your lawyers bury her in motions. It works, slowly, and every motion puts your name back in the capital's papers."
+    },
+    right: {
+      label: "Pay to lose the box.",
+      meters: { product: "-l", heat: "-m" },
+      result: "The box goes missing in a move between offices. It costs what a good season costs. The prosecutor is promoted somewhere far away."
     }
   },
   {
@@ -93,7 +93,7 @@ Game.pack("cartel").cards([
     title: "Small Print",
     tags: ["money", "crew"],
     when: { age: { min: 55 } },
-    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     background: "bg.home",
@@ -114,7 +114,7 @@ Game.pack("cartel").cards([
     title: "Funerals",
     tags: ["town", "rituals"],
     when: { age: { min: 55 } },
-    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     background: "bg.church",
@@ -135,20 +135,20 @@ Game.pack("cartel").cards([
     title: "The Roof",
     tags: ["home", "crew"],
     when: { age: { min: 55 } },
-    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     background: "bg.rooftop",
     text: "Your [[grandson|sister's grandson|godson]] is twelve and has asked a lookout for a radio. He wants to work the roofs, the way you did. He says it like it is the family business, because it is.",
     left: {
-      label: "Send him to school inland.",
-      meters: { fear: "-m", product: "-m" },
-      result: "The school is expensive and far away. He writes you angry letters for a year, then good ones. The street says you're getting soft."
-    },
-    right: {
       label: "Give him a radio.",
       meters: { loyalty: "+s", heat: "+l" },
       result: "He's very good on the roofs. The federal police learn his name before his teachers do, and through him, your schedule."
+    },
+    right: {
+      label: "Send him to school inland.",
+      meters: { fear: "-m", product: "-m" },
+      result: "The school is expensive and far away. He writes you angry letters for a year, then good ones. The street says you're getting soft."
     }
   },
   {
@@ -156,20 +156,20 @@ Game.pack("cartel").cards([
     title: "The New Phones",
     tags: ["loads", "watch"],
     when: { age: { min: 55 } },
-    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     background: "bg.radio",
     text: "The young men run loads now on little phones that change every week, with codes you can't follow. When you ask how it works, they explain it slowly and kindly, which is worse.",
     left: {
-      label: "Learn the phones.",
-      meters: { product: "-l", fear: "+s" },
-      result: "You learn them, badly, at the cost of a season's attention. The men respect the effort. The loads that season come in light."
-    },
-    right: {
       label: "Run your loads by radio.",
       meters: { product: "+s", heat: "+l" },
       result: "Your loads go the old way, on the old radio, on frequencies the navy has been recording since you were young."
+    },
+    right: {
+      label: "Learn the phones.",
+      meters: { product: "-l", fear: "+s" },
+      result: "You learn them, badly, at the cost of a season's attention. The men respect the effort. The loads that season come in light."
     }
   },
   {
@@ -177,20 +177,20 @@ Game.pack("cartel").cards([
     title: "After You",
     tags: ["orders", "rivals"],
     when: { age: { min: 58 } },
-    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 58, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     background: "bg.ranch",
     text: "At a christening someone asks, very lightly, who will sit where you sit when you're gone. The whole patio goes quiet to hear the answer.",
     left: {
-      label: "Name someone.",
-      meters: { fear: "-l", loyalty: "+s" },
-      result: "You name a man. From that day the men bring him their problems first and bring you his answers."
-    },
-    right: {
       label: "Refuse to name anyone.",
       meters: { fear: "+m", loyalty: "-l" },
       result: "The patio laughs, because you meant it to. Several men go home and begin, quietly, to plan for that."
+    },
+    right: {
+      label: "Name someone.",
+      meters: { fear: "-l", loyalty: "+s" },
+      result: "You name a man. From that day the men bring him their problems first and bring you his answers."
     }
   },
   {
@@ -198,7 +198,7 @@ Game.pack("cartel").cards([
     title: "The Second Storm",
     tags: ["town", "money"],
     when: { age: { min: 62 } },
-    weight: { base: 72, mods: [{ when: { rank: "patron" }, mul: 0.6 }] },
+    weight: { base: 72, mods: [{ when: { rank: "patron" }, mul: 0.6 }, { when: { age: { min: 62 } }, mul: 1.5 }] },
     cooldown: 14,
     speaker: "narrator",
     background: "bg.beach",
@@ -247,14 +247,77 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: "Everyone on the coast knows you're getting older, and that your recipe lives only in your head. Two different men have offered, very respectfully, to write it down for you.",
     left: {
-      label: "Write it down for the Company.",
-      meters: { fear: "-l", loyalty: "+s" },
-      result: "You fill a school notebook in an afternoon. After that the Company is fond of you in the way people are fond of a paid-off car."
-    },
-    right: {
       label: "Keep it in your head.",
       meters: { fear: "+m", loyalty: "-l" },
       result: "You keep it. You also start checking under your truck, and you notice who at the table stops meeting your eye."
+    },
+    right: {
+      label: "Write it down for the Company.",
+      meters: { fear: "-l", loyalty: "+s" },
+      result: "You fill a school notebook in an afternoon. After that the Company is fond of you in the way people are fond of a paid-off car."
+    }
+  },
+  {
+    id: "late_chem_the_apprentice",
+    title: "The Apprentice",
+    tags: ["loads", "rivals"],
+    when: { origin: "chemist", age: { min: 58 } },
+    weight: 60,
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.clinic",
+    text: "Your best student has opened a lab of his own up the coast, with your methods and cheaper prices. Shutting him down costs you the town's goodwill. Letting him run costs you the buyers, one at a time.",
+    left: {
+      label: "Have his lab shut down.",
+      meters: { loyalty: "-l", fear: "+s" },
+      result: "The lab burns on a Sunday. His mother comes to your door on Monday, and half the street watches her knock."
+    },
+    right: {
+      label: "Let him run his lab.",
+      meters: { product: "-l", loyalty: "+s" },
+      result: "He sends you a bottle every Christmas with a polite card. Your buyers go to him first now, and to you after."
+    }
+  },
+  {
+    id: "late_pilot_the_long_landing",
+    title: "The Long Landing",
+    tags: ["loads"],
+    when: { origin: "pilot", age: { min: 50 } },
+    weight: 80,
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.night",
+    text: "You misjudge the strip at dusk and put the wheels down long, with the fence coming up fast. Nobody's hurt. Grounding yourself costs the Company its best pilot. Flying on costs you the next fence.",
+    left: {
+      label: "Ground yourself. Train a kid.",
+      meters: { product: "-l", loyalty: "+s" },
+      result: "The kid is good and knows it, and he loses a load in his second month. The Company sends you the bill and the kid."
+    },
+    right: {
+      label: "Keep flying the night runs.",
+      meters: { fear: "-l", product: "+s" },
+      result: "You fly them all, lower and slower. The ground crews see you check every gauge twice, and they start talking about it."
+    }
+  },
+  {
+    id: "late_pilot_the_new_plane",
+    title: "The New Plane",
+    tags: ["loads", "money"],
+    when: { origin: "pilot", age: { min: 54 } },
+    weight: 80,
+    cooldown: 14,
+    speaker: "narrator",
+    background: "bg.ranch",
+    text: "The Company buys a plane with a computer that does half your job, and asks you to learn it. Learning it costs a season on the ground. Refusing it costs you the Company's patience, which was never long.",
+    left: {
+      label: "Learn the new plane.",
+      meters: { product: "-l", fear: "+s" },
+      result: "You learn it in a season, cursing. By then two younger pilots have learned it too, and they fly your routes."
+    },
+    right: {
+      label: "Keep flying the old plane.",
+      meters: { loyalty: "-l", product: "+s" },
+      result: "The old plane gets every load through. At the table they call you the museum, and stop asking your opinion."
     }
   }
 ]);

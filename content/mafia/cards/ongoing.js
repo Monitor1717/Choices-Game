@@ -555,17 +555,17 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.church",
-    text: "Father Mulcahy reads the names of the roof fund's [[pledges|donors]] from the pulpit every {day}. The roof leaks onto the [[third|second|fifth]] pew. The whole parish [[can see|knows|notices]] which names are missing.",
+    text: "Father Mulcahy reads the roof fund's [[pledges|donors]] from the pulpit every {day}, biggest first. A pledge comes out of your take every season until the roof is done. Skip it, and the parish hears your name is missing.",
     left: {
-      label: "Pledge for the roof.",
+      label: "Pledge money every season.",
       meters: { cash: "-s", respect: "+s" },
       ongoing: { id: "church_roof", label: "the roof fund", per: { cash: -1, respect: 1 }, seasons: 8 },
-      result: "Your name is read from the pulpit every Sunday, near the top. Old women nod at you on the steps. The pews dry out."
+      result: "Your name is read from the pulpit every {day}, near the top. Old women nod at you on the steps. The pews dry out."
     },
     right: {
-      label: "Light a candle instead.",
+      label: "Skip it. Light a candle.",
       meters: { respect: "-m", cash: "+s" },
-      result: "You light a candle for the roof. Father Mulcahy thanks you for the candle in a tone you remember for a long time."
+      result: "You light a candle for the roof instead. On {day}, Father Mulcahy reads the list and pauses where your name would go. The whole parish hears the pause."
     }
   },
   {
@@ -668,7 +668,7 @@ Game.pack("mafia").cards([
     speaker: "renzo",
     slots: { day: { pool: "day" } },
     background: "bg.bar",
-    text: "{renzo} says the story about you has a new ending [[now|this week|since {day}]], and the new ending is [[worse|meaner|uglier]]. He says he heard it from a guy who heard it from a guy. He says it might be [[time|time to do something]].",
+    text: "{renzo} says the story about you has a new ending [[now|this week|since {day}]], and the new ending is [[worse|meaner|uglier]]. He says he heard it from a guy who heard it from a guy. If you let it run much longer, he says, people will start to believe it.",
     left: {
       label: "Tell the story yourself.",
       meters: { respect: "-m", loyalty: "+s" },

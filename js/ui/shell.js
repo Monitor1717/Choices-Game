@@ -6,7 +6,8 @@
  *
  *   { pack: "<the last pack played>",
  *     textScale, muted, quiet, assists: { advance, danger },
- *     flavor: { on, way, model, server, serverModel } }
+ *     flavor: { on, way, model, server, serverModel },
+ *     lang: "<language code>" }
  *
  * Records, endings, saved runs, the last name typed, and flavor rewrites stay
  * per pack, in the engine's keys and in game.ui.<pack> and
@@ -15,6 +16,9 @@
  * Before this key, the settings lived per pack (game.ui.<pack> and
  * game.flavor.<pack>). A setting the shell does not hold yet is read from
  * there, so nobody loses their text size or sound on the update.
+ *
+ * It loads before the engine and tells it which pack and which language to
+ * load (GameBoot).
  *
  * The shell holds no theme text: no pack id, title, or name is written here.
  */
@@ -100,12 +104,49 @@
     const last = all().pack;
     let id;
     if (!list || !list.length) id = forced || (typeof last === "string" && last) || null;
-    else if (forced) id = forced;   // when it is not installed, the engine says so
+    else if (forced && list.indexOf(forced) >= 0) id = forced;
     else if (typeof last === "string" && list.indexOf(last) >= 0) id = last;
     else id = list[0];
     legacyPack = id;
     return id;
   }
+
+  /**
+   * Which language the shell speaks (DESIGN.md 14.24): `forced` (from ?lang=)
+   * when there is a table for it, else the one picked in the menu, else the
+   * browser's first language that has a table, else English.
+   */
+  function chooseLang(available, forced) {
+    const list = Array.isArray(available) ? available.filter(function (c) { return typeof c === "string" && c; }) : [];
+    const has = function (c) { return typeof c === "string" && list.indexOf(c) >= 0; };
+    if (has(forced)) return forced;
+    const kept = all().lang;
+    if (has(kept)) return kept;
+    let wanted = [];
+    try { wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) || []; } catch (e) { wanted = []; }
+    for (let i = 0; i < wanted.length; i++) {
+      const code = String(wanted[i] || "").toLowerCase();
+      if (has(code)) return code;
+      if (has(code.split("-")[0])) return code.split("-")[0];
+    }
+    return "en";
+  }
+
+  function forcedLang() {
+    try { return new URLSearchParams(window.location.search).get("lang"); } catch (e) { return null; }
+  }
+
+  function forcedPack() {
+    try { return new URLSearchParams(window.location.search).get("pack"); } catch (e) { return null; }
+  }
+
+  // The page loads only the pack in play (DESIGN.md 14.23). This file runs
+  // before the engine's registry.js, which asks GameBoot.pack which pack to
+  // load once content/packs.js has said what is installed.
+  window.GameBoot = {
+    pack: function (installed) { return choosePack(installed, forcedPack()); },
+    lang: function (available) { return chooseLang(available, forcedLang()); }
+  };
 
   /** Remember the pack in play, so the next visit opens on it. */
   function rememberPack(id) {
@@ -134,6 +175,7 @@
     get: get,
     set: set,
     choosePack: choosePack,
+    chooseLang: chooseLang,
     rememberPack: rememberPack,
     notePicked: notePicked,
     takePicked: takePicked,

@@ -136,7 +136,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "Your family wants a swimming pool. A contractor who owes you'll build it for nothing. The IRS will notice a pool that cost nothing, and so will the captains who don't have pools.",
+    text: "Your family wants a swimming pool. A contractor who owes you will build it for nothing. The IRS will notice a pool that cost nothing, and so will the captains who don't have pools.",
     left: {
       label: "Let him build it.",
       meters: { respect: "-m", heat: "+m", loyalty: "-s" },
@@ -341,14 +341,14 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.street",
-    text: "On Halloween your block gives out full-size candy bars, because you do. The kids come from [[six|five|eight]] neighborhoods. Somebody's kid knocks on your door dressed as a G-man [[in a trench coat|in sunglasses|in his father's hat]], with a [[little badge|cardboard badge|tin badge]].",
+    text: "On Halloween your block gives out full-size candy bars, because you do. The kids come from [[six|five|eight]] neighborhoods. A boy knocks dressed as a G-man, with a [[little|cardboard|tin]] badge. His father is the agent who sits in the gray car down the block.",
     left: {
-      label: "Give him two candy bars.",
+      label: "Give the little G-man two bars.",
       meters: { cash: "-s", respect: "+s" },
-      result: "You give him two and admire the badge. He tells his father, who's an actual FBI agent, who doesn't find it funny."
+      result: "You give him two and admire the badge. Down the block, his father writes something in a notebook and doesn't find it funny."
     },
     right: {
-      label: "Close the door.",
+      label: "Shut the door on him.",
       meters: { respect: "-s", heat: "-s" },
       result: "You close the door and turn off the porch light. The whole block hears that you were scared of a seven-year-old."
     }

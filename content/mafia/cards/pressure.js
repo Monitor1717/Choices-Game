@@ -287,7 +287,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { boss: { role: "superior" }, bar: { pool: "bar" } },
     background: "bg.home",
-    text: "{boss|cap} passes you the bread at Sunday dinner and asks, [[pleasantly|very pleasantly|almost kindly]], how it's that the police have never once [[stopped|followed|questioned]] you. [[Everyone at the table|The whole table|Every fork on the table]] waits for the answer.",
+    text: "{boss|cap} passes you the bread at Sunday dinner and asks, [[pleasantly|very pleasantly|almost kindly]], how it is that the police have never once [[stopped|followed|questioned]] you. [[Everyone at the table|The whole table|Every fork on the table]] waits for the answer.",
     left: {
       label: "Get yourself arrested.",
       meters: { heat: "+l", cash: "-m" },

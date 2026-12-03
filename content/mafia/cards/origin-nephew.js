@@ -322,7 +322,7 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.church",
-    text: "At a [[christening|wake|wedding]], an old man from the [[neighborhood|parish|old block]] takes your hand and kisses it, the way you kiss your uncle's. He meant it [[kindly|kindly|as respect]]. [[The whole crew saw.|The whole crew saw it.|{crumbs} saw.]]",
+    text: "At a [[christening|wake|wedding]], an old man from the [[neighborhood|parish|old block]] kisses your hand, the way you kiss your uncle's. [[The whole crew|{crumbs}]] is watching to see if the nephew thinks he's the uncle already.",
     left: {
       label: "Pull your hand away.",
       meters: { respect: "-m", loyalty: "+s" },

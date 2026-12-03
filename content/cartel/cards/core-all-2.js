@@ -41,15 +41,15 @@ Game.pack("cartel").cards([
     background: "bg.home",
     text: "Somebody has taken your [[cousin|brother-in-law|godson]] off the street in [[La Salina|Boca Seca|Puerto Garza]], [[in daylight|outside the bakery|on the way to work]]. The call says {sum}, by Sunday. Nobody says who's calling. Everyone in your family is looking at you.",
     left: {
-      label: "Pay the ransom.",
-      meters: { product: "-l", fear: "-m", heat: "-m" },
-      result: "You pay. Your [[cousin|brother-in-law|godson]] comes home thin, and quiet, and alive. The people who called now know you pay."
-    },
-    right: {
       label: "Hunt the kidnappers down.",
       meters: { fear: "+m", heat: "+m", product: "-s" },
       add: { style_violent: 1 },
       result: "You find them on Saturday, in a garage [[by the salt flats|behind a tire shop|outside El Ancla]]. Your family member comes home. The callers don't."
+    },
+    right: {
+      label: "Pay the ransom.",
+      meters: { product: "-l", fear: "-m", heat: "-m" },
+      result: "You pay. Your [[cousin|brother-in-law|godson]] comes home thin, and quiet, and alive. The people who called now know you pay."
     }
   },
   {
@@ -61,17 +61,17 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: "{seller} sells you a lottery ticket every [[week|Friday|Sunday]] outside the church. This week the ticket wins: [[forty|sixty|twenty]] thousand pesos. It's the only clean money you've ever had, and {seller.first} is telling the whole plaza.",
     left: {
+      label: "Use it to launder money.",
+      meters: { product: "+m", heat: "+m" },
+      add: { style_greedy: 1 },
+      result: "You buy a dozen more winning tickets from a dozen lucky people, [[at a markup|for cash|before the draw is cold]]. An auditor up north notices you're very lucky."
+    },
+    right: {
       label: "Give it to the church.",
       meters: { product: "-s", fear: "-s", loyalty: "+s" },
       add: { style_generous: 1 },
       cast: { anselmo: { bond: 1 } },
       result: "{anselmo} uses it to fix [[the bell|the roof|the clinic's van]]. It's the first time he has thanked you without a sermon attached."
-    },
-    right: {
-      label: "Use it to launder money.",
-      meters: { product: "+m", heat: "+m" },
-      add: { style_greedy: 1 },
-      result: "You buy a dozen more winning tickets from a dozen lucky people, [[at a markup|for cash|before the draw is cold]]. An auditor up north notices you're very lucky."
     }
   },
   {
@@ -102,14 +102,14 @@ Game.pack("cartel").cards([
     background: "bg.docks",
     text: "Storm season. The harbor master has closed the port for [[a week|ten days|two weeks]], and the {boat} is sitting at the dock with [[a full hold|a load under the ice|everything you own on it]]. The navy is also sitting at the dock, [[bored|playing cards|watching]].",
     left: {
-      label: "Wait it out.",
-      meters: { product: "-m", heat: "-s" },
-      result: "You wait. The buyers wait. Everybody waits except the ice, which melts. You pay a fortune for more ice, which looks strange in a closed port."
-    },
-    right: {
       label: "Move it by truck.",
       meters: { product: "+m", heat: "+s", fear: "+s" },
       result: "You move it at night, [[in a fish truck|in an ambulance|in a hearse]], past the sailors on the dock. One of them is paying more attention than the others."
+    },
+    right: {
+      label: "Wait it out.",
+      meters: { product: "-m", heat: "-s" },
+      result: "You wait. The buyers wait. Everybody waits except the ice, which melts. You pay a fortune for more ice, which looks strange in a closed port."
     }
   },
   {

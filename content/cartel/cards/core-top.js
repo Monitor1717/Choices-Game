@@ -1,5 +1,5 @@
 // Core cards for the Patrón (DESIGN.md 22.3): the Company itself, the other companies,
-// and the people who want the chair. Restraint on the left where there is a restrained choice.
+// and the people who want the chair. Sides are mixed.
 Game.pack("cartel").cards([
 
   {

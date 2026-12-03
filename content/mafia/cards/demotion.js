@@ -185,9 +185,9 @@ Game.pack("mafia").cards([
     speaker: "renzo",
     slots: { bar: { pool: "bar" } },
     background: "bg.bar",
-    text: "{renzo} buys you one drink at {bar} and doesn't say anything about the rank. He talks about the old days on [[Kiln Street|Gantry Street|the docks]] instead, when neither of you had anything to lose.",
+    text: "{renzo} buys you a drink at {bar} and doesn't mention the rank. Ask, and he'll tell you why you fell, and it will sting. Or you can talk about [[Kiln Street|Gantry Street|the docks]], when neither of you had anything to lose.",
     left: {
-      label: "Ask Renzo what went wrong.",
+      label: "Ask Renzo why you fell.",
       meters: { respect: "+s", loyalty: "-s" },
       result: "{renzo} says it: you got lazy, you got proud, and you can get it back. He pays for the drink. It's the most useful thing anyone tells you."
     },
@@ -206,14 +206,14 @@ Game.pack("mafia").cards([
     speaker: "deacon",
     slots: { day: { pool: "day" } },
     background: "bg.linen",
-    text: "{deacon|cap} gives you a small job on {day}, beneath you once, and stands at the [[window|door|top of the stairs]] while you do it. He wants to [[see|find out|know]] whether the step down took the fight out of you, or [[put it back|put more in]].",
+    text: "{deacon|cap} gives you a small job on {day}, beneath you once, and watches from the [[window|door|top of the stairs]]. Rush it, and he sees pride. Do it like it matters, and he sees a man who knows his place now.",
     left: {
-      label: "Do it fast.",
+      label: "Rush through it.",
       meters: { respect: "+s", loyalty: "-s" },
       result: "You do it quickly and walk past without looking up. {deacon|cap} says you haven't changed. He doesn't say which way he means it."
     },
     right: {
-      label: "Do it perfectly.",
+      label: "Do it slowly and perfectly.",
       meters: { loyalty: "+m", cash: "-s" },
       result: "You do the small job as if it were the biggest one in the city. {deacon|cap} goes back inside before you finish. That's a good sign."
     }
@@ -248,9 +248,9 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { day: { pool: "day" } },
     background: "bg.office",
-    text: "Your old office has someone else's [[calendar|photographs|girlie calendar]] on the wall and someone else's [[coffee cup|ashtray|reading glasses]] on the desk. Your [[chair|old chair]] is still there. It squeaks the way it always did, for somebody new. It's {day}.",
+    text: "Your old office has someone else's [[calendar|photographs|girlie calendar]] on the wall. Your [[chair|old chair]] is still there, squeaking for somebody new. Taking it would tell the whole floor you haven't accepted the step down.",
     left: {
-      label: "Take your chair back.",
+      label: "Carry your chair out.",
       meters: { respect: "+s", loyalty: "-s" },
       result: "You carry the squeaky chair down the hall to your new desk. The new man in your old office says nothing. The whole floor hears it squeak."
     },

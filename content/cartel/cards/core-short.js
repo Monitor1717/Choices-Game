@@ -615,7 +615,7 @@ Game.pack("cartel").cards([
     weight: 8,
     speaker: "narrator",
     background: "bg.church",
-    text: "Day of the Dead. The cemetery is full of families, marigolds, and [[a mariachi band|bottles|candles]]. A woman at the next grave is [[cleaning a stone|singing|crying]] with a name on it you know.",
+    text: "Day of the Dead. At the next grave a woman is [[cleaning|singing to|crying over]] a stone with a name you know: one of yours. If she looks up, she'll know your face.",
     left: {
       label: "Leave flowers for her too.",
       meters: { product: "-s", loyalty: "+m" },

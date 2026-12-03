@@ -72,7 +72,7 @@ Game.pack("mafia").cards([
     when: { rank: { max: "soldier" } },
     speaker: "narrator",
     background: "bg.church",
-    text: "At a captain's [[wedding|daughter's wedding|son's wedding]] you've been seated next to the kitchen door, behind a pillar, with the bride's cousins from [[Ohio|Scranton|Delaware]], [[by the band|by the coats|near the cake]]. [[Two soldiers|Two kids|Three soldiers]] who joined after you're at the second table.",
+    text: "At a captain's [[wedding|daughter's wedding|son's wedding]] you've been seated next to the kitchen door, behind a pillar, with the bride's cousins from [[Ohio|Scranton|Delaware]], [[by the band|by the coats|near the cake]]. [[Two soldiers|Two kids|Three soldiers]] who joined after you are at the second table.",
     left: {
       label: "Smile and eat.",
       meters: { respect: "-s", loyalty: "+s" },
@@ -233,7 +233,7 @@ Game.pack("mafia").cards([
     speaker: "soldier",
     slots: { soldier: { person: "wiseguy" } },
     background: "bg.booth",
-    text: "{soldier} went to collect a debt and went to the wrong house. The man who lived there's a retired fireman with a lot of friends. The fireman's friends would like to have a word with your crew.",
+    text: "{soldier} went to collect a debt and went to the wrong house. The man who lived there is a retired fireman with a lot of friends. The fireman's friends would like to have a word with your crew.",
     left: {
       label: "Apologize in person.",
       meters: { respect: "-m", cash: "-s" },

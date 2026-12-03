@@ -647,9 +647,12 @@
     return chainReport(pack, all, { skill: bot.skill, devices: devices, careers: cap, choose: choose, faults: faults });
   }
 
-  // DESIGN.md 6.5: careers at 35 or younger reach old age under 1 in 100,
-  // later starters under 10 in 100.
-  function oldAgeTarget(age) { return age > 35 ? 0.1 : 0.01; }
+  // DESIGN.md 6.5 and 17: an origin that starts younger than tuning.lateStart
+  // reaches old age in about 2 careers in 100 or fewer; a late starter, at
+  // lateStart or older, in under 10 in 100.
+  function oldAgeTarget(pack, age) {
+    return age >= pack.tuning.lateStart ? { share: 0.1, late: true } : { share: 0.02, late: false };
+  }
 
   function chainReport(pack, all, info) {
     var top = pack.ranks.length - 1;
@@ -680,7 +683,8 @@
         medianLegacy: list.length ? median(list.map(function (c) { return c.legacy; })) : null,
         reached: {},
         oldAge: share(list.filter(function (c) { return c.oldAge; }).length, list.length),
-        oldAgeTarget: oldAgeTarget(age || 0),
+        oldAgeTarget: oldAgeTarget(pack, age || 0).share,
+        lateStarter: oldAgeTarget(pack, age || 0).late,
         driftEndings: share(list.filter(function (c) { return c.driftEnding; }).length, list.length),
         demoted: share(list.filter(function (c) { return c.demotions > 0; }).length, list.filter(function (c) { return pack.rankIndex[c.peak || c.rank] >= 1; }).length),
         ownEndings: { reached: own.length, total: (origin.endings || []).length },
@@ -700,7 +704,9 @@
       var usual = pack.ranks[Math.min(2, top)].id;
       var chair = pack.ranks[top].id;
       if (row.careers < 20) { row.misses.push("only " + row.careers + " careers, too few to judge"); return; }
-      if (row.oldAge >= row.oldAgeTarget) { row.misses.push("old age " + pct(row.oldAge) + " (target under " + pct(row.oldAgeTarget) + ")"); }
+      if (row.lateStarter ? row.oldAge >= row.oldAgeTarget : row.oldAge > row.oldAgeTarget) {
+        row.misses.push("old age " + pct(row.oldAge) + " (target " + (row.lateStarter ? "under " + pct(row.oldAgeTarget) + " for a late starter" : pct(row.oldAgeTarget) + " or less") + ")");
+      }
       if (info.skill >= 0.8) {
         if (row.reached[usual] < 0.5) { row.misses.push(pack.ranks[Math.min(2, top)].title + " " + pct(row.reached[usual]) + " (an experienced player usually makes it)"); }
         if (row.reached[chair] > 0.2) { row.misses.push(pack.ranks[top].title + " " + pct(row.reached[chair]) + " (target about 1 in 10)"); }

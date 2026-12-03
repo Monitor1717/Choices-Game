@@ -26,6 +26,7 @@
   var LIMITS = { text: 240, twistCardText: 160, label: 32, result: 160, twist: 80 };
   var TARGETS = { sizes: { s: 0.4, m: 0.4, l: 0.15, xl: 0.05 }, forced: 0.2, plants: 1 / 3, cardsPerRank: 30, waysMedian: 100 };
   var ENGINE_COUNTERS = ["refusals", "lifelines_used", "demoted"];   // DESIGN.md 9.6 and 14.16
+  var ENDING_TYPES = ["death", "arrest", "betrayal"];                // DESIGN.md 7.1; 14.21 lets a pack rename them for display
   var DASH = /\u2014/;
   var PRONOUN_MIN = 2;
   var PRONOUN_MAX = 7;
@@ -749,6 +750,47 @@
           warn("17", "card " + id, "it reads as a health card from age " + when.age.min + ", but tuning.oldAge is " + pack.tuning.oldAge + ", so the simulator reports old age from a different age");
         }
       });
+      // The picker's words in content/packs.js (DESIGN.md 14.23) match the
+      // pack's own, since a page that loads one pack shows them for the rest.
+      (function () {
+        var about = typeof Game._listed === "function" ? Game._listed(packId) : null;
+        var words = raw.manifest && isPlain(raw.manifest.words) ? raw.manifest.words : {};
+        var own = { title: raw.manifest && typeof raw.manifest.title === "string" ? raw.manifest.title : undefined, pitch: words.pitch, run: words.run, runs: words.runs };
+        if (Game.packs().indexOf(packId) < 0) { return; }
+        if (!about) { warn("14.23", "content/packs.js", "gives no words for " + packId + ", so the picker shows its id until the pack is played; add { title, pitch, run, runs }"); return; }
+        ["title", "pitch", "run", "runs"].forEach(function (key) {
+          if (typeof own[key] === "string" && own[key] !== about[key]) {
+            warn("14.23", "content/packs.js", packId + "." + key + " is " + JSON.stringify(about[key] === undefined ? null : about[key]) + ", but the pack says " + JSON.stringify(own[key]));
+          }
+        });
+      })();
+      // Plural words (DESIGN.md 14.22): words.runs and words.turns, for a pack
+      // whose run or turn word does not take a plain "s".
+      ["runs", "turns"].forEach(function (key) {
+        var words = raw.manifest && isPlain(raw.manifest.words) ? raw.manifest.words : {};
+        if (key in words && (typeof words[key] !== "string" || !words[key].trim())) {
+          warn("14.22", "manifest", "words." + key + " is empty, so the plural falls back to the singular with an s");
+        }
+      });
+      // Ending type names (DESIGN.md 14.21): words.endingTypes may rename the
+      // three types for display, each with a one and a many.
+      (function () {
+        var names = raw.manifest && isPlain(raw.manifest.words) ? raw.manifest.words.endingTypes : undefined;
+        if (names === undefined) { return; }
+        if (!isPlain(names)) { warn("14.21", "manifest", "words.endingTypes must be an object like { death: { one, many } }"); return; }
+        Object.keys(names).forEach(function (type) {
+          var entry = names[type];
+          if (ENDING_TYPES.indexOf(type) < 0) {
+            warn("14.21", "manifest", "words.endingTypes names the type \"" + type + "\", but the types are " + ENDING_TYPES.join(", "));
+            return;
+          }
+          ["one", "many"].forEach(function (form) {
+            if (!isPlain(entry) || typeof entry[form] !== "string" || !entry[form].trim()) {
+              warn("14.21", "manifest", "words.endingTypes." + type + "." + form + " is empty, so the " + type + " type keeps its usual name");
+            }
+          });
+        });
+      })();
       // Sound (DESIGN.md 14.12): effects, ending stings and ambiences, and
       // the scenes and ending types that would play in silence.
       (function () {

@@ -240,15 +240,15 @@
   /** Ask once for a GPU adapter: WebGPU can exist with no usable adapter. */
   function probeGpu() {
     if (gpu) return Promise.resolve(gpu);
-    if (!hasWebGpu()) { gpu = { ok: false, f16: false, why: "This browser has no WebGPU." }; return Promise.resolve(gpu); }
+    if (!hasWebGpu()) { gpu = { ok: false, f16: false, why: "This browser has no WebGPU.", code: "noWebGpu" }; return Promise.resolve(gpu); }
     return navigator.gpu.requestAdapter().then(function (adapter) {
       gpu = adapter
-        ? { ok: true, f16: !!(adapter.features && adapter.features.has && adapter.features.has("shader-f16")), why: "" }
-        : { ok: false, f16: false, why: "WebGPU found no graphics card it can use." };
+        ? { ok: true, f16: !!(adapter.features && adapter.features.has && adapter.features.has("shader-f16")), why: "", code: "" }
+        : { ok: false, f16: false, why: "WebGPU found no graphics card it can use.", code: "noAdapter" };
       changed();
       return gpu;
     }, function (e) {
-      gpu = { ok: false, f16: false, why: "WebGPU failed: " + (e && e.message ? e.message : e) };
+      gpu = { ok: false, f16: false, why: "WebGPU failed: " + (e && e.message ? e.message : e), code: "failed", error: String(e && e.message ? e.message : e) };
       changed();
       return gpu;
     });
@@ -294,7 +294,7 @@
       if (!g.ok) throw new Error(g.why);
       return loadLibrary();
     }).then(function (lib) {
-      progress = { text: "Starting", fraction: 0 };
+      progress = { text: "", fraction: 0 };
       changed();
       return lib.CreateMLCEngine(modelId(family), {
         initProgressCallback: function (p) {
@@ -311,7 +311,7 @@
       return e;
     }, function (error) {
       engineLoading = null;
-      progress = { text: "Failed: " + (error && error.message ? error.message : error), fraction: 0, failed: true };
+      progress = { text: String(error && error.message ? error.message : error), fraction: 0, failed: true };
       changed();
       throw error;
     });
@@ -379,15 +379,15 @@
 
   /** "Test": can this page reach the server, and which model will it use? */
   function testServer() {
-    serverChecked = { ok: false, text: "Asking " + settings.server + "…" };
+    serverChecked = { ok: false, code: "asking", address: settings.server, text: "Asking " + settings.server + "\u2026" };
     changed();
     return serverModel().then(function (model) {
-      serverChecked = { ok: true, text: "Connected. Model: " + model + "." };
+      serverChecked = { ok: true, code: "connected", address: settings.server, model: model, text: "Connected. Model: " + model + "." };
       changed();
     }, function (e) {
-      serverChecked = { ok: false, text: "Could not reach " + settings.server + ". " +
-        (e && e.message && !/fetch/i.test(e.message) ? e.message + " " : "") +
-        "Is the server running? Ollama also needs OLLAMA_ORIGINS=* to answer a page opened from disk." };
+      const said = e && e.message && !/fetch/i.test(e.message) ? e.message + " " : "";
+      serverChecked = { ok: false, code: "unreachable", address: settings.server, error: said, text: "Could not reach " + settings.server + ". " +
+        said + "Is the server running? Ollama also needs OLLAMA_ORIGINS=* to answer a page opened from disk." };
       changed();
     });
   }
@@ -455,6 +455,8 @@
       model: m,
       webgpu: gpu ? gpu.ok : (hasWebGpu() ? null : false),
       webgpuWhy: gpu ? gpu.why : (hasWebGpu() ? "" : "This browser has no WebGPU."),
+      webgpuWhyCode: gpu ? gpu.code : (hasWebGpu() ? "" : "noWebGpu"),
+      webgpuError: gpu && gpu.error || "",
       downloaded: downloaded[settings.model],
       ready: !!engine && engineModel === settings.model,
       progress: progress,

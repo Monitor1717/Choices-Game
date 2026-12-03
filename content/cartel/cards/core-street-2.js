@@ -1,5 +1,5 @@
 // More core cards for the street ranks (Lookout and Runner).
-// Restraint on the left where there is a restrained choice.
+// Sides are mixed: either side may be the careful one.
 Game.pack("cartel").cards([
 
   {
@@ -52,15 +52,15 @@ Game.pack("cartel").cards([
     background: "bg.road",
     text: "{rider} is standing by the coast road in the [[rain|heat|dust]] with a [[sick child|bag of groceries|cast on {rider.his} arm]], trying to get to the clinic. You have a load in the back. Nobody else is stopping. Nobody else ever stops here.",
     left: {
-      label: "Drive past.",
-      meters: { fear: "-s", loyalty: "+m", heat: "-s" },
-      result: "You watch {rider.first} in the mirror until the road bends. You think about [[the cast|the child|the groceries]] for the next forty kilometers."
-    },
-    right: {
       label: "Give {rider.him} a ride.",
       meters: { heat: "+s", loyalty: "-m" },
       add: { style_generous: 1 },
       result: "{rider.first} talks the whole way, about [[a cousin up north|the price of tortillas|the priest]], and never once looks at the back. At the clinic {rider.he} blesses you."
+    },
+    right: {
+      label: "Drive past.",
+      meters: { fear: "-s", loyalty: "+m", heat: "-s" },
+      result: "You watch {rider.first} in the mirror until the road bends. You think about [[the cast|the child|the groceries]] for the next forty kilometers."
     }
   },
   {
@@ -92,15 +92,15 @@ Game.pack("cartel").cards([
     background: "bg.night",
     text: "Somebody has been [[listening on|listening to|sitting on]] the Company's channel. [[You can hear it|You hear it at night|Everybody hears it]]: [[a click|a breath|a radio playing music]] on the line when nobody is talking. The new channel costs [[a week's pay|two hundred dollars|a favor]] to set up, and {tavo} would [[want to know why|ask why|want a reason]].",
     left: {
+      label: "Pay for a new channel.",
+      meters: { loyalty: "+m", product: "-m" },
+      result: "{tavo} changes the channel, the codes, and [[one of the lookouts|two radios|the man who sold you the radios]]. The clicking stops the same night."
+    },
+    right: {
       label: "Keep quiet. Talk in code.",
       meters: { loyalty: "-m", fear: "-s", product: "+m" },
       add: { style_quiet: 1 },
       result: "You start saying everything in code, even the weather. After a month the clicking stops. Whoever it was got bored, or got what they needed."
-    },
-    right: {
-      label: "Pay for a new channel.",
-      meters: { loyalty: "+m", product: "-m" },
-      result: "{tavo} changes the channel, the codes, and [[one of the lookouts|two radios|the man who sold you the radios]]. The clicking stops the same night."
     }
   },
   {
@@ -131,7 +131,7 @@ Game.pack("cartel").cards([
     when: { rank: { max: "runner" } },
     speaker: "narrator",
     background: "bg.cantina",
-    text: "Your [[cousin|goddaughter|neighbor's daughter]] is turning fifteen [[in June|next month|on Saturday]], and the family can't afford [[the party|a party|the dress, or the band]]. Her mother hasn't asked you. She has [[told your mother|mentioned it at church|looked at your new truck]], which is [[the same thing|asking|the same as asking]].",
+    text: "Your [[cousin|goddaughter|neighbor's daughter]] is turning fifteen [[in June|next month|on Saturday]], and the family can't afford [[the dress|a dress and a band|the dress, or the band]]. Her mother hasn't asked you. She has [[told your mother|mentioned it at church|looked at your new truck]], which is [[the same thing|asking|the same as asking]].",
     left: {
       label: "Pay for the dress.",
       meters: { product: "-s", fear: "-s", loyalty: "+s" },
@@ -154,14 +154,14 @@ Game.pack("cartel").cards([
     background: "bg.docks",
     text: "The {boat} needs a new outboard to outrun the navy's new patrol boat. {captain} has found [[a used one|one from a navy auction|one in a catalogue]]. It costs [[three|four|five]] months of what you make. The old one [[smokes|coughs|catches fire sometimes]].",
     left: {
-      label: "Keep the old engine.",
-      meters: { product: "+m", heat: "+m" },
-      result: "The old engine gets you home [[eleven|nine|twelve]] times out of twelve. On the twelfth you throw the load over the side and row."
-    },
-    right: {
       label: "Buy the new engine.",
       meters: { product: "-m", fear: "+s", loyalty: "+s" },
       result: "The {boat} outruns the patrol by [[a full minute|half a mile|a long way]]. {captain.first} names the new engine after [[his mother|you|the Virgin]]."
+    },
+    right: {
+      label: "Keep the old engine.",
+      meters: { product: "+m", heat: "+m" },
+      result: "The old engine gets you home [[eleven|nine|twelve]] times out of twelve. On the twelfth you throw the load over the side and row."
     }
   }
 ]);

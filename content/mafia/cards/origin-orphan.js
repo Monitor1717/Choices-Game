@@ -163,7 +163,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.bar",
-    text: "You still wear your old captain's ring, the one with the Corvaia crest worn almost flat. Somebody at [[the bar|the bar|the end of the bar]] has noticed and asked about it, [[loudly|twice|in front of everyone]].",
+    text: "You still wear your old captain's ring, the Corvaia crest worn almost flat. Somebody at the bar asks about it, [[loudly|twice|in front of everyone]]. The Vescaris at the bar want to hear whose man you are now.",
     left: {
       label: "Take it off.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -317,14 +317,14 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "narrator",
     background: "bg.home",
-    text: "A [[cousin|second cousin|cousin in Ohio]] mails you a photograph from a [[christening|wedding|first communion]], the whole Corvaia crew in one row, [[squinting into the sun|in their good suits|holding cigars]]. You're on the end. Most of the others are in the row at Holy Cross.",
+    text: "A [[cousin|second cousin|cousin in Ohio]] mails you a photograph of the whole Corvaia crew in one row, [[squinting into the sun|in their good suits|holding cigars]]. You're on the end. The family you work for now put most of the rest in the ground.",
     left: {
-      label: "Frame it.",
+      label: "Hang it in the hall.",
       meters: { respect: "+m", heat: "+s" },
       result: "You hang it in the hall. A soldier who comes by for a card game stops in front of it and counts the faces with his finger."
     },
     right: {
-      label: "Burn it.",
+      label: "Burn it in the sink.",
       meters: { loyalty: "+m", respect: "-s" },
       result: "You burn it in the sink and wash the ashes down. You still know every face. You didn't need the photograph for that."
     }
@@ -403,7 +403,7 @@ Game.pack("mafia").cards([
     maxPerRun: 1,
     speaker: "deacon",
     background: "bg.linen",
-    text: "{deacon|cap} says, [[kindly|very kindly|almost gently]], that somebody in the Corvaia crew was talking to the Vescaris before the end. Otherwise how would they've known [[where to sit|which car|what night]]. He'd like to know [[if it was you|whether it was you|if it was you, and he'll know]].",
+    text: "{deacon|cap} says, [[kindly|very kindly|almost gently]], that somebody in the Corvaia crew was talking to the Vescaris before the end. Otherwise how would they have known [[where to sit|which car|what night]]. He'd like to know [[if it was you|whether it was you|if it was you, and he'll know]].",
     left: {
       label: "Blame a dead man.",
       meters: { loyalty: "+m", respect: "-m" },
@@ -469,7 +469,7 @@ Game.pack("mafia").cards([
     cooldown: 6,
     speaker: "narrator",
     background: "bg.church",
-    text: "The cemetery calls about the Corvaia plots. You paid for twelve when you were young and angry. Eleven are full. The man on the phone would like to know whether to keep the last one for you.",
+    text: "The cemetery calls about the Corvaia plots. You bought twelve, young and angry, and eleven are full. Keep the last, and the crew sees you measuring yourself for it. Sell it, and they see you forget the eleven.",
     left: {
       label: "Keep the last plot.",
       meters: { respect: "-xl", loyalty: "+s" },
@@ -490,7 +490,7 @@ Game.pack("mafia").cards([
     cooldown: 6,
     speaker: "narrator",
     background: "bg.bar",
-    text: "At the club a kid asks who the Corvaias were. Nobody at the table knows but you. You've told the story so often it has worn smooth, and the kid is already looking at the door.",
+    text: "At the club a kid asks who the Corvaias were. Only you know. Tell it again, and you're the old man with the old story. Don't, and eleven men are gone for good.",
     left: {
       label: "Let the story die.",
       meters: { loyalty: "-xl", heat: "+s" },

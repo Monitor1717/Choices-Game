@@ -178,14 +178,14 @@ Game.pack("mafia").cards([
     cooldown: 18,
     speaker: "narrator",
     background: "bg.street",
-    text: "The [[Sunday Ledger|Evening Call|Sunday Call]] runs a chart of the Port Calder family, with photographs. You're on it, in a square, with a line up to the boss and a line down to your crew. Your mother has bought [[six|ten|eight]] copies.",
+    text: "The [[Sunday Ledger|Evening Call|Sunday Call]] runs a chart of the Port Calder family, with photographs. You're on it, in a square, with lines up to the boss and down to your crew. The FBI reads the paper too. Your mother has bought [[six|ten|eight]] copies.",
     left: {
-      label: "Laugh it off.",
+      label: "Frame it for the club.",
       meters: { respect: "+s", heat: "+s" },
       result: "You have the chart framed and hang it in the club. The crew loves it. A man from the FBI comes by to see it, and he loves it too."
     },
     right: {
-      label: "Lie low.",
+      label: "Stay out of sight a while.",
       meters: { heat: "-m", cash: "-s" },
       result: "You stop going anywhere the photographer could find you. The crew earns less without you. Your mother sends [[the copies to Palermo|every copy to her sister|the copies to the cousins in Naples]]."
     }

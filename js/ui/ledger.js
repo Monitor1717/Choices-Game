@@ -17,23 +17,36 @@
   const UI = (window.UI = window.UI || {});
   const dom = UI.dom;
 
-  const DEFAULT_WORDS = {
-    owed: "Owed", settled: "Settled", people: "People",
-    grudge: "Grudge", favor: "Favor", looseEnds: "Loose ends", running: "Running"
-  };
+  // Every word the shell shows comes from the language table (DESIGN.md 14.24).
+  function t(key, slots) { return UI.lang.t(key, slots); }
 
-  const SEASONS = ["Spring", "Summer", "Autumn", "Winter"];
+  const LEDGER_KEYS = ["owed", "settled", "people", "grudge", "favor", "looseEnds", "running"];
+
+  // The engine's season names, in the language in play (its calendar uses them).
+  function seasons() {
+    return ["spring", "summer", "autumn", "winter"].map(function (s) { return t("engine.season." + s); });
+  }
   const BOND_MIN = -3;
   const BOND_MAX = 3;
 
-  /** The pack's ledger words, each falling back to English. */
+  /** The pack's ledger words, each falling back to the shell's. */
   function wordsOf(info) {
-    const from = (info && info.ledger) || (info && info.words && info.words.ledger) || {};
+    const from = UI.lang.speaks(info) ? (info && info.ledger) || (info && info.words && info.words.ledger) || {} : {};
     const out = {};
-    Object.keys(DEFAULT_WORDS).forEach(function (key) {
-      out[key] = typeof from[key] === "string" && from[key].trim() ? from[key] : DEFAULT_WORDS[key];
+    LEDGER_KEYS.forEach(function (key) {
+      out[key] = typeof from[key] === "string" && from[key].trim() ? from[key] : t("ui.ledger." + key);
     });
     return out;
+  }
+
+  /** The pack's turn word and its plural, when it speaks the language in play. */
+  function turnWords(info) {
+    const w = UI.lang.speaks(info) ? (info && info.words) || {} : {};
+    const one = typeof w.turn === "string" && w.turn ? w.turn : t("ui.word.turn");
+    const many = typeof w.turn === "string" && w.turn
+      ? (typeof w.turns === "string" && w.turns ? w.turns : one + "s")
+      : t("ui.word.turns");
+    return { one: one, many: many };
   }
 
   /**
@@ -43,16 +56,16 @@
    */
   function when(turn, view, turnWord) {
     const cal = (view && view.calendar) || {};
-    const idx = SEASONS.indexOf(cal.season);
+    const names = seasons();
+    const idx = names.indexOf(cal.season);
     turn = Number(turn);
     if (!isFinite(turn) || turn < 1) return "";
-    if (idx < 0 || !isFinite(Number(view.turn)) || !isFinite(Number(cal.year))) {
-      return (turnWord || "turn") + " " + turn;
-    }
+    const plain = t("ui.ledger.turnN", { turn: turnWord || t("ui.word.turn"), n: turn });
+    if (idx < 0 || !isFinite(Number(view.turn)) || !isFinite(Number(cal.year))) return plain;
     const i = idx - (Number(view.turn) - turn);
-    const season = SEASONS[((i % 4) + 4) % 4];
+    const season = names[((i % 4) + 4) % 4];
     const year = Number(cal.year) + Math.floor(i / 4);
-    return year >= 1 ? season + ", year " + year : (turnWord || "turn") + " " + turn;
+    return year >= 1 ? t("ui.date.seasonYear", { season: season, year: year }) : plain;
   }
 
   function capital(s) {
@@ -93,7 +106,9 @@
    */
   function draw(root, view, info) {
     const words = wordsOf(info);
-    const turnWord = (info && info.words && info.words.turn) || "turn";
+    const tw = turnWords(info);
+    const turnWord = tw.one;
+    const turnsWord = tw.many;
     const ledger = (view && view.ledger) || {};
     const owed = Array.isArray(ledger.owed) ? ledger.owed.filter(Boolean) : [];
     const people = Array.isArray(ledger.people) ? ledger.people.filter(Boolean) : [];
@@ -128,8 +143,8 @@
         });
         const left = Number(e.left);
         const meta = [
-          moves.length ? moves.join(", ") + " a " + turnWord : "",
-          left > 0 ? left + " " + turnWord + (left === 1 ? "" : "s") + " left" : "until stopped"
+          moves.length ? t("ui.ledger.perTurn", { moves: moves.join(t("ui.listComma")), turn: turnWord }) : "",
+          left > 0 ? t("ui.ledger.left", { length: t("ui.count", { n: left, one: turnWord, many: turnsWord }) }) : t("ui.ledger.untilStopped")
         ].filter(Boolean).join("  ·  ");
         return entry({ text: capital(String(e.label || e.id)) }, meta, false);
       }), "");
@@ -137,7 +152,7 @@
 
     section("ledger-owed", words.owed, open.map(function (e) {
       return entry(e, [e.card, when(e.turn, view, turnWord)].filter(Boolean).join("  ·  "), false);
-    }), "Nothing yet.");
+    }), t("ui.ledger.nothingYet"));
 
     section("ledger-settled", words.settled, done.map(function (e) {
       return entry(e, [e.settled, when(e.settledTurn, view, turnWord)].filter(Boolean).join("  ·  "), true);
@@ -155,11 +170,11 @@
         dom.el("p", { class: "ledger-name", text: p.name || capital(p.id) }),
         bondMark(p.bond),
         p.phrase ? dom.el("p", { class: "ledger-phrase" }, [
-          kind ? dom.el("span", { class: "ledger-kind", text: kind + ": " }) : null,
+          kind ? dom.el("span", { class: "ledger-kind", text: t("ui.ledger.kind", { kind: kind }) + " " }) : null,
           String(p.phrase)
         ]) : null
       ]);
-    }), "Nobody yet.");
+    }), t("ui.ledger.nobodyYet"));
 
     return { open: open.length, settled: done.length, people: people.length, running: running.length };
   }
@@ -170,7 +185,7 @@
    */
   function looseEnds(root, view, info) {
     const words = wordsOf(info);
-    const turnWord = (info && info.words && info.words.turn) || "turn";
+    const turnWord = turnWords(info).one;
     const list = view && view.ending && Array.isArray(view.ending.looseEnds)
       ? view.ending.looseEnds.filter(function (e) { return e && e.text; }).slice(0, 3) : [];
     dom.show(root, list.length > 0);
@@ -178,7 +193,7 @@
     dom.setText(root.querySelector("h2"), words.looseEnds);
     dom.swap(root.querySelector("ul"), list.map(function (e) {
       const due = when(e.due, view, turnWord);
-      return entry(e, due ? "Due " + due : "", false);
+      return entry(e, due ? t("ui.ledger.due", { when: due }) : "", false);
     }));
     return true;
   }

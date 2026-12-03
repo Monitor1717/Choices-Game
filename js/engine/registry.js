@@ -100,6 +100,8 @@
 
   var raw = Object.create(null);   // pack id -> everything its files registered
   var installed = [];              // pack ids, in the order content/packs.js lists them
+  var listed = Object.create(null); // pack id -> { title, pitch, run, runs } from content/packs.js (14.23)
+  var chosen = null;               // the pack ids the page loads, or null for every pack (14.23)
   var loadingFile = null;          // the file being loaded right now, for messages
   var version = 0;                 // goes up with every registration
 
@@ -297,9 +299,13 @@
     return builder(raw[id]);
   };
 
-  // content/packs.js calls Game.packs([...pack ids]). With no argument it returns
-  // the installed pack ids.
-  Game.packs = function (list) {
+  // content/packs.js calls Game.packs([...pack ids], about). With no argument
+  // it returns the installed pack ids. about is optional (DESIGN.md 14.23):
+  // { <pack id>: { title, pitch, run, runs } }, the few words the title
+  // screen's picker shows for a pack whose files the page has not loaded.
+  var ABOUT_KEYS = ["title", "pitch", "run", "runs"];
+
+  Game.packs = function (list, about) {
     var i, id;
     if (arguments.length === 0) { return installed.slice(); }
     if (!Array.isArray(list)) {
@@ -314,8 +320,44 @@
         installed.push(id);
       }
     }
+    if (about != null && !isPlain(about)) {
+      problem((loadingFile ? loadingFile + ": " : "") + "Game.packs(): the second argument should be { <pack id>: { title, pitch, run, runs } }.");
+    } else if (about) {
+      Object.keys(about).forEach(function (key) {
+        var entry = about[key];
+        var out = {};
+        if (installed.indexOf(key) < 0) {
+          problem((loadingFile ? loadingFile + ": " : "") + "Game.packs(): \"" + key + "\" has words but is not in the list of packs.");
+          return;
+        }
+        if (!isPlain(entry)) { problem((loadingFile ? loadingFile + ": " : "") + "Game.packs(): the words for \"" + key + "\" should be { title, pitch, run, runs }."); return; }
+        ABOUT_KEYS.forEach(function (word) {
+          if (typeof entry[word] === "string" && entry[word].trim()) { out[word] = entry[word]; }
+        });
+        Object.keys(entry).forEach(function (word) {
+          if (ABOUT_KEYS.indexOf(word) < 0) { problem((loadingFile ? loadingFile + ": " : "") + "Game.packs(): \"" + key + "\" has an unknown word \"" + word + "\", which was ignored."); }
+        });
+        listed[key] = out;
+      });
+    }
     version++;
     return installed.slice();
+  };
+
+  // What content/packs.js says about a pack: { title, pitch, run, runs }, each
+  // only when given. For tools and the validator.
+  Game._listed = function (id) {
+    var out = {};
+    var key;
+    if (!listed[id]) { return null; }
+    for (key in listed[id]) { out[key] = listed[id][key]; }
+    return out;
+  };
+
+  // The packs whose files this page loaded: every installed pack, unless the
+  // page asked for one (window.GameBoot.pack, DESIGN.md 14.23).
+  Game.loadedPacks = function () {
+    return installed.filter(function (id) { return !chosen || chosen.indexOf(id) >= 0; });
   };
 
   Game._raw = function (id) { return raw[id] || null; };
@@ -377,6 +419,18 @@
     };
   };
 
+  // The packInfo of an installed pack whose files this page did not load
+  // (14.23): the words content/packs.js gives for it, and loaded false.
+  Game._unloadedInfo = function (id) {
+    var about = listed[id] || {};
+    var words = {};
+    ["pitch", "run", "runs"].forEach(function (key) { if (about[key]) { words[key] = about[key]; } });
+    return { id: id, title: about.title || "", words: words, ledger: null, sounds: null, flavor: null, art: { title: null }, loaded: false };
+  };
+  Game._isUnloaded = function (id) {
+    return installed.indexOf(id) >= 0 && !!chosen && chosen.indexOf(id) < 0;
+  };
+
   // ---- The loader -----------------------------------------------------------
   // Files load one at a time, in order: the engine, content/packs.js, then for
   // each pack its index.js and every file the index lists.
@@ -420,12 +474,19 @@
 
     function after(item, ok) {
       var next = [];
-      var pack, files, j;
+      var pack, files, j, want;
       if (item.kind === "packs") {
         if (ok && !installed.length) {
           problem(item.path + " did not list any pack. It should call Game.packs([\"...\"]).");
         }
+        // The page may load one pack only (14.23): options.pack(installed)
+        // names it. An id that is not installed falls back to the first.
+        if (typeof options.pack === "function" && installed.length) {
+          try { want = options.pack(installed.slice()); } catch (error) { want = null; }
+          chosen = [typeof want === "string" && installed.indexOf(want) >= 0 ? want : installed[0]];
+        }
         for (j = 0; j < installed.length; j++) {
+          if (chosen && chosen.indexOf(installed[j]) < 0) { continue; }
           next.push({ path: CONTENT_DIR + installed[j] + "/index.js", kind: "index", pack: installed[j] });
         }
       } else if (item.kind === "index") {
@@ -449,9 +510,10 @@
       var j;
       loadingFile = null;
       loaded = true;
-      // Read every installed pack now, so Game.problems() is complete before
+      // Read every loaded pack now, so Game.problems() is complete before
       // anything starts a run.
       for (j = 0; j < installed.length; j++) {
+        if (chosen && chosen.indexOf(installed[j]) < 0) { continue; }
         try {
           if (Game.compile) { Game.compile.get(installed[j]); }
         } catch (error) {
@@ -553,7 +615,12 @@
 
     if (typeof root.addEventListener === "function") { root.addEventListener("error", onError); }
 
+    // A page that sets window.GameBoot = { pack: function (installed) { return id; } }
+    // before this file loads gets only that pack's files (14.23).
+    var boot = root.GameBoot && typeof root.GameBoot === "object" ? root.GameBoot : null;
+
     Game._boot({
+      pack: boot && typeof boot.pack === "function" ? boot.pack : null,
       load: function (path, done) {
         tag = doc.createElement("script");
         tag.src = base + path;

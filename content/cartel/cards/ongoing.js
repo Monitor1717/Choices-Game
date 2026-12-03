@@ -16,15 +16,15 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: "A load you were holding went missing [[on your watch|while you slept|on the way north]], and the Company wants it paid back by [[Friday|the first|Sunday]]. {lender}, who lends money behind the market, says {lender.he} can have it for you tonight.",
     left: {
-      label: "Sell your truck.",
-      meters: { product: "+m", fear: "-s" },
-      result: "You sell the truck to a man from El Ancla for half what it's worth. You take the bus to work now. The other runners notice."
-    },
-    right: {
       label: "Borrow from {lender.first}.",
       meters: { product: "+l", loyalty: "-s" },
       ongoing: { id: "market_loan", label: "The market loan", per: { product: -1 }, seasons: 10 },
-      result: "{lender.first} counts it out twice and writes your name in a school notebook. The interest comes due every week, rain or not."
+      result: "{lender.first} hands it over in a bread bag and writes your name in pencil, which can be erased, {lender.he} says, once you've paid."
+    },
+    right: {
+      label: "Sell your truck.",
+      meters: { product: "+m", fear: "-s" },
+      result: "A man from El Ancla gives you a third of what the truck is worth and a ride home in it. The other runners watch you walk to work."
     }
   },
   {
@@ -36,17 +36,17 @@ Game.pack("cartel").cards([
     speaker: "narrator",
     slots: { sum: { pool: "sum", tags: ["mid"] } },
     background: "bg.office",
-    text: "A [[bad month on the road|slow month at the port|month of storms]], and Friday's envelopes for your men come up {sum} short. A banker in the free port sends word that he'd be [[honored|delighted|glad]] to help. The honor has [[terms|an interest rate|a schedule]].",
+    text: "A [[bad month on the road|slow month at the port|month of storms]], and Friday's envelopes for your men come up {sum} short. A banker in the free port offers to cover it by Friday, as a friend of the Company. Friends of the Company charge [[four|five|six]] percent a week.",
     left: {
       label: "Borrow to make payroll.",
       meters: { product: "+l", loyalty: "+s" },
       ongoing: { id: "market_loan", label: "The free port loan", per: { product: -1 }, seasons: 10 },
-      result: "Every man gets his envelope on Friday. The banker gets his on Monday, every Monday, for two years."
+      result: "The envelopes go out full. The banker's man comes by every Monday after that, polite as a priest, for two years."
     },
     right: {
       label: "Short the men.",
       meters: { loyalty: "-m", product: "+m" },
-      result: "The envelopes are thin and the men say nothing, which is worse than complaining. Two of them start drinking at another cantina."
+      result: "The envelopes go out thin. Nobody complains to your face. Two drivers start taking calls from La Salina."
     }
   },
   {
@@ -61,13 +61,13 @@ Game.pack("cartel").cards([
     left: {
       label: "Keep paying weekly.",
       meters: { fear: "-m", loyalty: "-s" },
-      result: "You pay the week. The lender says it understands, in the voice people use when they're going to tell everyone at the wedding."
+      result: "You pay the week. By Sunday the whole market knows what you owe, to the peso, from the lender's wife."
     },
     right: {
       label: "Pay it all off.",
       meters: { product: "-m", fear: "+s" },
       stop: ["market_loan"],
-      result: "You pay it all at once, in front of the market. Your page is torn out of the notebook and handed to you. You keep it."
+      result: "You pay it all in cash, in front of the market. The lender shakes your hand for longer than you'd like."
     }
   },
 
@@ -236,15 +236,15 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "{ines} shows you the [[line|page|column]] for the widows. It has [[grown|gotten longer|doubled]]: [[four new names this year|a mother as well as a wife|a girlfriend nobody knew about]]. She says [[the Partners have asked|the Partners want to know|two of the Partners have asked]] whether the Company is [[a business or a parish|a company or a church|in the charity business]].",
     left: {
+      label: "Pay them yourself.",
+      meters: { product: "-m", loyalty: "+s" },
+      result: "You move the envelopes to your own account. {ines} writes it down as a personal expense, which is a phrase she uses about three things."
+    },
+    right: {
       label: "Stop the envelopes.",
       meters: { loyalty: "-m", product: "+s" },
       stop: ["widows_envelopes"],
       result: "The envelopes stop on the first. The women still sit together in the third row. Now they look at you."
-    },
-    right: {
-      label: "Pay them yourself.",
-      meters: { product: "-m", loyalty: "+s" },
-      result: "You move the envelopes to your own account. {ines} writes it down as a personal expense, which is a phrase she uses about three things."
     }
   },
 
@@ -280,15 +280,15 @@ Game.pack("cartel").cards([
     background: "bg.road",
     text: "{tavo} has counted what the toll has [[cost so far|cost you|eaten]], [[on a napkin|in his head|twice]]. He says [[the checkpoint at the bend|the thing at the bend|the Tailor's checkpoint]] is [[four boys and a shed|six men and a radio|a shack and a dog]]. He says it could be [[gone by morning|gone by Sunday|a bad memory]].",
     left: {
-      label: "Keep paying.",
-      meters: { fear: "-s", loyalty: "-s" },
-      result: "You keep paying. {tavo} folds the napkin and puts it in his shirt pocket, where it stays all year."
-    },
-    right: {
       label: "Wipe out the checkpoint.",
       meters: { heat: "+m", fear: "+m" },
       stop: ["tailor_toll"],
       result: "In the morning the shed is gone and the road is clear. The Tailor sends no word at all, which is worse."
+    },
+    right: {
+      label: "Keep paying.",
+      meters: { fear: "-s", loyalty: "-s" },
+      result: "You keep paying. {tavo} folds the napkin and puts it in his shirt pocket, where it stays all year."
     }
   },
 
@@ -368,15 +368,15 @@ Game.pack("cartel").cards([
     background: "bg.clinic",
     text: "{anselmo} [[says|thinks|has worked out that]] the clinic could buy [[its own machine|a dialysis machine|the machine from the capital]] and do it here, for [[everyone in Puerto Garza|everyone on the coast|anyone]] who needs it. He knows [[exactly what it costs|the price to the peso|what it costs]]. He has [[the brochure|the brochure with him|a brochure, folded]].",
     left: {
-      label: "Keep going to the capital.",
-      meters: { loyalty: "-s", fear: "-s" },
-      result: "You keep riding the bus every two weeks. {anselmo} keeps the brochure on his desk, in case you change your mind."
-    },
-    right: {
       label: "Buy the clinic a machine.",
       meters: { product: "-m", loyalty: "+m" },
       stop: ["specialist"],
       result: "The machine arrives in a truck with a bow on it. Eleven people in Puerto Garza use it the first month. One of them is a cop."
+    },
+    right: {
+      label: "Keep going to the capital.",
+      meters: { loyalty: "-s", fear: "-s" },
+      result: "You keep riding the bus every two weeks. {anselmo} keeps the brochure on his desk, in case you change your mind."
     }
   },
 
@@ -391,15 +391,15 @@ Game.pack("cartel").cards([
     background: "bg.night",
     text: "The buyers [[up north|in Port Calder|across the border]] have started complaining about [[the batches|the last batch|the purity]]. The only way to know for sure is to [[taste it|test it on yourself|try a little]]. You've done it [[twice now|three times now|twice this month]]. [[You didn't hate it.|It wasn't bad.|You liked it, a little.]]",
     left: {
-      label: "Hire a tester.",
-      meters: { product: "-s", fear: "-s" },
-      result: "You hire a boy from the market to do it. He's very enthusiastic. You stop having him do it after a month, for his own sake."
-    },
-    right: {
       label: "Keep testing it yourself.",
       meters: { product: "+m", loyalty: "-s" },
       ongoing: { id: "the_habit", label: "The habit", per: { fear: -1 }, seasons: 10 },
       result: "The batches are perfect. You're up at four every morning now, cleaning things that are already clean."
+    },
+    right: {
+      label: "Hire a tester.",
+      meters: { product: "-s", fear: "-s" },
+      result: "You hire a boy from the market to do it. He's very enthusiastic. You stop having him do it after a month, for his own sake."
     }
   },
   {

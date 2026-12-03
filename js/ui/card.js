@@ -12,6 +12,9 @@
   "use strict";
 
   const UI = (window.UI = window.UI || {});
+
+  // Every word the shell shows comes from the language table (DESIGN.md 14.24).
+  function t(key, slots) { return UI.lang.t(key, slots); }
   const dom = UI.dom;
 
   const LEAN_AT = 18;   // px of drag before the card counts as leaning
@@ -31,8 +34,9 @@
   function ongoingLines(result, names, words) {
     const w = words || {};
     const pick = function (key, fallback) { return typeof w[key] === "string" && w[key].trim() ? w[key].trim() : fallback; };
-    const startWord = pick("ongoingStarted", "Running");
-    const stopWord = pick("ongoingStopped", "Squared away");
+    const startWord = pick("ongoingStarted", t("ui.word.ongoingStarted"));
+    const stopWord = pick("ongoingStopped", t("ui.word.ongoingStopped"));
+    const turn = pick("turn", t("ui.word.turn"));
     const labelOf = function (e) { return typeof e === "string" ? e : (e && (e.label || e.id)) || ""; };
     const lines = [];
     (Array.isArray(result && result.started) ? result.started : []).forEach(function (e) {
@@ -45,14 +49,16 @@
       });
       const left = Number(e.left);
       const how = moves.length
-        ? " " + moves.join(", ") + " a season" + (left > 0 ? ", " + left + (left === 1 ? " season" : " seasons") : ", until stopped") + "."
+        ? " " + t(left > 0 ? "ui.ongoing.movesFor" : "ui.ongoing.movesUntil", {
+          moves: moves.join(t("ui.listComma")), turn: turn, length: left > 0 ? UI.screens.plural(left, turn) : ""
+        })
         : "";
-      lines.push({ kind: "started", text: startWord + ": " + label + "." + how });
+      lines.push({ kind: "started", text: t("ui.ongoing.line", { word: startWord, label: label }) + how });
       if (e && typeof e.note === "string" && e.note.trim()) lines.push({ kind: "note", text: e.note.trim() });
     });
     (Array.isArray(result && result.stopped) ? result.stopped : []).forEach(function (e) {
       const label = labelOf(e);
-      if (label) lines.push({ kind: "stopped", text: stopWord + ": " + label + "." });
+      if (label) lines.push({ kind: "stopped", text: t("ui.ongoing.line", { word: stopWord, label: label }) });
     });
     return lines;
   }
@@ -92,8 +98,8 @@
       dom.setText(refs.text, !flavor ? plain : showWritten ? flavor.written : flavor.text);
       dom.show(refs.mark, !!flavor);
       refs.mark.setAttribute("aria-pressed", showWritten ? "true" : "false");
-      dom.setText(refs.mark, showWritten ? "As written" : "Reworded");
-      refs.mark.title = showWritten ? "Show the reworded text (O)" : "Show the written text (O)";
+      dom.setText(refs.mark, t(showWritten ? "ui.card.asWritten" : "ui.card.reworded"));
+      refs.mark.title = t(showWritten ? "ui.card.showReworded" : "ui.card.showWritten");
       refs.text.classList.toggle("is-reworded", !!flavor && !showWritten);
     }
 
@@ -157,7 +163,7 @@
       const because = data.because || null;
       dom.show(refs.because, !!because);
       if (because) {
-        dom.setText(refs.because, "Because of: " + because.title + (because.ago ? ", " + because.ago : "") + ".");
+        dom.setText(refs.because, t(because.ago ? "ui.card.becauseAgo" : "ui.card.because", { title: because.title, ago: because.ago }));
       }
       plain = data.text;
       drawText();
@@ -165,7 +171,7 @@
       // A lifeline names the ending it is holding off.
       const stops = data.stops || null;
       dom.show(refs.stops, !!(stops && stops.title));
-      dom.setText(refs.stops, stops && stops.title ? "This would have been " + stops.title + "." : "");
+      dom.setText(refs.stops, stops && stops.title ? t("ui.card.stops", { title: stops.title }) : "");
 
       dom.show(refs.outcome, false);
       dom.setText(refs.chosen, "");
@@ -202,7 +208,7 @@
       const nick = typeof result.nickname === "string" && result.nickname ? result.nickname : "";
       dom.show(refs.moment, !!(promoted || demoted || nick));
       refs.moment.classList.toggle("is-down", !!demoted);
-      dom.setText(refs.momentKicker, promoted ? "Promoted" : demoted ? "Stepped down" : "A name of your own");
+      dom.setText(refs.momentKicker, t(promoted ? "ui.result.promoted" : demoted ? "ui.result.demoted" : "ui.result.nickname"));
       if (demoted) {
         const from = demoted.from && demoted.from.title ? demoted.from.title : "";
         dom.swap(refs.momentTitle, [
@@ -210,12 +216,12 @@
           from ? dom.el("span", { class: "moment-arrow", "aria-hidden": "true", text: " " }) : null,
           dom.el("span", { class: "moment-to", text: demoted.title })
         ]);
-        refs.momentTitle.setAttribute("aria-label", (from ? from + ", struck out. Now " : "Now ") + demoted.title + ".");
+        refs.momentTitle.setAttribute("aria-label", from ? t("ui.result.struckOut", { from: from, title: demoted.title }) : t("ui.result.now", { title: demoted.title }));
       } else {
         refs.momentTitle.removeAttribute("aria-label");
         dom.setText(refs.momentTitle, promoted ? promoted.title : "“" + nick + "”");
       }
-      dom.setText(refs.momentNick, promoted && nick ? "From now on they call you “" + nick + "”." : "");
+      dom.setText(refs.momentNick, promoted && nick ? t("ui.result.callYou", { nick: nick }) : "");
       dom.show(refs.momentNick, !!(promoted && nick));
       dom.show(refs.outcome, true);
       lean(null, false);

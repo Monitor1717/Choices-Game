@@ -1617,8 +1617,32 @@
       SAVED.forEach(function (key) { out[key] = s[key]; });
       out.peak = s.pack.ranks[s.peak].id;
       out = JSON.parse(JSON.stringify(out));
+      // A sprite comes from the pack, so the save keeps only the art's key,
+      // shape, tint, and src (DESIGN.md 14.22: a 48 by 64 scene was 7 KB of
+      // every saved run).
+      // The fills of cards this run has not shown are the records' own, so
+      // only this run's are saved; resuming lays them over the records'.
+      out.fills = {};
+      Object.keys(s.shown).forEach(function (id) { if (s.fills[id]) { out.fills[id] = s.fills[id].slice(); } });
+      if (out.current) {
+        out.current.background = savedArt(out.current.background);
+        if (out.current.speaker) { out.current.speaker.portrait = savedArt(out.current.speaker.portrait); }
+      }
     }
     Game.store.saveRun(s.pack.id, out);
+  }
+
+  function savedArt(art) {
+    return isObject(art) ? { key: art.key, shape: art.shape, tint: art.tint, src: art.src } : art;
+  }
+
+  // The art object for a saved one: the pack's own when it still has the key,
+  // otherwise what was saved, drawn as its shape.
+  function freshArt(pack, art) {
+    if (!isObject(art)) { return K.art(pack, null, "unknown"); }
+    if (typeof art.key === "string" && pack.art[art.key]) { return K.art(pack, art.key); }
+    return { key: typeof art.key === "string" ? art.key : null, shape: typeof art.shape === "string" ? art.shape : "unknown",
+      tint: typeof art.tint === "string" ? art.tint : null, src: typeof art.src === "string" ? art.src : null, sprite: null };
   }
 
   // Copies a card id -> hashes map, keeping only cards the pack has and at
@@ -1745,6 +1769,12 @@
       // again (see redeal below).
       if (!card || !isObject(s.current.left) || !isObject(s.current.right) || !card.left[s.current.left.index] || !card.right[s.current.right.index]) { s.redeal = true; }
       if (!s.redeal && s.current.twist && !twistById(pack, s.current.twist)) { s.current.twist = null; }
+      // The card's art is saved without its sprite (see persist): draw it
+      // from the pack again, so it also follows art the pack has redrawn.
+      if (!s.redeal) {
+        s.current.background = freshArt(pack, s.current.background);
+        if (isObject(s.current.speaker)) { s.current.speaker.portrait = freshArt(pack, s.current.speaker.portrait); }
+      }
     }
 
     // The Ledger's lines are only shown, so a bad one is dropped instead of the
@@ -1777,7 +1807,10 @@
     });
 
     Game.store.data(pack.id).seen.forEach(function (cardId) { s.seenBefore[cardId] = true; });
-    copyFills(isObject(saved.fills) ? saved.fills : Game.store.data(pack.id).fills, s.fills, pack);
+    // The records' fills, then the run's own on top (a save before
+    // Milestone 20 kept all of them, which comes to the same).
+    copyFills(Game.store.data(pack.id).fills, s.fills, pack);
+    if (isObject(saved.fills)) { copyFills(saved.fills, s.fills, pack); }
     rng = R.create(s.seed, "run");
     rng.restore(saved.rng);
     // A card that is gone is replaced by a new one in the same season. After
@@ -1883,7 +1916,7 @@
     var packId, pack, seed, origin, s, rng, name;
     options = options || {};
     if (!Game._loaded()) { fail("The game is still loading. Start a run from inside Game.ready()."); }
-    packId = options.pack != null ? options.pack : Game.packs()[0];
+    packId = options.pack != null ? options.pack : Game.loadedPacks()[0];
     if (packId == null) { fail("No pack is installed. content/packs.js must call Game.packs([...])." + hint("content/packs.js")); }
     pack = K.get(packId);
     if (!pack) { fail("The pack \"" + packId + "\" did not load." + hint(String(packId))); }
@@ -1915,17 +1948,27 @@
   Game.savedRun = function (packId) {
     var out, v;
     if (!Game._loaded()) { return null; }
-    out = savedOf(packId != null ? packId : Game.packs()[0]);
+    out = savedOf(packId != null ? packId : Game.loadedPacks()[0]);
     if (!out) { return null; }
     v = view(out.s);
     return { origin: { id: v.origin.id, title: v.origin.title }, rank: v.rank, turn: v.turn, calendar: v.calendar };
+  };
+
+  // Whether the pack has a career saved, read from storage alone, so the
+  // title screen's picker can say so for a pack this page did not load
+  // (DESIGN.md 14.23). savedRun says more, for a loaded pack.
+  Game.hasSavedRun = function (packId) {
+    var d;
+    if (typeof packId !== "string" || Game.packs().indexOf(packId) < 0) { return false; }
+    d = Game.store.data(packId);
+    return !!(d && d.run && typeof d.run === "object");
   };
 
   // The saved career, in the phase it was saved in.
   Game.resumeRun = function (packId) {
     var out;
     if (!Game._loaded()) { fail("The game is still loading. Continue a run from inside Game.ready()."); }
-    packId = packId != null ? packId : Game.packs()[0];
+    packId = packId != null ? packId : Game.loadedPacks()[0];
     out = savedOf(packId);
     if (!out) { fail("There is no saved career to continue for the pack \"" + packId + "\". Check Game.savedRun() first."); }
     return makeRun(out.s, out.rng);
@@ -1993,7 +2036,7 @@
   Game.endings = function (packId) {
     var pack, found, owners, rng;
     if (!Game._loaded()) { return []; }
-    packId = packId != null ? packId : Game.packs()[0];
+    packId = packId != null ? packId : Game.loadedPacks()[0];
     pack = typeof packId === "string" ? K.get(packId) : null;
     if (!pack || pack.fatal.length) { return []; }
     found = Object.create(null);

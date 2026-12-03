@@ -569,6 +569,9 @@
     }
     const size = innerSize(box);
     if (size.w <= 0 || size.h <= 0) return;
+    // A box shorter than `least` would show only a thin slice of its scene,
+    // which reads as a glitch rather than a picture, so it shows nothing.
+    if (fit.least) box.classList.toggle("is-sliver", size.h < fit.least);
     const k = wholeScale(size.w, size.h, fit.w, fit.h, fit.cover);
     if (fit.cover) {
       box.style.backgroundSize = fit.layers.replace("SIZE", Math.round(fit.w * k * 100) / 100 + "px " + Math.round(fit.h * k * 100) / 100 + "px");
@@ -577,6 +580,9 @@
       fit.el.style.height = fit.h * k + "px";
     }
   }
+
+  // The title's scene, below this many CSS pixels tall, is left out (refit).
+  const TITLE_LEAST = 72;
 
   function watch(box, fit) {
     box.__pixels = fit;
@@ -698,7 +704,7 @@
    */
   function titleScene(box, art) {
     unwatch(box);
-    box.classList.remove("is-pixels", "is-picture");
+    box.classList.remove("is-pixels", "is-picture", "is-sliver");
     box.style.backgroundImage = "";
     box.style.backgroundColor = "";
     const s = !(art && art.src) && spriteOf(art);
@@ -714,7 +720,7 @@
       // scene's horizon usually is, rather than the dead center.
       box.style.backgroundPosition = "center 35%";
       box.classList.add("is-pixels");
-      watch(box, { w: image.w, h: image.h, cover: true, layers: "SIZE" });
+      watch(box, { w: image.w, h: image.h, cover: true, layers: "SIZE", least: TITLE_LEAST });
       return;
     }
     if (art && art.src) {

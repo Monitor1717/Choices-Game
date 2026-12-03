@@ -129,7 +129,7 @@ Game.pack("mafia").cards([
     speaker: "narrator",
     slots: { swag: { pool: "swag" } },
     background: "bg.yard",
-    text: "A friend in airport freight has left a door unlocked at Terminal C, and behind it's {swag}, waiting for a plane that won't miss them until Monday. The door will be locked again at five.",
+    text: "A friend in airport freight has left a door unlocked at Terminal C, and behind it is {swag}, waiting for a plane that won't miss them until Monday. The door will be locked again at five.",
     left: {
       label: "Take the plane's worth.",
       meters: { cash: "+l", heat: "+l" },

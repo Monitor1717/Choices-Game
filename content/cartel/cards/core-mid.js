@@ -1,5 +1,5 @@
 // Core cards for the middle ranks (Lieutenant and Plaza Boss): a crew, a route, a town.
-// The first tag is the card's family. Restraint on the left where there is a restrained choice.
+// The first tag is the card's family. Sides are mixed: either side may be the careful one.
 Game.pack("cartel").cards([
 
   {
@@ -12,14 +12,14 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "{chief}, the town police chief, wants a raise. {chief.he|cap} has [[a daughter getting married|a new grandchild|a mother in the hospital]], and {chief.he} points out that {chief.he} hasn't arrested anyone important in [[four|three|five]] years, which is hard work.",
     left: {
-      label: "Give {chief.him} the raise.",
-      meters: { product: "-m", heat: "-m" },
-      result: "{chief.first} thanks you and arrests a pickpocket that afternoon, for the newspaper, so that everyone can see the police are working."
-    },
-    right: {
       label: "Refuse the raise.",
       meters: { fear: "+s", loyalty: "-s", product: "+m" },
       result: "{chief.first} says {chief.he} understands. {chief.he|cap} starts eating lunch with the federal police on Thursdays."
+    },
+    right: {
+      label: "Give {chief.him} the raise.",
+      meters: { product: "-m", heat: "-m" },
+      result: "{chief.first} thanks you and arrests a pickpocket that afternoon, for the newspaper, so that everyone can see the police are working."
     }
   },
   {
@@ -51,16 +51,16 @@ Game.pack("cartel").cards([
     background: "bg.night",
     text: "The federal police knew about the last two loads before you did. You have narrowed it down to {runner}, who has a new truck and [[a new girlfriend in the capital|a sudden interest in English lessons|a brother who just got out of prison early]].",
     left: {
-      label: "Feed him a false load.",
-      meters: { heat: "-m", product: "-m" },
-      add: { style_quiet: 1 },
-      result: "You tell {runner.first} about a load that doesn't exist. The federal police stop an empty truck. After that you just tell him less."
-    },
-    right: {
       label: "Have him killed.",
       meters: { fear: "+l", heat: "+m", product: "+m" },
       add: { style_violent: 1 },
       result: "{runner.first} goes for a drive to the salt flats and doesn't come back. His new truck sits outside his mother's house for a year."
+    },
+    right: {
+      label: "Feed him a false load.",
+      meters: { heat: "-m", product: "-m" },
+      add: { style_quiet: 1 },
+      result: "You tell {runner.first} about a load that doesn't exist. The federal police stop an empty truck. After that you just tell him less."
     }
   },
   {
@@ -92,16 +92,16 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "{ines} has found a hole in your books: {sum}, gone [[over six months|a little at a time|in round numbers]]. [[She doesn't think it was you.|She's fairly sure it wasn't you.|She knows it wasn't you.]] She has written down who she thinks it was, and she's holding the paper [[face down|under her coffee cup|under her hand]].",
     left: {
-      label: "Cover the loss yourself.",
-      meters: { product: "-m", loyalty: "+m", heat: "-s" },
-      cast: { ines: { bond: 1 } },
-      result: "You pay it out of your own pocket. {ines} tears the paper in half without turning it over. You never find out whose name it was."
-    },
-    right: {
       label: "Read the name.",
       meters: { fear: "+s", loyalty: "-s", product: "+m" },
       add: { style_violent: 1 },
       result: "It's a name you trusted. You deal with it the way the Company deals with these things, and {ines} closes the hole in her book."
+    },
+    right: {
+      label: "Cover the loss yourself.",
+      meters: { product: "-m", loyalty: "+m", heat: "-s" },
+      cast: { ines: { bond: 1 } },
+      result: "You pay it out of your own pocket. {ines} tears the paper in half without turning it over. You never find out whose name it was."
     }
   },
   {
@@ -113,15 +113,15 @@ Game.pack("cartel").cards([
     background: "bg.radio",
     text: "[[Every Friday|Every Friday night|On Fridays]] {rosa} reads the names of the dead on the radio. This Friday [[two|three]] of the names were your men, and she said, on air, [[who they worked for|who they drove for|who paid them]]. [[She didn't say your name.|She left your name out.|Your name she didn't say.]] She [[paused|took a breath|let a silence go by]] where it would have gone.",
     left: {
+      label: "Send a man to watch her.",
+      meters: { fear: "+m", heat: "+s" },
+      result: "Your man sits in the station lobby during the show, reading a newspaper upside down. {rosa} reads the names louder."
+    },
+    right: {
       label: "Send flowers to the families.",
       meters: { loyalty: "-s", fear: "-m", heat: "-s" },
       add: { style_generous: 1 },
       result: "The families take the flowers. {rosa} reads the names of the senders on the radio, too. Yours is one of them."
-    },
-    right: {
-      label: "Send a man to watch her.",
-      meters: { fear: "+m", heat: "+s" },
-      result: "Your man sits in the station lobby during the show, reading a newspaper upside down. {rosa} reads the names louder."
     }
   },
   {
@@ -134,15 +134,15 @@ Game.pack("cartel").cards([
     background: "bg.beach",
     text: "The fishermen of {village} have voted, [[in the church|on the beach|at the school]], that no more loads land on their beach. {elder}, who's seventy, came to tell you himself. He brought his grandson so you could see the boy's face.",
     left: {
-      label: "Find another beach.",
-      meters: { product: "-s", fear: "-m", heat: "-m" },
-      result: "You move the landings ten kilometers south, to a worse beach with worse rocks. {elder.first} sends you a fish every Christmas."
-    },
-    right: {
       label: "Land there anyway.",
       meters: { product: "+m", fear: "+m", heat: "+m" },
       add: { style_violent: 1 },
       result: "The boats keep landing. The fishermen of {village} keep their nets in, and keep their faces turned to the sea while you work."
+    },
+    right: {
+      label: "Find another beach.",
+      meters: { product: "-s", fear: "-m", heat: "-m" },
+      result: "You move the landings ten kilometers south, to a worse beach with worse rocks. {elder.first} sends you a fish every Christmas."
     }
   },
   {
@@ -194,14 +194,14 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: "{peralta} is [[cutting the ribbon on|opening|blessing]] the new [[school|clinic wing|basketball court]] you paid for. He wants you [[at the ceremony|there|at the opening]], in the [[second|third]] row, where the photographer can see you and [[the newspaper|the editor|the paper]] can choose not to.",
     left: {
-      label: "Skip the ceremony.",
-      meters: { fear: "-s", heat: "-m" },
-      result: "The photo in the paper shows {peralta}, the ribbon, and a very large pair of scissors. Nobody in Puerto Garza needs a caption."
-    },
-    right: {
       label: "Stand in the photo.",
       meters: { fear: "+m", heat: "+m", product: "+s" },
       result: "You're in the photo, a little out of focus. An analyst up north circles your face in red and pins it to a wall."
+    },
+    right: {
+      label: "Skip the ceremony.",
+      meters: { fear: "-s", heat: "-m" },
+      result: "The photo in the paper shows {peralta}, the ribbon, and a very large pair of scissors. Nobody in Puerto Garza needs a caption."
     }
   },
   {
@@ -214,14 +214,14 @@ Game.pack("cartel").cards([
     background: "bg.cantina",
     text: "{rival}, one of your lieutenants, has started paying for rounds at the cantina, [[holding court at your table|sitting in your chair when you're late|calling the police chief by his first name]]. He hasn't done anything wrong. He has just started to look like a man waiting.",
     left: {
-      label: "Bury him in bad routes.",
-      meters: { product: "+m", loyalty: "-m" },
-      result: "You give him the worst route on the coast. He runs it well, which is worse."
-    },
-    right: {
       label: "Humiliate him at the cantina.",
       meters: { fear: "+s", loyalty: "-s" },
       result: "You make him pay for every round, all night, and then make him drive you home. He smiles the whole time. He's very good at smiling."
+    },
+    right: {
+      label: "Bury him in bad routes.",
+      meters: { product: "+m", loyalty: "-m" },
+      result: "You give him the worst route on the coast. He runs it well, which is worse."
     }
   }
 ]);

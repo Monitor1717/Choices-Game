@@ -1,5 +1,5 @@
 // More core cards for the Patrón: the Company, other companies, the people who want the chair.
-// Restraint on the left where there is a restrained choice.
+// Sides are mixed: either side may be the careful one.
 Game.pack("cartel").cards([
 
   {
@@ -71,15 +71,15 @@ Game.pack("cartel").cards([
     background: "bg.office",
     text: "{lawyer}, a lawyer from up north [[in a seersucker suit|with a briefcase full of nothing|who smiles like a dentist]], says the Americans would consider [[a deal|an arrangement|a conversation]]: the Tailor's whole company, in exchange for leaving yours alone for [[five years|a while|ten years]].",
     left: {
-      label: "Send the lawyer home.",
-      meters: { loyalty: "+m", heat: "+s" },
-      result: "You send {lawyer.first} home with a bottle of mezcal and nothing else. The Partners hear you were offered it, and that you said no."
-    },
-    right: {
       label: "Give them the Tailor.",
       meters: { heat: "-l", loyalty: "-m", fear: "+s" },
       add: { style_quiet: 1 },
       result: "The Tailor's men are arrested [[at dawn|at a wedding|in his ranch]], all of them, in one morning. The Tailor isn't among them. He knows who gave them."
+    },
+    right: {
+      label: "Send the lawyer home.",
+      meters: { loyalty: "+m", heat: "+s" },
+      result: "You send {lawyer.first} home with a bottle of mezcal and nothing else. The Partners hear you were offered it, and that you said no."
     }
   },
   {
@@ -91,14 +91,14 @@ Game.pack("cartel").cards([
     background: "bg.church",
     text: "The bishop is [[coming to|visiting|on his way to]] Puerto Garza [[for the feast of the Virgin|to bless the new church|for the first time in twenty years]]. {anselmo} says the bishop has asked, [[privately|in a letter|through his secretary]], whether the Company will [[be in the front pew|sit in front|be sitting up front]]. {anselmo} [[hopes not|would rather not|prays not]].",
     left: {
-      label: "Watch from the back.",
-      meters: { fear: "-m", heat: "-m" },
-      result: "You stand at the back by the door, like a man waiting for a bus. The bishop preaches about the poor. He looks at you once, briefly."
-    },
-    right: {
       label: "Take the front pew.",
       meters: { fear: "+m", heat: "+m", loyalty: "+s" },
       result: "You sit in the front pew. The bishop blesses the town, the boats, the children, and very carefully not you."
+    },
+    right: {
+      label: "Watch from the back.",
+      meters: { fear: "-m", heat: "-m" },
+      result: "You stand at the back by the door, like a man waiting for a bus. The bishop preaches about the poor. He looks at you once, briefly."
     }
   },
   {
@@ -110,15 +110,15 @@ Game.pack("cartel").cards([
     background: "bg.ranch",
     text: "One of the [[five|four]] families of the Partners has started moving its own loads [[through the Tailor's port|on its own boats|north by air]], and [[keeping the difference|keeping the profit|not mentioning it]]. The other families have [[noticed|noticed, too|all noticed]]. They want to see [[how you notice|what you do about it|whether you notice]].",
     left: {
-      label: "Bring it up at dinner.",
-      meters: { fear: "-m", loyalty: "+m", heat: "-m" },
-      result: "You raise it over [[dessert|coffee|the second bottle]]. The family apologizes and pays back half. The other half is the price of a quiet table."
-    },
-    right: {
       label: "Burn the family's boats.",
       meters: { fear: "+m", loyalty: "-m", heat: "+m" },
       add: { style_violent: 1 },
       result: "The family's boats burn at their moorings [[on a Sunday|during Mass|at noon]]. The other families send you very warm Christmas cards."
+    },
+    right: {
+      label: "Bring it up at dinner.",
+      meters: { fear: "-m", loyalty: "+m", heat: "-m" },
+      result: "You raise it over [[dessert|coffee|the second bottle]]. The family apologizes and pays back half. The other half is the price of a quiet table."
     }
   },
   {
@@ -130,14 +130,14 @@ Game.pack("cartel").cards([
     background: "bg.street",
     text: "A [[film crew|camera crew]] from [[Europe|the capital|a television network up north]] is in Puerto Garza [[making a documentary|shooting a film|filming]] about [[the coast|the war on drugs|the fishermen]]. They've been [[interviewing your neighbors|filming the ranch gate|asking for you by name]].",
     left: {
-      label: "Let them film the town.",
-      meters: { fear: "-m", heat: "+s" },
-      result: "They film the beach, the church, and the old men at the fish market. The documentary wins a prize. Nobody in it says your name."
-    },
-    right: {
       label: "Give them an interview.",
       meters: { fear: "+m", heat: "+l", loyalty: "-s" },
       result: "You talk about the schools you built and the roads you paved. It airs in [[eleven|nine|fourteen]] countries. Your face is clearer than you expected."
+    },
+    right: {
+      label: "Let them film the town.",
+      meters: { fear: "-m", heat: "+s" },
+      result: "They film the beach, the church, and the old men at the fish market. The documentary wins a prize. Nobody in it says your name."
     }
   },
   {

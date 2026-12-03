@@ -21,9 +21,14 @@
   background: var(--panel);
 }
 
+/* The name column fits the longest meter name: meters.js sets
+   --meter-name-ch, and one 11 px monospace capital with its letter spacing
+   is about 7.5 px. */
+.meters { --meter-name: max(54px, calc(var(--meter-name-ch, 7) * 7.5px + 2px)); }
+
 .meter {
   display: grid;
-  grid-template-columns: 18px 54px minmax(0, 1fr) 76px 38px;
+  grid-template-columns: 18px var(--meter-name) minmax(0, 1fr) 76px 38px;
   align-items: center;
   column-gap: 6px;
   min-height: 18px;
@@ -167,7 +172,7 @@
 /* DESIGN.md 14.15: the danger assist. The move column widens while the
    assist is on (not per lean), so the bars never jump. */
 .meters.assist-danger .meter {
-  grid-template-columns: 18px 54px minmax(0, 1fr) 76px 52px;
+  grid-template-columns: 18px var(--meter-name) minmax(0, 1fr) 76px 52px;
 }
 
 .danger-mark {
@@ -1082,7 +1087,8 @@
 }
 
 @media (max-width: 359px) {
-  .meter { grid-template-columns: 18px 52px minmax(0, 1fr) 72px 40px; column-gap: 4px; }
+  .meters { --meter-name: max(52px, calc(var(--meter-name-ch, 7) * 6.9px + 2px)); }
+  .meter { grid-template-columns: 18px var(--meter-name) minmax(0, 1fr) 72px 40px; column-gap: 4px; }
   .meter-name { letter-spacing: 0.02em; }
   .card-text,
   .card-result { font-size: calc(16px * var(--text-scale)); }

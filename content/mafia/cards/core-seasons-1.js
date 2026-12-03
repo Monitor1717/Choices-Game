@@ -76,9 +76,9 @@ Game.pack("mafia").cards([
     cooldown: 20,
     speaker: "narrator",
     background: "bg.church",
-    text: "Midnight Mass at Saint Brendan's. The whole family is there, made men in the front pews, their [[mothers|wives|mothers and wives]] in the back. The collection basket comes down your row, and everybody watches [[it go by|what you put in|your hand]].",
+    text: "Midnight Mass at Saint Brendan's: made men in the front pews, their [[mothers|wives|mothers and wives]] in the back. The basket comes down your row. Everybody watches [[what you put in|your hand]], and a thin gift gets talked about until Easter.",
     left: {
-      label: "Give what you can.",
+      label: "Put a twenty in the basket.",
       meters: { cash: "-s", respect: "-s" },
       result: "You put in a folded twenty. The monsignor smiles at everyone the same. The usher, who's somebody's cousin, doesn't."
     },
